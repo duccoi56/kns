@@ -194,6 +194,7 @@
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
     .overflow-clip { overflow: clip; }
+    html.dark #modal-more-menu, html.dark #home-today-card { background-color: #162033 !important; border-color: #293548 !important; }
     /* Accessible >= 44px touch targets on interactive controls */
     #view-tools button, .tool-tab-btn, .dtree-btn, .builder-mode-btn, .dt-ans-btn, .eis-q-btn, .bottom-tab-btn, #lesson-modal button {
       min-height: 44px;
@@ -3214,7 +3215,7 @@
         if (active) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
-      document.getElementById('mobile-nav').classList.add('hidden');
+      const mobNav = document.getElementById('mobile-nav'); if (mobNav) mobNav.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (viewName === 'home') renderHome();
@@ -3530,10 +3531,6 @@
       stopAudioReader();
       document.getElementById('modal-level-badge').textContent = `${lesson.level} · ${lesson.readTime}`;
       document.getElementById('modal-freshness-badge').classList.toggle('hidden', !FRESHNESS_2026_IDS.includes(lessonId));
-      const jmBtn = document.getElementById('jump-btn-mechanism');
-      if (jmBtn) jmBtn.classList.toggle('hidden', !lesson.mechanism);
-      const jcBtn = document.getElementById('jump-btn-contrast');
-      if (jcBtn) jcBtn.classList.toggle('hidden', !lesson.contrast);
 
       const jumpBtn = document.getElementById('modal-tool-jump-btn');
       if (lesson.relatedTool && lesson.relatedTool !== 'none' && document.getElementById(`tool-panel-${lesson.relatedTool}`)) {
@@ -3683,22 +3680,37 @@
             ${depth.whenNotToUse ? `<div class="pt-2 border-t border-blue-200/80"><div class="font-extrabold text-xs uppercase tracking-wider text-rose-700">⛔ Khi nào KHÔNG áp dụng / Ngưỡng chuyên môn</div><p class="leading-relaxed mt-1 text-slate-800">${escapeHtml(depth.whenNotToUse)}</p></div>` : ''}
           </div>
 
-          ${lesson.prerequisites && lesson.prerequisites.length ? `
-          <div class="rounded-2xl bg-sand/60 border border-[#E8E2D5] p-4 space-y-2 no-print">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep">🔗 Chuyên đề liên quan nên kết hợp</div>
-            <div class="flex flex-wrap gap-2">
-              ${lesson.prerequisites.map(pid => {
-                const pl = LESSONS.find(x => x.id === pid);
-                return pl ? `<button data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
-              }).join('')}
-            </div>
+          ${(lesson.prerequisites && lesson.prerequisites.length) || (lesson.related && lesson.related.length) ? `
+          <div class="rounded-2xl bg-sand/60 border border-[#E8E2D5] p-4 space-y-3 no-print">
+            ${lesson.prerequisites && lesson.prerequisites.length ? `
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-tealDeep">Nên đọc trước</div>
+                <div class="flex flex-wrap gap-2">
+                  ${lesson.prerequisites.map(pid => {
+                    const pl = LESSONS.find(x => x.id === pid);
+                    return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-sageLight border border-sage/30 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${lesson.related && lesson.related.length ? `
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-tealDeep">Chuyên đề liên quan nên kết hợp</div>
+                <div class="flex flex-wrap gap-2">
+                  ${lesson.related.map(pid => {
+                    const pl = LESSONS.find(x => x.id === pid);
+                    return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
           </div>
           ` : ''}
 
           ${lesson.meta ? `
           <div class="rounded-xl p-3.5 text-xs border ${lesson.meta.riskTier.startsWith('high-') ? 'bg-amber-50/80 border-amber-200 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'} space-y-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-extrabold text-tealDeep">✓ Kiểm định Biên tập 3 vòng (V${escapeHtml(lesson.meta.version)})</span>
+              <span class="font-bold text-tealDeep">${escapeHtml(lesson.meta.qaLabel || "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập")}</span>
               <span class="text-[11px] font-semibold text-slate-500">Rà soát: ${escapeHtml(lesson.meta.lastVerifiedDate)} · Chu kỳ: ${lesson.meta.reviewCycle === 'annual-jan' ? 'Tháng 1 hàng năm' : 'Định kỳ 2 năm'}</span>
             </div>
             <p class="leading-relaxed">${escapeHtml(lesson.meta.qaNote)}</p>
@@ -4242,7 +4254,7 @@
         <p class="leading-relaxed">Hai trụ cột nên tập trung trước là <strong>${escapeHtml(lowest[0].pillar.name)} (${lowest[0].score}/10)</strong> và <strong>${escapeHtml(lowest[1].pillar.name)} (${lowest[1].score}/10)</strong>. Lộ trình 7 ngày ở Trang chủ đã tự động cập nhật theo 2 trụ cột này.</p>
         <button id="go-lowest-pillar-btn" class="mt-1 inline-flex items-center gap-1 font-bold text-terracotta underline hover:text-tealDeep">Mở ngay chuyên đề ${escapeHtml(lowest[0].pillar.shortName)} →</button>
       `;
-      document.getElementById('go-lowest-pillar-btn').addEventListener('click', () => { filterState.pillar = lowest[0].pillar.id; switchView('library'); });
+      const goLowBtn = document.getElementById('go-lowest-pillar-btn'); if (goLowBtn) goLowBtn.addEventListener('click', () => { filterState.pillar = lowest[0].pillar.id; switchView('library'); });
     }
 
     function renderScenarios() {
@@ -4330,7 +4342,7 @@
         btn.addEventListener('click', () => { prog.pickedChoiceIdx = Number(btn.dataset.scChoice); renderScenarios(); });
       });
       const resetAction = () => { scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined }; renderScenarios(); };
-      document.getElementById('sc-reset-btn').addEventListener('click', resetAction);
+      const scResetBtn = document.getElementById('sc-reset-btn'); if (scResetBtn) scResetBtn.addEventListener('click', resetAction);
       const replayInline = document.getElementById('sc-replay-inline-btn');
       if (replayInline) replayInline.addEventListener('click', resetAction);
       const nextStepBtn = document.getElementById('sc-next-step-btn');
@@ -4482,7 +4494,7 @@
       document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.nav)));
       document.getElementById('brand-btn').addEventListener('click', () => switchView('home'));
       document.getElementById('header-progress-btn').addEventListener('click', () => switchView('library'));
-      const mobBtn = document.getElementById('mobile-menu-btn'); if (mobBtn) mobBtn.addEventListener('click', () => { const mn = document.getElementById('mobile-nav'); if (mn) mn.classList.toggle('hidden'); });
+      // Mobile navigation handled exclusively by #ios-bottom-tab-bar
 
       // Theme & Backup
       document.getElementById('theme-toggle-btn').addEventListener('click', () => { state.theme = isDarkTheme() ? 'light' : 'dark'; saveState(); applyTheme(); });
