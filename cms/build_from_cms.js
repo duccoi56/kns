@@ -61,6 +61,8 @@ const indexPath = path.join(ROOT, 'index.html');
 if (fs.existsSync(indexPath)) hash.update(fs.readFileSync(indexPath));
 const cssPath = path.join(ROOT, 'assets', 'styles.min.css');
 if (fs.existsSync(cssPath)) hash.update(fs.readFileSync(cssPath));
+const lucidePath = path.join(ROOT, 'vendor', 'lucide.min.js');
+if (fs.existsSync(lucidePath)) hash.update(fs.readFileSync(lucidePath));
 const shortHash = hash.digest('hex').slice(0, 8);
 
 const swPath = path.join(ROOT, 'sw.js');
