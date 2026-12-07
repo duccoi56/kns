@@ -1,0 +1,40 @@
+HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V6.6 TRÊN iPHONE (iOS)
+============================================================
+
+Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (tích hợp sẵn Tailwind CSS, Chart.js và bộ icon Lucide tinh gọn), tối ưu cho iPhone (Safe-Area tai thỏ, chế độ Sáng/Tối tự động theo hệ thống, nút chạm ≥ 44px và lưu tiến độ tự động).
+
+--- CÁCH 1 (KHUYÊN DÙNG — CHẠY TOÀN MÀN HÌNH NHƯ APP GỐC & NGOẠI TUYẾN 100%) ---
+1. Giải nén tệp .zip này trên máy tính hoặc iPhone.
+2. Kéo thả thư mục CamNangKyNangSong_iOS lên dịch vụ lưu trữ tĩnh miễn phí (ví dụ: app.netlify.com/drop, Cloudflare Pages hoặc GitHub Pages) để nhận 1 đường link https:// riêng.
+3. Mở đường link đó bằng trình duyệt Safari trên iPhone.
+4. Bấm nút Chia sẻ (ô vuông có mũi tên lên ở đáy màn hình) → chọn "Thêm vào MH chính" (Add to Home Screen) → bấm "Thêm".
+5. Sau lần mở đầu tiên, Service Worker sẽ tự lưu toàn bộ ứng dụng, dữ liệu (assets/content.json) và hình ảnh (assets/img/*.webp) để bạn dùng hoàn toàn ngoại tuyến.
+
+--- CÁCH 2 (CHẠY CỤC BỘ TRÊN MÁY TÍNH / MẠNG LAN) ---
+Vì ứng dụng tải dữ liệu từ assets/content.json để đạt tốc độ mở trang nhanh nhất, khi chạy trên máy tính hãy mở bằng một máy chủ tĩnh cục bộ (tránh mở trực tiếp file:// bị trình duyệt chặn fetch):
+- Bằng Python: chạy `python3 -m http.server 8080` trong thư mục CamNangKyNangSong_iOS rồi mở http://localhost:8080
+- Bằng Node: chạy `npx serve .` trong thư mục CamNangKyNangSong_iOS.
+
+--- DANH SÁCH TỆP TRONG GÓI ---
+- index.html             : Giao diện & logic ứng dụng (tinh gọn còn ~399 KB).
+- assets/content.json    : Toàn bộ dữ liệu 8 trụ cột, 64 chuyên đề, 64 Flashcards, 120 trắc nghiệm, 16 mô phỏng, 24 mẫu, 15 tình huống, 6 persona, 4 lộ trình và hằng số pháp lý LEGAL_2026.
+- assets/img/*.webp      : 9 hình minh họa định dạng WebP tải lười (lazy-load).
+- assets/styles.min.css  : CSS Tailwind biên dịch sẵn (không cần mạng).
+- vendor/                : Chart.js và Lucide subset 56 icon (~23 KB, không cần mạng).
+- manifest.json, sw.js, icon-180.png, icon-192.png, icon-512.png, icon-maskable-512.png: Cấu hình PWA & Service Worker ngoại tuyến tự động báo cập nhật.
+- cam_nang_ky_nang_song_in_an_A4.pdf : Bản tóm tắt in ấn A4 (2 trang).
+- bo_the_hanh_dong_theo_persona_A4.pdf: Bộ thẻ hành động A4 theo 6 chân dung Persona.
+
+--- CÁC NÂNG CẤP & BẢN VÁ TRONG V6.6 ---
+1. Vá lỗi nghiêm trọng (P0/P1):
+   - Hiển thị đủ 4 khối Trang chủ (Tình huống, Lộ trình 14–30 ngày, Huy hiệu, Tổng kết tuần) ngay khi mở app.
+   - Bổ sung kiểm định dữ liệu `sanitizeState` chống hỏng app và chống chèn mã HTML/JS khi khôi phục sao lưu; có màn hình khôi phục mặc định nếu dữ liệu lỗi.
+   - Sửa thanh công cụ dính (sticky) trong trình đọc bài, rút gọn còn 1 hàng kèm menu ⋯; bổ sung Safe-Area cho header & modal trên iPhone.
+   - Sửa thanh trượt Điểm đầu vào/đầu ra mượt mà không bị kẹt khi kéo.
+   - Cây quyết định mặc định chưa chọn (chỉ kết luận khi trả lời đủ 4 câu); bổ sung đường dây nóng hỗ trợ tâm lý Việt Nam (115, 111, 096 306 1414, 1900 1267, 1900 9095); cây Trả nợ hay Đầu tư xét đủ cả 4 câu.
+   - Chuẩn hóa ngày theo giờ địa phương (không còn lệch UTC 00:00–06:59), thống nhất logic SRS (tách Mới / Đến hạn), đồng hồ Pomodoro & 4-7-8 tính theo mốc thời gian thực `endAt` + dùng 1 AudioContext chung, và in bài học đầy đủ cả 3 tab không dính trang nền.
+   - Gross ↔ Net dùng hằng số tập trung LEGAL_2026 và mức đóng tối thiểu theo đúng lương tối thiểu vùng (Nghị định 293/2025/NĐ-CP).
+2. Nâng cấp nội dung, giao diện & tốc độ:
+   - Làm sạch 161 đuôi độn trắc nghiệm, nối đủ 112/112 nút kịch bản 3 vòng, tách DAG tiên quyết (0 vòng lặp), cập nhật Luật BVDLCN 2025 (91/2025/QH15) & Cục Thuế, hiển thị trạng thái rà soát nội bộ minh bạch.
+   - Lưu tiến độ trắc nghiệm, xáo câu/đáp án và thêm chế độ "15 câu nhanh".
+   - Tách `assets/content.json`, ảnh WebP tải lười, Lucide tinh gọn còn ~23 KB, tối ưu Trang chủ mobile gọn gàng và hỗ trợ Dark Mode theo hệ thống.

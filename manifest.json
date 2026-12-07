@@ -1,0 +1,35 @@
+{
+  "id": "./index.html",
+  "name": "Cẩm Nang Kỹ Năng Sống Toàn Diện",
+  "short_name": "Kỹ Năng Sống",
+  "description": "Cẩm nang kỹ năng sống thực hành gồm 64 chuyên đề, 120 câu trắc nghiệm, 16 mô phỏng tình huống và bộ công cụ tính toán dùng được khi ngoại tuyến.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#114B5F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
