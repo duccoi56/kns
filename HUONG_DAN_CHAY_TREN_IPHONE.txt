@@ -1,4 +1,4 @@
-HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V6.6 TRÊN iPHONE (iOS)
+HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V7.0.2 TRÊN iPHONE (iOS)
 ============================================================
 
 Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (tích hợp sẵn Tailwind CSS, Chart.js và bộ icon Lucide tinh gọn), tối ưu cho iPhone (Safe-Area tai thỏ, chế độ Sáng/Tối tự động theo hệ thống, nút chạm ≥ 44px và lưu tiến độ tự động).
@@ -8,16 +8,16 @@ Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (tích h
 2. Kéo thả thư mục CamNangKyNangSong_iOS lên dịch vụ lưu trữ tĩnh miễn phí (ví dụ: app.netlify.com/drop, Cloudflare Pages hoặc GitHub Pages) để nhận 1 đường link https:// riêng.
 3. Mở đường link đó bằng trình duyệt Safari trên iPhone.
 4. Bấm nút Chia sẻ (ô vuông có mũi tên lên ở đáy màn hình) → chọn "Thêm vào MH chính" (Add to Home Screen) → bấm "Thêm".
-5. Sau lần mở đầu tiên, Service Worker sẽ tự lưu toàn bộ ứng dụng, dữ liệu (assets/content.json) và hình ảnh (assets/img/*.webp) để bạn dùng hoàn toàn ngoại tuyến.
+5. Sau lần mở đầu tiên, Service Worker sẽ tự lưu toàn bộ ứng dụng, dữ liệu mô-đun (assets/data/core.json, pillars/*.json, quizzes.json, scenarios.json) và hình ảnh (assets/img/*.webp) để bạn dùng hoàn toàn ngoại tuyến.
 
 --- CÁCH 2 (CHẠY CỤC BỘ TRÊN MÁY TÍNH / MẠNG LAN) ---
-Vì ứng dụng tải dữ liệu từ assets/content.json để đạt tốc độ mở trang nhanh nhất, khi chạy trên máy tính hãy mở bằng một máy chủ tĩnh cục bộ (tránh mở trực tiếp file:// bị trình duyệt chặn fetch):
+Vì ứng dụng tải dữ liệu từ assets/data/core.json để đạt tốc độ mở trang nhanh nhất, khi chạy trên máy tính hãy mở bằng một máy chủ tĩnh cục bộ (tránh mở trực tiếp file:// bị trình duyệt chặn fetch):
 - Bằng Python: chạy `python3 -m http.server 8080` trong thư mục CamNangKyNangSong_iOS rồi mở http://localhost:8080
 - Bằng Node: chạy `npx serve .` trong thư mục CamNangKyNangSong_iOS.
 
 --- DANH SÁCH TỆP TRONG GÓI ---
-- index.html             : Giao diện & logic ứng dụng (tinh gọn còn ~399 KB).
-- assets/content.json    : Toàn bộ dữ liệu 8 trụ cột, 64 chuyên đề, 64 Flashcards, 120 trắc nghiệm, 16 mô phỏng, 24 mẫu, 15 tình huống, 6 persona, 4 lộ trình và hằng số pháp lý LEGAL_2026.
+- index.html             : Giao diện & logic ứng dụng (tinh gọn còn ~348 KB).
+- assets/content.json    : Toàn bộ dữ liệu 8 trụ cột, 64 chuyên đề, 128 thẻ SRS Flashcards (64 Cốt lõi + 64 Ngoại lệ), 120 trắc nghiệm, 16 mô phỏng, 24 mẫu, 15 tình huống, 6 persona, 4 lộ trình và hằng số pháp lý LEGAL_2026.
 - assets/img/*.webp      : 9 hình minh họa định dạng WebP tải lười (lazy-load).
 - assets/styles.min.css  : CSS Tailwind biên dịch sẵn (không cần mạng).
 - vendor/                : Chart.js và Lucide subset 56 icon (~23 KB, không cần mạng).
@@ -25,7 +25,7 @@ Vì ứng dụng tải dữ liệu từ assets/content.json để đạt tốc �
 - cam_nang_ky_nang_song_in_an_A4.pdf : Bản tóm tắt in ấn A4 (2 trang).
 - bo_the_hanh_dong_theo_persona_A4.pdf: Bộ thẻ hành động A4 theo 6 chân dung Persona.
 
---- CÁC NÂNG CẤP & BẢN VÁ TRONG V6.6 ---
+--- CÁC NÂNG CẤP & BẢN VÁ TRONG V7.0 ---
 1. Vá lỗi nghiêm trọng (P0/P1):
    - Hiển thị đủ 4 khối Trang chủ (Tình huống, Lộ trình 14–30 ngày, Huy hiệu, Tổng kết tuần) ngay khi mở app.
    - Bổ sung kiểm định dữ liệu `sanitizeState` chống hỏng app và chống chèn mã HTML/JS khi khôi phục sao lưu; có màn hình khôi phục mặc định nếu dữ liệu lỗi.

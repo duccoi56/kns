@@ -1,5 +1,5 @@
 // Service Worker — Offline-First PWA Bundle (Auto-versioned by cms/build_from_cms.js)
-const CACHE_NAME = 'cam-nang-kns-v6.6.2-142d90c2';
+const CACHE_NAME = 'cam-nang-kns-v7.0.2-74b883e8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,21 @@ const CORE_ASSETS = [
   './icon-512.png',
   './icon-maskable-512.png',
   './assets/styles.min.css',
-  './assets/content.json',
+  './assets/js/utils.js',
+  './assets/js/diagrams.js',
+  './assets/data/core.json',
+  './assets/data/scenarios.json',
+  './assets/data/quizzes.json',
+  './assets/data/pillars/eq.json',
+  './assets/data/pillars/comm.json',
+  './assets/data/pillars/think.json',
+  './assets/data/pillars/time.json',
+  './assets/data/pillars/finance.json',
+  './assets/data/pillars/health.json',
+  './assets/data/pillars/learn.json',
+  './assets/data/pillars/legal.json',
+  './cam_nang_ky_nang_song_in_an_A4.pdf',
+  './bo_the_hanh_dong_theo_persona_A4.pdf',
   './assets/img/hero.webp',
   './assets/img/pillar-eq.webp',
   './assets/img/pillar-comm.webp',
@@ -51,11 +65,6 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) {
-        fetch(req).then((networkRes) => {
-          if (networkRes && networkRes.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, networkRes.clone()));
-          }
-        }).catch(() => {});
         return cached;
       }
       return fetch(req).then((networkRes) => {
@@ -65,7 +74,6 @@ self.addEventListener('fetch', (event) => {
         }
         return networkRes;
       }).catch(() => {
-        // Only fall back to index.html for page navigation requests
         if (isNav) return caches.match('./index.html');
         return new Response('', { status: 504, statusText: 'Offline' });
       });

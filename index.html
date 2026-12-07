@@ -10,9 +10,9 @@
   <script>
     (function(){
       try {
-        var raw = localStorage.getItem('lifeSkillsApp_v5') || localStorage.getItem('lifeSkillsApp_v4');
+        var raw = localStorage.getItem('cam_nang_kns_state_v3') || localStorage.getItem('cam_nang_kns_state_v2') || localStorage.getItem('cam_nang_kns_state_v1');
         var st = raw ? JSON.parse(raw) : null;
-        var t = st && st.theme ? st.theme : 'system';
+        var t = st && st.theme ? st.theme : 'auto';
         var dark = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         if (dark) {
           document.documentElement.classList.add('dark');
@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="./assets/styles.min.css" />
   <script src="./vendor/chart.umd.min.js"></script>
   <script src="./vendor/lucide.min.js"></script>
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/diagrams.js"></script>
   <style>
 
     /* Semantic Design Tokens (:root CSS Variables — Light & Dark) */
@@ -88,7 +90,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FAF7F0;
       color: #1E293B;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     /* Comprehensive Dark Mode */
@@ -260,7 +262,6 @@
     body {
       padding-bottom: env(safe-area-inset-bottom);
       -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
     }
     header.sticky {
       padding-top: env(safe-area-inset-top);
@@ -309,9 +310,14 @@
       background-color: rgba(125, 211, 252, 0.16);
     }
     .eis-q-btn {
-      min-width: 28px;
-      min-height: 28px;
+      min-width: 36px;
       touch-action: manipulation;
+    }
+    @media (min-width: 768px) {
+      .eis-q-btn {
+        min-width: 28px;
+        min-height: 28px;
+      }
     }
 
     /* Reader 3-Tab & Home Declutter Segmented Control */
@@ -324,13 +330,35 @@
       background-color: #0284C7 !important;
       color: #FFFFFF !important;
     }
-    .home-mode-btn.is-active {
-      background-color: #114B5F;
-      color: #FFFFFF;
+
+    /* P0.5: Soften bright cream editorial .webp artwork in Dark Mode */
+    html.dark img[src$=".webp"] {
+      filter: brightness(0.84) contrast(1.05) saturate(0.95);
+      transition: filter 0.2s ease;
     }
-    html.dark .home-mode-btn.is-active {
-      background-color: #0284C7 !important;
-      color: #FFFFFF !important;
+    html.dark img[src$=".webp"]:hover {
+      filter: brightness(0.92) contrast(1.02) saturate(1);
+    }
+    /* P1: 5-tab iOS bottom navigation grid & horizontal mobile Situation Hub strip */
+    .bottom-tab-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    @media (max-width: 639px) {
+      .situation-strip {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        gap: 0.65rem;
+        padding-bottom: 0.35rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .situation-strip > button {
+        flex: 0 0 76%;
+        min-width: 225px;
+        scroll-snap-align: start;
+      }
     }
   </style>
 </head>
@@ -361,7 +389,7 @@
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-1 bg-sand/70 p-1 rounded-xl" aria-label="Điều hướng chính">
         <button data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Tổng quan
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Hôm nay
         </button>
         <button data-nav="library" class="nav-btn px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
           <i data-lucide="book-open" class="w-4 h-4"></i> Thư viện (64)
@@ -370,7 +398,10 @@
           <i data-lucide="wrench" class="w-4 h-4"></i> Công cụ
         </button>
         <button data-nav="assess" class="nav-btn px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="award" class="w-4 h-4"></i> Ôn tập & Đánh giá
+          <i data-lucide="award" class="w-4 h-4"></i> Ôn tập
+        </button>
+        <button data-nav="profile" class="nav-btn px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4"></i> Hồ sơ
         </button>
       </nav>
 
@@ -435,68 +466,6 @@
         </div>
       </div>
 
-      <!-- Dashboard Summary Strip -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-5">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h2 class="font-bold text-tealDeep text-lg flex items-center gap-2">
-                <i data-lucide="trending-up" class="w-5 h-5 text-terracotta"></i> Hành trình học tập
-              </h2>
-              <span id="home-percent-badge" class="text-sm font-extrabold text-tealDeep bg-sageLight px-2.5 py-1 rounded-lg">0%</span>
-            </div>
-            <p class="text-xs text-slate-500">Duy trì chuỗi ngày học và đánh dấu hoàn thành từng chuyên đề để xây dựng năng lực bền vững.</p>
-            <div class="w-full h-3 bg-sand rounded-full overflow-hidden mt-4">
-              <div id="home-progress-bar" class="h-full bg-gradient-to-r from-tealDeep to-sage rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
-              <div id="stat-completed" class="text-lg font-extrabold text-tealDeep">0</div>
-              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Đã học</div>
-            </div>
-            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
-              <div id="stat-bookmarked" class="text-lg font-extrabold text-amberWarm">0</div>
-              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Đã lưu</div>
-            </div>
-            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
-              <div id="stat-notes" class="text-lg font-extrabold text-sage">0</div>
-              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Ghi chú</div>
-            </div>
-            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
-              <div id="stat-quiz-best" class="text-lg font-extrabold text-terracotta">—</div>
-              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Trắc nghiệm</div>
-            </div>
-          </div>
-
-          <div class="bg-sageLight/60 rounded-xl p-3.5 border border-sage/20">
-            <div class="text-xs font-bold text-tealDeep mb-1 flex items-center gap-1.5">
-              <i data-lucide="lightbulb" class="w-4 h-4 text-amberWarm"></i> Gợi ý bài học tiếp theo
-            </div>
-            <div id="next-lesson-suggestion" class="flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-700 font-medium">Bắt đầu với Tự nhận thức & Giá trị cốt lõi</span>
-              <button id="open-suggested-lesson-btn" class="shrink-0 text-xs font-bold text-tealDeep underline hover:text-terracotta">Mở ngay</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2D5] p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 class="font-bold text-tealDeep text-lg">Bản đồ Cân bằng 8 Trụ cột</h2>
-              <p class="text-xs text-slate-500">Điểm tự đánh giá năng lực hiện tại (thang 1–10) — tự động sinh Lộ trình 7 ngày bên dưới</p>
-            </div>
-            <button id="home-edit-wheel-btn" class="text-xs font-semibold text-tealDeep bg-sand hover:opacity-90 px-3 py-1.5 rounded-lg transition">
-              Cập nhật điểm →
-            </button>
-          </div>
-          <div class="relative h-64">
-            <canvas id="homeRadarChart"></canvas>
-          </div>
-        </div>
-      </div>
-
             <!-- SRS Due Flashcards Banner -->
       <div id="home-srs-banner" class="hidden rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -509,6 +478,19 @@
           </div>
         </div>
         <button type="button" id="home-srs-jump-btn" class="px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition shrink-0">Ôn nhanh ngay →</button>
+      </div>
+
+      <!-- Personalized Persona Banner (P2.1) -->
+      <div id="home-persona-banner" class="hidden rounded-2xl bg-sageLight/60 border border-sage/30 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep" id="home-persona-kicker">Chân dung ưu tiên của bạn</div>
+          <div class="text-xs sm:text-sm font-extrabold text-tealDeep truncate" id="home-persona-title"></div>
+          <div class="text-xs text-slate-600 truncate" id="home-persona-desc"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="home-persona-open-btn" class="px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Mở gói ưu tiên →</button>
+          <button type="button" id="home-persona-change-btn" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-tealDeep text-xs font-bold hover:bg-cream transition">Đổi</button>
+        </div>
       </div>
 
       <!-- Today's Focus Action Card (visible in "Hôm nay làm gì?") -->
@@ -532,124 +514,8 @@
             <p class="text-xs text-slate-500 mt-0.5">Chọn nhanh tình huống thực tế để mở ngay bộ chuyên đề và công cụ liên quan nhất.</p>
           </div>
         </div>
-        <div id="situation-hub-pills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="situation-hub-pills" class="situation-strip no-scrollbar grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         <div id="situation-hub-detail" class="hidden rounded-2xl bg-cream border border-[#E8E2D5] p-4 sm:p-5 space-y-3"></div>
-      </div>
-
-      <!-- Home Declutter Switcher: Hôm nay (4 khối trọng tâm) vs Lộ trình & Hồ sơ -->
-      <div class="rounded-2xl bg-white border border-[#E8E2D5] p-2 flex items-center justify-between gap-2 shadow-sm">
-        <div class="grid grid-cols-2 gap-1.5 flex-1" role="tablist" aria-label="Chế độ xem Trang chủ">
-          <button type="button" role="tab" data-home-mode="today" aria-selected="true" class="home-mode-btn is-active px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-            <i data-lucide="compass" class="w-4 h-4"></i> Hôm nay làm gì?
-          </button>
-          <button type="button" role="tab" data-home-mode="deep" aria-selected="false" class="home-mode-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-sand/70 transition flex items-center justify-center gap-1.5">
-            <i data-lucide="map" class="w-4 h-4"></i> Lộ trình &amp; Hồ sơ
-          </button>
-        </div>
-      </div>
-
-      <div id="home-secondary-hub" class="hidden space-y-8">
-      <!-- Personalized 7-Day Action Plan (NEW IN PHASE 3) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Cá nhân hóa theo biểu đồ Radar</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thử thách 7 Ngày Ưu tiên</h2>
-            <p id="plan-subtitle" class="text-xs text-slate-500 mt-0.5">Tự động thiết kế dựa trên 2 trụ cột có điểm thấp nhất của bạn (15 phút thực hành mỗi ngày).</p>
-          </div>
-          <div class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">
-            Tiến độ tuần: <span id="plan-progress-label">0/7 ngày</span>
-          </div>
-        </div>
-        <div id="seven-day-plan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5"></div>
-      </div>
-
-      <!-- Phase 3 : Guided Practice Tracks (14-30 Days with Pre/Post KPI) -->
-      <div id="guided-tracks-section" class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full">Chương trình Thực hành 14–30 Ngày</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thực chiến có Điểm đo Đầu vào – Đầu ra</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Chọn 1 mục tiêu trọng tâm, tự chấm điểm trước khi bắt đầu và theo dõi tiến bộ đo được sau 14–30 ngày.</p>
-          </div>
-          <div id="track-overall-badge" class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">4 chương trình chuyên sâu</div>
-        </div>
-        <div id="guided-tracks-tabs" class="flex flex-wrap gap-2"></div>
-        <div id="guided-track-stage" class="rounded-2xl bg-cream/70 border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
-      </div>
-
-      <!-- Guided Weekly Review (FINAL POLISH) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Phản chiếu 5 phút cuối tuần</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Sổ Tổng kết Tuần (Weekly Review)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Lưu lại tiến bộ mỗi tuần để biến 64 chuyên đề thành thay đổi hành vi thực sự.</p>
-          </div>
-          <button id="wr-toggle-history" class="px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">
-            Lịch sử đã lưu (<span id="wr-count">0</span>)
-          </button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div><label for="wr-win" class="block text-xs font-bold text-slate-700 mb-1">1. Thành tựu / Điểm sáng tuần này</label><input id="wr-win" type="text" placeholder="VD: Duy trì 4 buổi chạy bộ, hoàn thành báo cáo đúng hạn..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
-          <div><label for="wr-trap" class="block text-xs font-bold text-slate-700 mb-1">2. Bẫy / Thói quen cần điều chỉnh</label><input id="wr-trap" type="text" placeholder="VD: Hay thức khuya lướt điện thoại tối thứ Tư..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
-          <div><label for="wr-lesson" class="block text-xs font-bold text-slate-700 mb-1">3. Kỹ năng đã áp dụng hiệu quả nhất</label><input id="wr-lesson" type="text" placeholder="VD: Dùng NVC góp ý với đồng nghiệp rất êm..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
-          <div><label for="wr-next" class="block text-xs font-bold text-slate-700 mb-1">4. 3 ưu tiên Góc 2 cho tuần tới</label><input id="wr-next" type="text" placeholder="VD: Chốt ngân sách tháng, ôn 20 Flashcards, khám răng..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
-        </div>
-        <div class="flex justify-end">
-          <button id="wr-save-btn" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Lưu Tổng kết tuần này</button>
-        </div>
-        <div id="wr-history-list" class="hidden space-y-2.5 pt-2 border-t border-[#E8E2D5]"></div>
-      </div>
-
-      <!-- 8-Pillar Mastery Badges (NEXT-GEN UPGRADE) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Chứng nhận năng lực thực chất</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Huy hiệu Thành thạo 8 Trụ cột</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Mở khóa Huy hiệu từng trụ cột khi hoàn thành đủ: <strong>8/8 bài học</strong> + <strong>8/8 Flashcards đã thuộc</strong> + <strong>≥12/15 (80%) trắc nghiệm trụ cột</strong>.</p>
-          </div>
-          <div class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">
-            Đã mở khóa: <span id="mastery-unlocked-count">0/8</span> huy hiệu
-          </div>
-        </div>
-        <div id="mastery-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      </div>
-
-      <!-- Official Sources & Annual Verification Log (PRODUCTION UPGRADE) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Kiểm định & Bảo trì dài hạn</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Nguồn Văn bản Chính thống & Lịch Rà soát Hàng năm</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ kiến thức kỹ năng bền vững và các thông số pháp lý – y khoa cần đối chiếu định kỳ vào tháng 1 mỗi năm.</p>
-          </div>
-          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">✓ Mốc rà soát: 12/2026</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
-            <div class="font-extrabold text-tealDeep">Căn cứ Pháp lý & Y khoa Chính thức</div>
-            <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
-              <li><strong>Thuế TNCN 2026:</strong> Luật Thuế TNCN số 109/2025/QH15 (Giảm trừ 15,5tr / 6,2tr, biểu lũy tiến 5 bậc).</li>
-              <li><strong>Bảo hiểm thất nghiệp 2026:</strong> Luật Việc làm số 74/2025/QH15 &amp; Nghị định 293/2025/NĐ-CP (hiệu lực 01/01/2026).</li>
-              <li><strong>Bảo hiểm xã hội &amp; Lao động:</strong> Luật BHXH 2024 (số 41/2024/QH15) &amp; Bộ luật Lao động 2019 · Tra cứu chính thức trên <em>VssID</em> &amp; <em>dichvucong.gov.vn</em>.</li>
-              <li><strong>Sơ cứu &amp; Sức khỏe:</strong> Khuyến nghị Tổ chức Y tế Thế giới (WHO), Hội Chữ thập đỏ &amp; Hiệp hội Đột quỵ (F.A.S.T, CPR 30:2).</li>
-            </ul>
-          </div>
-          <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
-            <div class="font-extrabold text-tealDeep">5 Thông số cần rà soát vào Tháng 1 hàng năm</div>
-            <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
-              <li>Mức lương cơ sở / mức tham chiếu tính trần BHXH – BHYT (hiện 20 × 2,34tr = 46,8tr).</li>
-              <li>Mức lương tối thiểu 4 vùng (Vùng I hiện 5,31tr → trần BHTN 26,55tr/tháng).</li>
-              <li>Mức giảm trừ gia cảnh &amp; thời hạn đăng ký người phụ thuộc (trước 31/12).</li>
-              <li>Cập nhật thủ đoạn lừa đảo trực tuyến mới từ Cục An toàn Thông tin.</li>
-              <li>Hạn sử dụng thuốc/gạc trong tủ y tế gia đình và thông tin liên hệ khẩn cấp.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       </div>
 
       <!-- 8 Pillars Grid -->
@@ -758,6 +624,45 @@
           </div>
         </div>
         <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Offline Printable A4 PDFs (P0.4) -->
+      <div id="printable-pdf-hub" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-1 rounded-full">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Bản in A4 ngoại tuyến (PDF)
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-2">Tài liệu In ấn & Thẻ Hành động A4</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Đã lưu sẵn trong gói ngoại tuyến để mở trực tiếp trên iPhone, chia sẻ AirDrop hoặc in khổ A4.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <a href="./cam_nang_ky_nang_song_in_an_A4.pdf" target="_blank" rel="noopener" class="group flex items-start gap-3.5 p-4 rounded-xl bg-cream border border-[#E8E2D5] hover:border-tealMid transition">
+            <div class="w-10 h-10 rounded-xl bg-tealDeep text-white flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-tealDeep group-hover:underline">Cẩm nang Kỹ năng Sống — Bản in A4</h3>
+                <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-tealDeep shrink-0"></i>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Bản tóm lược tinh gọn toàn bộ khung kỹ năng cốt lõi trình bày chuẩn trang A4, tiện in làm sổ tay bàn làm việc.</p>
+            </div>
+          </a>
+          <a href="./bo_the_hanh_dong_theo_persona_A4.pdf" target="_blank" rel="noopener" class="group flex items-start gap-3.5 p-4 rounded-xl bg-cream border border-[#E8E2D5] hover:border-tealMid transition">
+            <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-tealDeep group-hover:underline">Bộ Thẻ Hành động theo Persona — A4</h3>
+                <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-tealDeep shrink-0"></i>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Bộ thẻ cắt rời theo 6 nhóm chân dung (Sinh viên, Freelancer, Quản lý, Phụ huynh…) để thực hành ngay hàng ngày.</p>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1376,7 +1281,12 @@
             <select id="fc-pillar-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
               <option value="all">Mọi trụ cột</option>
             </select>
-            <button id="fc-filter-all" class="fc-filter-btn px-3 py-1.5 rounded-xl bg-tealDeep text-white text-xs font-bold">Tất cả (64)</button>
+            <select id="fc-type-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700" aria-label="Loại thẻ SRS">
+              <option value="all">Cả 2 loại (128 thẻ)</option>
+              <option value="core">Cốt lõi (64 thẻ)</option>
+              <option value="limit">Khi nào KHÔNG dùng (64 thẻ)</option>
+            </select>
+            <button id="fc-filter-all" class="fc-filter-btn px-3 py-1.5 rounded-xl bg-tealDeep text-white text-xs font-bold">Tất cả (<span id="fc-total-count">128</span>)</button>
             <button id="fc-filter-due" class="fc-filter-btn px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">Đến hạn ôn (<span id="fc-due-count">0</span>)</button>
             <button id="fc-filter-review" class="fc-filter-btn px-3 py-1.5 rounded-xl bg-sand text-slate-700 text-xs font-bold">Cần ôn lại (<span id="fc-review-count">0</span>)</button>
             <button id="fc-shuffle-btn" class="px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 flex items-center gap-1">
@@ -1387,8 +1297,8 @@
 
         <div class="max-w-2xl mx-auto space-y-4">
           <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span id="fc-counter">Thẻ 1 / 40</span>
-            <span class="text-emerald-700">Đã thuộc: <strong id="fc-mastered-count">0</strong> / 40 · <span id="fc-next-due-badge" class="text-slate-500">Ôn 1–3–7–21 ngày</span></span>
+            <span id="fc-counter">Thẻ 1 / 128</span>
+            <span class="text-emerald-700">Đã thuộc: <strong id="fc-mastered-count">0</strong> / <span id="fc-mastered-total">128</span> · <span id="fc-next-due-badge" class="text-slate-500">Ôn 1–3–7–21 ngày</span></span>
           </div>
 
           <!-- Flip Card -->
@@ -1488,6 +1398,203 @@
       </div>
     </section>
 
+
+    <!-- ==================== VIEW 5: PROFILE, PROGRESS & ROADMAP (P1) ==================== -->
+    <section id="view-profile" class="view-section hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-1 rounded-full">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Hồ sơ &amp; Lộ trình cá nhân
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-tealDeep mt-2">Tiến độ, Lộ trình &amp; Minh bạch Nguồn</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Theo dõi biểu đồ cân bằng 8 trụ cột, lộ trình 7–30 ngày, sổ tổng kết tuần và huy hiệu thành thạo.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="profile-change-persona-btn" class="px-3.5 py-2.5 rounded-xl bg-sageLight text-tealDeep text-xs sm:text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Chọn Chân dung
+          </button>
+          <button type="button" id="profile-open-backup-btn" class="px-4 py-2.5 rounded-xl bg-sand text-tealDeep text-xs sm:text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+            <i data-lucide="database" class="w-4 h-4"></i> Sao lưu &amp; Khôi phục
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Summary Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-bold text-tealDeep text-lg flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-5 h-5 text-terracotta"></i> Hành trình học tập
+              </h2>
+              <span id="home-percent-badge" class="text-sm font-extrabold text-tealDeep bg-sageLight px-2.5 py-1 rounded-lg">0%</span>
+            </div>
+            <p class="text-xs text-slate-500">Duy trì chuỗi ngày học và đánh dấu hoàn thành từng chuyên đề để xây dựng năng lực bền vững.</p>
+            <div class="w-full h-3 bg-sand rounded-full overflow-hidden mt-4">
+              <div id="home-progress-bar" class="h-full bg-gradient-to-r from-tealDeep to-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
+              <div id="stat-completed" class="text-lg font-extrabold text-tealDeep">0</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Đã học</div>
+            </div>
+            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
+              <div id="stat-bookmarked" class="text-lg font-extrabold text-amberWarm">0</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Đã lưu</div>
+            </div>
+            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
+              <div id="stat-notes" class="text-lg font-extrabold text-sage">0</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Ghi chú</div>
+            </div>
+            <div class="bg-cream rounded-xl p-2.5 border border-[#E8E2D5]">
+              <div id="stat-quiz-best" class="text-lg font-extrabold text-terracotta">—</div>
+              <div class="text-[10px] font-medium text-slate-500 mt-0.5">Trắc nghiệm</div>
+            </div>
+          </div>
+
+          <div class="bg-sageLight/60 rounded-xl p-3.5 border border-sage/20">
+            <div class="text-xs font-bold text-tealDeep mb-1 flex items-center gap-1.5">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amberWarm"></i> Gợi ý bài học tiếp theo
+            </div>
+            <div id="next-lesson-suggestion" class="flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-700 font-medium">Bắt đầu với Tự nhận thức & Giá trị cốt lõi</span>
+              <button id="open-suggested-lesson-btn" class="shrink-0 text-xs font-bold text-tealDeep underline hover:text-terracotta">Mở ngay</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2D5] p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-tealDeep text-lg">Bản đồ Cân bằng 8 Trụ cột</h2>
+              <p class="text-xs text-slate-500">Điểm tự đánh giá năng lực hiện tại (thang 1–10) — tự động sinh Lộ trình 7 ngày bên dưới</p>
+            </div>
+            <button id="home-edit-wheel-btn" class="text-xs font-semibold text-tealDeep bg-sand hover:opacity-90 px-3 py-1.5 rounded-lg transition">
+              Cập nhật điểm →
+            </button>
+          </div>
+          <div class="relative h-64">
+            <canvas id="homeRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Personalized 7-Day Action Plan (NEW IN PHASE 3) -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Cá nhân hóa theo biểu đồ Radar</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thử thách 7 Ngày Ưu tiên</h2>
+            <p id="plan-subtitle" class="text-xs text-slate-500 mt-0.5">Tự động thiết kế dựa trên 2 trụ cột có điểm thấp nhất của bạn (15 phút thực hành mỗi ngày).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">
+              Tiến độ tuần: <span id="plan-progress-label">0/7 ngày</span>
+            </div>
+            <button type="button" id="ics-7day-btn" class="px-3 py-1.5 rounded-lg bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center gap-1" title="Tạo lịch nhắc 15 phút/ngày trên Lịch iPhone">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Nhắc Lịch iPhone (.ics)
+            </button>
+          </div>
+        </div>
+        <div id="seven-day-plan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5"></div>
+      </div>
+
+      <!-- Phase 3 : Guided Practice Tracks (14-30 Days with Pre/Post KPI) -->
+      <div id="guided-tracks-section" class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full">Chương trình Thực hành 14–30 Ngày</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thực chiến có Điểm đo Đầu vào – Đầu ra</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Chọn 1 mục tiêu trọng tâm, tự chấm điểm trước khi bắt đầu và theo dõi tiến bộ đo được sau 14–30 ngày.</p>
+          </div>
+          <div id="track-overall-badge" class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">4 chương trình chuyên sâu</div>
+        </div>
+        <div id="guided-tracks-tabs" class="flex flex-wrap gap-2"></div>
+        <div id="guided-track-stage" class="rounded-2xl bg-cream/70 border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
+      </div>
+
+      <!-- Guided Weekly Review (FINAL POLISH) -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Phản chiếu 5 phút cuối tuần</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Sổ Tổng kết Tuần (Weekly Review)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Lưu lại tiến bộ mỗi tuần để biến 64 chuyên đề thành thay đổi hành vi thực sự.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="ics-weekly-btn" class="px-3 py-1.5 rounded-xl bg-sageLight text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center gap-1" title="Tạo nhắc nhở 20:00 Chủ nhật hàng tuần trên Lịch iPhone">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Nhắc Chủ nhật (.ics)
+            </button>
+            <button id="wr-toggle-history" class="px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">
+              Lịch sử đã lưu (<span id="wr-count">0</span>)
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div><label for="wr-win" class="block text-xs font-bold text-slate-700 mb-1">1. Thành tựu / Điểm sáng tuần này</label><input id="wr-win" type="text" placeholder="VD: Duy trì 4 buổi chạy bộ, hoàn thành báo cáo đúng hạn..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
+          <div><label for="wr-trap" class="block text-xs font-bold text-slate-700 mb-1">2. Bẫy / Thói quen cần điều chỉnh</label><input id="wr-trap" type="text" placeholder="VD: Hay thức khuya lướt điện thoại tối thứ Tư..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
+          <div><label for="wr-lesson" class="block text-xs font-bold text-slate-700 mb-1">3. Kỹ năng đã áp dụng hiệu quả nhất</label><input id="wr-lesson" type="text" placeholder="VD: Dùng NVC góp ý với đồng nghiệp rất êm..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
+          <div><label for="wr-next" class="block text-xs font-bold text-slate-700 mb-1">4. 3 ưu tiên Góc 2 cho tuần tới</label><input id="wr-next" type="text" placeholder="VD: Chốt ngân sách tháng, ôn 20 Flashcards, khám răng..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm" /></div>
+        </div>
+        <div class="flex justify-end">
+          <button id="wr-save-btn" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Lưu Tổng kết tuần này</button>
+        </div>
+        <div id="wr-history-list" class="hidden space-y-2.5 pt-2 border-t border-[#E8E2D5]"></div>
+      </div>
+
+      <!-- 8-Pillar Mastery Badges (NEXT-GEN UPGRADE) -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Chứng nhận năng lực thực chất</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Huy hiệu Thành thạo 8 Trụ cột</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Mở khóa Huy hiệu từng trụ cột khi hoàn thành đủ: <strong>8/8 bài học</strong> + <strong>8/8 Flashcards đã thuộc</strong> + <strong>≥12/15 (80%) trắc nghiệm trụ cột</strong>.</p>
+          </div>
+          <div class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">
+            Đã mở khóa: <span id="mastery-unlocked-count">0/8</span> huy hiệu
+          </div>
+        </div>
+        <div id="mastery-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Official Sources & Annual Verification Log (PRODUCTION UPGRADE) -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Kiểm định & Bảo trì dài hạn</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Nguồn Văn bản Chính thống & Lịch Rà soát Hàng năm</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ kiến thức kỹ năng bền vững và các thông số pháp lý – y khoa cần đối chiếu định kỳ vào tháng 1 mỗi năm.</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">✓ Mốc rà soát: 12/2026</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
+            <div class="font-extrabold text-tealDeep">Căn cứ Pháp lý & Y khoa Chính thức</div>
+            <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
+              <li><strong>Thuế TNCN 2026:</strong> Luật Thuế TNCN số 109/2025/QH15 (Giảm trừ 15,5tr / 6,2tr, biểu lũy tiến 5 bậc).</li>
+              <li><strong>Bảo hiểm thất nghiệp 2026:</strong> Luật Việc làm số 74/2025/QH15 &amp; Nghị định 293/2025/NĐ-CP (hiệu lực 01/01/2026).</li>
+              <li><strong>Bảo hiểm xã hội &amp; Lao động:</strong> Luật BHXH 2024 (số 41/2024/QH15) &amp; Bộ luật Lao động 2019 · Tra cứu chính thức trên <em>VssID</em> &amp; <em>dichvucong.gov.vn</em>.</li>
+              <li><strong>Sơ cứu &amp; Sức khỏe:</strong> Khuyến nghị Tổ chức Y tế Thế giới (WHO), Hội Chữ thập đỏ &amp; Hiệp hội Đột quỵ (F.A.S.T, CPR 30:2).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
+            <div class="font-extrabold text-tealDeep">5 Thông số cần rà soát vào Tháng 1 hàng năm</div>
+            <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
+              <li>Mức lương cơ sở / mức tham chiếu tính trần BHXH – BHYT (hiện 20 × 2,34tr = 46,8tr).</li>
+              <li>Mức lương tối thiểu 4 vùng (Vùng I hiện 5,31tr → trần BHTN 26,55tr/tháng).</li>
+              <li>Mức giảm trừ gia cảnh &amp; thời hạn đăng ký người phụ thuộc (trước 31/12).</li>
+              <li>Cập nhật thủ đoạn lừa đảo trực tuyến mới từ Cục An toàn Thông tin.</li>
+              <li>Hạn sử dụng thuốc/gạc trong tủ y tế gia đình và thông tin liên hệ khẩn cấp.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
   </main>
 
   <!-- ==================== ENHANCED LESSON READER MODAL (WITH PROGRESS BAR & QUICK TOC) ==================== -->
@@ -1612,23 +1719,51 @@
   </footer>
 
   <!-- iOS Bottom Tab Bar (Thumb-Ergonomic Navigation for iPhone) -->
+
+  <!-- ==================== ONBOARDING 1-STEP PERSONA MODAL (P2.1) ==================== -->
+  <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-modal-title">
+    <div class="bg-white rounded-3xl border border-[#E8E2D5] shadow-2xl max-w-2xl w-full overflow-y-auto p-5 sm:p-7 space-y-5" style="max-height:88vh">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-1 rounded-full">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cá nhân hóa trong 15 giây
+          </span>
+          <h2 id="onboarding-modal-title" class="text-xl sm:text-2xl font-extrabold text-tealDeep">Bạn đang ở giai đoạn nào hiện tại?</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Chọn 1 chân dung gần với bạn nhất để ứng dụng gợi ý đúng bộ chuyên đề ưu tiên ngay trên màn hình Hôm nay (có thể đổi lại bất kỳ lúc nào).</p>
+        </div>
+        <button type="button" id="onboarding-close-btn" aria-label="Đóng" class="w-9 h-9 rounded-xl bg-sand text-slate-600 flex items-center justify-center hover:opacity-80 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="onboarding-persona-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-[#E8E2D5]">
+        <span class="text-[11px] text-slate-500">100% lưu cục bộ trên iPhone của bạn, không gửi dữ liệu ra ngoài.</span>
+        <button type="button" id="onboarding-skip-btn" class="px-4 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">Bỏ qua, tự khám phá</button>
+      </div>
+    </div>
+  </div>
+
   <nav id="ios-bottom-tab-bar" aria-label="Điều hướng chính trên điện thoại" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#E8E2D5] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] no-print">
-    <div class="grid grid-cols-4 max-w-lg mx-auto px-2 pt-1.5">
-      <button type="button" data-nav="home" aria-label="Tổng quan" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-3 py-1 rounded-full transition"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
-        <span class="text-[11px] font-semibold leading-tight">Tổng quan</span>
+    <div class="bottom-tab-grid max-w-lg mx-auto px-1.5 pt-1.5">
+      <button type="button" data-nav="home" aria-label="Hôm nay" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
+        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
+        <span class="text-[10px] font-semibold leading-tight">Hôm nay</span>
       </button>
       <button type="button" data-nav="library" aria-label="Thư viện 64 chuyên đề" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-3 py-1 rounded-full transition"><i data-lucide="book-open" class="w-5 h-5"></i></span>
-        <span class="text-[11px] font-semibold leading-tight">Thư viện</span>
+        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+        <span class="text-[10px] font-semibold leading-tight">Thư viện</span>
       </button>
       <button type="button" data-nav="tools" aria-label="Công cụ thực hành" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-3 py-1 rounded-full transition"><i data-lucide="wrench" class="w-5 h-5"></i></span>
-        <span class="text-[11px] font-semibold leading-tight">Công cụ</span>
+        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="wrench" class="w-5 h-5"></i></span>
+        <span class="text-[10px] font-semibold leading-tight">Công cụ</span>
       </button>
       <button type="button" data-nav="assess" aria-label="Ôn tập và đánh giá" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-3 py-1 rounded-full transition"><i data-lucide="award" class="w-5 h-5"></i></span>
-        <span class="text-[11px] font-semibold leading-tight">Ôn tập</span>
+        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="award" class="w-5 h-5"></i></span>
+        <span class="text-[10px] font-semibold leading-tight">Ôn tập</span>
+      </button>
+      <button type="button" data-nav="profile" aria-label="Hồ sơ và lộ trình" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
+        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="compass" class="w-5 h-5"></i></span>
+        <span class="text-[10px] font-semibold leading-tight">Hồ sơ</span>
       </button>
     </div>
   </nav>
@@ -1647,7 +1782,9 @@
     ];
 
     // ==================== DATA: LOADED DYNAMICALLY FROM assets/content.json ====================
+    let APP_MANIFEST = null;
     let LESSONS = [];
+    function getTotalQuizCount() { return QUIZ_QUESTIONS.length || (APP_MANIFEST && APP_MANIFEST.stats && APP_MANIFEST.stats.quizzes) || 120; }
     let SCENARIOS = [];
     let QUIZ_QUESTIONS = [];
     let LESSON_DEPTH = {};
@@ -1679,411 +1816,13 @@
     };
 
     // ==================== SVG DIAGRAMS (24 + 4 NEW PHASE 3 = 28) ====================
-    function renderDiagramSVG(type) {
-      const wrap = (inner) => `<svg viewBox="0 0 640 240" class="diagram-svg w-full h-auto rounded-xl bg-[#FAF7F0] border border-[#E8E2D5]" role="img" aria-label="Sơ đồ minh họa">${inner}</svg>`;
-
-      switch (type) {
-        case 'ikigai':
-          return wrap(`<circle cx="270" cy="95" r="65" fill="#114B5F" fill-opacity="0.16" stroke="#114B5F" stroke-width="2"/><circle cx="370" cy="95" r="65" fill="#6B9080" fill-opacity="0.22" stroke="#6B9080" stroke-width="2"/><circle cx="270" cy="150" r="65" fill="#D96B43" fill-opacity="0.16" stroke="#D96B43" stroke-width="2"/><circle cx="370" cy="150" r="65" fill="#E09F3E" fill-opacity="0.2" stroke="#E09F3E" stroke-width="2"/><circle cx="320" cy="122" r="24" fill="#114B5F"/><text x="320" y="126" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">IKIGAI</text><text x="145" y="75" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="700">Điều bạn THÍCH</text><text x="495" y="75" text-anchor="middle" fill="#2D5A4C" font-size="12" font-weight="700">Điều thế giới CẦN</text><text x="145" y="175" text-anchor="middle" fill="#B84A39" font-size="12" font-weight="700">Điều bạn GIỎI</text><text x="495" y="175" text-anchor="middle" fill="#9A6700" font-size="12" font-weight="700">Điều tạo THU NHẬP</text>`);
-        case 'stop':
-          return wrap(`${[{ x: 35, l: 'S', t: 'STOP', d: 'Dừng phản ứng', c: '#D96B43' },{ x: 185, l: 'T', t: 'TAKE A BREATH', d: 'Thở sâu 4-7-8', c: '#E09F3E' },{ x: 335, l: 'O', t: 'OBSERVE', d: 'Gọi tên cảm xúc', c: '#6B9080' },{ x: 485, l: 'P', t: 'PROCEED', d: 'Chọn cách tối ưu', c: '#114B5F' }].map((b, i) => `<rect x="${b.x}" y="48" width="120" height="140" rx="16" fill="#FFFFFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 60}" cy="84" r="22" fill="${b.c}"/><text x="${b.x + 60}" y="91" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">${b.l}</text><text x="${b.x + 60}" y="132" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="800">${b.t}</text><text x="${b.x + 60}" y="154" text-anchor="middle" fill="#64748B" font-size="11">${b.d}</text>${i < 3 ? `<text x="${b.x + 135}" y="124" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'habitLoop':
-          return wrap(`<rect x="45" y="40" width="170" height="62" rx="14" fill="#114B5F"/><text x="130" y="68" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">1. TÍN HIỆU (Cue)</text><text x="130" y="88" text-anchor="middle" fill="#CBD5E1" font-size="11">Làm cho thật rõ ràng</text><rect x="425" y="40" width="170" height="62" rx="14" fill="#E09F3E"/><text x="510" y="68" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">2. KHAO KHÁT</text><text x="510" y="88" text-anchor="middle" fill="#FFF7ED" font-size="11">Làm cho thật hấp dẫn</text><rect x="425" y="140" width="170" height="62" rx="14" fill="#6B9080"/><text x="510" y="168" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">3. PHẢN HỒI</text><text x="510" y="188" text-anchor="middle" fill="#ECFDF5" font-size="11">Quy tắc 2 phút thật dễ</text><rect x="45" y="140" width="170" height="62" rx="14" fill="#D96B43"/><text x="130" y="168" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">4. PHẦN THƯỞNG</text><text x="130" y="188" text-anchor="middle" fill="#FFF7ED" font-size="11">Ghi nhận sự hài lòng</text><path d="M 220 71 L 415 71" stroke="#114B5F" stroke-width="2.5" stroke-dasharray="5,4"/><path d="M 510 106 L 510 134" stroke="#E09F3E" stroke-width="2.5"/><path d="M 420 171 L 225 171" stroke="#6B9080" stroke-width="2.5" stroke-dasharray="5,4"/><path d="M 130 136 L 130 108" stroke="#D96B43" stroke-width="2.5"/><text x="320" y="125" text-anchor="middle" fill="#114B5F" font-size="13" font-weight="800">TỰ ĐỘNG HÓA</text>`);
-        case 'burnout':
-          return wrap(`<rect x="30" y="30" width="275" height="180" rx="16" fill="#FFFBEB" stroke="#E09F3E" stroke-width="2"/><text x="167" y="60" text-anchor="middle" fill="#92400E" font-size="13" font-weight="800">CĂNG THẲNG (Stress)</text><text x="50" y="96" fill="#78350F" font-size="11.5" font-weight="600">• Cảm giác: Quá nhiều việc, vội vã</text><text x="50" y="126" fill="#78350F" font-size="11.5" font-weight="600">• Năng lượng: Vẫn muốn kiểm soát</text><text x="50" y="156" fill="#78350F" font-size="11.5" font-weight="600">• Phục hồi: Nghỉ cuối tuần là đỡ</text><text x="50" y="186" fill="#B45309" font-size="11" font-weight="700">→ Xử lý: Sắp xếp lại ưu tiên</text><rect x="335" y="30" width="275" height="180" rx="16" fill="#FFF1F2" stroke="#D96B43" stroke-width="2"/><text x="472" y="60" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">KIỆT SỨC (Burnout)</text><text x="355" y="96" fill="#881337" font-size="11.5" font-weight="600">• Cảm giác: Trống rỗng, vô nghĩa</text><text x="355" y="126" fill="#881337" font-size="11.5" font-weight="600">• Năng lượng: Cạn kiệt dù ngủ đủ</text><text x="355" y="156" fill="#881337" font-size="11.5" font-weight="600">• Phục hồi: Cần giảm tải & nghỉ sâu</text><text x="355" y="186" fill="#BE123C" font-size="11" font-weight="700">→ Xử lý: Cắt tải + Đặt ranh giới</text>`);
-        case 'listening':
-          return wrap(`<rect x="70" y="155" width="500" height="52" rx="12" fill="#E2E8F0"/><text x="320" y="178" text-anchor="middle" fill="#475569" font-size="12" font-weight="800">Cấp 1: Nghe hời hợt (Vừa nghe vừa nghĩ câu đáp trả)</text><text x="320" y="196" text-anchor="middle" fill="#64748B" font-size="11">→ Dễ hiểu lầm, thiếu tôn trọng</text><rect x="115" y="92" width="410" height="52" rx="12" fill="#6B9080"/><text x="320" y="115" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">Cấp 2: Nghe chủ động (Tập trung + Diễn giải lại)</text><text x="320" y="133" text-anchor="middle" fill="#ECFDF5" font-size="11">→ Nắm chính xác thông tin & yêu cầu</text><rect x="160" y="28" width="320" height="54" rx="12" fill="#114B5F"/><text x="320" y="51" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">Cấp 3: Nghe thấu cảm (Đỉnh cao)</text><text x="320" y="70" text-anchor="middle" fill="#BAE6FD" font-size="11">Hiểu cả cảm xúc, nhu cầu ẩn sau lời nói</text>`);
-        case 'nvc':
-          return wrap(`${[{ x: 25, n: '1', t: 'QUAN SÁT', s: 'Sự thật khách quan', c: '#114B5F' },{ x: 178, n: '2', t: 'CẢM XÚC', s: '"Mình cảm thấy..."', c: '#D96B43' },{ x: 331, n: '3', t: 'NHU CẦU', s: 'Giá trị cốt lõi', c: '#E09F3E' },{ x: 484, n: '4', t: 'ĐỀ NGHỊ', s: 'Hành động cụ thể', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">BƯỚC ${b.n}</text><text x="${b.x + 65}" y="124" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="148" text-anchor="middle" fill="#64748B" font-size="11">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'boundary':
-          return wrap(`<rect x="55" y="34" width="530" height="48" rx="12" fill="#E8F1EC" stroke="#6B9080" stroke-width="2"/><text x="320" y="63" text-anchor="middle" fill="#114B5F" font-size="13" font-weight="800">1. GHI NHẬN: "Cảm ơn bạn đã tin tưởng / mời mình..."</text><rect x="55" y="96" width="530" height="48" rx="12" fill="#FFF1EE" stroke="#D96B43" stroke-width="2"/><text x="320" y="125" text-anchor="middle" fill="#9A3412" font-size="13" font-weight="800">2. TỪ CHỐI RÕ RÀNG: "Hiện lịch mình đã kín nên mình không thể nhận..."</text><rect x="55" y="158" width="530" height="48" rx="12" fill="#E0F2FE" stroke="#114B5F" stroke-width="2"/><text x="320" y="187" text-anchor="middle" fill="#114B5F" font-size="13" font-weight="800">3. GỢI Ý THAY THẾ: "Mình có thể hỗ trợ vào thứ Năm hoặc giới thiệu bạn A..."</text>`);
-        case 'star':
-          return wrap(`${[{ x: 25, l: 'S', pct: '15%', t: 'Situation', d: 'Bối cảnh ngắn gọn', c: '#6B9080' },{ x: 178, l: 'T', pct: '15%', t: 'Task', d: 'Mục tiêu được giao', c: '#1A6B7C' },{ x: 331, l: 'A', pct: '45% ★', t: 'Action', d: 'Việc TÔI đã làm', c: '#114B5F' },{ x: 484, l: 'R', pct: '25% ★', t: 'Result', d: 'Kết quả bằng số', c: '#D96B43' }].map((b, i) => `<rect x="${b.x}" y="42" width="130" height="154" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 65}" cy="80" r="22" fill="${b.c}"/><text x="${b.x + 65}" y="87" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">${b.l}</text><text x="${b.x + 65}" y="124" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="146" text-anchor="middle" fill="#64748B" font-size="10.5">${b.d}</text><text x="${b.x + 65}" y="176" text-anchor="middle" fill="${b.c}" font-size="11" font-weight="800">Thời lượng: ${b.pct}</text>${i < 3 ? `<text x="${b.x + 142}" y="122" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'critical':
-          return wrap(`<rect x="30" y="75" width="110" height="90" rx="14" fill="#114B5F"/><text x="85" y="116" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">THÔNG TIN</text><text x="85" y="135" text-anchor="middle" fill="#CBD5E1" font-size="11">Đầu vào</text><path d="M 145 120 L 180 120" stroke="#114B5F" stroke-width="3"/><rect x="185" y="28" width="275" height="184" rx="16" fill="#FFF" stroke="#E09F3E" stroke-width="2.5"/><text x="322" y="54" text-anchor="middle" fill="#9A6700" font-size="12" font-weight="800">BỘ LỌC PHẢN BIỆN 4 CÂU HỎI</text><text x="205" y="84" fill="#1E293B" font-size="12" font-weight="600">1. Nguồn tin có uy tín & khách quan không?</text><text x="205" y="114" fill="#1E293B" font-size="12" font-weight="600">2. Đây là Sự thật (Fact) hay Ý kiến?</text><text x="205" y="144" fill="#1E293B" font-size="12" font-weight="600">3. Bằng chứng phản bác là gì?</text><text x="205" y="174" fill="#1E293B" font-size="12" font-weight="600">4. Mình có đang bị cảm xúc dẫn dắt?</text><path d="M 465 120 L 500 120" stroke="#6B9080" stroke-width="3"/><rect x="505" y="75" width="108" height="90" rx="14" fill="#6B9080"/><text x="559" y="116" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">KẾT LUẬN</text><text x="559" y="135" text-anchor="middle" fill="#ECFDF5" font-size="11">Sáng suốt</text>`);
-        case 'fiveWhys':
-          return wrap(`${[{ y: 18, w: 540, c: '#F1F5F9', tc: '#334155', txt: 'Vấn đề bề nổi: Thường xuyên đi làm muộn sáng thứ Hai' },{ y: 60, w: 480, c: '#FEF3C7', tc: '#92400E', txt: 'Tại sao 1? → Thức dậy trễ hơn báo thức 30 phút' },{ y: 102, w: 420, c: '#FFEDD5', tc: '#9A3412', txt: 'Tại sao 2? → Khó ngủ vào đêm Chủ nhật đến 1h sáng' },{ y: 144, w: 360, c: '#E8F1EC', tc: '#114B5F', txt: 'Tại sao 3? → Cầm điện thoại lướt mạng & lo việc tuần mới' },{ y: 186, w: 320, c: '#114B5F', tc: '#FFFFFF', txt: 'GỐC RỄ: Thiếu lịch tuần + Sạc điện thoại cạnh giường' }].map(r => `<rect x="${(640 - r.w) / 2}" y="${r.y}" width="${r.w}" height="34" rx="10" fill="${r.c}"/><text x="320" y="${r.y + 22}" text-anchor="middle" fill="${r.tc}" font-size="11.5" font-weight="700">${r.txt}</text>`).join('')}`);
-        case 'decision':
-          return wrap(`${[{ x: 40, t: '10 PHÚT', d: 'Cảm xúc tức thời', s: 'Hứng thú hay lo lắng lúc này?', c: '#D96B43' },{ x: 235, t: '10 THÁNG', d: 'Hệ quả trung hạn', s: 'Tác động công việc, tài chính?', c: '#E09F3E' },{ x: 430, t: '10 NĂM', d: 'Giá trị dài hạn', s: 'Mình có tự hào hay hối tiếc?', c: '#114B5F' }].map((b, i) => `<rect x="${b.x}" y="42" width="170" height="155" rx="18" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><text x="${b.x + 85}" y="82" text-anchor="middle" fill="${b.c}" font-size="20" font-weight="800">${b.t}</text><text x="${b.x + 85}" y="114" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">${b.d}</text><text x="${b.x + 85}" y="148" text-anchor="middle" fill="#64748B" font-size="10.5">${b.s}</text>${i < 2 ? `<text x="${b.x + 183}" y="124" text-anchor="middle" fill="#94A3B8" font-size="20" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'eisenhower':
-          return wrap(`<text x="200" y="24" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">KHẨN CẤP</text><text x="470" y="24" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">KHÔNG KHẨN CẤP</text><text x="36" y="88" text-anchor="middle" fill="#114B5F" font-size="11" font-weight="800" transform="rotate(-90 36 88)">QUAN TRỌNG</text><text x="36" y="182" text-anchor="middle" fill="#64748B" font-size="10" font-weight="800" transform="rotate(-90 36 182)">ÍT QUAN TRỌNG</text><rect x="65" y="36" width="265" height="90" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/><text x="197" y="72" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">GÓC 1: LÀM NGAY</text><text x="197" y="96" text-anchor="middle" fill="#881337" font-size="11">Khủng hoảng · Hạn chót hôm nay</text><rect x="342" y="36" width="265" height="90" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/><text x="474" y="72" text-anchor="middle" fill="#047857" font-size="13" font-weight="800">GÓC 2: LÊN LỊCH ★</text><text x="474" y="96" text-anchor="middle" fill="#065F46" font-size="11">Học tập · Sức khỏe · Chiến lược</text><rect x="65" y="136" width="265" height="88" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/><text x="197" y="172" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">GÓC 3: ỦY THÁC</text><text x="197" y="196" text-anchor="middle" fill="#92400E" font-size="11">Họp thừa · Việc nhờ vả gấp</text><rect x="342" y="136" width="265" height="88" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><text x="474" y="172" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">GÓC 4: LOẠI BỎ</text><text x="474" y="196" text-anchor="middle" fill="#64748B" font-size="11">Lướt mạng vô định · Gây xao nhãng</text>`);
-        case 'pomodoro':
-          return wrap(`<rect x="35" y="70" width="165" height="86" rx="16" fill="#114B5F"/><text x="117" y="106" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">25 PHÚT</text><text x="117" y="130" text-anchor="middle" fill="#BAE6FD" font-size="11">Tập trung sâu (1 việc)</text><text x="218" y="120" text-anchor="middle" fill="#94A3B8" font-size="22" font-weight="800">→</text><rect x="236" y="70" width="140" height="86" rx="16" fill="#6B9080"/><text x="306" y="106" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">5 PHÚT</text><text x="306" y="130" text-anchor="middle" fill="#ECFDF5" font-size="11">Nghỉ ngắn, rời màn hình</text><text x="394" y="120" text-anchor="middle" fill="#94A3B8" font-size="22" font-weight="800">→</text><rect x="412" y="70" width="192" height="86" rx="16" fill="#D96B43"/><text x="508" y="106" text-anchor="middle" fill="#FFF" font-size="16" font-weight="800">SAU 4 CHU KỲ</text><text x="508" y="130" text-anchor="middle" fill="#FFF7ED" font-size="11">Nghỉ dài 15–20 phút hồi phục</text><text x="320" y="195" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Mẹo: Tắt thông báo điện thoại để bảo vệ trọn vẹn 25 phút</text>`);
-        case 'smart':
-          return wrap(`${[{ x: 24, l: 'S', t: 'Cụ thể', d: 'Làm rõ điều gì', c: '#114B5F' },{ x: 146, l: 'M', t: 'Đo lường', d: 'Con số cụ thể', c: '#1A6B7C' },{ x: 268, l: 'A', t: 'Khả thi', d: 'Vừa sức thực tế', c: '#6B9080' },{ x: 390, l: 'R', t: 'Phù hợp', d: 'Khớp giá trị', c: '#E09F3E' },{ x: 512, l: 'T', t: 'Thời hạn', d: 'Ngày hoàn thành', c: '#D96B43' }].map(b => `<rect x="${b.x}" y="46" width="106" height="148" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 53}" cy="86" r="24" fill="${b.c}"/><text x="${b.x + 53}" y="94" text-anchor="middle" fill="#FFF" font-size="20" font-weight="800">${b.l}</text><text x="${b.x + 53}" y="138" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">${b.t}</text><text x="${b.x + 53}" y="162" text-anchor="middle" fill="#64748B" font-size="10.5">${b.d}</text>`).join('')}`);
-        case 'budget503020':
-          return wrap(`<text x="320" y="42" text-anchor="middle" fill="#114B5F" font-size="14" font-weight="800">100% THU NHẬP THỰC NHẬN HÀNG THÁNG</text><rect x="40" y="68" width="280" height="72" rx="12" fill="#114B5F"/><text x="180" y="100" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">50%</text><text x="180" y="122" text-anchor="middle" fill="#BAE6FD" font-size="12" font-weight="600">Nhu cầu thiết yếu</text><rect x="328" y="68" width="168" height="72" rx="12" fill="#E09F3E"/><text x="412" y="100" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">30%</text><text x="412" y="122" text-anchor="middle" fill="#FFF7ED" font-size="12" font-weight="600">Mong muốn</text><rect x="504" y="68" width="96" height="72" rx="12" fill="#6B9080"/><text x="552" y="100" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">20%</text><text x="552" y="122" text-anchor="middle" fill="#ECFDF5" font-size="11.5" font-weight="600">Tích lũy</text><text x="180" y="172" text-anchor="middle" fill="#475569" font-size="11">Nhà, ăn uống, điện nước, y tế</text><text x="412" y="172" text-anchor="middle" fill="#475569" font-size="11">Giải trí, du lịch, mua sắm</text><text x="552" y="172" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">Trích trước đầu tháng!</text>`);
-        case 'emergencyFund':
-          return wrap(`<rect x="60" y="158" width="520" height="48" rx="12" fill="#114B5F"/><text x="320" y="187" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">TẦNG 1: Bảo hiểm Y tế + Quỹ mini 1 tháng chi tiêu thiết yếu</text><rect x="110" y="98" width="420" height="48" rx="12" fill="#6B9080"/><text x="320" y="127" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">TẦNG 2: Quỹ khẩn cấp chuẩn 3–6 tháng (Thanh khoản cao)</text><rect x="170" y="38" width="300" height="48" rx="12" fill="#E09F3E"/><text x="320" y="67" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">TẦNG 3: Đầu tư tăng trưởng dài hạn</text>`);
-        case 'compound':
-          return wrap(`<line x1="60" y1="195" x2="590" y2="195" stroke="#94A3B8" stroke-width="2"/><line x1="60" y1="35" x2="60" y2="195" stroke="#94A3B8" stroke-width="2"/><path d="M 60 190 L 580 120" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6,5" fill="none"/><path d="M 60 190 Q 320 178 580 42" stroke="#114B5F" stroke-width="4" fill="none"/><circle cx="580" cy="42" r="6" fill="#D96B43"/><text x="485" y="55" fill="#114B5F" font-size="12" font-weight="800">Lãi suất kép (Tăng tốc mạnh)</text><text x="455" y="148" fill="#64748B" font-size="11.5" font-weight="600">Tiền gốc tích lũy đều</text><text x="320" y="220" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Quy tắc 72: 72 ÷ Lãi suất % = Số năm nhân đôi tài sản</text>`);
-        case 'debtFree':
-          return wrap(`<rect x="30" y="26" width="275" height="122" rx="14" fill="#E0F2FE" stroke="#114B5F" stroke-width="2"/><text x="167" y="54" text-anchor="middle" fill="#114B5F" font-size="12.5" font-weight="800">TUYẾT LỞ (Avalanche)</text><text x="167" y="84" text-anchor="middle" fill="#334155" font-size="11">Trả khoản LÃI SUẤT CAO NHẤT trước</text><text x="167" y="114" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="700">✓ Tiết kiệm tiền lãi tối đa</text><rect x="335" y="26" width="275" height="122" rx="14" fill="#ECFDF5" stroke="#6B9080" stroke-width="2"/><text x="472" y="54" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="800">QUẢ CẦU TUYẾT (Snowball)</text><text x="472" y="84" text-anchor="middle" fill="#334155" font-size="11">Trả khoản SỐ DƯ NHỎ NHẤT trước</text><text x="472" y="114" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">✓ Tạo thắng lợi nhanh & động lực</text><rect x="30" y="164" width="580" height="50" rx="12" fill="#114B5F"/><text x="320" y="194" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">THẺ TÍN DỤNG: Thanh toán 100% đúng hạn · Dùng &lt;30% hạn mức · Không rút tiền mặt</text>`);
-        case 'healthPlate':
-          return wrap(`<circle cx="210" cy="120" r="88" fill="#FFF" stroke="#114B5F" stroke-width="3"/><path d="M 210 32 A 88 88 0 0 0 210 208 Z" fill="#6B9080" fill-opacity="0.85"/><path d="M 210 32 A 88 88 0 0 1 298 120 L 210 120 Z" fill="#D96B43" fill-opacity="0.85"/><path d="M 298 120 A 88 88 0 0 1 210 208 L 210 120 Z" fill="#E09F3E" fill-opacity="0.85"/><text x="165" y="116" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">50%</text><text x="165" y="134" text-anchor="middle" fill="#FFF" font-size="11">Rau & Trái cây</text><text x="252" y="88" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">25%</text><text x="252" y="104" text-anchor="middle" fill="#FFF" font-size="10.5">Đạm tốt</text><text x="252" y="156" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">25%</text><text x="252" y="172" text-anchor="middle" fill="#FFF" font-size="10.5">Tinh bột tốt</text><rect x="345" y="45" width="255" height="44" rx="12" fill="#E8F1EC"/><text x="472" y="72" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="700">💧 1,5 – 2 lít nước lọc / ngày</text><rect x="345" y="100" width="255" height="44" rx="12" fill="#FFF7ED"/><text x="472" y="127" text-anchor="middle" fill="#9A3412" font-size="12" font-weight="700">🌙 Ngủ đủ 7 – 8 giờ đều đặn</text><rect x="345" y="155" width="255" height="44" rx="12" fill="#E0F2FE"/><text x="472" y="182" text-anchor="middle" fill="#075985" font-size="12" font-weight="700">🏃 150 phút vận động / tuần</text>`);
-        case 'firstAid':
-          return wrap(`${[{ x: 20, l: 'D', t: 'An toàn', c: '#D96B43' },{ x: 122, l: 'R', t: 'Phản ứng', c: '#E09F3E' },{ x: 224, l: 'S', t: 'Gọi 115', c: '#BE123C' },{ x: 326, l: 'A', t: 'Đường thở', c: '#114B5F' },{ x: 428, l: 'B', t: 'Hơi thở', c: '#1A6B7C' },{ x: 530, l: 'C', t: 'Ép tim CPR', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="62" width="90" height="114" rx="14" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 45}" cy="100" r="22" fill="${b.c}"/><text x="${b.x + 45}" y="107" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800">${b.l}</text><text x="${b.x + 45}" y="152" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800">${b.t}</text>${i < 5 ? `<text x="${b.x + 96}" y="122" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">›</text>` : ''}`).join('')}`);
-        case 'cyberSafety':
-          return wrap(`<rect x="35" y="34" width="275" height="172" rx="16" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/><text x="172" y="64" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">✕ QUY TẮC 3 KHÔNG</text><text x="55" y="100" fill="#881337" font-size="12" font-weight="600">• Không đọc mã OTP / mật khẩu</text><text x="55" y="134" fill="#881337" font-size="12" font-weight="600">• Không cài app từ link lạ</text><text x="55" y="168" fill="#881337" font-size="12" font-weight="600">• Không chuyển tiền khi bị thúc ép</text><rect x="330" y="34" width="275" height="172" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/><text x="467" y="64" text-anchor="middle" fill="#047857" font-size="13" font-weight="800">✓ QUY TẮC 3 NÊN</text><text x="350" y="100" fill="#065F46" font-size="12" font-weight="600">• Bật xác thực 2 lớp (2FA)</text><text x="350" y="134" fill="#065F46" font-size="12" font-weight="600">• Xác minh chéo qua kênh thứ 2</text><text x="350" y="168" fill="#065F46" font-size="12" font-weight="600">• Dùng mật khẩu mạnh riêng biệt</text>`);
-        case 'traumaSos':
-          return wrap(`${[{ x: 24, t: 'CHẢY MÁU NẶNG', l1: '• Ấn ép trực tiếp 15p', l2: '• Chồng thêm gạc mới', l3: '• Không rút dị vật sâu', c: '#BE123C' },{ x: 228, t: 'ĐIỆN GIẬT', l1: '• Ngắt cầu dao ngay', l2: '• Tách bằng gỗ khô', l3: '• Không chạm tay trần', c: '#D97706' },{ x: 432, t: 'ĐUỐI NƯỚC', l1: '• Quăng phao/sào cứu', l2: '• CPR ngay nếu ngưng thở', l3: '• KHÔNG dốc ngược chạy', c: '#114B5F' }].map(b => `<rect x="${b.x}" y="38" width="184" height="164" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="38" width="184" height="40" rx="14" fill="${b.c}"/><text x="${b.x + 92}" y="63" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">${b.t}</text><text x="${b.x + 14}" y="110" fill="#1E293B" font-size="11.5" font-weight="600">${b.l1}</text><text x="${b.x + 14}" y="140" fill="#1E293B" font-size="11.5" font-weight="600">${b.l2}</text><text x="${b.x + 14}" y="170" fill="${b.c}" font-size="11" font-weight="700">${b.l3}</text>`).join('')}`);
-        case 'sq3r':
-          return wrap(`${[{ x: 24, l: 'S', t: 'Khảo sát', d: 'Xem mục lục 5p', c: '#4F772D' },{ x: 146, l: 'Q', t: 'Đặt câu hỏi', d: 'Tìm điều cần biết', c: '#6B9080' },{ x: 268, l: 'R1', t: 'Đọc sâu', d: 'Tìm câu trả lời', c: '#114B5F' },{ x: 390, l: 'R2', t: 'Diễn đạt', d: 'Tóm tắt bằng lời', c: '#E09F3E' },{ x: 512, l: 'R3', t: 'Ôn tập', d: 'Chốt ý ứng dụng', c: '#D96B43' }].map(b => `<rect x="${b.x}" y="46" width="106" height="148" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 53}" cy="86" r="24" fill="${b.c}"/><text x="${b.x + 53}" y="93" text-anchor="middle" fill="#FFF" font-size="16" font-weight="800">${b.l}</text><text x="${b.x + 53}" y="138" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="800">${b.t}</text><text x="${b.x + 53}" y="162" text-anchor="middle" fill="#64748B" font-size="10.5">${b.d}</text>`).join('')}`);
-        case 'cornell':
-          return wrap(`<rect x="65" y="20" width="510" height="200" rx="12" fill="#FFF" stroke="#114B5F" stroke-width="2.5"/><line x1="65" y1="54" x2="575" y2="54" stroke="#CBD5E1" stroke-width="2"/><line x1="220" y1="54" x2="220" y2="168" stroke="#114B5F" stroke-width="2"/><line x1="65" y1="168" x2="575" y2="168" stroke="#114B5F" stroke-width="2"/><text x="320" y="42" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">TIÊU ĐỀ CHỦ ĐỀ · NGÀY THÁNG</text><text x="142" y="96" text-anchor="middle" fill="#D96B43" font-size="12" font-weight="800">CỘT TRÁI (30%)</text><text x="142" y="118" text-anchor="middle" fill="#64748B" font-size="10.5">Câu hỏi gợi nhớ</text><text x="142" y="136" text-anchor="middle" fill="#64748B" font-size="10.5">& Từ khóa chính</text><text x="398" y="96" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">CỘT PHẢI (70%)</text><text x="398" y="118" text-anchor="middle" fill="#64748B" font-size="10.5">Ghi chú ý chính, sơ đồ, số liệu</text><text x="320" y="198" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">VÙNG ĐÁY: Tóm tắt 2–3 câu cốt lõi nhất bằng lời của bạn</text>`);
-        case 'spacedRep':
-          return wrap(`<line x1="55" y1="190" x2="595" y2="190" stroke="#94A3B8" stroke-width="2"/><line x1="55" y1="30" x2="55" y2="190" stroke="#94A3B8" stroke-width="2"/><path d="M 55 45 Q 115 160 220 180" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="5,4" fill="none"/><path d="M 55 45 Q 90 100 130 115 L 130 45 Q 200 85 260 98 L 260 45 Q 350 72 420 82 L 420 45 Q 520 60 585 65" stroke="#114B5F" stroke-width="3.5" fill="none"/>${[{ x: 130, t: 'Ngày 1' }, { x: 260, t: 'Ngày 3' }, { x: 420, t: 'Ngày 7' }, { x: 560, t: 'Ngày 21' }].map(p => `<circle cx="${p.x}" cy="45" r="5" fill="#D96B43"/><text x="${p.x}" y="210" text-anchor="middle" fill="#114B5F" font-size="11" font-weight="700">${p.t}</text>`).join('')}<text x="200" y="172" fill="#BE123C" font-size="10.5" font-weight="700">Không ôn (Quên nhanh)</text><text x="485" y="38" fill="#047857" font-size="11" font-weight="800">Ôn ngắt quãng (Nhớ sâu ~90%)</text>`);
-        case 'contractCheck':
-          return wrap(`${[{ x: 35, y: 30, t: '1. Tư cách pháp lý', d: 'Chính chủ / Đại diện hợp lệ', c: '#114B5F' },{ x: 230, y: 30, t: '2. Chi phí & Lương', d: 'Gross/Net · Điện nước rõ ràng', c: '#3B5284' },{ x: 425, y: 30, t: '3. Thời hạn & Cọc', d: 'Điều kiện hoàn cọc / Thử việc', c: '#6B9080' },{ x: 35, y: 128, t: '4. Quyền chấm dứt', d: 'Thời gian báo trước hợp lệ', c: '#E09F3E' },{ x: 230, y: 128, t: '5. Hiện trạng tài sản', d: 'Ảnh/Video chốt mốc thời gian', c: '#D96B43' },{ x: 425, y: 128, t: '6. Phụ lục văn bản', d: 'Mọi thỏa thuận đều có chữ ký', c: '#1A6B7C' }].map(b => `<rect x="${b.x}" y="${b.y}" width="180" height="80" rx="14" fill="#FFF" stroke="${b.c}" stroke-width="2"/><text x="${b.x + 90}" y="${b.y + 32}" text-anchor="middle" fill="${b.c}" font-size="12" font-weight="800">${b.t}</text><text x="${b.x + 90}" y="${b.y + 56}" text-anchor="middle" fill="#475569" font-size="10.5">${b.d}</text>`).join('')}`);
-        case 'taxSocial':
-          return wrap(`<rect x="30" y="75" width="135" height="85" rx="14" fill="#114B5F"/><text x="97" y="112" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">LƯƠNG GROSS</text><text x="97" y="134" text-anchor="middle" fill="#BAE6FD" font-size="10.5">Tổng thu nhập</text><text x="182" y="124" text-anchor="middle" fill="#94A3B8" font-size="20" font-weight="800">−</text><rect x="200" y="42" width="195" height="68" rx="12" fill="#FFF7ED" stroke="#E09F3E" stroke-width="2"/><text x="297" y="72" text-anchor="middle" fill="#9A3412" font-size="12" font-weight="800">BHXH + BHYT + BHTN (10,5%)</text><text x="297" y="92" text-anchor="middle" fill="#64748B" font-size="10.5">Theo dõi qua app VssID</text><rect x="200" y="124" width="195" height="68" rx="12" fill="#FFF1F2" stroke="#D96B43" stroke-width="2"/><text x="297" y="154" text-anchor="middle" fill="#9F1239" font-size="12" font-weight="800">Thuế TNCN 2026 (5 bậc)</text><text x="297" y="174" text-anchor="middle" fill="#64748B" font-size="10.5">Giảm trừ 15,5tr + 6,2tr/NPT</text><text x="415" y="124" text-anchor="middle" fill="#94A3B8" font-size="20" font-weight="800">=</text><rect x="435" y="75" width="175" height="85" rx="14" fill="#6B9080"/><text x="522" y="112" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">LƯƠNG NET</text><text x="522" y="134" text-anchor="middle" fill="#ECFDF5" font-size="10.5">Thực nhận vào tài khoản</text>`);
-        case 'systems':
-          return wrap(`<circle cx="150" cy="120" r="52" fill="#FFF1F2" stroke="#D96B43" stroke-width="2.5"/><text x="150" y="114" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">VÒNG XOÁY</text><text x="150" y="132" text-anchor="middle" fill="#881337" font-size="10.5">Khuếch đại vấn đề</text><text x="232" y="125" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text><rect x="255" y="68" width="140" height="104" rx="16" fill="#114B5F"/><text x="325" y="108" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">ĐIỂM ĐÒN BẨY ★</text><text x="325" y="130" text-anchor="middle" fill="#BAE6FD" font-size="10.5">Tác động nhỏ,</text><text x="325" y="146" text-anchor="middle" fill="#BAE6FD" font-size="10.5">đổi cả hệ thống</text><text x="425" y="125" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text><rect x="448" y="68" width="162" height="104" rx="16" fill="#ECFDF5" stroke="#6B9080" stroke-width="2.5"/><text x="529" y="108" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">KẾT QUẢ BỀN VỮNG</text><text x="529" y="130" text-anchor="middle" fill="#065F46" font-size="10.5">Kiên trì vượt qua</text><text x="529" y="146" text-anchor="middle" fill="#065F46" font-size="10.5">độ trễ thời gian</text>`);
-        case 'bluf':
-          return wrap(`<polygon points="320,24 520,206 120,206" fill="#E8F1EC" stroke="#114B5F" stroke-width="2.5"/><line x1="252" y1="86" x2="388" y2="86" stroke="#114B5F" stroke-width="2"/><line x1="186" y1="146" x2="454" y2="146" stroke="#114B5F" stroke-width="2"/><text x="320" y="66" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">1. KẾT LUẬN / YÊU CẦU (2 dòng đầu)</text><text x="320" y="122" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">2. 3 LUẬN ĐIỂM / SỐ LIỆU CHÍNH</text><text x="320" y="182" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">3. CHI TIẾT & BƯỚC TIẾP THEO (Ai · Làm gì · Khi nào)</text>`);
-        case 'twentyHours':
-          return wrap(`${[{ x: 25, n: '1', t: 'CHIA NHỎ 80/20', s: 'Chọn 20% cốt lõi', c: '#4F772D' },{ x: 178, n: '2', t: 'HỌC TỰ SỬA', s: '3–5 nguồn chuẩn', c: '#6B9080' },{ x: 331, n: '3', t: 'GỠ RÀO CẢN', s: 'Tắt mọi xao nhãng', c: '#E09F3E' },{ x: 484, n: '4', t: 'LUYỆN 20 GIỜ', s: '45p/ngày × 1 tháng', c: '#114B5F' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">BƯỚC ${b.n}</text><text x="${b.x + 65}" y="124" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="148" text-anchor="middle" fill="#64748B" font-size="10.5">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'digitalCitizen':
-          return wrap(`${[{ x: 24, t: 'VNeID MỨC 2', l1: '• Tích hợp BHYT, GPLX', l2: '• Khóa sinh trắc học', l3: '• Không tải file .apk lạ', c: '#114B5F' },{ x: 228, t: 'DỊCH VỤ CÔNG', l1: '• Đúng tên miền .gov.vn', l2: '• Nộp hồ sơ trực tuyến', l3: '• Minh bạch lệ phí', c: '#3B5284' },{ x: 432, t: 'MUA SẮM AN TOÀN', l1: '• Quay video mở hộp', l2: '• Giữ hóa đơn / biên lai', l3: '• Khiếu nại: 1800 6838', c: '#6B9080' }].map(b => `<rect x="${b.x}" y="38" width="184" height="164" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="38" width="184" height="40" rx="14" fill="${b.c}"/><text x="${b.x + 92}" y="63" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 14}" y="110" fill="#1E293B" font-size="11.5" font-weight="600">${b.l1}</text><text x="${b.x + 14}" y="140" fill="#1E293B" font-size="11.5" font-weight="600">${b.l2}</text><text x="${b.x + 14}" y="170" fill="${b.c}" font-size="11" font-weight="700">${b.l3}</text>`).join('')}`);
-        case 'mortgage':
-          return wrap(`<rect x="30" y="34" width="275" height="118" rx="16" fill="#E8F1EC" stroke="#114B5F" stroke-width="2.5"/><text x="167" y="66" text-anchor="middle" fill="#114B5F" font-size="14" font-weight="800">TRẦN 28% (Nhà ở)</text><text x="167" y="96" text-anchor="middle" fill="#334155" font-size="11.5">Gốc + Lãi vay mua nhà</text><text x="167" y="118" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">≤ 28% thu nhập hàng tháng</text><rect x="335" y="34" width="275" height="118" rx="16" fill="#FFF7ED" stroke="#E09F3E" stroke-width="2.5"/><text x="472" y="66" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="800">TRẦN 36% (Tổng nợ)</text><text x="472" y="96" text-anchor="middle" fill="#334155" font-size="11.5">Nhà + Xe + Thẻ tín dụng</text><text x="472" y="118" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700">≤ 36% thu nhập hàng tháng</text><rect x="30" y="168" width="580" height="46" rx="12" fill="#114B5F"/><text x="320" y="196" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">AN TOÀN: Vốn tự có ≥ 30% · Giữ riêng Quỹ khẩn cấp 6 tháng · Stress-test lãi suất +3%</text>`);
-        case 'bhtn2026':
-          return wrap(`${[{ x: 25, n: '1', t: 'ĐỦ 12/24 THÁNG', s: 'Nghỉ đúng luật', c: '#114B5F' },{ x: 178, n: '2', t: 'NỘP TRONG 3 THÁNG', s: 'DVVL / Dịch vụ công', c: '#3B5284' },{ x: 331, n: '3', t: 'HƯỞNG 60% LƯƠNG', s: 'Trần 26,55tr (Vùng I)', c: '#6B9080' },{ x: 484, n: '4', t: 'NGÀY THỨ 11', s: '+ Hỗ trợ học nghề & ăn', c: '#D96B43' }].map((b, i) => `<rect x="${b.x}" y="54" width="130" height="130" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="54" width="130" height="34" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="76" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">BƯỚC ${b.n}</text><text x="${b.x + 65}" y="120" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="146" text-anchor="middle" fill="#64748B" font-size="10.5">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="122" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'familyComm':
-          return wrap(`<rect x="30" y="34" width="180" height="110" rx="14" fill="#114B5F"/><text x="120" y="74" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">1. QUỸ CHUNG</text><text x="120" y="100" text-anchor="middle" fill="#BAE6FD" font-size="11">Sinh hoạt, nhà cửa,</text><text x="120" y="118" text-anchor="middle" fill="#BAE6FD" font-size="11">con cái, nội ngoại</text><rect x="230" y="34" width="180" height="110" rx="14" fill="#6B9080"/><text x="320" y="74" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">2. TÍCH LŨY CHUNG</text><text x="320" y="100" text-anchor="middle" fill="#ECFDF5" font-size="11">Quỹ khẩn cấp, mua nhà,</text><text x="320" y="118" text-anchor="middle" fill="#ECFDF5" font-size="11">đầu tư giáo dục</text><rect x="430" y="34" width="180" height="110" rx="14" fill="#E09F3E"/><text x="520" y="74" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">3. QUỸ RIÊNG</text><text x="520" y="100" text-anchor="middle" fill="#FFF7ED" font-size="11">Khoản tự chủ nhỏ</text><text x="520" y="118" text-anchor="middle" fill="#FFF7ED" font-size="11">của mỗi vợ / chồng</text><rect x="30" y="164" width="580" height="46" rx="12" fill="#FFF" stroke="#114B5F" stroke-width="2"/><text x="320" y="192" text-anchor="middle" fill="#114B5F" font-size="12" font-weight="800">NGUYÊN TẮC VÀNG: Minh bạch · Họp 15p cuối tháng · Thống nhất ngưỡng bàn bạc chi lớn</text>`);
-        case 'disasterSafe':
-          return wrap(`${[{ x: 24, t: 'TÚI SINH TỒN 72H', l1: '• Nước 2L/ngày + đồ khô', l2: '• Đèn pin, sạc dự phòng', l3: '• Thuốc + giấy tờ chống nước', c: '#114B5F' },{ x: 228, t: 'BÃO LŨ & NGẬP', l1: '• Ngắt điện khi nước tràn', l2: '• Tránh cây to, trụ điện', l3: '• KHÔNG lội nước chảy xiết', c: '#D96B43' },{ x: 432, t: 'LÁI XE PHÒNG THỦ', l1: '• Giữ khoảng cách 3 giây', l2: '• Tránh điểm mù xe tải', l3: '• Đã uống rượu: KHÔNG lái', c: '#4F772D' }].map(b => `<rect x="${b.x}" y="38" width="184" height="164" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="38" width="184" height="40" rx="14" fill="${b.c}"/><text x="${b.x + 92}" y="63" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 14}" y="110" fill="#1E293B" font-size="11.5" font-weight="600">${b.l1}</text><text x="${b.x + 14}" y="140" fill="#1E293B" font-size="11.5" font-weight="600">${b.l2}</text><text x="${b.x + 14}" y="170" fill="${b.c}" font-size="11" font-weight="700">${b.l3}</text>`).join('')}`);
-        case 'imposter':
-          return wrap(`<rect x="30" y="34" width="250" height="172" rx="16" fill="#FFF1F2" stroke="#D96B43" stroke-width="2"/><text x="155" y="64" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">BẪY KẺ MẠO DANH</text><text x="48" y="102" fill="#881337" font-size="11.5">• "Mình chỉ ăn may thôi"</text><text x="48" y="134" fill="#881337" font-size="11.5">• Phải hoàn hảo 100% mới dám làm</text><text x="48" y="166" fill="#881337" font-size="11.5">• Phủ nhận mọi lời khen</text><text x="320" y="126" text-anchor="middle" fill="#114B5F" font-size="22" font-weight="800">→</text><rect x="360" y="34" width="250" height="172" rx="16" fill="#ECFDF5" stroke="#6B9080" stroke-width="2.5"/><text x="485" y="64" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="800">TỰ TIN DỰA TRÊN BẰNG CHỨNG</text><text x="378" y="102" fill="#065F46" font-size="11.5">• Ghi Sổ Thành tựu bằng số liệu</text><text x="378" y="134" fill="#065F46" font-size="11.5">• Chuyển sang tư duy "Học nhanh"</text><text x="378" y="166" fill="#065F46" font-size="11.5">• Nhận lời khen một cách trân trọng</text>`);
-        case 'probability':
-          return wrap(`<rect x="30" y="30" width="275" height="120" rx="16" fill="#FFF1F2" stroke="#BE123C" stroke-width="2.5"/><text x="167" y="62" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">✕ TRÁNH: Rủi ro Phá sản</text><text x="167" y="92" text-anchor="middle" fill="#881337" font-size="11">All-in tài sản / sức khỏe vào 1 cửa</text><text x="167" y="118" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">Dù 95% thắng, 5% thua là mất hết</text><rect x="335" y="30" width="275" height="120" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/><text x="472" y="62" text-anchor="middle" fill="#047857" font-size="13" font-weight="800">✓ CHỌN: Cược Bất đối xứng</text><text x="472" y="92" text-anchor="middle" fill="#065F46" font-size="11">Thua mất rất ít · Thắng được rất lớn</text><text x="472" y="118" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">VD: Học kỹ năng, thử dự án nhỏ</text><rect x="30" y="166" width="580" height="46" rx="12" fill="#114B5F"/><text x="320" y="194" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">NGUYÊN TẮC: Luôn tính 3 kịch bản (Tốt – Trung bình – Xấu) & giữ Biên an toàn</text>`);
-        case 'antiProcrastinate':
-          return wrap(`${[{ x: 25, n: '1', t: 'NHẬN DIỆN CẢM XÚC', s: 'Sợ khó / Mơ hồ', c: '#D96B43' },{ x: 178, n: '2', t: 'CHIA BƯỚC NHỎ NHẤT', s: 'Mở file + 3 gạch đầu dòng', c: '#E09F3E' },{ x: 331, n: '3', t: 'QUY TẮC 5 PHÚT', s: 'Vượt ma sát khởi động', c: '#114B5F' },{ x: 484, n: '4', t: 'GIỜ VÀNG NĂNG LƯỢNG', s: 'Việc khó làm giờ tỉnh nhất', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="54" width="130" height="130" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="54" width="130" height="34" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="76" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">ĐÒN BẨY ${b.n}</text><text x="${b.x + 65}" y="120" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="146" text-anchor="middle" fill="#64748B" font-size="10">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="122" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'paraSystem':
-          return wrap(`${[{ x: 25, l: 'P', t: 'Projects', d: 'Có hạn chót rõ', c: '#D96B43' },{ x: 178, l: 'A', t: 'Areas', d: 'Duy trì dài hạn', c: '#114B5F' },{ x: 331, l: 'R', t: 'Resources', d: 'Kho tài liệu hay', c: '#6B9080' },{ x: 484, l: 'A', t: 'Archives', d: 'Đã xong / Lưu kho', c: '#64748B' }].map((b, i) => `<rect x="${b.x}" y="44" width="130" height="150" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><circle cx="${b.x + 65}" cy="82" r="24" fill="${b.c}"/><text x="${b.x + 65}" y="90" text-anchor="middle" fill="#FFF" font-size="20" font-weight="800">${b.l}</text><text x="${b.x + 65}" y="134" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="158" text-anchor="middle" fill="#64748B" font-size="10.5">${b.d}</text>`).join('')}`);
-
-        case 'mentalSpectrum':
-          return wrap(`
-            <rect x="30" y="34" width="580" height="36" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="320" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#114B5F">PHỔ SỨC KHỎE TÂM THẦN &amp; NGƯỠNG HÀNH ĐỘNG</text>
-            <rect x="30" y="88" width="176" height="122" rx="12" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.8"/>
-            <text x="118" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">1. STRESS CẤP TÍNH</text>
-            <text x="118" y="135" text-anchor="middle" font-size="11" fill="#334155">Tác nhân rõ (deadline)</text>
-            <text x="118" y="154" text-anchor="middle" font-size="11" fill="#334155">Giảm khi hết áp lực</text>
-            <text x="118" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#2D6A4F">→ Thở 4-7-8 &amp; Nghỉ ngơi</text>
-            <rect x="232" y="88" width="176" height="122" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="320" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">2. LO ÂU KÉO DÀI</text>
-            <text x="320" y="135" text-anchor="middle" font-size="11" fill="#334155">Lo sợ mơ hồ lặp lại</text>
-            <text x="320" y="154" text-anchor="middle" font-size="11" fill="#334155">Né tránh sinh hoạt</text>
-            <text x="320" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">→ Theo dõi &amp; Tư vấn sớm</text>
-            <rect x="434" y="88" width="176" height="122" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
-            <text x="522" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">3. NGƯỠNG CHUYÊN KHOA</text>
-            <text x="522" y="135" text-anchor="middle" font-size="11" fill="#334155">Mất hứng thú &ge; 14 ngày</text>
-            <text x="522" y="154" text-anchor="middle" font-size="11" fill="#334155">Rối loạn ngủ / kiệt sức</text>
-            <text x="522" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">→ Khám Bác sĩ / Tâm lý</text>
-          `);
-        case 'selfCompassion':
-          return wrap(`
-            <circle cx="320" cy="60" r="36" fill="#114B5F"/>
-            <text x="320" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">TỰ TRẮC</text>
-            <text x="320" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">ẨN</text>
-            <line x1="290" y1="86" x2="120" y2="128" stroke="#114B5F" stroke-width="2"/>
-            <line x1="320" y1="96" x2="320" y2="128" stroke="#114B5F" stroke-width="2"/>
-            <line x1="350" y1="86" x2="520" y2="128" stroke="#114B5F" stroke-width="2"/>
-            <rect x="30" y="128" width="180" height="86" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.6"/>
-            <text x="120" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">1. TỬ TẾ BẢN THÂN</text>
-            <text x="120" y="176" text-anchor="middle" font-size="11" fill="#334155">Nói như với bạn thân</text>
-            <text x="120" y="195" text-anchor="middle" font-size="11" fill="#334155">thay vì tự chỉ trích</text>
-            <rect x="230" y="128" width="180" height="86" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
-            <text x="320" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">2. NHÂN LOẠI CHUNG</text>
-            <text x="320" y="176" text-anchor="middle" font-size="11" fill="#334155">Ai cũng từng vấp ngã</text>
-            <text x="320" y="195" text-anchor="middle" font-size="11" fill="#334155">Bạn không đơn độc</text>
-            <rect x="430" y="128" width="180" height="86" rx="12" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.6"/>
-            <text x="520" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">3. CHÁNH NIỆM</text>
-            <text x="520" y="176" text-anchor="middle" font-size="11" fill="#334155">Nhìn thẳng nỗi đau</text>
-            <text x="520" y="195" text-anchor="middle" font-size="11" fill="#334155">Tách lỗi khỏi giá trị</text>
-          `);
-        case 'managingUp':
-          return wrap(`
-            <rect x="26" y="70" width="132" height="104" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="92" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">1. HIỂU SẾP</text>
-            <text x="92" y="122" text-anchor="middle" font-size="10.5" fill="#334155">KPI ưu tiên quý</text>
-            <text x="92" y="140" text-anchor="middle" font-size="10.5" fill="#334155">Kênh ưa thích</text>
-            <text x="172" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#C86D51">→</text>
-            <rect x="186" y="70" width="132" height="104" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="252" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">2. ĐỒNG BỘ</text>
-            <text x="252" y="122" text-anchor="middle" font-size="10.5" fill="#334155">Chốt đầu ra</text>
-            <text x="252" y="140" text-anchor="middle" font-size="10.5" fill="#334155">Mốc check 30%</text>
-            <text x="332" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#C86D51">→</text>
-            <rect x="346" y="70" width="132" height="104" rx="12" fill="#FEF2F2" stroke="#C86D51" stroke-width="1.8"/>
-            <text x="412" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#9A3412">3. BÁO SỚM</text>
-            <text x="412" y="122" text-anchor="middle" font-size="10.5" fill="#334155">Không giấu lỗi</text>
-            <text x="412" y="140" text-anchor="middle" font-size="10.5" fill="#334155">Cảnh báo sớm 20%</text>
-            <text x="492" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#C86D51">→</text>
-            <rect x="506" y="70" width="110" height="104" rx="12" fill="#114B5F"/>
-            <text x="561" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">4. 1-3-1</text>
-            <text x="561" y="122" text-anchor="middle" font-size="10.5" fill="#E2E8F0">1 Vấn đề</text>
-            <text x="561" y="140" text-anchor="middle" font-size="10.5" fill="#E2E8F0">3 Giải pháp</text>
-            <text x="561" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FDE68A">1 Đề xuất</text>
-          `);
-        case 'dataStory':
-          return wrap(`
-            <rect x="36" y="34" width="260" height="172" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-            <text x="166" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#114B5F">BIỂU ĐỒ 1 ĐIỂM NHẤN</text>
-            <rect x="64" y="128" width="32" height="56" rx="4" fill="#CBD5E1"/>
-            <rect x="114" y="114" width="32" height="70" rx="4" fill="#CBD5E1"/>
-            <rect x="164" y="106" width="32" height="78" rx="4" fill="#CBD5E1"/>
-            <rect x="214" y="74" width="36" height="110" rx="4" fill="#C86D51"/>
-            <text x="232" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#C86D51">+28%</text>
-            <text x="166" y="200" text-anchor="middle" font-size="10" fill="#64748B">Tô xám nền · Chỉ tô màu dữ liệu chốt</text>
-            <rect x="326" y="34" width="278" height="48" rx="10" fill="#114B5F"/>
-            <text x="465" y="63" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">1. Tiêu đề Kết luận (Action Title)</text>
-            <rect x="326" y="96" width="278" height="48" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="465" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">2. Khung S-C-Q-A (Bối cảnh → Giải pháp)</text>
-            <rect x="326" y="158" width="278" height="48" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
-            <text x="465" y="187" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">3. Chốt 1 Quyết định &amp; Slide Phụ lục</text>
-          `);
-        case 'secondOrder':
-          return wrap(`
-            <rect x="24" y="84" width="136" height="76" rx="12" fill="#FEF2F2" stroke="#BE123C" stroke-width="1.6"/>
-            <text x="92" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9F1239">BẬC 1 (Tức thì)</text>
-            <text x="92" y="132" text-anchor="middle" font-size="10.5" fill="#334155">Dễ chịu / Khó chịu</text>
-            <text x="92" y="148" text-anchor="middle" font-size="10.5" fill="#334155">thấy ngay trước mắt</text>
-            <text x="176" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#114B5F">→</text>
-            <rect x="192" y="84" width="150" height="76" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-            <text x="267" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">BẬC 2 (3–12 tháng)</text>
-            <text x="267" y="132" text-anchor="middle" font-size="10.5" fill="#334155">Và sau đó thì sao?</text>
-            <text x="267" y="148" text-anchor="middle" font-size="10.5" fill="#334155">Phản ứng dây chuyền</text>
-            <text x="358" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#114B5F">→</text>
-            <rect x="374" y="54" width="242" height="136" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="2"/>
-            <text x="495" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">BẬC 3 (2–5 năm) &amp; CHI PHÍ CƠ HỘI</text>
-            <text x="495" y="112" text-anchor="middle" font-size="11" fill="#334155">• Tích lũy thành tài sản hay gánh nặng?</text>
-            <text x="495" y="136" text-anchor="middle" font-size="11" fill="#334155">• Phương án B tốt nhất đã bỏ qua là gì?</text>
-            <text x="495" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#2D6A4F">Chọn: Bậc 1 ổn + Bậc 2–3 vượt trội</text>
-          `);
-        case 'winWinBatna':
-          return wrap(`
-            <rect x="30" y="34" width="250" height="80" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
-            <text x="155" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">LẬP TRƯỜNG (Bề mặt)</text>
-            <text x="155" y="84" text-anchor="middle" font-size="11" fill="#334155">"Tôi muốn 100tr" vs. "Tôi trả 80tr"</text>
-            <text x="155" y="102" text-anchor="middle" font-size="10.5" fill="#BE123C">→ Dễ đối đầu bế tắc</text>
-            <rect x="30" y="130" width="250" height="82" rx="12" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="2"/>
-            <text x="155" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">LỢI ÍCH CỐT LÕI (Chiều sâu)</text>
-            <text x="155" y="178" text-anchor="middle" font-size="11" fill="#334155">Tốc độ · An toàn · Lộ trình · Linh hoạt</text>
-            <text x="155" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F">→ Mở rộng bánh Win-Win</text>
-            <rect x="316" y="34" width="294" height="178" rx="12" fill="#114B5F"/>
-            <text x="463" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#FDE68A">VŨ KHÍ ĐÀM PHÁN: BATNA</text>
-            <text x="463" y="96" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Phương án tốt nhất nếu KHÔNG ký</text>
-            <rect x="340" y="114" width="246" height="78" rx="10" fill="#1B6B7A"/>
-            <text x="463" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1. Chuẩn bị BATNA trước khi vào bàn</text>
-            <text x="463" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">2. Chốt điểm rút lui rõ ràng</text>
-            <text x="463" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#FDE68A">3. Dùng Tiêu chuẩn Khách quan</text>
-          `);
-        case 'meetingDelegate':
-          return wrap(`
-            <rect x="30" y="34" width="275" height="172" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="167" y="60" text-anchor="middle" font-size="12.5" font-weight="800" fill="#114B5F">HỌP TINH GỌN (25 / 50 PHÚT)</text>
-            <text x="50" y="90" font-size="11" fill="#334155">• Trước họp: Gửi Agenda + 1 mục tiêu</text>
-            <text x="50" y="116" font-size="11" fill="#334155">• Đúng người: Chỉ mời người quyết (5–7)</text>
-            <text x="50" y="142" font-size="11" fill="#334155">• 5 phút cuối chốt bảng W-W-W:</text>
-            <text x="64" y="168" font-size="11.5" font-weight="800" fill="#C86D51">Who (Ai) · What (Gì) · When (Hạn)</text>
-            <rect x="335" y="34" width="275" height="172" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="472" y="60" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400E">GIAO VIỆC CHUẨN 5 RÕ</text>
-            <text x="355" y="88" font-size="11" fill="#334155">1. Mục tiêu &amp; Bối cảnh rõ</text>
-            <text x="355" y="112" font-size="11" fill="#334155">2. Tiêu chuẩn đầu ra cụ thể</text>
-            <text x="355" y="136" font-size="11" fill="#334155">3. Ranh giới quyền tự quyết</text>
-            <text x="355" y="160" font-size="11" fill="#334155">4. Mốc kiểm tra nháp 30%</text>
-            <text x="355" y="186" font-size="11" font-weight="800" fill="#2D6A4F">5. Quy tắc 70% (Đừng tự ôm làm hết!)</text>
-          `);
-        case 'personalAuto':
-          return wrap(`
-            <polygon points="320,26 110,206 530,206" fill="#E6F4F1" stroke="#114B5F" stroke-width="2"/>
-            <line x1="215" y1="116" x2="425" y2="116" stroke="#114B5F" stroke-width="1.5"/>
-            <line x1="162" y1="161" x2="478" y2="161" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="320" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#C86D51">3. TỰ ĐỘNG HÓA</text>
-            <text x="320" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">2. CHUẨN HÓA MẪU &amp; PHÍM TẮT</text>
-            <text x="320" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#2D6A4F">1. LOẠI BỎ VIỆC KHÔNG TẠO GIÁ TRỊ</text>
-            <text x="320" y="228" text-anchor="middle" font-size="10.5" fill="#475569">Luôn đi từ đáy lên đỉnh: Loại bỏ → Chuẩn hóa → Tự động hóa không cần code</text>
-          `);
-
-        case 'insuranceGuide':
-          return wrap(`
-            <rect x="28" y="34" width="584" height="36" rx="10" fill="#114B5F"/>
-            <text x="320" y="57" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">4 LỚP KIỂM TRA BẢO HIỂM THƯƠNG MẠI AN TOÀN</text>
-            <rect x="28" y="84" width="136" height="126" rx="12" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.6"/>
-            <text x="96" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">1. ĐÚNG ĐỐI TƯỢNG</text>
-            <text x="96" y="132" text-anchor="middle" font-size="10.5" fill="#334155">BHYT nhà nước</text>
-            <text x="96" y="150" text-anchor="middle" font-size="10.5" fill="#334155">→ BH cho Người</text>
-            <text x="96" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F">Trụ cột trước</text>
-            <rect x="177" y="84" width="136" height="126" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.6"/>
-            <text x="245" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#114B5F">2. ĐÚNG NGÂN SÁCH</text>
-            <text x="245" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#C86D51">&le; 8–10%</text>
-            <text x="245" y="160" text-anchor="middle" font-size="10.5" fill="#334155">Thu nhập năm</text>
-            <text x="245" y="178" text-anchor="middle" font-size="10" fill="#64748B">Đủ sức đóng 10–15 năm</text>
-            <rect x="326" y="84" width="136" height="126" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-            <text x="394" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">3. KÊ KHAI THẬT</text>
-            <text x="394" y="132" text-anchor="middle" font-size="10.5" fill="#334155">100% bệnh có sẵn</text>
-            <text x="394" y="150" text-anchor="middle" font-size="10.5" fill="#334155">Đọc Điều khoản</text>
-            <text x="394" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">Loại trừ &amp; Chờ</text>
-            <rect x="475" y="84" width="137" height="126" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
-            <text x="543" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9F1239">4. 21 NGÀY VÀNG</text>
-            <text x="543" y="132" text-anchor="middle" font-size="10.5" fill="#334155">Soi Giá trị hoàn lại</text>
-            <text x="543" y="150" text-anchor="middle" font-size="10.5" fill="#334155">Được hủy nhận lại</text>
-            <text x="543" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">100% phí</text>
-          `);
-        case 'freelanceCash':
-          return wrap(`
-            <rect x="26" y="78" width="130" height="84" rx="12" fill="#114B5F"/>
-            <text x="91" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFF">TÀI KHOẢN</text>
-            <text x="91" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FDE68A">DOANH THU</text>
-            <text x="91" y="148" text-anchor="middle" font-size="10" fill="#E2E8F0">Nhận 100% hóa đơn</text>
-            <line x1="156" y1="120" x2="210" y2="52" stroke="#114B5F" stroke-width="2"/>
-            <line x1="156" y1="120" x2="210" y2="120" stroke="#114B5F" stroke-width="2"/>
-            <line x1="156" y1="120" x2="210" y2="188" stroke="#114B5F" stroke-width="2"/>
-            <rect x="210" y="26" width="400" height="52" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
-            <text x="410" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">1. HŨ THUẾ &amp; CHỨNG TỪ (10–15%)</text>
-            <text x="410" y="66" text-anchor="middle" font-size="10.5" fill="#334155">Lưu chứng từ khấu trừ 10% · Quyết toán / Hoàn thuế trên eTax Mobile</text>
-            <rect x="210" y="94" width="400" height="52" rx="10" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.6"/>
-            <text x="410" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">2. LƯƠNG CỐ ĐỊNH TỰ TRẢ (Sinh hoạt)</text>
-            <text x="410" y="134" text-anchor="middle" font-size="10.5" fill="#334155">Chuyển đều hàng tháng sang TK cá nhân (không tiêu theo tháng cao điểm)</text>
-            <rect x="210" y="162" width="400" height="52" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.6"/>
-            <text x="410" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">3. QUỸ ĐỆM 6–12 THÁNG &amp; BHYT / BHXH TỰ NGUYỆN</text>
-            <text x="410" y="202" text-anchor="middle" font-size="10.5" fill="#334155">Chống sốc mùa vắng khách · Tự xây lá chắn y tế &amp; hưu trí</text>
-          `);
-        case 'fireEscape':
-          return wrap(`
-            <rect x="28" y="32" width="282" height="176" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
-            <text x="169" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9F1239">THOÁT NẠN KHÓI ĐỘC (114)</text>
-            <text x="46" y="86" font-size="11" fill="#334155">1. Áp mu bàn tay kiểm tra tay nắm cửa</text>
-            <text x="46" y="112" font-size="11" fill="#334155">2. Khăn ướt / Mặt nạ · Cúi sát sàn</text>
-            <text x="46" y="138" font-size="11" fill="#334155">3. Đi cầu thang bộ (CẤM thang máy)</text>
-            <text x="46" y="164" font-size="11" font-weight="700" fill="#BE123C">4. Bị kẹt: Chèn khăn ướt khe cửa,</text>
-            <text x="60" y="184" font-size="11" font-weight="700" fill="#BE123C">ra ban công vẫy hiệu — KHÔNG nhảy</text>
-            <rect x="330" y="32" width="282" height="176" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="471" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400E">BÌNH CHỮA CHÁY CHUẨN P.A.S.S</text>
-            <text x="350" y="88" font-size="11.5" font-weight="700" fill="#114B5F">P (Pull): Rút chốt kẹp chì</text>
-            <text x="350" y="114" font-size="11.5" font-weight="700" fill="#114B5F">A (Aim): Hướng vòi vào GỐC lửa</text>
-            <text x="350" y="140" font-size="11.5" font-weight="700" fill="#114B5F">S (Squeeze): Bóp chặt van xả</text>
-            <text x="350" y="166" font-size="11.5" font-weight="700" fill="#114B5F">S (Sweep): Quét ngang dứt khoát</text>
-            <text x="350" y="192" font-size="10.5" font-weight="700" fill="#BE123C">CẤM tạt nước vào cháy điện / dầu mỡ</text>
-          `);
-        case 'pediatricElder':
-          return wrap(`
-            <rect x="28" y="32" width="282" height="176" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
-            <text x="169" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9F1239">TRẺ NHỎ (&lt; 1 TUỔI &amp; CO GIẬT)</text>
-            <text x="46" y="86" font-size="11" font-weight="700" fill="#BE123C">• Hóc dị vật (&lt;1 tuổi): CẤM Heimlich!</text>
-            <text x="56" y="106" font-size="10.5" fill="#334155">5 Vỗ lưng (nằm sấp) + 5 Ấn ngực (2 ngón)</text>
-            <text x="46" y="136" font-size="11" font-weight="700" fill="#114B5F">• Sốt cao co giật:</text>
-            <text x="56" y="156" font-size="10.5" fill="#334155">Nằm nghiêng an toàn, bấm giờ theo dõi</text>
-            <text x="56" y="176" font-size="10.5" font-weight="700" fill="#BE123C">KHÔNG nhét vật vào miệng / ghì chặt</text>
-            <rect x="330" y="32" width="282" height="176" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="471" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#114B5F">NGƯỜI CAO TUỔI (NGÃ &amp; ĐƯỜNG HUYẾT)</text>
-            <text x="348" y="86" font-size="11" font-weight="700" fill="#114B5F">• Té ngã đau háng / đập đầu:</text>
-            <text x="358" y="106" font-size="10.5" fill="#334155">Giữ nguyên tư thế bất động · Gọi 115</text>
-            <text x="358" y="124" font-size="10.5" font-weight="700" fill="#BE123C">KHÔNG vội kéo xốc dậy hay xoa dầu</text>
-            <text x="348" y="154" font-size="11" font-weight="700" fill="#2D6A4F">• Hạ đường huyết (còn tỉnh):</text>
-            <text x="358" y="174" font-size="10.5" fill="#334155">Quy tắc 15-15 (15g đường → đo sau 15p)</text>
-          `);
-        case 'syntopicalRead':
-          return wrap(`
-            <rect x="30" y="34" width="150" height="44" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="105" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#114B5F">Nguồn 1 (Chuẩn/Luật)</text>
-            <rect x="30" y="98" width="150" height="44" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="105" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#114B5F">Nguồn 2 (Chuyên gia)</text>
-            <rect x="30" y="162" width="150" height="44" rx="10" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.5"/>
-            <text x="105" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#114B5F">Nguồn 3 (Phản biện)</text>
-            <line x1="180" y1="56" x2="236" y2="120" stroke="#C86D51" stroke-width="2"/>
-            <line x1="180" y1="120" x2="236" y2="120" stroke="#C86D51" stroke-width="2"/>
-            <line x1="180" y1="184" x2="236" y2="120" stroke="#C86D51" stroke-width="2"/>
-            <rect x="236" y="66" width="174" height="108" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="323" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">MA TRẬN ĐỐI CHIẾU</text>
-            <text x="323" y="122" text-anchor="middle" font-size="11" fill="#334155">• Điểm đồng thuận</text>
-            <text x="323" y="144" text-anchor="middle" font-size="11" fill="#334155">• Điểm tranh luận</text>
-            <text x="428" y="126" text-anchor="middle" font-size="18" font-weight="800" fill="#114B5F">→</text>
-            <rect x="446" y="66" width="164" height="108" rx="12" fill="#114B5F"/>
-            <text x="528" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#FDE68A">GÓC NHÌN ĐỘC LẬP</text>
-            <text x="528" y="128" text-anchor="middle" font-size="11" fill="#FFF">1 Trang Tổng hợp</text>
-            <text x="528" y="150" text-anchor="middle" font-size="11" fill="#E2E8F0">Lưu vào P.A.R.A</text>
-          `);
-        case 'feynmanLoop':
-          return wrap(`
-            <rect x="30" y="34" width="256" height="72" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="158" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">1. CHỌN 1 KHÁI NIỆM</text>
-            <text x="158" y="84" text-anchor="middle" font-size="11" fill="#334155">Đóng tài liệu · Giấy trắng</text>
-            <text x="320" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#C86D51">→</text>
-            <rect x="354" y="34" width="256" height="72" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="482" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">2. GIẢNG CHO LỚP 6</text>
-            <text x="482" y="84" text-anchor="middle" font-size="11" fill="#334155">Cấm biệt ngữ · Dùng ví dụ gần</text>
-            <rect x="354" y="138" width="256" height="72" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
-            <text x="482" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">3. VÁ LỖ HỔNG TƯ DUY</text>
-            <text x="482" y="188" text-anchor="middle" font-size="11" fill="#334155">Quay lại nguồn chỗ ngập ngừng</text>
-            <text x="320" y="180" text-anchor="middle" font-size="18" font-weight="800" fill="#C86D51">←</text>
-            <rect x="30" y="138" width="256" height="72" rx="12" fill="#114B5F"/>
-            <text x="158" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#FDE68A">4. TẠO SẢN PHẨM ĐẦU RA</text>
-            <text x="158" y="188" text-anchor="middle" font-size="11" fill="#FFFFFF">Chia sẻ / Checklist / Bảng mẫu</text>
-            <line x1="482" y1="106" x2="482" y2="138" stroke="#C86D51" stroke-width="2"/>
-          `);
-        case 'civilContract':
-          return wrap(`
-            <rect x="28" y="32" width="282" height="176" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="169" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">CHO VAY TIỀN (Đ.468 BLDS 2015)</text>
-            <text x="46" y="88" font-size="11" fill="#334155">• Giấy vay ghi rõ CCCD, tiền, hạn trả</text>
-            <text x="46" y="114" font-size="11" fill="#334155">• Lãi suất tối đa: 20%/năm (~1,66%/th)</text>
-            <text x="46" y="140" font-size="11" fill="#334155">• Chuyển khoản ghi rõ "Cho [Tên] vay"</text>
-            <text x="46" y="170" font-size="11" font-weight="700" fill="#2D6A4F">• Chỉ cho vay trong mức chịu được rủi ro</text>
-            <rect x="330" y="32" width="282" height="176" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-            <text x="471" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">ĐẶT CỌC MUA BÁN (Đ.328 BLDS)</text>
-            <text x="348" y="88" font-size="11" fill="#334155">• Soi bản gốc Sổ đỏ + Quy hoạch</text>
-            <text x="348" y="114" font-size="11" fill="#334155">• Đủ chữ ký vợ/chồng đồng sở hữu</text>
-            <text x="348" y="140" font-size="11" fill="#334155">• Chuyển đúng TK chính chủ sổ</text>
-            <text x="348" y="170" font-size="11" font-weight="700" fill="#BE123C">• Cọc lớn: Công chứng · Tránh 2 giá</text>
-          `);
-        case 'digitalPrivacy':
-          return wrap(`
-            <rect x="28" y="34" width="282" height="172" rx="12" fill="#E6F4F1" stroke="#114B5F" stroke-width="1.8"/>
-            <text x="169" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#114B5F">QUYỀN DỮ LIỆU (NĐ 13/2023)</text>
-            <text x="46" y="88" font-size="11" fill="#334155">• Quyền Đồng ý &amp; Rút lại đồng ý</text>
-            <text x="46" y="114" font-size="11" fill="#334155">• Quyền yêu cầu Xóa dữ liệu cá nhân</text>
-            <text x="46" y="140" font-size="11" fill="#334155">• Thu hồi quyền Vị trí/Micro app thừa</text>
-            <text x="46" y="168" font-size="11" font-weight="700" fill="#C86D51">• CẤM đăng công khai CCCD / Vé bay</text>
-            <rect x="330" y="34" width="282" height="172" rx="12" fill="#ECFDF5" stroke="#2D6A4F" stroke-width="1.8"/>
-            <text x="471" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">AN TOÀN SỐ TRẺ EM (TỔNG ĐÀI 111)</text>
-            <text x="348" y="88" font-size="11" fill="#334155">1. Kỹ thuật: Screen Time / Family Link</text>
-            <text x="348" y="114" font-size="11" fill="#334155">2. Quy ước: Sạc máy ngoài phòng ngủ</text>
-            <text x="348" y="140" font-size="11" fill="#334155">3. Không đăng ảnh trường lớp của con</text>
-            <text x="348" y="168" font-size="11" font-weight="700" fill="#2D6A4F">4. Có chuyện lạ báo ngay không sợ mắng</text>
-          `);
-
-        case 'aiWorkflow':
-        case 'sandwichEq':
-          return wrap(`${[{ x: 25, t: '1. BẢN THÂN', s: 'Mặt nạ oxy trước', c: '#114B5F' }, { x: 220, t: '2. CHIA TẢI', s: 'Điều phối nguồn lực', c: '#6B9080' }, { x: 415, t: '3. KẾT NỐI NGẮN', s: '15p chất lượng cao', c: '#D96B43' }].map((b, i) => `<rect x="${b.x}" y="58" width="180" height="118" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="180" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 90}" y="81" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">${b.t}</text><text x="${b.x + 90}" y="132" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">${b.s}</text>${i < 2 ? `<text x="${b.x + 195}" y="122" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'hybridComm':
-          return wrap(`${[{ x: 25, t: 'CHAT ASYNC', s: 'Đủ bối cảnh + hạn', c: '#114B5F' }, { x: 220, t: 'TÀI LIỆU', s: 'Quyết định lưu vết', c: '#6B9080' }, { x: 415, t: 'CALL / VIDEO', s: 'Góp ý nhạy cảm', c: '#D96B43' }].map((b) => `<rect x="${b.x}" y="58" width="180" height="118" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="180" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 90}" y="81" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">${b.t}</text><text x="${b.x + 90}" y="132" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">${b.s}</text>`).join('')}`);
-        case 'aiVerify':
-          return wrap(`${[{ x: 25, t: '1. TỰ NGHĨ', s: '3 ý trước khi hỏi', c: '#114B5F' }, { x: 178, t: '2. PHÂN LOẠI', s: 'Rủi ro cao / thấp', c: '#E09F3E' }, { x: 331, t: '3. ĐỐI CHIẾU', s: 'Mở nguồn gốc 100%', c: '#BE123C' }, { x: 484, t: '4. PHẢN BIỆN', s: 'Red-team lỗ hổng', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="132" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="16" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'digitalMin':
-          return wrap(`${[{ x: 25, t: 'LỚP 1 · VIP', s: 'Khẩn cấp & Gia đình', c: '#BE123C' }, { x: 220, t: 'LỚP 2 · THEO LỊCH', s: 'Tóm tắt 12h & 17h30', c: '#E09F3E' }, { x: 415, t: 'LỚP 3 · TẮT HẲN', s: 'MXH · Banner · Chấm đỏ', c: '#6B9080' }].map((b) => `<rect x="${b.x}" y="58" width="180" height="118" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="180" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 90}" y="81" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 90}" y="132" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">${b.s}</text>`).join('')}`);
-        case 'sandwichFin':
-          return wrap(`${[{ x: 25, t: '1. LÁ CHẮN Y TẾ', s: 'BHYT + Quỹ khẩn cấp', c: '#114B5F' }, { x: 178, t: '2. HƯU TRÍ 15%', s: 'Trích tự động trước', c: '#6B9080' }, { x: 331, t: '3. HỖ TRỢ CHA MẸ', s: 'Ngân sách cố định', c: '#E09F3E' }, { x: 484, t: '4. GIÁO DỤC CON', s: 'Trong trần bền vững', c: '#D96B43' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="132" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="16" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'deepfakeShield':
-          return wrap(`${[{ x: 25, t: '1. CHẬM 60 GIÂY', s: 'Cắt cơn hoảng loạn', c: '#E09F3E' }, { x: 220, t: '2. GỌI KÊNH GỐC', s: 'Cúp máy gọi SIM thật', c: '#BE123C' }, { x: 415, t: '3. MẬT KHẨU NHÀ', s: 'Hỏi Family Safe Word', c: '#114B5F' }].map((b, i) => `<rect x="${b.x}" y="58" width="180" height="118" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="180" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 90}" y="81" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 90}" y="132" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">${b.s}</text>${i < 2 ? `<text x="${b.x + 195}" y="122" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'aiSocratic':
-          return wrap(`${[{ x: 25, t: '1. TỰ VIẾT NHÁP', s: 'Feynman trước', c: '#114B5F' }, { x: 178, t: '2. AI HỎI NGƯỢC', s: '1 câu gợi mở/lượt', c: '#D96B43' }, { x: 331, t: '3. PHẢN VÍ DỤ', s: 'Test vùng xám', c: '#E09F3E' }, { x: 484, t: '4. GHI LẠI', s: 'Ngôn ngữ của bạn', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="132" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="16" font-weight="800">→</text>` : ''}`).join('')}`);
-        case 'dataPrivacy':
-          return wrap(`${[{ x: 25, t: '1. QUYỀN TỐI THIỂU', s: 'Siết Vị trí / Danh bạ', c: '#114B5F' }, { x: 178, t: '2. TẮT THEO DÕI', s: 'iOS App Tracking Off', c: '#6B9080' }, { x: 331, t: '3. WATERMARK', s: 'Đóng dấu ảnh CCCD', c: '#E09F3E' }, { x: 484, t: '4. QUYỀN XÓA', s: 'Theo NĐ 13/2023', c: '#BE123C' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="132" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="16" font-weight="800">→</text>` : ''}`).join('')}`);
-        default:
-          return wrap(`${[{ x: 25, n: '1', t: 'BỐI CẢNH (R.C.T.F)', s: 'Vai trò + Yêu cầu rõ', c: '#114B5F' },{ x: 178, n: '2', t: 'ẨN DANH', s: 'Không nạp dữ liệu mật', c: '#BE123C' },{ x: 331, n: '3', t: 'KIỂM CHỨNG', s: 'Đối chiếu số liệu thật', c: '#E09F3E' },{ x: 484, n: '4', t: 'TINH CHỈNH', s: 'Giữ dấu ấn cá nhân', c: '#6B9080' }].map((b, i) => `<rect x="${b.x}" y="58" width="130" height="122" rx="16" fill="#FFF" stroke="${b.c}" stroke-width="2.5"/><rect x="${b.x}" y="58" width="130" height="36" rx="14" fill="${b.c}"/><text x="${b.x + 65}" y="81" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">BƯỚC ${b.n}</text><text x="${b.x + 65}" y="124" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800">${b.t}</text><text x="${b.x + 65}" y="148" text-anchor="middle" fill="#64748B" font-size="10.5">${b.s}</text>${i < 3 ? `<text x="${b.x + 142}" y="124" text-anchor="middle" fill="#94A3B8" font-size="18" font-weight="800">→</text>` : ''}`).join('')}`);
-      }
-    }
-
-    // ==================== SITUATION HUB & TEMPLATES DATA (CONTENT UPGRADE) ====================
-    // SITUATION_HUB & TEMPLATES_DATA populated from assets/content.json
+    // renderDiagramSVG() loaded from ./assets/js/diagrams.js
 
     function copyTextSafe(text, toastMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => { fallbackCopy(text); });
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => { fallbackCopy(text, toastMsg); });
       } else {
-        fallbackCopy(text);
+        fallbackCopy(text, toastMsg);
       }
     }
 
@@ -2331,8 +2070,8 @@
     function renderGlossary(query = '') {
       const grid = document.getElementById('glossary-grid');
       if (!grid) return;
-      const q = query.trim().toLowerCase();
-      const list = q ? GLOSSARY_TERMS.filter(g => (g.term + ' ' + g.cat + ' ' + g.def).toLowerCase().includes(q)) : GLOSSARY_TERMS;
+      const q = query.trim();
+      const list = q ? GLOSSARY_TERMS.filter(g => matchesViQuery(g.term + ' ' + g.cat + ' ' + g.def, q)) : GLOSSARY_TERMS;
       if (list.length === 0) {
         grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 py-4 text-center">Không tìm thấy thuật ngữ phù hợp.</div>';
         return;
@@ -2589,19 +2328,29 @@
       }));
       const av = simulateDebt(debts, budget, 'avalanche');
       const sb = simulateDebt(debts, budget, 'snowball');
-      if (av.impossible) {
-        document.getElementById('debt-av-months').textContent = 'Quá hạn';
-        document.getElementById('debt-sb-months').textContent = 'Quá hạn';
-        document.getElementById('debt-summary-note').textContent = '⚠ Tiền trả nợ hàng tháng đang nhỏ hơn tiền lãi phát sinh — cần tăng ngân sách trả nợ hoặc đàm phán giảm lãi suất ngay.';
+      if (av.impossible && sb.impossible) {
+        document.getElementById('debt-av-months').textContent = 'Quá hạn (>30 năm)';
+        document.getElementById('debt-av-int').textContent = '—';
+        document.getElementById('debt-sb-months').textContent = 'Quá hạn (>30 năm)';
+        document.getElementById('debt-sb-int').textContent = '—';
+        document.getElementById('debt-summary-note').textContent = '⚠ Tiền trả nợ hàng tháng đang quá thấp so với lãi phát sinh — cần tăng ngân sách trả nợ hoặc đàm phán giảm lãi suất ngay.';
         return;
       }
-      document.getElementById('debt-av-months').textContent = `${av.months} tháng`;
-      document.getElementById('debt-av-int').textContent = formatVND(av.interest);
-      document.getElementById('debt-sb-months').textContent = `${sb.months} tháng`;
-      document.getElementById('debt-sb-int').textContent = formatVND(sb.interest);
+      document.getElementById('debt-av-months').textContent = av.impossible ? 'Quá hạn (>30 năm)' : `${av.months} tháng`;
+      document.getElementById('debt-av-int').textContent = av.impossible ? '—' : formatVND(av.interest);
+      document.getElementById('debt-sb-months').textContent = sb.impossible ? 'Quá hạn (>30 năm)' : `${sb.months} tháng`;
+      document.getElementById('debt-sb-int').textContent = sb.impossible ? '—' : formatVND(sb.interest);
+      if (sb.impossible && !av.impossible) {
+        document.getElementById('debt-summary-note').textContent = '⚠ Với mức trả này, Snowball vượt quá 30 năm trong khi Avalanche vẫn xóa được nợ. Hãy ưu tiên Avalanche hoặc tăng tiền trả hàng tháng.';
+        return;
+      }
+      if (av.impossible && !sb.impossible) {
+        document.getElementById('debt-summary-note').textContent = '⚠ Với mức trả này, Avalanche vượt quá 30 năm trong khi Snowball xóa được nợ trước. Hãy cân nhắc tăng tiền trả hàng tháng.';
+        return;
+      }
       const saved = Math.max(0, sb.interest - av.interest);
       document.getElementById('debt-summary-note').textContent = saved > 0
-        ? `💡 Chiến lược Avalanche giúp bạn tiết kiệm được ${formatVND(saved)} tiền lãi so với Snowball. Nếu cần động lực xóa nhanh từng khoản nhỏ, chọn Snowball.`
+        ? `💡 Chiến lược Avalanche giúp bạn tiết kiệm được ${formatVND(saved)} tiền lãi so với Snowball. Nếu cần động lực xóa nhanh từng khoản nhỏ, chọn Snowball. (Mô hình minh họa chưa tách khoản trả tối thiểu từng thẻ.)`
         : 'Cả hai chiến lược cho kết quả tương đương với cấu trúc nợ hiện tại — hãy duy trì đều đặn mức trả hàng tháng!';
     }
 
@@ -2631,7 +2380,11 @@
     const FRESHNESS_2026_IDS = ['legal-1', 'legal-2', 'legal-4', 'legal-5', 'legal-6', 'legal-7', 'legal-8', 'health-2', 'health-4', 'health-5', 'health-6', 'health-7', 'health-8', 'fin-5', 'fin-6', 'fin-7', 'fin-8', 'eq-8', 'comm-8', 'think-8', 'time-8', 'learn-8'];
 
     let isSpeakingLesson = false;
+    let audioSessionToken = 0;
+    // getPreferredViVoice & buildAudioChunks loaded from ./assets/js/utils.js
+
     function stopAudioReader() {
+      audioSessionToken += 1;
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
       isSpeakingLesson = false;
       const lbl = document.getElementById('modal-audio-label');
@@ -2649,23 +2402,56 @@
       const lesson = LESSONS.find(l => l.id === currentModalLessonId);
       if (!lesson) return;
       stopAudioReader();
-      const textToRead = `${lesson.title}. Tóm tắt: ${lesson.summary}. ` + (lesson.mechanism ? `Bản chất và cơ chế: ${lesson.mechanism}. ` : '') + `Quy trình thực hành: ` +
-        lesson.steps.map((st, idx) => `Bước ${idx + 1}, ${st.title}. ${st.desc}`).join('. ') +
-        (lesson.script ? `. Mẫu áp dụng thực chiến: ${lesson.script}` : '');
-      try {
-        const utter = new SpeechSynthesisUtterance(textToRead);
-        utter.lang = 'vi-VN';
-        utter.rate = Number(document.getElementById('modal-audio-rate')?.value) || 1;
-        utter.onend = () => stopAudioReader();
-        utter.onerror = () => stopAudioReader();
-        window.speechSynthesis.speak(utter);
-        isSpeakingLesson = true;
-        const lbl = document.getElementById('modal-audio-label');
-        const btn = document.getElementById('modal-audio-btn');
-        if (lbl) lbl.textContent = 'Dừng nghe';
-        if (btn) { btn.classList.remove('bg-sand', 'text-tealDeep'); btn.classList.add('bg-terracotta', 'text-white'); }
-      } catch (e) {
-        showToast('Không thể khởi chạy trình đọc giọng nói');
+      const chunks = buildAudioChunks(lesson);
+      if (!chunks.length) return;
+
+      const myToken = audioSessionToken;
+      isSpeakingLesson = true;
+      const lbl = document.getElementById('modal-audio-label');
+      const btn = document.getElementById('modal-audio-btn');
+      if (btn) { btn.classList.remove('bg-sand', 'text-tealDeep'); btn.classList.add('bg-terracotta', 'text-white'); }
+
+      const speakAt = (idx) => {
+        if (myToken !== audioSessionToken || !isSpeakingLesson) return;
+        if (idx >= chunks.length) {
+          stopAudioReader();
+          return;
+        }
+        if (lbl) lbl.textContent = `Dừng (${idx + 1}/${chunks.length})`;
+        try {
+          const utter = new SpeechSynthesisUtterance(chunks[idx]);
+          utter.lang = 'vi-VN';
+          const viVoice = getPreferredViVoice();
+          if (viVoice) utter.voice = viVoice;
+          utter.rate = Number(document.getElementById('modal-audio-rate')?.value) || 1;
+          utter.onend = () => {
+            if (myToken === audioSessionToken && isSpeakingLesson) speakAt(idx + 1);
+          };
+          utter.onerror = (ev) => {
+            if (myToken !== audioSessionToken) return;
+            if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+            stopAudioReader();
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          stopAudioReader();
+          showToast('Không thể khởi chạy trình đọc giọng nói');
+        }
+      };
+
+      // Warm up voices on iOS Safari if not populated yet
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (!voices.length && 'onvoiceschanged' in window.speechSynthesis) {
+        let started = false;
+        const startOnce = () => {
+          if (started || myToken !== audioSessionToken) return;
+          started = true;
+          speakAt(0);
+        };
+        window.speechSynthesis.onvoiceschanged = startOnce;
+        setTimeout(startOnce, 250);
+      } else {
+        speakAt(0);
       }
     }
 
@@ -2679,7 +2465,7 @@
         const fDone = pLessons.filter(l => state.flashStatus[l.id] === 'known').length;
         const qBest = (state.pillarQuizBest && state.pillarQuizBest[p.id]) ? state.pillarQuizBest[p.id] : 0;
         const pTotal = pLessons.length;
-        const qTotal = QUIZ_QUESTIONS.filter(q => q.pillarId === p.id).length;
+        const qTotal = QUIZ_QUESTIONS.length ? QUIZ_QUESTIONS.filter(q => q.pillarId === p.id).length : 15;
         const qNeed = Math.ceil(qTotal * 0.8);
         const isMaster = lDone >= pTotal && fDone >= pTotal && qBest >= qNeed;
         if (isMaster) unlocked += 1;
@@ -2744,24 +2530,7 @@
 
     // ==================== SPACED REPETITION 1-3-7-21 & CMS EXPORT (PRODUCTION) ====================
     const SR_INTERVALS = [1, 3, 7, 21];
-    function localDateISO(offsetDays = 0) {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      if (offsetDays) d.setDate(d.getDate() + offsetDays);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-    function getTodayISO() { return localDateISO(0); }
-    function addDaysISO(days) { return localDateISO(days); }
-    function getCurrentWeekKey() {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      const day = (d.getDay() + 6) % 7; // Monday = 0
-      d.setDate(d.getDate() - day);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
+    // Date helpers (localDateISO, getTodayISO, addDaysISO, getCurrentWeekKey) loaded from ./assets/js/utils.js
     function isCardNew(lessonId) {
       const st = state.flashStatus && state.flashStatus[lessonId];
       const sch = state.flashSchedule && state.flashSchedule[lessonId];
@@ -2774,15 +2543,24 @@
       if (sch && sch.nextDate) return sch.nextDate <= getTodayISO();
       return false;
     }
-    function getSRSCounts(pool = LESSONS) {
-      let newCount = 0, dueCount = 0, knownCount = 0, reviewCount = 0;
+    function getAllSRSCardIds(pool = LESSONS, cardType = 'all') {
+      const ids = [];
       for (const l of pool) {
-        if (isCardNew(l.id)) newCount++;
-        else if (isCardDueToday(l.id)) dueCount++;
-        if (state.flashStatus[l.id] === 'known') knownCount++;
-        if (state.flashStatus[l.id] === 'review') reviewCount++;
+        if (cardType === 'all' || cardType === 'core') ids.push(l.id);
+        if ((cardType === 'all' || cardType === 'limit') && l.whenNotToUse) ids.push(`${l.id}::limit`);
       }
-      return { newCount, dueCount, knownCount, reviewCount };
+      return ids;
+    }
+    function getSRSCounts(pool = LESSONS) {
+      const cardIds = getAllSRSCardIds(pool, 'all');
+      let newCount = 0, dueCount = 0, knownCount = 0, reviewCount = 0;
+      for (const cid of cardIds) {
+        if (isCardNew(cid)) newCount++;
+        else if (isCardDueToday(cid)) dueCount++;
+        if (state.flashStatus[cid] === 'known') knownCount++;
+        if (state.flashStatus[cid] === 'review') reviewCount++;
+      }
+      return { newCount, dueCount, knownCount, reviewCount, total: cardIds.length };
     }
     // ==================== PHASE 3 : GUIDED PRACTICE TRACKS (14-30 DAYS) ====================
     // GUIDED_TRACKS populated from assets/content.json
@@ -2904,10 +2682,17 @@
       stageEl.querySelectorAll('.track-open-tool').forEach(b => b.addEventListener('click', () => { switchView('tools'); switchToolTab(b.dataset.trTool); }));
     }
 
-    function exportContentCMS() {
+    async function exportContentCMS() {
+      try {
+        await Promise.all([...PILLARS.map(p => ensurePillarLoaded(p.id)), ensureAssessDataLoaded()]);
+      } catch (e) {
+        showToast('Không thể tải đủ dữ liệu để xuất CMS');
+        return;
+      }
+      const cmsVer = (APP_MANIFEST && APP_MANIFEST.appVersion) || '7.0.2';
       const payload = {
-        schemaVersion: '2026.6',
-        appVersion: '6.6.0',
+        schemaVersion: (APP_MANIFEST && APP_MANIFEST.schemaVersion) || '2026.7',
+        appVersion: cmsVer,
         exportedAt: new Date().toISOString(),
         pillars: PILLARS.map(({ image, ...rest }) => rest),
         lessons: LESSONS.map(l => ({ ...l, depth: LESSON_DEPTH[l.id] || PILLAR_DEFAULT_DEPTH[l.pillarId], stages: getLessonStages(l) })),
@@ -2921,8 +2706,8 @@
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `cam_nang_cms_${LESSONS.length}_chuyen_de_v6.6.json`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const a = document.createElement('a'); a.href = url; a.download = `cam_nang_cms_${LESSONS.length}_chuyen_de_v${cmsVer}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
       showToast(`Đã xuất tệp dữ liệu ${LESSONS.length} chuyên đề chuẩn CMS (.json)`);
     }
 
@@ -2932,6 +2717,8 @@
       activeView: 'home',
       activeToolTab: 'eisenhower',
       homeMode: 'today',
+      onboardingDone: false,
+      userPersona: '',
       theme: 'auto',
       fontScale: 'md',
       soundEnabled: true,
@@ -2950,6 +2737,7 @@
       wheelScores: { eq: 6, comm: 6, think: 6, time: 5, finance: 5, health: 6, learn: 6, legal: 5 },
       budgetRatios: [50, 30, 20],
       quizBestScore: null,
+      quizQuickBest: null,
       pillarQuizBest: {},
       quizSession: null,
       eisenhowerTasks: [
@@ -2971,7 +2759,7 @@
       const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
       if (!isPlainObject(raw)) return base;
 
-      const validViews = new Set(['home', 'library', 'tools', 'assess']);
+      const validViews = new Set(['home', 'library', 'tools', 'assess', 'profile']);
       const validTools = new Set(['eisenhower', 'focus', 'budget', 'sos', 'templates', 'builder', 'decision']);
       const validFScales = new Set(['sm', 'md', 'lg']);
       const validThemes = new Set(['light', 'dark', 'auto']);
@@ -2982,6 +2770,8 @@
       base.activeToolTab = validTools.has(raw.activeToolTab) ? raw.activeToolTab : 'eisenhower';
       base.homeMode = raw.homeMode === 'deep' ? 'deep' : 'today';
       base.theme = validThemes.has(raw.theme) ? raw.theme : 'auto';
+      base.onboardingDone = Boolean(raw.onboardingDone);
+      base.userPersona = typeof raw.userPersona === 'string' && /^[a-z0-9_-]{1,30}$/i.test(raw.userPersona) ? raw.userPersona : '';
       base.fontScale = validFScales.has(raw.fontScale) ? raw.fontScale : 'md';
       base.soundEnabled = typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true;
 
@@ -3003,14 +2793,19 @@
           if (keepLessonId(k) && typeof v === 'string') base.lessonNotes[k] = v.slice(0, 5000);
         }
       }
+      const keepCardId = (k) => {
+        if (typeof k !== 'string') return false;
+        const baseId = k.endsWith('::limit') ? k.slice(0, -7) : k;
+        return keepLessonId(baseId);
+      };
       if (isPlainObject(raw.flashStatus)) {
         for (const [k, v] of Object.entries(raw.flashStatus)) {
-          if (keepLessonId(k) && (v === 'known' || v === 'review')) base.flashStatus[k] = v;
+          if (keepCardId(k) && (v === 'known' || v === 'review')) base.flashStatus[k] = v;
         }
       }
       if (isPlainObject(raw.flashSchedule)) {
         for (const [k, v] of Object.entries(raw.flashSchedule)) {
-          if (keepLessonId(k) && isPlainObject(v)) {
+          if (keepCardId(k) && isPlainObject(v)) {
             const nextDate = typeof v.nextDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.nextDate) ? v.nextDate : '';
             base.flashSchedule[k] = { level: clampInt(v.level, 0, 4, 0), nextDate };
           }
@@ -3066,6 +2861,9 @@
       base.quizBestScore = raw.quizBestScore === null || raw.quizBestScore === undefined
         ? null
         : clampInt(raw.quizBestScore, 0, 200, 0);
+      base.quizQuickBest = raw.quizQuickBest === null || raw.quizQuickBest === undefined
+        ? null
+        : clampInt(raw.quizQuickBest, 0, 15, 0);
       if (isPlainObject(raw.pillarQuizBest)) {
         for (const pid of Object.keys(DEFAULT_STATE.wheelScores)) {
           if (raw.pillarQuizBest[pid] !== undefined) {
@@ -3082,7 +2880,10 @@
           score: clampInt(raw.quizSession.score, 0, 200, 0),
           answered: Boolean(raw.quizSession.answered),
           selected: raw.quizSession.selected === null || raw.quizSession.selected === undefined ? null : clampInt(raw.quizSession.selected, 0, 3, 0),
-          finished: Boolean(raw.quizSession.finished)
+          finished: Boolean(raw.quizSession.finished),
+          missedLessonIds: Array.isArray(raw.quizSession.missedLessonIds)
+            ? raw.quizSession.missedLessonIds.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,30}$/i.test(x)).slice(0, 120)
+            : []
         };
       }
       if (Array.isArray(raw.eisenhowerTasks)) {
@@ -3137,7 +2938,7 @@
     let scenarioProgress = {}; // { scId: { stepIdx: 0, picks: [choiceIdx0, choiceIdx1] } }
 
     // Flashcards Runtime
-    let fcState = { deck: [], idx: 0, flipped: false, filter: 'all', pillar: 'all' };
+    let fcState = { deck: [], idx: 0, flipped: false, filter: 'all', pillar: 'all', cardType: 'all', isShuffled: false };
 
     // Charts
     let homeRadarChart = null, assessRadarChart = null, budgetChart = null, compoundChart = null;
@@ -3190,10 +2991,7 @@
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2500);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
-    function formatVND(num) { return Math.max(0, Math.round(Number(num) || 0)).toLocaleString('vi-VN') + ' đ'; }
+    // normalizeVi, matchesViQuery, scoreLessonMatch, escapeHtml, formatVND loaded from ./assets/js/utils.js
     function refreshIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); }
 
     // ==================== THEME, CHART THEME SYNC & FONT SCALE ====================
@@ -3269,6 +3067,69 @@
     }
 
     // ==================== NAVIGATION ====================
+
+    // ==================== P1: LAZY DATA LOADERS (PILLARS + ASSESS) ====================
+    const loadedPillars = new Set();
+    const pendingPillarPromises = new Map();
+    let assessDataLoaded = false;
+    let assessDataPromise = null;
+
+    async function ensurePillarLoaded(pillarId) {
+      if (!pillarId || loadedPillars.has(pillarId)) return;
+      if (pendingPillarPromises.has(pillarId)) return pendingPillarPromises.get(pillarId);
+      const p = (async () => {
+        const res = await fetch(`./assets/data/pillars/${encodeURIComponent(pillarId)}.json`);
+        if (!res.ok) throw new Error('Không thể tải dữ liệu trụ cột ' + pillarId);
+        const doc = await res.json();
+        const byId = new Map((doc.lessons || []).map(l => [l.id, l]));
+        for (let i = 0; i < LESSONS.length; i++) {
+          const full = byId.get(LESSONS[i].id);
+          if (full) LESSONS[i] = { ...full, whenNotToUse: LESSONS[i].whenNotToUse || (doc.lessonDepth && doc.lessonDepth[full.id] && doc.lessonDepth[full.id].whenNotToUse) || '', _loaded: true };
+        }
+        Object.assign(LESSON_DEPTH, doc.lessonDepth || {});
+        loadedPillars.add(pillarId);
+      })().finally(() => pendingPillarPromises.delete(pillarId));
+      pendingPillarPromises.set(pillarId, p);
+      return p;
+    }
+
+    async function ensureAssessDataLoaded() {
+      if (assessDataLoaded) return;
+      if (assessDataPromise) return assessDataPromise;
+      assessDataPromise = (async () => {
+        const [sRes, qRes] = await Promise.all([
+          fetch('./assets/data/scenarios.json'),
+          fetch('./assets/data/quizzes.json')
+        ]);
+        if (!sRes.ok || !qRes.ok) throw new Error('Không thể tải dữ liệu kịch bản và trắc nghiệm');
+        const [sData, qData] = await Promise.all([sRes.json(), qRes.json()]);
+        SCENARIOS = Array.isArray(sData) ? sData : [];
+        QUIZ_QUESTIONS = Array.isArray(qData) ? qData : [];
+        if (!activeScenarioId && SCENARIOS[0]) activeScenarioId = SCENARIOS[0].id;
+        const qFilter = document.getElementById('quiz-pillar-filter');
+        if (qFilter) {
+          Array.from(qFilter.options).forEach(opt => {
+            if (opt.value === 'all') {
+              opt.textContent = `Tất cả 8 trụ cột (${QUIZ_QUESTIONS.length} câu)`;
+            } else {
+              const pObj = PILLARS.find(p => p.id === opt.value);
+              if (pObj) {
+                const cnt = QUIZ_QUESTIONS.filter(q => q.pillarId === pObj.id).length;
+                opt.textContent = `${pObj.shortName} (${cnt} câu)`;
+              }
+            }
+          });
+        }
+        assessDataLoaded = true;
+      })().finally(() => { assessDataPromise = null; });
+      return assessDataPromise;
+    }
+
+    function renderProfile() {
+      renderHome();
+      renderRadarChart('homeRadarChart', 'home');
+    }
+
     function switchView(viewName) {
       state.activeView = viewName;
       saveState();
@@ -3278,12 +3139,7 @@
         btn.classList.toggle('tab-active', active);
         btn.classList.toggle('text-slate-600', !active);
       });
-      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-        const active = btn.dataset.nav === viewName;
-        btn.classList.toggle('bg-tealDeep', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('text-slate-700', !active);
-      });
+
       document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
         const active = btn.dataset.nav === viewName;
         btn.classList.toggle('is-active', active);
@@ -3297,7 +3153,10 @@
       if (viewName === 'home') renderHome();
       else if (viewName === 'library') renderLibrary();
       else if (viewName === 'tools') switchToolTab(state.activeToolTab);
-      else if (viewName === 'assess') renderAssessment();
+      else if (viewName === 'assess') {
+        ensureAssessDataLoaded().then(() => { renderAssessment(); refreshIcons(); }).catch(() => showToast('Không thể tải dữ liệu Ôn tập & Đánh giá'));
+      }
+      else if (viewName === 'profile') renderProfile();
       refreshIcons();
     }
 
@@ -3323,7 +3182,7 @@
         { day: 'Ngày 4', task: `Học tiếp: ${l1[1]?.title || l1[0]?.title}`, lessonId: (l1[1] || l1[0])?.id },
         { day: 'Ngày 5', task: `Ôn 10 thẻ Flashcards & thử 1 mô phỏng tình huống`, nav: 'assess' },
         { day: 'Ngày 6', task: `Học: ${l2[1]?.title || l2[0]?.title}`, lessonId: (l2[1] || l2[0])?.id },
-        { day: 'Ngày 7', task: `Làm bài Trắc nghiệm nhanh (15/${QUIZ_QUESTIONS.length} câu) & cập nhật Radar`, nav: 'assess' }
+        { day: 'Ngày 7', task: `Làm bài Trắc nghiệm nhanh (15/${getTotalQuizCount()} câu) & cập nhật Radar`, nav: 'assess' }
       ];
 
       // Sync Today's Focus Action Card in "Hôm nay làm gì?"
@@ -3405,7 +3264,7 @@
       document.getElementById('stat-completed').textContent = done;
       document.getElementById('stat-bookmarked').textContent = state.bookmarkedLessons.length;
       document.getElementById('stat-notes').textContent = notesCount;
-      document.getElementById('stat-quiz-best').textContent = state.quizBestScore !== null ? `${state.quizBestScore}/${QUIZ_QUESTIONS.length}` : '—';
+      document.getElementById('stat-quiz-best').textContent = state.quizBestScore !== null ? `${state.quizBestScore}/${getTotalQuizCount()}` : (state.quizQuickBest !== null ? `${state.quizQuickBest}/15` : '—');
 
       const nextLesson = LESSONS.find(l => !state.completedLessons.includes(l.id)) || LESSONS[0];
       document.getElementById('next-lesson-suggestion').querySelector('span').textContent = nextLesson.title;
@@ -3462,7 +3321,7 @@
         if (bEl) bEl.style.width = `${pPct}%`;
       });
 
-      renderRadarChart('homeRadarChart', 'home');
+      if (state.activeView === 'profile') renderRadarChart('homeRadarChart', 'home');
     }
 
     function renderRadarChart(canvasId, instanceKey) {
@@ -3515,7 +3374,14 @@
       nBtn.classList.toggle('border-sage', filterState.notesOnly);
       nBtn.classList.toggle('text-tealDeep', filterState.notesOnly);
 
-      const q = filterState.query.trim().toLowerCase();
+      const q = filterState.query.trim();
+      if (q && loadedPillars.size < PILLARS.length && !renderLibrary._loadingAll) {
+        renderLibrary._loadingAll = true;
+        Promise.all(PILLARS.map(p => ensurePillarLoaded(p.id).catch(() => {}))).finally(() => {
+          renderLibrary._loadingAll = false;
+          if (state.activeView === 'library' && filterState.query.trim()) renderLibrary();
+        });
+      }
       const filtered = LESSONS.filter(l => {
         if (filterState.pillar !== 'all' && l.pillarId !== filterState.pillar) return false;
         if (filterState.stage !== 'all' && !getLessonStages(l).includes(filterState.stage)) return false;
@@ -3527,11 +3393,12 @@
         const hasNote = !!(state.lessonNotes[l.id] && state.lessonNotes[l.id].trim());
         if (filterState.notesOnly && !hasNote) return false;
         if (q) {
-          const hay = (l.title + ' ' + l.summary + ' ' + (l.script || '') + ' ' + l.steps.map(s => s.title + ' ' + s.desc).join(' ')).toLowerCase();
-          if (!hay.includes(q)) return false;
+          const hay = l.title + ' ' + l.summary + ' ' + (l.mechanism || '') + ' ' + (l.flashQ || '') + ' ' + (l.script || '') + ' ' + (l.steps || []).map(s => s.title + ' ' + s.desc).join(' ');
+          if (!matchesViQuery(hay, q)) return false;
         }
         return true;
       });
+      if (q) filtered.sort((a, b) => scoreLessonMatch(b, q) - scoreLessonMatch(a, q));
 
       document.getElementById('library-count-label').textContent = `Hiển thị ${filtered.length} / ${LESSONS.length} chuyên đề`;
       const grid = document.getElementById('lessons-grid');
@@ -3581,6 +3448,7 @@
       saveState();
       if (state.activeView === 'library') renderLibrary();
       if (state.activeView === 'home') renderHome();
+      if (state.activeView === 'profile') renderProfile();
       if (currentModalLessonId === lessonId) updateModalHeaderButtons(lessonId);
     }
 
@@ -3591,14 +3459,25 @@
       saveState(); updateHeaderProgress(); updateModalHeaderButtons(lessonId);
       if (state.activeView === 'library') renderLibrary();
       if (state.activeView === 'home') renderHome();
+      if (state.activeView === 'profile') renderProfile();
     }
 
     // ==================== ENHANCED LESSON MODAL ====================
     let lastFocusedBeforeModal = null;
-    function openLessonModal(lessonId) {
+    async function openLessonModal(lessonId) {
       lastFocusedBeforeModal = document.activeElement;
-      const lesson = LESSONS.find(l => l.id === lessonId);
+      let lesson = LESSONS.find(l => l.id === lessonId);
       if (!lesson) return;
+      if (!lesson._loaded && !Array.isArray(lesson.steps)) {
+        try {
+          await ensurePillarLoaded(lesson.pillarId);
+          lesson = LESSONS.find(l => l.id === lessonId);
+          if (!lesson) return;
+        } catch (e) {
+          showToast('Không thể tải chi tiết chuyên đề này khi ngoại tuyến');
+          return;
+        }
+      }
       currentModalLessonId = lessonId;
 
       const pillar = PILLARS.find(p => p.id === lesson.pillarId);
@@ -3955,6 +3834,7 @@
       currentModalLessonId = null;
       if (state.activeView === 'library') renderLibrary();
       if (state.activeView === 'home') renderHome();
+      if (state.activeView === 'profile') renderProfile();
     }
 
     // ==================== TOOLS SECTION ====================
@@ -4029,10 +3909,16 @@
       document.getElementById('pomo-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       document.getElementById('pomo-sessions-count').textContent = state.pomoSessions;
       document.getElementById('pomo-ring').style.strokeDashoffset = (326.73 * (total > 0 ? (total - rem) / total : 0)).toFixed(2);
-      document.getElementById('pomo-toggle-btn').innerHTML = pomoState.running ? '<i data-lucide="pause" class="w-4 h-4"></i> Tạm dừng' : '<i data-lucide="play" class="w-4 h-4"></i> Bắt đầu';
+      const toggleBtn = document.getElementById('pomo-toggle-btn');
+      const runKey = pomoState.running ? '1' : '0';
+      if (toggleBtn && toggleBtn.dataset.runState !== runKey) {
+        toggleBtn.dataset.runState = runKey;
+        toggleBtn.innerHTML = pomoState.running ? '<i data-lucide="pause" class="w-4 h-4"></i> Tạm dừng' : '<i data-lucide="play" class="w-4 h-4"></i> Bắt đầu';
+        refreshIcons();
+      }
       const isBreak = pomoState.mode === 'short' || pomoState.mode === 'long';
       document.getElementById('pomo-status-label').textContent = pomoState.running ? (isBreak ? 'Đang nghỉ ngơi...' : 'Đang tập trung...') : 'Sẵn sàng';
-      updateSoundBtnUI(); refreshIcons();
+      updateSoundBtnUI();
     }
     function stopPomodoro() {
       if (pomoState.intervalId) { clearInterval(pomoState.intervalId); pomoState.intervalId = null; }
@@ -4251,22 +4137,39 @@
 
     // ==================== FLASHCARDS (28 CARDS) ====================
     function rebuildFlashDeck() {
-      const basePool = fcState.pillar === 'all' ? LESSONS : LESSONS.filter(l => l.pillarId === fcState.pillar);
-      const reviewIds = basePool.filter(l => state.flashStatus[l.id] === 'review').map(l => l.id);
-      const dueIds = basePool.filter(l => isCardDueToday(l.id)).map(l => l.id);
+      const baseLessons = fcState.pillar === 'all' ? LESSONS : LESSONS.filter(l => l.pillarId === fcState.pillar);
+      const baseCardIds = getAllSRSCardIds(baseLessons, fcState.cardType || 'all');
+      const allCardIds = getAllSRSCardIds(LESSONS, 'all');
+      const reviewIds = baseCardIds.filter(cid => state.flashStatus[cid] === 'review');
+      const dueIds = baseCardIds.filter(cid => isCardDueToday(cid));
+
+      const totalEl = document.getElementById('fc-total-count');
+      if (totalEl) totalEl.textContent = baseCardIds.length;
       document.getElementById('fc-review-count').textContent = reviewIds.length;
       const dueEl = document.getElementById('fc-due-count');
       if (dueEl) dueEl.textContent = dueIds.length;
-      document.getElementById('fc-mastered-count').textContent = LESSONS.filter(l => state.flashStatus[l.id] === 'known').length;
+      document.getElementById('fc-mastered-count').textContent = allCardIds.filter(cid => state.flashStatus[cid] === 'known').length;
+      const masteredTotalEl = document.getElementById('fc-mastered-total');
+      if (masteredTotalEl) masteredTotalEl.textContent = allCardIds.length;
 
+      let nextPool;
       if (fcState.filter === 'review') {
-        fcState.deck = reviewIds.length > 0 ? reviewIds : basePool.map(l => l.id);
-        if (reviewIds.length === 0) { fcState.filter = 'all'; showToast('Không có thẻ nào cần ôn lại trong nhóm này'); }
+        nextPool = reviewIds.length > 0 ? reviewIds : baseCardIds;
+        if (reviewIds.length === 0) { fcState.filter = 'all'; fcState.isShuffled = false; showToast('Không có thẻ nào cần ôn lại trong nhóm này'); }
       } else if (fcState.filter === 'due') {
-        fcState.deck = dueIds.length > 0 ? dueIds : basePool.map(l => l.id);
-        if (dueIds.length === 0) { fcState.filter = 'all'; showToast('Tuyệt vời! Chưa có thẻ nào đến hạn ôn hôm nay'); }
+        nextPool = dueIds.length > 0 ? dueIds : baseCardIds;
+        if (dueIds.length === 0) { fcState.filter = 'all'; fcState.isShuffled = false; showToast('Tuyệt vời! Chưa có thẻ nào đến hạn ôn hôm nay'); }
       } else {
-        fcState.deck = basePool.map(l => l.id);
+        nextPool = baseCardIds;
+      }
+      if (fcState.isShuffled && fcState.deck.length > 0) {
+        const allowed = new Set(nextPool);
+        const kept = fcState.deck.filter(cid => allowed.has(cid));
+        const keptSet = new Set(kept);
+        const added = nextPool.filter(cid => !keptSet.has(cid));
+        fcState.deck = [...kept, ...added];
+      } else {
+        fcState.deck = [...nextPool];
       }
       if (fcState.idx >= fcState.deck.length) fcState.idx = 0;
       updateFlashcardFilterUI();
@@ -4283,19 +4186,29 @@
     }
 
     function renderFlashcard() {
-      const id = fcState.deck[fcState.idx] || LESSONS[0].id;
-      const lesson = LESSONS.find(l => l.id === id) || LESSONS[0];
+      const id = fcState.deck[fcState.idx] || (LESSONS[0] && LESSONS[0].id);
+      if (!id) return;
+      const isLimit = id.endsWith('::limit');
+      const baseId = isLimit ? id.slice(0, -7) : id;
+      const lesson = LESSONS.find(l => l.id === baseId) || LESSONS[0];
       const pillar = PILLARS.find(p => p.id === lesson.pillarId);
 
       document.getElementById('fc-counter').textContent = `Thẻ ${fcState.idx + 1} / ${fcState.deck.length}`;
-      document.getElementById('fc-front-pillar').textContent = `${pillar.shortName} · ${lesson.title}`;
-      document.getElementById('fc-front-title').textContent = lesson.flashQ;
-      document.getElementById('fc-back-answer').textContent = lesson.flashA;
-      document.getElementById('fc-back-tip').textContent = lesson.script ? lesson.script.slice(0, 140) + (lesson.script.length > 140 ? '…' : '') : '';
+      document.getElementById('fc-front-pillar').textContent = `${isLimit ? '⚠️ Ranh giới · ' : ''}${pillar.shortName} · ${lesson.title}`;
+      document.getElementById('fc-front-title').textContent = isLimit
+        ? `Khi nào KHÔNG nên áp dụng kỹ thuật "${lesson.title}"?`
+        : lesson.flashQ;
+      document.getElementById('fc-back-answer').textContent = isLimit
+        ? (lesson.whenNotToUse || 'Luôn đánh giá bối cảnh thực tế trước khi áp dụng.')
+        : lesson.flashA;
+      document.getElementById('fc-back-tip').textContent = isLimit
+        ? `Gợi nhớ cốt lõi: ${lesson.flashA}`
+        : (lesson.summary ? lesson.summary.slice(0, 140) + (lesson.summary.length > 140 ? '…' : '') : '');
       document.getElementById('fc-card-inner').classList.toggle('is-flipped', fcState.flipped);
       const sch = state.flashSchedule && state.flashSchedule[id];
       const badge = document.getElementById('fc-next-due-badge');
-      if (badge) badge.textContent = sch && sch.nextDate ? `Ôn tiếp: ${sch.nextDate} (Mốc ${SR_INTERVALS[Math.min(sch.level - 1, 3)]} ngày)` : 'Nhịp ôn 1–3–7–21 ngày';
+      const intervalDays = sch && sch.level ? SR_INTERVALS[Math.max(0, Math.min(sch.level - 1, 3))] : 1;
+      if (badge) badge.textContent = sch && sch.nextDate ? `Ôn tiếp: ${sch.nextDate} (Mốc ${intervalDays} ngày)` : 'Nhịp ôn 1–3–7–21 ngày';
     }
 
     // ==================== ASSESSMENT, MULTI-STEP SCENARIOS & QUIZ ====================
@@ -4474,9 +4387,21 @@
         let msg = 'Bạn đã nắm rất vững nền tảng kỹ năng sống toàn diện!';
         if (pct < 60) msg = 'Hãy ôn thêm bằng Kho Flashcards và các chuyên đề trong Thư viện nhé.';
         else if (pct < 80) msg = 'Nền tảng của bạn khá tốt! Củng cố thêm vài tình huống chuyên sâu là hoàn hảo.';
-        container.innerHTML = `<div class="text-center py-6 space-y-4"><div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-tealDeep text-white text-2xl font-extrabold shadow-md">${qs.score}/${total}</div><h3 class="text-xl font-extrabold text-tealDeep">Kết quả: ${pct}% chính xác</h3><p class="text-sm text-slate-600 max-w-md mx-auto">${msg}</p><div class="flex flex-wrap justify-center gap-3 pt-2"><button id="quiz-retry-inline" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">Làm lại trắc nghiệm</button><button id="quiz-go-lib" type="button" class="px-5 py-2.5 rounded-xl bg-sand text-tealDeep text-sm font-bold hover:opacity-90 transition">Xem Thư viện ${LESSONS.length} chuyên đề</button></div></div>`;
+        const missedIds = Array.from(new Set(qs.missedLessonIds || [])).filter(id => LESSONS.some(l => l.id === id));
+        const missedHtml = missedIds.length ? `
+          <div class="max-w-xl mx-auto text-left p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="text-xs font-extrabold text-amber-900">Chuyên đề cần củng cố (đã tự động thêm vào hàng đợi ôn SRS):</div>
+            <div class="flex flex-wrap gap-2">
+              ${missedIds.map(lid => {
+                const lObj = LESSONS.find(l => l.id === lid);
+                return `<button type="button" data-quiz-open-lesson="${escapeHtml(lid)}" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-tealDeep hover:bg-cream transition">${escapeHtml(lObj ? lObj.title : lid)} →</button>`;
+              }).join('')}
+            </div>
+          </div>` : '';
+        container.innerHTML = `<div class="text-center py-6 space-y-4"><div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-tealDeep text-white text-2xl font-extrabold shadow-md">${qs.score}/${total}</div><h3 class="text-xl font-extrabold text-tealDeep">Kết quả: ${pct}% chính xác</h3><p class="text-sm text-slate-600 max-w-md mx-auto">${msg}</p>${missedHtml}<div class="flex flex-wrap justify-center gap-3 pt-2"><button id="quiz-retry-inline" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">Làm lại trắc nghiệm</button><button id="quiz-go-lib" type="button" class="px-5 py-2.5 rounded-xl bg-sand text-tealDeep text-sm font-bold hover:opacity-90 transition">Xem Thư viện ${LESSONS.length} chuyên đề</button></div></div>`;
         document.getElementById('quiz-retry-inline').addEventListener('click', resetQuiz);
         document.getElementById('quiz-go-lib').addEventListener('click', () => switchView('library'));
+        container.querySelectorAll('[data-quiz-open-lesson]').forEach(b => b.addEventListener('click', () => openLessonModal(b.dataset.quizOpenLesson)));
         return;
       }
       const item = qs.items[qs.idx] || qs.items[0];
@@ -4500,14 +4425,30 @@
               return `<button type="button" data-qopt="${dispIdx}" ${qs.answered ? 'disabled' : ''} class="quiz-opt-btn w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition ${cls}"><span class="font-extrabold mr-2">${String.fromCharCode(65 + dispIdx)}.</span>${escapeHtml(opt)}</button>`;
             }).join('')}
           </div>
-          ${qs.answered ? `<div class="p-4 rounded-xl ${qs.selected === correctDisplayIdx ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} text-xs sm:text-sm space-y-1"><div class="font-extrabold">${qs.selected === correctDisplayIdx ? '✓ Chính xác!' : '✕ Chưa chính xác — Giải thích:'}</div><p class="leading-relaxed">${escapeHtml(qObj.explain)}</p></div><div class="flex justify-end"><button id="quiz-next-btn" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">${qs.idx < total - 1 ? 'Câu tiếp theo →' : 'Xem tổng kết'}</button></div>` : ''}
+          ${(() => {
+            if (!qs.answered) return '';
+            const relLesson = qObj.lessonId ? LESSONS.find(l => l.id === qObj.lessonId) : null;
+            const isCorrect = qs.selected === correctDisplayIdx;
+            return `<div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} text-xs sm:text-sm space-y-2"><div class="font-extrabold">${isCorrect ? '✓ Chính xác!' : '✕ Chưa chính xác — Giải thích:'}</div><p class="leading-relaxed">${escapeHtml(qObj.explain)}</p>${relLesson ? `<div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t ${isCorrect ? 'border-emerald-200' : 'border-amber-200'}">${!isCorrect ? '<span class="text-[11px] font-semibold text-amber-800">Đã thêm thẻ chuyên đề vào hàng đợi ôn SRS hôm nay.</span>' : '<span class="text-[11px] font-semibold text-emerald-800">Chuyên đề liên quan:</span>'}<button type="button" data-quiz-open-lesson="${escapeHtml(relLesson.id)}" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-tealDeep hover:bg-cream transition">Ôn lại: ${escapeHtml(relLesson.title)} →</button></div>` : ''}</div><div class="flex justify-end"><button id="quiz-next-btn" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">${qs.idx < total - 1 ? 'Câu tiếp theo →' : 'Xem tổng kết'}</button></div>`;
+          })()}
         </div>
       `;
+      container.querySelectorAll('[data-quiz-open-lesson]').forEach(b => b.addEventListener('click', () => openLessonModal(b.dataset.quizOpenLesson)));
       container.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.addEventListener('click', () => {
         if (qs.answered) return;
         const chosen = Number(btn.dataset.qopt);
         qs.answered = true; qs.selected = chosen;
-        if (chosen === correctDisplayIdx) qs.score += 1;
+        if (chosen === correctDisplayIdx) {
+          qs.score += 1;
+        } else if (qObj.lessonId) {
+          if (!Array.isArray(qs.missedLessonIds)) qs.missedLessonIds = [];
+          if (!qs.missedLessonIds.includes(qObj.lessonId)) qs.missedLessonIds.push(qObj.lessonId);
+          if (!state.flashStatus) state.flashStatus = {};
+          if (!state.flashSchedule) state.flashSchedule = {};
+          state.flashStatus[qObj.lessonId] = 'review';
+          state.flashSchedule[qObj.lessonId] = { level: 0, nextDate: getTodayISO() };
+          renderHomeSRSBanner();
+        }
         saveState();
         renderQuiz();
       }));
@@ -4518,6 +4459,8 @@
           qs.finished = true;
           if (qs.pillarFilter === 'all' && qs.mode === 'full') {
             if (state.quizBestScore === null || qs.score > state.quizBestScore) state.quizBestScore = qs.score;
+          } else if (qs.pillarFilter === 'all' && qs.mode === 'quick15') {
+            if (state.quizQuickBest === null || qs.score > state.quizQuickBest) state.quizQuickBest = qs.score;
           } else if (qs.pillarFilter !== 'all') {
             if (!state.pillarQuizBest) state.pillarQuizBest = {};
             if ((state.pillarQuizBest[qs.pillarFilter] || 0) < qs.score) state.pillarQuizBest[qs.pillarFilter] = qs.score;
@@ -4536,7 +4479,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'cam_nang_ky_nang_song_backup.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
       showToast('Đã tải tệp sao lưu JSON');
     }
     function copyBackupJSON() {
@@ -4544,9 +4487,9 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(() => showToast('Đã sao chép mã JSON')).catch(() => fallbackCopy(json));
       else fallbackCopy(json);
     }
-    function fallbackCopy(text) {
+    function fallbackCopy(text, toastMsg = 'Đã sao chép mã JSON') {
       const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Đã sao chép mã JSON'); } catch (e) {} ta.remove();
+      try { document.execCommand('copy'); showToast(toastMsg); } catch (e) {} ta.remove();
     }
     function importBackupJSON() {
       const raw = document.getElementById('backup-import-text').value.trim();
@@ -4593,9 +4536,12 @@
       const quickInput = document.getElementById('home-quick-search');
       const quickDrop = document.getElementById('home-search-dropdown');
       quickInput.addEventListener('input', () => {
-        const val = quickInput.value.trim().toLowerCase();
+        const val = quickInput.value.trim();
         if (!val) { quickDrop.classList.add('hidden'); return; }
-        const matches = LESSONS.filter(l => (l.title + ' ' + l.summary + ' ' + (l.flashQ || '')).toLowerCase().includes(val)).slice(0, 6);
+        const matches = LESSONS
+          .filter(l => matchesViQuery(l.title + ' ' + l.summary + ' ' + (l.flashQ || '') + ' ' + (l.mechanism || ''), val))
+          .sort((a, b) => scoreLessonMatch(b, val) - scoreLessonMatch(a, val))
+          .slice(0, 6);
         if (matches.length === 0) {
           quickDrop.innerHTML = '<div class="p-3 text-xs text-slate-500">Không tìm thấy chuyên đề khớp từ khóa.</div>';
         } else {
@@ -4664,18 +4610,7 @@
         const pct = maxScroll > 0 ? Math.min(100, Math.round((modalEl.scrollTop / maxScroll) * 100)) : 0;
         document.getElementById('reader-progress-bar').style.width = `${pct}%`;
       });
-      document.querySelectorAll('.reader-jump-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.jump);
-          if (!target) return;
-          const pane = target.closest('[data-reader-pane]');
-          if (pane && pane.classList.contains('hidden')) {
-            const tabBtn = document.querySelector(`.reader-tab-btn[data-reader-tab="${pane.dataset.readerPane}"]`);
-            if (tabBtn) tabBtn.click();
-          }
-          requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-        });
-      });
+
       document.getElementById('modal-close-btn').addEventListener('click', closeLessonModal);
       modalEl.addEventListener('click', (e) => { if (e.target.id === 'lesson-modal') closeLessonModal(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && currentModalLessonId) closeLessonModal(); });
@@ -4772,7 +4707,10 @@
           state.flashSchedule[id] = { level: nextLv, nextDate: addDaysISO(days) };
         }
         saveState();
-        fcState.flipped = false; fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
+        fcState.flipped = false;
+        if (fcState.filter === 'all') {
+          fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
+        }
         rebuildFlashDeck();
         showToast(canAdvance ? `Đã thuộc ✓ Lịch ôn tiếp theo sau ${days} ngày` : 'Thẻ này đã ôn xong hôm nay (giữ nguyên mốc lịch)');
       });
@@ -4783,19 +4721,21 @@
         if (!state.flashSchedule) state.flashSchedule = {};
         state.flashSchedule[id] = { level: 0, nextDate: getTodayISO() };
         saveState();
-        fcState.flipped = false; fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
+        fcState.flipped = false;
+        fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
         rebuildFlashDeck(); showToast('Đã đặt lại lịch ôn về hôm nay (Đến hạn)');
       });
-      document.getElementById('fc-filter-all').addEventListener('click', () => { fcState.filter = 'all'; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
-      document.getElementById('fc-filter-review').addEventListener('click', () => { fcState.filter = 'review'; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
+      document.getElementById('fc-filter-all').addEventListener('click', () => { fcState.filter = 'all'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
+      document.getElementById('fc-filter-review').addEventListener('click', () => { fcState.filter = 'review'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       const fcDueBtn = document.getElementById('fc-filter-due');
-      if (fcDueBtn) fcDueBtn.addEventListener('click', () => { fcState.filter = 'due'; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
+      if (fcDueBtn) fcDueBtn.addEventListener('click', () => { fcState.filter = 'due'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       const sosPrint = document.getElementById('sos-print-btn');
       if (sosPrint) sosPrint.addEventListener('click', () => window.print());
       const cmsBtn = document.getElementById('backup-export-cms-btn');
       if (cmsBtn) cmsBtn.addEventListener('click', exportContentCMS);
       document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
         for (let i = fcState.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcState.deck[i], fcState.deck[j]] = [fcState.deck[j], fcState.deck[i]]; }
+        fcState.isShuffled = true;
         fcState.idx = 0; fcState.flipped = false; renderFlashcard(); showToast('Đã xáo trộn bộ thẻ Flashcards');
       });
 
@@ -4804,18 +4744,29 @@
       if (glossInp) glossInp.addEventListener('input', () => renderGlossary(glossInp.value));
       ['bhtn-avg-sal', 'bhtn-months-paid', 'bhtn-region'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateBHTN2026);
+        if (el) { el.addEventListener('input', updateBHTN2026); el.addEventListener('change', updateBHTN2026); }
       });
       const fcPillarSel = document.getElementById('fc-pillar-filter');
+      const syncFcPillarOptionCounts = () => {
+        if (!fcPillarSel) return;
+        Array.from(fcPillarSel.options).forEach(opt => {
+          if (opt.value === 'all') return;
+          const pObj = PILLARS.find(p => p.id === opt.value);
+          if (pObj) {
+            const pCnt = getAllSRSCardIds(LESSONS.filter(l => l.pillarId === pObj.id), fcState.cardType || 'all').length;
+            opt.textContent = `${pObj.shortName} (${pCnt} thẻ)`;
+          }
+        });
+      };
       if (fcPillarSel) {
         PILLARS.forEach(p => {
           const opt = document.createElement('option');
           opt.value = p.id;
-          const pCnt = LESSONS.filter(l => l.pillarId === p.id).length;
+          const pCnt = getAllSRSCardIds(LESSONS.filter(l => l.pillarId === p.id), fcState.cardType || 'all').length;
           opt.textContent = `${p.shortName} (${pCnt} thẻ)`;
           fcPillarSel.appendChild(opt);
         });
-        fcPillarSel.addEventListener('change', () => { fcState.pillar = fcPillarSel.value; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
+        fcPillarSel.addEventListener('change', () => { fcState.pillar = fcPillarSel.value; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       }
       // Wire Net<->Gross toggle, Debt Calc, Decision Trees & Weekly Review
       const g2nBtn = document.getElementById('gn-mode-g2n');
@@ -4863,8 +4814,9 @@
       // Quiz pillar filter & restart
       const qFilter = document.getElementById('quiz-pillar-filter');
       if (qFilter) {
+        const defaultPerPillar = Math.round(getTotalQuizCount() / PILLARS.length);
         PILLARS.forEach(p => {
-          const cnt = QUIZ_QUESTIONS.filter(q => q.pillarId === p.id).length;
+          const cnt = QUIZ_QUESTIONS.length ? QUIZ_QUESTIONS.filter(q => q.pillarId === p.id).length : defaultPerPillar;
           const opt = document.createElement('option');
           opt.value = p.id;
           opt.textContent = `${p.shortName} (${cnt} câu)`;
@@ -4877,28 +4829,16 @@
       document.getElementById('quiz-restart-btn').addEventListener('click', resetQuiz);
 
       // Home Mode Switcher (persisted in state.homeMode)
-      const applyHomeMode = (mode) => {
-        const isDeep = mode === 'deep';
-        state.homeMode = isDeep ? 'deep' : 'today';
-        const hub = document.getElementById('home-secondary-hub');
-        if (hub) hub.classList.toggle('hidden', !isDeep);
-        document.querySelectorAll('.home-mode-btn').forEach(b => {
-          const active = b.dataset.homeMode === state.homeMode;
-          b.classList.toggle('is-active', active);
-          b.classList.toggle('text-slate-600', !active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-      };
-      document.querySelectorAll('.home-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => { applyHomeMode(btn.dataset.homeMode); saveState(); refreshIcons(); });
-      });
-      applyHomeMode(state.homeMode || 'today');
       const todayAllBtn = document.getElementById('home-today-all-btn');
       if (todayAllBtn) todayAllBtn.addEventListener('click', () => {
-        applyHomeMode('deep'); saveState();
-        const g = document.getElementById('seven-day-plan-grid');
-        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        switchView('profile');
+        setTimeout(() => {
+          const g = document.getElementById('seven-day-plan-grid');
+          if (g) g.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
       });
+      const profileBackupBtn = document.getElementById('profile-open-backup-btn');
+      if (profileBackupBtn) profileBackupBtn.addEventListener('click', openBackupModal);
 
       // Reader overflow menu toggle
       const moreBtn = document.getElementById('modal-more-btn');
@@ -4952,8 +4892,9 @@
           const blob = new Blob([jsonStr], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url; a.download = fileName; a.click();
-          URL.revokeObjectURL(url);
+          a.href = url; a.download = fileName;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
           showToast('Đã tải tệp sao lưu JSON về thiết bị!');
         });
       }
@@ -4994,13 +4935,18 @@
       // Modal focus trap & Escape handling
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          const om = document.getElementById('onboarding-modal');
+          if (om && !om.classList.contains('hidden')) { closeOnboardingModal(true); return; }
           const bm = document.getElementById('backup-modal');
           if (bm && !bm.classList.contains('hidden')) { closeBackupModal(); return; }
         }
         if (e.key === 'Tab') {
+          const om = document.getElementById('onboarding-modal');
           const activeModal = !document.getElementById('lesson-modal').classList.contains('hidden')
             ? document.getElementById('lesson-modal')
-            : (!document.getElementById('backup-modal').classList.contains('hidden') ? document.getElementById('backup-modal') : null);
+            : (!document.getElementById('backup-modal').classList.contains('hidden')
+              ? document.getElementById('backup-modal')
+              : (om && !om.classList.contains('hidden') ? om : null));
           if (activeModal) {
             const focusables = activeModal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
             if (focusables.length) {
@@ -5034,18 +4980,154 @@
         }).catch(() => {});
       }
 
+
+      // ==================== P2: ONBOARDING, PERSONA BANNER, 128-CARD SRS & .ICS REMINDERS ====================
+      function renderHomePersonaBanner() {
+        const banner = document.getElementById('home-persona-banner');
+        if (!banner) return;
+        const pack = state.userPersona && PERSONA_PACKS[state.userPersona];
+        if (!pack) { banner.classList.add('hidden'); return; }
+        document.getElementById('home-persona-title').textContent = pack.title || state.userPersona;
+        document.getElementById('home-persona-desc').textContent = pack.summary || '';
+        banner.classList.remove('hidden');
+      }
+
+      function openOnboardingModal() {
+        const modal = document.getElementById('onboarding-modal');
+        const grid = document.getElementById('onboarding-persona-grid');
+        if (!modal || !grid) return;
+        const entries = Object.entries(PERSONA_PACKS);
+        grid.innerHTML = entries.map(([key, pack]) => {
+          const active = state.userPersona === key;
+          const shortTitle = (pack.title || key).replace(/^Bộ Cẩm nang Bỏ túi:\s*/i, '');
+          return `
+            <button type="button" data-pick-persona="${escapeHtml(key)}" class="text-left p-4 rounded-2xl border-2 transition ${active ? 'border-tealDeep bg-sageLight' : 'border-[#E8E2D5] bg-cream/60 hover:border-tealMid'} space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold text-tealDeep">${escapeHtml(shortTitle)}</span>
+                ${active ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tealDeep text-white">Đang chọn</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(pack.summary || '')}</p>
+            </button>`;
+        }).join('');
+        grid.querySelectorAll('[data-pick-persona]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.userPersona = btn.dataset.pickPersona;
+            state.onboardingDone = true;
+            if (typeof activePersona !== 'undefined') { activePersona = state.userPersona; document.querySelectorAll('.persona-btn').forEach(pb => { const act = pb.dataset.persona === activePersona; pb.classList.toggle('bg-tealDeep', act); pb.classList.toggle('text-white', act); pb.classList.toggle('bg-sand', !act); pb.classList.toggle('text-slate-700', !act); }); }
+            saveState();
+            renderHomePersonaBanner();
+            if (typeof renderPersonaPack === 'function') renderPersonaPack();
+            modal.classList.add('hidden');
+            showToast('Đã cá nhân hóa lộ trình theo chân dung của bạn');
+          });
+        });
+        modal.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeOnboardingModal(markDone = true) {
+        const modal = document.getElementById('onboarding-modal');
+        if (modal) modal.classList.add('hidden');
+        if (markDone && !state.onboardingDone) {
+          state.onboardingDone = true;
+          saveState();
+        }
+      }
+
+      const obClose = document.getElementById('onboarding-close-btn');
+      const obSkip = document.getElementById('onboarding-skip-btn');
+      const obModal = document.getElementById('onboarding-modal');
+      if (obClose) obClose.addEventListener('click', () => closeOnboardingModal(true));
+      if (obSkip) obSkip.addEventListener('click', () => closeOnboardingModal(true));
+      if (obModal) obModal.addEventListener('click', (e) => { if (e.target === obModal) closeOnboardingModal(true); });
+
+      const homePOpen = document.getElementById('home-persona-open-btn');
+      const homePChange = document.getElementById('home-persona-change-btn');
+      const profPChange = document.getElementById('profile-change-persona-btn');
+      if (homePOpen) homePOpen.addEventListener('click', () => {
+        if (state.userPersona && typeof activePersona !== 'undefined') activePersona = state.userPersona;
+        switchView('library');
+        setTimeout(() => {
+          const ps = document.getElementById('persona-stage');
+          if (ps) ps.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      });
+      if (homePChange) homePChange.addEventListener('click', openOnboardingModal);
+      if (profPChange) profPChange.addEventListener('click', openOnboardingModal);
+
+      if (state.userPersona && PERSONA_PACKS[state.userPersona]) {
+        if (typeof activePersona !== 'undefined') { activePersona = state.userPersona; document.querySelectorAll('.persona-btn').forEach(pb => { const act = pb.dataset.persona === activePersona; pb.classList.toggle('bg-tealDeep', act); pb.classList.toggle('text-white', act); pb.classList.toggle('bg-sand', !act); pb.classList.toggle('text-slate-700', !act); }); }
+      }
+      renderHomePersonaBanner();
+      if (!state.onboardingDone && Object.keys(PERSONA_PACKS).length) {
+        setTimeout(openOnboardingModal, 350);
+      }
+
+      // 128-card SRS type filter listener
+      const fcTypeSel = document.getElementById('fc-type-filter');
+      if (fcTypeSel) {
+        fcTypeSel.addEventListener('change', (e) => {
+          fcState.cardType = e.target.value || 'all';
+          fcState.isShuffled = false;
+          fcState.idx = 0;
+          fcState.flipped = false;
+          syncFcPillarOptionCounts();
+          rebuildFlashDeck();
+        });
+      }
+
+      // Apple Calendar (.ics) Offline Reminders (P2.3)
+      const ics7Btn = document.getElementById('ics-7day-btn');
+      if (ics7Btn) {
+        ics7Btn.addEventListener('click', () => {
+          const start = new Date();
+          start.setDate(start.getDate() + 1);
+          start.setHours(20, 0, 0, 0);
+          downloadICSReminder({
+            filename: 'thu-thach-7-ngay-ky-nang-song.ics',
+            summary: 'Thực hành 15 phút — Cẩm nang Kỹ năng Sống',
+            description: 'Mở ứng dụng Cẩm nang Kỹ năng Sống để hoàn thành bài tập vi mô hôm nay và ôn nhanh thẻ SRS.',
+            rrule: 'FREQ=DAILY;COUNT=7',
+            startDate: start,
+            durationMin: 15,
+            alarmMin: 10
+          });
+          showToast('Đã tạo tệp nhắc lịch 7 ngày (.ics) cho Lịch iPhone');
+        });
+      }
+      const icsWeeklyBtn = document.getElementById('ics-weekly-btn');
+      if (icsWeeklyBtn) {
+        icsWeeklyBtn.addEventListener('click', () => {
+          const start = new Date();
+          const daysUntilSun = (7 - start.getDay()) % 7 || 7;
+          start.setDate(start.getDate() + daysUntilSun);
+          start.setHours(20, 0, 0, 0);
+          downloadICSReminder({
+            filename: 'tong-ket-tuan-ky-nang-song.ics',
+            summary: 'Sổ Tổng kết Tuần (5 phút) — Kỹ năng Sống',
+            description: 'Ghi lại 1 điểm sáng, 1 bẫy cần tránh và 3 ưu tiên Góc 2 cho tuần mới trong tab Hồ sơ.',
+            rrule: 'FREQ=WEEKLY;BYDAY=SU',
+            startDate: start,
+            durationMin: 15,
+            alarmMin: 15
+          });
+          showToast('Đã tạo lịch nhắc Chủ nhật hàng tuần (.ics)');
+        });
+      }
+
       switchView(state.activeView || 'home');
     }
 
     async function bootstrapApp() {
       try {
-        const res = await fetch('./assets/content.json');
-        if (!res.ok) throw new Error('Không thể tải dữ liệu nội dung (HTTP ' + res.status + ')');
+        const res = await fetch('./assets/data/core.json');
+        if (!res.ok) throw new Error('Không thể tải dữ liệu khởi động (HTTP ' + res.status + ')');
         const data = await res.json();
-        LESSONS = Array.isArray(data.lessons) ? data.lessons : [];
-        LESSON_DEPTH = data.lessonDepth || {};
-        SCENARIOS = Array.isArray(data.scenarios) ? data.scenarios : [];
-        QUIZ_QUESTIONS = Array.isArray(data.quizzes) ? data.quizzes : [];
+        APP_MANIFEST = data.manifest || null;
+        LESSONS = Array.isArray(data.lessonIndex) ? data.lessonIndex : [];
+        LESSON_DEPTH = {};
+        SCENARIOS = [];
+        QUIZ_QUESTIONS = [];
         SITUATION_HUB = Array.isArray(data.situationHub) ? data.situationHub : [];
         TEMPLATES_DATA = Array.isArray(data.templates) ? data.templates : [];
         GLOSSARY_TERMS = Array.isArray(data.glossary) ? data.glossary : [];
@@ -5054,8 +5136,8 @@
         if (data.legal2026) LEGAL_2026 = data.legal2026;
 
         activeTrackId = GUIDED_TRACKS[0] ? GUIDED_TRACKS[0].id : '';
-        activeScenarioId = SCENARIOS[0] ? SCENARIOS[0].id : '';
-        fcState.deck = LESSONS.map(l => l.id);
+        activeScenarioId = '';
+        fcState.deck = getAllSRSCardIds(LESSONS, 'all');
         // Re-sanitize state now that valid LESSONS IDs are known
         state = sanitizeState(state);
         saveState();
