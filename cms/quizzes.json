@@ -10,7 +10,8 @@
       "Im lặng ghi nhớ, đợi hết buổi họp mới nhắn tin riêng thể hiện sự không hài lòng."
     ],
     "correct": 2,
-    "explain": "S.T.O.P ưu tiên tạo khoảng dừng sinh lý (Stop & Take a breath) để vỏ não lý trí kiểm soát trước khi hỏi làm rõ dữ kiện."
+    "explain": "S.T.O.P ưu tiên tạo khoảng dừng sinh lý (Stop & Take a breath) để vỏ não lý trí kiểm soát trước khi hỏi làm rõ dữ kiện.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "eq",
@@ -23,7 +24,8 @@
       "Đặt báo thức sớm hơn 1 tiếng và cam kết phạt 500.000đ mỗi lần nghỉ chạy."
     ],
     "correct": 1,
-    "explain": "Atomic Habits ưu tiên giảm ma sát môi trường, thu nhỏ ngưỡng khởi đầu (2 phút) và có phương án dự phòng thay vì trông chờ ý chí."
+    "explain": "Atomic Habits ưu tiên giảm ma sát môi trường, thu nhỏ ngưỡng khởi đầu (2 phút) và có phương án dự phòng thay vì trông chờ ý chí.",
+    "lessonId": "eq-3"
   },
   {
     "pillarId": "eq",
@@ -36,7 +38,8 @@
       "Bạn đang lười biếng và cần ép lịch làm việc chặt hơn để lấy lại nhịp."
     ],
     "correct": 1,
-    "explain": "Ngủ chỉ phục hồi thể chất; Burnout đòi hỏi nghỉ ngơi tinh thần, cảm xúc, giác quan và giảm tải nguyên nhân gốc."
+    "explain": "Ngủ chỉ phục hồi thể chất; Burnout đòi hỏi nghỉ ngơi tinh thần, cảm xúc, giác quan và giảm tải nguyên nhân gốc.",
+    "lessonId": "eq-4"
   },
   {
     "pillarId": "eq",
@@ -49,7 +52,8 @@
       "Tự nhủ mỗi sáng rằng mình là người giỏi nhất phòng để áp đảo nỗi sợ."
     ],
     "correct": 2,
-    "explain": "Chống Imposter Syndrome bằng dữ kiện khách quan (Hồ sơ bằng chứng) và Growth Mindset thay vì làm việc quá sức để che giấu."
+    "explain": "Chống Imposter Syndrome bằng dữ kiện khách quan (Hồ sơ bằng chứng) và Growth Mindset thay vì làm việc quá sức để che giấu.",
+    "lessonId": "eq-5"
   },
   {
     "pillarId": "eq",
@@ -62,7 +66,8 @@
       "Yêu cầu họ cố gắng nín đủ 7 giây vì làm sai nhịp sẽ không có tác dụng."
     ],
     "correct": 1,
-    "explain": "Điểm mấu chốt kích hoạt dây thần kinh phế vị là nhịp thở ra dài hơn hít vào; khi hoảng loạn không nên ép nín thở gây ngộp."
+    "explain": "Điểm mấu chốt kích hoạt dây thần kinh phế vị là nhịp thở ra dài hơn hít vào; khi hoảng loạn không nên ép nín thở gây ngộp.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "eq",
@@ -75,7 +80,8 @@
       "Bạn chỉ được phép tức giận tối đa 90 giây rồi phải quên ngay sự việc."
     ],
     "correct": 0,
-    "explain": "Hiểu vòng đời sinh học 90 giây giúp bạn không hành động bốc đồng trong lúc hóa chất căng thẳng đang đạt đỉnh."
+    "explain": "Hiểu vòng đời sinh học 90 giây giúp bạn không hành động bốc đồng trong lúc hóa chất căng thẳng đang đạt đỉnh.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "eq",
@@ -88,7 +94,8 @@
       "\"Nghe cậu kể kéo dài 3 tuần và ảnh hưởng rõ đến giấc ngủ, ăn uống như vậy mình rất lo. Cậu có muốn mình đi cùng đến bác sĩ chuyên khoa hoặc chuyên gia tâm lý kiểm tra sớm không?\""
     ],
     "correct": 3,
-    "explain": "Triệu chứng khí sắc trầm/mất hứng thú + rối loạn ngủ ăn kéo dài ≥ 2 tuần đã chạm ngưỡng cần thăm khám chuyên khoa."
+    "explain": "Triệu chứng khí sắc trầm/mất hứng thú + rối loạn ngủ ăn kéo dài ≥ 2 tuần đã chạm ngưỡng cần thăm khám chuyên khoa.",
+    "lessonId": "eq-6"
   },
   {
     "pillarId": "eq",
@@ -101,7 +108,8 @@
       "Tự trách mình suốt tuần \"Mình quá vô dụng, chắc không hợp làm nghề này\" để nhớ đời."
     ],
     "correct": 0,
-    "explain": "Tự trắc ẩn kết hợp sự tử tế với cảm xúc bản thân và trách nhiệm hành động nghiêm túc để sửa sai."
+    "explain": "Tự trắc ẩn kết hợp sự tử tế với cảm xúc bản thân và trách nhiệm hành động nghiêm túc để sửa sai.",
+    "lessonId": "eq-7"
   },
   {
     "pillarId": "eq",
@@ -114,7 +122,8 @@
       "Chia sẻ nhiều hơn về đời sống cá nhân trên mạng xã hội."
     ],
     "correct": 0,
-    "explain": "Điểm mù chỉ được mở ra thông qua phản hồi (Feedback) từ người khác, còn tự bộc lộ giúp thu nhỏ Ô Ẩn giấu."
+    "explain": "Điểm mù chỉ được mở ra thông qua phản hồi (Feedback) từ người khác, còn tự bộc lộ giúp thu nhỏ Ô Ẩn giấu.",
+    "lessonId": "eq-1"
   },
   {
     "pillarId": "eq",
@@ -127,7 +136,8 @@
       "Hối hận – Ám ảnh – Lưỡng lự – Thất vọng."
     ],
     "correct": 1,
-    "explain": "H.A.L.T (Hungry, Angry, Lonely, Tired) là 4 trạng thái sinh lý–tâm lý khiến khả năng tự chủ và phán đoán sụt giảm mạnh."
+    "explain": "H.A.L.T (Hungry, Angry, Lonely, Tired) là 4 trạng thái sinh lý–tâm lý khiến khả năng tự chủ và phán đoán sụt giảm mạnh.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "eq",
@@ -140,7 +150,8 @@
       "\"Tôi nhận ra mình đang cảm thấy lo lắng và bị thiếu tôn trọng vì công sức chuẩn bị chưa được lắng nghe.\""
     ],
     "correct": 3,
-    "explain": "Gọi tên chính xác sắc thái cảm xúc cụ thể kích hoạt vỏ não trước trán và làm dịu phản ứng cảm xúc bốc đồng."
+    "explain": "Gọi tên chính xác sắc thái cảm xúc cụ thể kích hoạt vỏ não trước trán và làm dịu phản ứng cảm xúc bốc đồng.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "eq",
@@ -153,7 +164,8 @@
       "Giá trị cốt lõi có thể dịch chuyển thứ tự ưu tiên theo giai đoạn sống."
     ],
     "correct": 3,
-    "explain": "Thứ tự ưu tiên giá trị (tự do, thành tựu, gia đình, sức khỏe) thay đổi tự nhiên theo từng giai đoạn sống."
+    "explain": "Thứ tự ưu tiên giá trị (tự do, thành tựu, gia đình, sức khỏe) thay đổi tự nhiên theo từng giai đoạn sống.",
+    "lessonId": "eq-1"
   },
   {
     "pillarId": "eq",
@@ -166,7 +178,8 @@
       "Nghỉ ngơi thể chất thụ động (ngủ thêm 2 tiếng buổi trưa)."
     ],
     "correct": 2,
-    "explain": "Lướt màn hình tiếp tục vắt kiệt giác quan; rời màn hình và tiếp xúc thiên nhiên mới tái tạo năng lượng sáng tạo."
+    "explain": "Lướt màn hình tiếp tục vắt kiệt giác quan; rời màn hình và tiếp xúc thiên nhiên mới tái tạo năng lượng sáng tạo.",
+    "lessonId": "eq-4"
   },
   {
     "pillarId": "eq",
@@ -179,7 +192,8 @@
       "Uống vitamin tổng hợp liều cao trong 3 tháng rồi theo dõi tiếp."
     ],
     "correct": 2,
-    "explain": "Nhiều bệnh lý thực thể (cường giáp, thiếu máu) gây triệu chứng rất giống rối loạn lo âu/trầm cảm nên cần loại trừ bằng xét nghiệm."
+    "explain": "Nhiều bệnh lý thực thể (cường giáp, thiếu máu) gây triệu chứng rất giống rối loạn lo âu/trầm cảm nên cần loại trừ bằng xét nghiệm.",
+    "lessonId": "eq-6"
   },
   {
     "pillarId": "eq",
@@ -192,7 +206,8 @@
       "Khiến người gửi phải sốt ruột chờ đợi phản hồi của bạn."
     ],
     "correct": 0,
-    "explain": "Khoảng đệm 15 phút (hoặc qua đêm) ngăn những email bốc đồng gây tổn hại uy tín và mối quan hệ lâu dài."
+    "explain": "Khoảng đệm 15 phút (hoặc qua đêm) ngăn những email bốc đồng gây tổn hại uy tín và mối quan hệ lâu dài.",
+    "lessonId": "eq-2"
   },
   {
     "pillarId": "comm",
@@ -205,7 +220,8 @@
       "Lờ đi không trả lời tin nhắn cho đến khi họ tự làm."
     ],
     "correct": 1,
-    "explain": "Positive No gồm 3 phần: Ghi nhận (Có) → Từ chối rõ dựa trên ưu tiên (Không) → Phương án hỗ trợ khả thi (Có)."
+    "explain": "Positive No gồm 3 phần: Ghi nhận (Có) → Từ chối rõ dựa trên ưu tiên (Không) → Phương án hỗ trợ khả thi (Có).",
+    "lessonId": "comm-3"
   },
   {
     "pillarId": "comm",
@@ -218,7 +234,8 @@
       "\"Trong 3 buổi họp tuần này."
     ],
     "correct": 3,
-    "explain": "Phương án A dùng \"giả cảm xúc\" mang tính buộc tội (\"coi thường\"); phương án B đi chuẩn dữ kiện khách quan → cảm xúc → nhu cầu → đề nghị."
+    "explain": "Phương án A dùng \"giả cảm xúc\" mang tính buộc tội (\"coi thường\"); phương án B đi chuẩn dữ kiện khách quan → cảm xúc → nhu cầu → đề nghị.",
+    "lessonId": "comm-2"
   },
   {
     "pillarId": "comm",
@@ -231,7 +248,8 @@
       "Task (Danh sách toàn bộ mô tả công việc của phòng ban)."
     ],
     "correct": 0,
-    "explain": "Nhà tuyển dụng cần thấy bạn trực tiếp làm gì (Action) và tạo ra tác động đo được nào (Result), tránh kể lan man bối cảnh."
+    "explain": "Nhà tuyển dụng cần thấy bạn trực tiếp làm gì (Action) và tạo ra tác động đo được nào (Result), tránh kể lan man bối cảnh.",
+    "lessonId": "comm-4"
   },
   {
     "pillarId": "comm",
@@ -244,7 +262,8 @@
       "Ghi nhận thiện chí mức 21 triệu."
     ],
     "correct": 3,
-    "explain": "Khi lương cứng chạm trần ngân sách, mở rộng đàm phán sang tổng gói đãi ngộ (Total Package) và mốc tăng lương sớm gắn KPI là chiến lược Win-Win."
+    "explain": "Khi lương cứng chạm trần ngân sách, mở rộng đàm phán sang tổng gói đãi ngộ (Total Package) và mốc tăng lương sớm gắn KPI là chiến lược Win-Win.",
+    "lessonId": "comm-4"
   },
   {
     "pillarId": "comm",
@@ -257,7 +276,8 @@
       "Lập tức phân tích 3 lỗi sai trong cách sắp xếp lịch của họ để giúp họ giải quyết nhanh."
     ],
     "correct": 1,
-    "explain": "Hỏi nhu cầu trước khi đưa lời khuyên tránh bẫy \"Fix-it mode\" khi người nói mới chỉ cần được giải tỏa cảm xúc."
+    "explain": "Hỏi nhu cầu trước khi đưa lời khuyên tránh bẫy \"Fix-it mode\" khi người nói mới chỉ cần được giải tỏa cảm xúc.",
+    "lessonId": "comm-1"
   },
   {
     "pillarId": "comm",
@@ -270,7 +290,8 @@
       "Nhắn ngay cho sếp: \"Bên đối tác làm chậm quá nên dự án bị trễ rồi, anh xem xử lý giúp em nhé.\""
     ],
     "correct": 2,
-    "explain": "Báo sớm rủi ro kèm phương án lựa chọn (1-3-1) giúp sếp ra quyết định trong 1 phút thay vì bị đẩy vào thế bất ngờ."
+    "explain": "Báo sớm rủi ro kèm phương án lựa chọn (1-3-1) giúp sếp ra quyết định trong 1 phút thay vì bị đẩy vào thế bất ngờ.",
+    "lessonId": "comm-6"
   },
   {
     "pillarId": "comm",
@@ -283,7 +304,8 @@
       "\"Tổng quan tình hình kinh doanh và một số nhận xét\""
     ],
     "correct": 1,
-    "explain": "Action Title nêu thẳng kết luận/phát hiện chính ngay trên dòng tiêu đề để người nghe hiểu thông điệp trong 3 giây."
+    "explain": "Action Title nêu thẳng kết luận/phát hiện chính ngay trên dòng tiêu đề để người nghe hiểu thông điệp trong 3 giây.",
+    "lessonId": "comm-7"
   },
   {
     "pillarId": "comm",
@@ -296,7 +318,8 @@
       "Xin chuyển phòng ban ngay sau tuần đầu tiên."
     ],
     "correct": 2,
-    "explain": "Quản lý vi mô thường xuất phát từ nỗi lo mất kiểm soát thông tin; chủ động cung cấp nhịp cập nhật đều đặn giúp họ yên tâm nới lỏng dần."
+    "explain": "Quản lý vi mô thường xuất phát từ nỗi lo mất kiểm soát thông tin; chủ động cung cấp nhịp cập nhật đều đặn giúp họ yên tâm nới lỏng dần.",
+    "lessonId": "comm-6"
   },
   {
     "pillarId": "comm",
@@ -309,7 +332,8 @@
       "Hai người tiêu riêng hoàn toàn, không ai biết thu nhập hay nợ nần của nhau."
     ],
     "correct": 2,
-    "explain": "Mô hình 3 Quỹ theo tỷ lệ thu nhập cân bằng giữa trách nhiệm chung, công bằng tài chính và không gian tự chủ cá nhân."
+    "explain": "Mô hình 3 Quỹ theo tỷ lệ thu nhập cân bằng giữa trách nhiệm chung, công bằng tài chính và không gian tự chủ cá nhân.",
+    "lessonId": "comm-5"
   },
   {
     "pillarId": "comm",
@@ -322,7 +346,8 @@
       "Thu nhỏ cỡ chữ xuống 10pt để gom 25 slide thành 8 slide dày đặc thông tin."
     ],
     "correct": 0,
-    "explain": "Slide chính phục vụ mạch ra quyết định (10 phút nói + 5 phút Q&A); dữ liệu chi tiết đặt ở Phụ lục cho thấy sự chuẩn bị sâu mà không làm loãng bài."
+    "explain": "Slide chính phục vụ mạch ra quyết định (10 phút nói + 5 phút Q&A); dữ liệu chi tiết đặt ở Phụ lục cho thấy sự chuẩn bị sâu mà không làm loãng bài.",
+    "lessonId": "comm-7"
   },
   {
     "pillarId": "comm",
@@ -335,7 +360,8 @@
       "Nâng tông giọng lên cao hơn sau mỗi lần họ nài nỉ."
     ],
     "correct": 2,
-    "explain": "Lặp lại bình tĩnh cùng một ranh giới tránh việc bịa thêm lý do tạo kẽ hở cho đối phương phản bác."
+    "explain": "Lặp lại bình tĩnh cùng một ranh giới tránh việc bịa thêm lý do tạo kẽ hở cho đối phương phản bác.",
+    "lessonId": "comm-3"
   },
   {
     "pillarId": "comm",
@@ -348,7 +374,8 @@
       "Cứ làm theo hoàn toàn ý ông bà để tránh cãi vã dù thấy không an toàn cho bé."
     ],
     "correct": 1,
-    "explain": "Ghi nhận thiện chí (\"tình thương của ông bà\") trước khi viện dẫn tiêu chuẩn khách quan (bác sĩ) giúp giảm tối đa xung đột thế hệ."
+    "explain": "Ghi nhận thiện chí (\"tình thương của ông bà\") trước khi viện dẫn tiêu chuẩn khách quan (bác sĩ) giúp giảm tối đa xung đột thế hệ.",
+    "lessonId": "comm-5"
   },
   {
     "pillarId": "comm",
@@ -361,7 +388,8 @@
       "Sai nguyên tắc trung thực trực quan hóa dữ liệu."
     ],
     "correct": 3,
-    "explain": "Biểu đồ cột biểu diễn giá trị bằng chiều dài thanh nên trục tung bắt buộc phải bắt đầu từ 0 để đảm bảo tỷ lệ trung thực."
+    "explain": "Biểu đồ cột biểu diễn giá trị bằng chiều dài thanh nên trục tung bắt buộc phải bắt đầu từ 0 để đảm bảo tỷ lệ trung thực.",
+    "lessonId": "comm-7"
   },
   {
     "pillarId": "comm",
@@ -374,7 +402,8 @@
       "\"Mức lương đề nghị là Gross hay Net."
     ],
     "correct": 3,
-    "explain": "Mức đóng BHXH (full vs. cơ bản) và cấu trúc Gross/Net + phụ cấp ảnh hưởng trực tiếp tới cả lương thực nhận lẫn quyền lợi thai sản/BHTN."
+    "explain": "Mức đóng BHXH (full vs. cơ bản) và cấu trúc Gross/Net + phụ cấp ảnh hưởng trực tiếp tới cả lương thực nhận lẫn quyền lợi thai sản/BHTN.",
+    "lessonId": "comm-4"
   },
   {
     "pillarId": "comm",
@@ -387,7 +416,8 @@
       "\"Dạ vâng để em cố làm hết cả 3 việc ạ.\" — ưu tiên kết thúc cuộc trao đổi thật nhanh theo cảm nhận cá nhân mà chưa làm rõ nhu cầu của hai phía, đồng thời bỏ qua bước xác nhận kỳ vọng chung với đối phương để tránh phải thương lượng lại phạm vi công việc."
     ],
     "correct": 0,
-    "explain": "Biến lời từ chối thành cuộc đối thoại \"cùng sắp xếp thứ tự ưu tiên\" (Trade-off) vừa bảo vệ ranh giới vừa thể hiện tư duy làm chủ."
+    "explain": "Biến lời từ chối thành cuộc đối thoại \"cùng sắp xếp thứ tự ưu tiên\" (Trade-off) vừa bảo vệ ranh giới vừa thể hiện tư duy làm chủ.",
+    "lessonId": "comm-6"
   },
   {
     "pillarId": "think",
@@ -400,7 +430,8 @@
       "Thiên kiến Xác nhận (Confirmation Bias)."
     ],
     "correct": 2,
-    "explain": "12 triệu đã chi không thể thu hồi; cố xem tiếp chỉ làm bạn mất thêm 45 giờ thời gian quý giá (chi phí cơ hội)."
+    "explain": "12 triệu đã chi không thể thu hồi; cố xem tiếp chỉ làm bạn mất thêm 45 giờ thời gian quý giá (chi phí cơ hội).",
+    "lessonId": "think-1"
   },
   {
     "pillarId": "think",
@@ -413,7 +444,8 @@
       "Tầng 2: Vì hôm đó nhiều việc quá nên bị rối."
     ],
     "correct": 0,
-    "explain": "5 Whys tìm lỗ hổng quy trình/hệ thống có thể thiết kế rào chắn (Poka-Yoke), không dừng ở việc đổ lỗi cá nhân."
+    "explain": "5 Whys tìm lỗ hổng quy trình/hệ thống có thể thiết kế rào chắn (Poka-Yoke), không dừng ở việc đổ lỗi cá nhân.",
+    "lessonId": "think-2"
   },
   {
     "pillarId": "think",
@@ -426,7 +458,8 @@
       "Chỉ tính kịch bản tốt nhất khi thu nhập tăng 20% mỗi năm."
     ],
     "correct": 2,
-    "explain": "Quyết định Cửa 1 chiều có chi phí đảo ngược rất lớn nên bắt buộc kiểm tra kịch bản xấu nhất (Pre-mortem) và rủi ro phá sản."
+    "explain": "Quyết định Cửa 1 chiều có chi phí đảo ngược rất lớn nên bắt buộc kiểm tra kịch bản xấu nhất (Pre-mortem) và rủi ro phá sản.",
+    "lessonId": "think-3"
   },
   {
     "pillarId": "think",
@@ -439,7 +472,8 @@
       "Hiệu ứng Rắn hổ mang / Tác dụng phụ bậc 2 do cơ chế thưởng phạt tạo động cơ giấu lỗi."
     ],
     "correct": 3,
-    "explain": "Khi phạt nặng người báo lỗi, hệ thống tạo ra động cơ ngược: mọi người che giấu sự cố cho tới khi khách hàng chịu hậu quả."
+    "explain": "Khi phạt nặng người báo lỗi, hệ thống tạo ra động cơ ngược: mọi người che giấu sự cố cho tới khi khách hàng chịu hậu quả.",
+    "lessonId": "think-6"
   },
   {
     "pillarId": "think",
@@ -452,7 +486,8 @@
       "Đầu tư ngay vì giá trị kỳ vọng toán học (Expected Value) dương (+40 triệu)."
     ],
     "correct": 1,
-    "explain": "Kỳ vọng dương không cứu được bạn nếu rơi vào nhánh 20% mất sạch khả năng sinh tồn tài chính — quy tắc số 1 là tránh Rủi ro Phá sản."
+    "explain": "Kỳ vọng dương không cứu được bạn nếu rơi vào nhánh 20% mất sạch khả năng sinh tồn tài chính — quy tắc số 1 là tránh Rủi ro Phá sản.",
+    "lessonId": "think-5"
   },
   {
     "pillarId": "think",
@@ -465,7 +500,8 @@
       "Cả hai câu trên đều là Dữ kiện vì cùng nhắc tới doanh thu."
     ],
     "correct": 1,
-    "explain": "Dữ kiện đo đếm và kiểm chứng trực tiếp được; nguyên nhân đằng sau nó mới là Diễn giải cần kiểm chứng thêm."
+    "explain": "Dữ kiện đo đếm và kiểm chứng trực tiếp được; nguyên nhân đằng sau nó mới là Diễn giải cần kiểm chứng thêm.",
+    "lessonId": "think-1"
   },
   {
     "pillarId": "think",
@@ -478,7 +514,8 @@
       "Chỉ cần tăng chi phí quảng cáo song song là giải quyết được mọi vấn đề."
     ],
     "correct": 0,
-    "explain": "Tư duy bậc hai nhìn ra phản ứng dây chuyền của hành vi khách hàng ở tầng 2–3 thay vì chỉ nhìn biểu đồ doanh số tháng đầu."
+    "explain": "Tư duy bậc hai nhìn ra phản ứng dây chuyền của hành vi khách hàng ở tầng 2–3 thay vì chỉ nhìn biểu đồ doanh số tháng đầu.",
+    "lessonId": "think-6"
   },
   {
     "pillarId": "think",
@@ -491,7 +528,8 @@
       "Bên nào kiên quyết hơn thì giữ phần lớn hơn."
     ],
     "correct": 0,
-    "explain": "Chuyển từ mặc cả tỷ lệ cứng (Lập trường) sang giải bài toán động lực & an toàn vốn (Lợi ích cốt lõi) mở ra giải pháp Win-Win."
+    "explain": "Chuyển từ mặc cả tỷ lệ cứng (Lập trường) sang giải bài toán động lực & an toàn vốn (Lợi ích cốt lõi) mở ra giải pháp Win-Win.",
+    "lessonId": "think-7"
   },
   {
     "pillarId": "think",
@@ -504,7 +542,8 @@
       "Tạo phương án dự phòng tốt nhất nếu đàm phán không thành."
     ],
     "correct": 3,
-    "explain": "BATNA (Best Alternative To a Negotiated Agreement) là điểm tựa tâm lý và ngưỡng rút lui khách quan trong mọi cuộc thương lượng."
+    "explain": "BATNA (Best Alternative To a Negotiated Agreement) là điểm tựa tâm lý và ngưỡng rút lui khách quan trong mọi cuộc thương lượng.",
+    "lessonId": "think-7"
   },
   {
     "pillarId": "think",
@@ -517,7 +556,8 @@
       "Kiểm tra nguồn gốc nghiên cứu y khoa độc lập, xung đột lợi ích (người đăng có đang bán hàng không) và đối chiếu khuyến cáo của Bộ Y tế / WHO."
     ],
     "correct": 3,
-    "explain": "Độ phổ biến trên mạng xã hội không phải bằng chứng khoa học; cần kiểm tra nguồn độc lập và xung đột lợi ích."
+    "explain": "Độ phổ biến trên mạng xã hội không phải bằng chứng khoa học; cần kiểm tra nguồn độc lập và xung đột lợi ích.",
+    "lessonId": "think-1"
   },
   {
     "pillarId": "think",
@@ -530,7 +570,8 @@
       "5 Whys quá tốn thời gian cho một buổi họp."
     ],
     "correct": 0,
-    "explain": "Sự cố đa nguyên nhân cần tách nhánh bằng Sơ đồ Xương cá trước khi chạy 5 Whys trên từng nhánh trọng yếu."
+    "explain": "Sự cố đa nguyên nhân cần tách nhánh bằng Sơ đồ Xương cá trước khi chạy 5 Whys trên từng nhánh trọng yếu.",
+    "lessonId": "think-2"
   },
   {
     "pillarId": "think",
@@ -543,7 +584,8 @@
       "Nên dành thêm 2 tiếng nữa để săn cho đủ 150.000đ."
     ],
     "correct": 2,
-    "explain": "Mọi lựa chọn thời gian và tiền bạc đều đánh đổi bằng giá trị của phương án tốt nhất tiếp theo bị bỏ qua."
+    "explain": "Mọi lựa chọn thời gian và tiền bạc đều đánh đổi bằng giá trị của phương án tốt nhất tiếp theo bị bỏ qua.",
+    "lessonId": "think-6"
   },
   {
     "pillarId": "think",
@@ -556,7 +598,8 @@
       "Chủ động xây dựng và xem xét phiên bản mạnh nhất."
     ],
     "correct": 3,
-    "explain": "Steelmanning giúp phá vỡ Thiên kiến Xác nhận và kiểm tra xem lập luận của chính bạn có thực sự đứng vững không."
+    "explain": "Steelmanning giúp phá vỡ Thiên kiến Xác nhận và kiểm tra xem lập luận của chính bạn có thực sự đứng vững không.",
+    "lessonId": "think-1"
   },
   {
     "pillarId": "think",
@@ -569,7 +612,8 @@
       "Cần cấm bán kem gần bãi biển để giảm đuối nước."
     ],
     "correct": 2,
-    "explain": "Hai đại lượng tăng giảm cùng nhau thường do biến thứ ba (confounding variable) chi phối chứ không phải cái này gây ra cái kia."
+    "explain": "Hai đại lượng tăng giảm cùng nhau thường do biến thứ ba (confounding variable) chi phối chứ không phải cái này gây ra cái kia.",
+    "lessonId": "think-1"
   },
   {
     "pillarId": "think",
@@ -582,7 +626,8 @@
       "Giúp chắc chắn 100% dự án sẽ không bị lỗ."
     ],
     "correct": 1,
-    "explain": "Kill Criteria được viết trước lúc xuống tiền giúp tách quyết định dừng lỗ khỏi sự chi phối của cảm xúc và cái tôi."
+    "explain": "Kill Criteria được viết trước lúc xuống tiền giúp tách quyết định dừng lỗ khỏi sự chi phối của cảm xúc và cái tôi.",
+    "lessonId": "think-3"
   },
   {
     "pillarId": "time",
@@ -595,7 +640,8 @@
       "Trả lời ngay lập tức mọi tin nhắn nhóm chat không liên quan trực tiếp dự án chính."
     ],
     "correct": 0,
-    "explain": "Góc 2 không gào thét đòi làm ngay nên bắt buộc phải khóa lịch cố định (Time-blocking) trước khi bị Góc 1 và Góc 3 lấn át."
+    "explain": "Góc 2 không gào thét đòi làm ngay nên bắt buộc phải khóa lịch cố định (Time-blocking) trước khi bị Góc 1 và Góc 3 lấn át.",
+    "lessonId": "time-1"
   },
   {
     "pillarId": "time",
@@ -608,7 +654,8 @@
       "Chỉ mất đúng 10 giây liếc màn hình nên không ảnh hưởng đáng kể."
     ],
     "correct": 0,
-    "explain": "Mỗi lần chuyển ngữ cảnh đều để lại dư lượng chú ý ở tác vụ trước, làm vỡ hoàn toàn trạng thái Deep Work."
+    "explain": "Mỗi lần chuyển ngữ cảnh đều để lại dư lượng chú ý ở tác vụ trước, làm vỡ hoàn toàn trạng thái Deep Work.",
+    "lessonId": "time-2"
   },
   {
     "pillarId": "time",
@@ -621,7 +668,8 @@
       "Linh hoạt kéo dài phiên lên 45–50 phút để tận dụng dòng chảy rồi mới nghỉ 10 phút."
     ],
     "correct": 3,
-    "explain": "Pomodoro là công cụ phá vỡ sự trì hoãn ban đầu; khi đã vào Flow sâu, chuyển sang khối Deep Work 45–50 phút sẽ hiệu quả hơn."
+    "explain": "Pomodoro là công cụ phá vỡ sự trì hoãn ban đầu; khi đã vào Flow sâu, chuyển sang khối Deep Work 45–50 phút sẽ hiệu quả hơn.",
+    "lessonId": "time-2"
   },
   {
     "pillarId": "time",
@@ -634,7 +682,8 @@
       "\"Năm nay tôi sẽ cố gắng giảm cân và sống lành mạnh hơn.\""
     ],
     "correct": 1,
-    "explain": "Mục tiêu B cụ thể, đo lường được cả kết quả (4kg) lẫn hành động dẫn dắt (30p × 5 ngày), khả thi và có hạn rõ 90 ngày."
+    "explain": "Mục tiêu B cụ thể, đo lường được cả kết quả (4kg) lẫn hành động dẫn dắt (30p × 5 ngày), khả thi và có hạn rõ 90 ngày.",
+    "lessonId": "time-3"
   },
   {
     "pillarId": "time",
@@ -647,7 +696,8 @@
       "Viết thành một đoạn văn liền mạch không xuống dòng để trông ngắn gọn."
     ],
     "correct": 0,
-    "explain": "BLUF giúp người nhận nắm ngay quyết định cần làm trong 10 giây đầu và chỉ đọc sâu phần dẫn chứng khi cần."
+    "explain": "BLUF giúp người nhận nắm ngay quyết định cần làm trong 10 giây đầu và chỉ đọc sâu phần dẫn chứng khi cần.",
+    "lessonId": "time-4"
   },
   {
     "pillarId": "time",
@@ -660,7 +710,8 @@
       "Cần dọn sạch toàn bộ nhà cửa trước khi ngồi vào bàn làm việc."
     ],
     "correct": 1,
-    "explain": "Vượt qua rào cản cảm xúc 5 phút đầu tiên sẽ kích hoạt hiệu ứng Zeigarnik khiến não muốn tiếp tục hoàn thành công việc."
+    "explain": "Vượt qua rào cản cảm xúc 5 phút đầu tiên sẽ kích hoạt hiệu ứng Zeigarnik khiến não muốn tiếp tục hoàn thành công việc.",
+    "lessonId": "time-5"
   },
   {
     "pillarId": "time",
@@ -673,7 +724,8 @@
       "Bỏ qua bước gửi Agenda để cuộc họp được trao đổi tự nhiên, sáng tạo hơn."
     ],
     "correct": 1,
-    "explain": "Họp chỉ nên dùng cho thảo luận đa chiều và ra quyết định; cập nhật thông tin một chiều nên chuyển sang văn bản bất đồng bộ."
+    "explain": "Họp chỉ nên dùng cho thảo luận đa chiều và ra quyết định; cập nhật thông tin một chiều nên chuyển sang văn bản bất đồng bộ.",
+    "lessonId": "time-6"
   },
   {
     "pillarId": "time",
@@ -686,7 +738,8 @@
       "Chỉ giao việc khi nhân viên đã làm giỏi đạt 100% như bạn."
     ],
     "correct": 1,
-    "explain": "Quy tắc 70% + mốc check-in sớm 30% giúp nhân viên trưởng thành nhanh mà vẫn kiểm soát được rủi ro chất lượng."
+    "explain": "Quy tắc 70% + mốc check-in sớm 30% giúp nhân viên trưởng thành nhanh mà vẫn kiểm soát được rủi ro chất lượng.",
+    "lessonId": "time-6"
   },
   {
     "pillarId": "time",
@@ -699,7 +752,8 @@
       "Lưu toàn bộ mật khẩu ngân hàng vào phím tắt gõ nhanh trên điện thoại cho tiện."
     ],
     "correct": 2,
-    "explain": "Tự động hóa một quy trình rườm rà chỉ giúp làm sai nhanh hơn; luôn Loại bỏ → Chuẩn hóa → Tự động hóa và không lưu mật khẩu ở phím tắt."
+    "explain": "Tự động hóa một quy trình rườm rà chỉ giúp làm sai nhanh hơn; luôn Loại bỏ → Chuẩn hóa → Tự động hóa và không lưu mật khẩu ở phím tắt.",
+    "lessonId": "time-7"
   },
   {
     "pillarId": "time",
@@ -712,7 +766,8 @@
       "Đứng dậy vươn vai, uống nước và nhìn ra xa ≥ 6 mét."
     ],
     "correct": 3,
-    "explain": "Lướt mạng xã hội tiếp tục nạp luồng thông tin và dopamine khiến não không được nghỉ mà còn khó quay lại làm việc sâu hơn."
+    "explain": "Lướt mạng xã hội tiếp tục nạp luồng thông tin và dopamine khiến não không được nghỉ mà còn khó quay lại làm việc sâu hơn.",
+    "lessonId": "time-2"
   },
   {
     "pillarId": "time",
@@ -725,7 +780,8 @@
       "Vì uống đủ nước tăng lực sẽ duy trì đỉnh năng lượng suốt 16 tiếng."
     ],
     "correct": 0,
-    "explain": "Xếp việc khó nhất (Góc 2) vào khung giờ vàng năng lượng sinh học giúp nhân đôi hiệu suất mà không cần tăng ca."
+    "explain": "Xếp việc khó nhất (Góc 2) vào khung giờ vàng năng lượng sinh học giúp nhân đôi hiệu suất mà không cần tăng ca.",
+    "lessonId": "time-5"
   },
   {
     "pillarId": "time",
@@ -738,7 +794,8 @@
       "Thiếu W-W-W: không rõ 1 người chịu trách nhiệm (Who)."
     ],
     "correct": 3,
-    "explain": "Một đầu việc không gắn đúng 1 cá nhân (DRI) và mốc ngày giờ cụ thể gần như chắc chắn sẽ bị bỏ quên sau buổi họp."
+    "explain": "Một đầu việc không gắn đúng 1 cá nhân (DRI) và mốc ngày giờ cụ thể gần như chắc chắn sẽ bị bỏ quên sau buổi họp.",
+    "lessonId": "time-6"
   },
   {
     "pillarId": "time",
@@ -751,7 +808,8 @@
       "Con người luôn chọn làm việc khó nhất trước."
     ],
     "correct": 2,
-    "explain": "Nhận diện Mere Urgency Effect giúp ta tỉnh táo bảo vệ khung giờ Góc 2 thay vì chạy theo thông báo gấp cả ngày."
+    "explain": "Nhận diện Mere Urgency Effect giúp ta tỉnh táo bảo vệ khung giờ Góc 2 thay vì chạy theo thông báo gấp cả ngày.",
+    "lessonId": "time-1"
   },
   {
     "pillarId": "time",
@@ -764,7 +822,8 @@
       "Thỏa thuận chia ca trực luân phiên với đồng nghiệp để mỗi người có ít nhất 1–2 khối 60 phút không bị cắt ngang cho việc cải tiến/học tập."
     ],
     "correct": 3,
-    "explain": "Deep Work cần điều chỉnh linh hoạt theo đặc thù vai trò — chia ca trực luân phiên là giải pháp tối ưu cho nhóm vận hành."
+    "explain": "Deep Work cần điều chỉnh linh hoạt theo đặc thù vai trò — chia ca trực luân phiên là giải pháp tối ưu cho nhóm vận hành.",
+    "lessonId": "time-2"
   },
   {
     "pillarId": "time",
@@ -777,7 +836,8 @@
       "Lên bản nháp kế hoạch sự kiện nội bộ quý tới."
     ],
     "correct": 2,
-    "explain": "Trách nhiệm lõi về nhân sự, đạo đức và khủng hoảng nghiêm trọng bắt buộc thuộc về người quản lý trực tiếp."
+    "explain": "Trách nhiệm lõi về nhân sự, đạo đức và khủng hoảng nghiêm trọng bắt buộc thuộc về người quản lý trực tiếp.",
+    "lessonId": "time-6"
   },
   {
     "pillarId": "finance",
@@ -790,7 +850,8 @@
       "Ghi chép chi li từng khoản 5.000đ mỗi ngày vào sổ tay."
     ],
     "correct": 1,
-    "explain": "Nguyên tắc \"Trả cho bản thân trước\" + tự động hóa tách tài khoản thắng sự yếu lòng của ý chí và chống lạm phát lối sống."
+    "explain": "Nguyên tắc \"Trả cho bản thân trước\" + tự động hóa tách tài khoản thắng sự yếu lòng của ý chí và chống lạm phát lối sống.",
+    "lessonId": "fin-1"
   },
   {
     "pillarId": "finance",
@@ -803,7 +864,8 @@
       "Vay thêm gói vay tiêu dùng lãi 24%/năm để trả thẻ tín dụng."
     ],
     "correct": 0,
-    "explain": "Xóa khoản nợ lãi 30%/năm tương đương khoản đầu tư chắc thắng 30%/năm, trong khi vẫn giữ lại được 2 tháng đệm an toàn."
+    "explain": "Xóa khoản nợ lãi 30%/năm tương đương khoản đầu tư chắc thắng 30%/năm, trong khi vẫn giữ lại được 2 tháng đệm an toàn.",
+    "lessonId": "fin-4"
   },
   {
     "pillarId": "finance",
@@ -816,7 +878,8 @@
       "Mua cổ phiếu doanh nghiệp đầu ngành vì có thể bán rút tiền sau 2 ngày."
     ],
     "correct": 0,
-    "explain": "Chia nhiều sổ tiết kiệm nhỏ giúp đảm bảo an toàn 100% gốc, rút trong vài phút mà không mất lãi phần còn lại."
+    "explain": "Chia nhiều sổ tiết kiệm nhỏ giúp đảm bảo an toàn 100% gốc, rút trong vài phút mà không mất lãi phần còn lại.",
+    "lessonId": "fin-2"
   },
   {
     "pillarId": "finance",
@@ -829,7 +892,8 @@
       "Avalanche tối ưu toán học, còn Snowball tạo động lực tâm lý nhanh nếu bạn đang quá nản vì nhiều khoản nợ lặt vặt."
     ],
     "correct": 3,
-    "explain": "Avalanche thắng về tiền lãi tiết kiệm; Snowball hữu ích khi rào cản lớn nhất là tâm lý dễ bỏ cuộc."
+    "explain": "Avalanche thắng về tiền lãi tiết kiệm; Snowball hữu ích khi rào cản lớn nhất là tâm lý dễ bỏ cuộc.",
+    "lessonId": "fin-4"
   },
   {
     "pillarId": "finance",
@@ -842,7 +906,8 @@
       "Khoảng 14 năm."
     ],
     "correct": 2,
-    "explain": "Quy tắc 72 ước tính nhanh số năm nhân đôi tài sản bằng 72 chia cho lãi suất năm (%)."
+    "explain": "Quy tắc 72 ước tính nhanh số năm nhân đôi tài sản bằng 72 chia cho lãi suất năm (%).",
+    "lessonId": "fin-3"
   },
   {
     "pillarId": "finance",
@@ -855,7 +920,8 @@
       "Vay sao cho tiền gốc + lãi tháng đầu ở mức 18 triệu (45% thu nhập) miễn năm đầu đang được ưu đãi lãi 6%."
     ],
     "correct": 0,
-    "explain": "Quy tắc 28/36 + Stress Test +3% lãi thả nổi và giữ riêng Quỹ khẩn cấp giúp tránh mất khả năng thanh toán khi hết ưu đãi lãi suất."
+    "explain": "Quy tắc 28/36 + Stress Test +3% lãi thả nổi và giữ riêng Quỹ khẩn cấp giúp tránh mất khả năng thanh toán khi hết ưu đãi lãi suất.",
+    "lessonId": "fin-5"
   },
   {
     "pillarId": "finance",
@@ -868,7 +934,8 @@
       "Dừng kiểm tra kỹ: phí bảo hiểm không nên quá 8–10% thu nhập năm."
     ],
     "correct": 3,
-    "explain": "BH nhân thọ dùng để bảo vệ thu nhập người trụ cột (≤ 8–10% thu nhập năm); hủy sau 21 ngày cân nhắc trong những năm đầu sẽ mất phần lớn phí."
+    "explain": "BH nhân thọ dùng để bảo vệ thu nhập người trụ cột (≤ 8–10% thu nhập năm); hủy sau 21 ngày cân nhắc trong những năm đầu sẽ mất phần lớn phí.",
+    "lessonId": "fin-6"
   },
   {
     "pillarId": "finance",
@@ -881,7 +948,8 @@
       "Ủy quyền cho công ty chính quyết toán thay là xong vì đã bị trừ 10% rồi."
     ],
     "correct": 0,
-    "explain": "Người có thu nhập từ 2 nguồn trở lên (không thuộc diện miễn quyết toán) phải tự quyết toán trên eTax Mobile kèm chứng từ khấu trừ."
+    "explain": "Người có thu nhập từ 2 nguồn trở lên (không thuộc diện miễn quyết toán) phải tự quyết toán trên eTax Mobile kèm chứng từ khấu trừ.",
+    "lessonId": "fin-7"
   },
   {
     "pillarId": "finance",
@@ -894,7 +962,8 @@
       "Dồn hết tiền dư tháng cao điểm vào đầu tư lướt sóng để nhân tài sản nhanh."
     ],
     "correct": 1,
-    "explain": "Tự trả lương cố định + Hũ Thuế + Quỹ đệm 6–12 tháng + BHYT hộ gia đình là khung sinh tồn tài chính của Freelancer."
+    "explain": "Tự trả lương cố định + Hũ Thuế + Quỹ đệm 6–12 tháng + BHYT hộ gia đình là khung sinh tồn tài chính của Freelancer.",
+    "lessonId": "fin-7"
   },
   {
     "pillarId": "finance",
@@ -907,7 +976,8 @@
       "Chuyển mọi giao dịch trên 3 triệu sang trả góp 12 tháng có phí chuyển đổi."
     ],
     "correct": 2,
-    "explain": "Trả 100% dư nợ sao kê đúng hạn và không rút tiền mặt giúp giữ lãi suất thực tế bằng 0%."
+    "explain": "Trả 100% dư nợ sao kê đúng hạn và không rút tiền mặt giúp giữ lãi suất thực tế bằng 0%.",
+    "lessonId": "fin-4"
   },
   {
     "pillarId": "finance",
@@ -920,7 +990,8 @@
       "Vi phạm Tam giác Lợi nhuận."
     ],
     "correct": 3,
-    "explain": "Kẻ lừa đảo thường cho rút lãi thật ở vài lần nạp nhỏ ban đầu để dụ nạp số tiền lớn rồi khóa sàn."
+    "explain": "Kẻ lừa đảo thường cho rút lãi thật ở vài lần nạp nhỏ ban đầu để dụ nạp số tiền lớn rồi khóa sàn.",
+    "lessonId": "fin-3"
   },
   {
     "pillarId": "finance",
@@ -933,7 +1004,8 @@
       "Bỏ BHYT nhà nước vì đã có bảo hiểm nhân thọ."
     ],
     "correct": 2,
-    "explain": "Bảo hiểm nhân thọ bảo vệ dòng thu nhập nuôi sống gia đình khi trụ cột gặp biến cố, không phải quỹ học vấn ngắn hạn đứng tên trẻ em."
+    "explain": "Bảo hiểm nhân thọ bảo vệ dòng thu nhập nuôi sống gia đình khi trụ cột gặp biến cố, không phải quỹ học vấn ngắn hạn đứng tên trẻ em.",
+    "lessonId": "fin-6"
   },
   {
     "pillarId": "finance",
@@ -946,7 +1018,8 @@
       "Mua tiền số (Crypto) để đón sóng."
     ],
     "correct": 1,
-    "explain": "Mục tiêu ngắn hạn dưới 3 năm bắt buộc ưu tiên bảo toàn vốn và thanh khoản chắc chắn thay vì tài sản biến động mạnh."
+    "explain": "Mục tiêu ngắn hạn dưới 3 năm bắt buộc ưu tiên bảo toàn vốn và thanh khoản chắc chắn thay vì tài sản biến động mạnh.",
+    "lessonId": "fin-3"
   },
   {
     "pillarId": "finance",
@@ -959,7 +1032,8 @@
       "Cơ hội săn vé máy bay du lịch giảm giá 50% chỉ mở bán trong 24 giờ."
     ],
     "correct": 2,
-    "explain": "Quỹ khẩn cấp chỉ dùng cho sự cố thỏa 3 yếu tố: Bất ngờ + Bắt buộc ngay + Ảnh hưởng sức khỏe/sinh kế/chỗ ở (học phí định kỳ phải trích quỹ riêng)."
+    "explain": "Quỹ khẩn cấp chỉ dùng cho sự cố thỏa 3 yếu tố: Bất ngờ + Bắt buộc ngay + Ảnh hưởng sức khỏe/sinh kế/chỗ ở (học phí định kỳ phải trích quỹ riêng).",
+    "lessonId": "fin-2"
   },
   {
     "pillarId": "finance",
@@ -972,7 +1046,8 @@
       "Không cần quan tâm vì công ty bảo hiểm không có cách nào tra cứu lịch sử khám cũ."
     ],
     "correct": 1,
-    "explain": "Theo Luật KDBH 2022, cố ý giấu bệnh có sẵn là căn cứ hợp pháp khiến doanh nghiệp bảo hiểm từ chối chi trả toàn bộ quyền lợi khi xảy ra sự kiện."
+    "explain": "Theo Luật KDBH 2022, cố ý giấu bệnh có sẵn là căn cứ hợp pháp khiến doanh nghiệp bảo hiểm từ chối chi trả toàn bộ quyền lợi khi xảy ra sự kiện.",
+    "lessonId": "fin-6"
   },
   {
     "pillarId": "health",
@@ -985,7 +1060,8 @@
       "Cạo gió vùng cổ gáy cho thông khí huyết trước khi gọi xe."
     ],
     "correct": 1,
-    "explain": "Thời gian vàng cấp cứu đột quỵ là 3–4,5 giờ đầu; cạo gió, chích máu hay cho uống thuốc đều làm mất thời gian vàng và dễ gây sặc."
+    "explain": "Thời gian vàng cấp cứu đột quỵ là 3–4,5 giờ đầu; cạo gió, chích máu hay cho uống thuốc đều làm mất thời gian vàng và dễ gây sặc.",
+    "lessonId": "health-2"
   },
   {
     "pillarId": "health",
@@ -998,7 +1074,8 @@
       "Cầm hai chân bé dốc ngược lên trời và lắc mạnh."
     ],
     "correct": 2,
-    "explain": "Tuyệt đối KHÔNG dùng Heimlich cho trẻ dưới 1 tuổi vì dễ vỡ gan/lách; chuẩn AHA/Hội Chữ thập đỏ là chu kỳ 5 vỗ lưng – 5 ấn ngực."
+    "explain": "Tuyệt đối KHÔNG dùng Heimlich cho trẻ dưới 1 tuổi vì dễ vỡ gan/lách; chuẩn AHA/Hội Chữ thập đỏ là chu kỳ 5 vỗ lưng – 5 ấn ngực.",
+    "lessonId": "health-7"
   },
   {
     "pillarId": "health",
@@ -1011,7 +1088,8 @@
       "Vác ngược nạn nhân lên vai chạy xốc quanh bờ để dốc hết nước trong phổi ra."
     ],
     "correct": 1,
-    "explain": "Dốc ngược chạy xốc làm mất những phút vàng cứu não thiếu oxy và dễ gây sặc dịch dạ dày vào phổi."
+    "explain": "Dốc ngược chạy xốc làm mất những phút vàng cứu não thiếu oxy và dễ gây sặc dịch dạ dày vào phổi.",
+    "lessonId": "health-4"
   },
   {
     "pillarId": "health",
@@ -1024,7 +1102,8 @@
       "Bôi ngay kem đánh răng hoặc nước mắm để làm dịu vết bỏng."
     ],
     "correct": 0,
-    "explain": "Làm mát bằng nước mát sạch 15–20 phút giúp giảm nhiệt sâu trong mô; kem đánh răng/đá lạnh làm nặng thêm tổn thương và tăng nguy cơ nhiễm trùng."
+    "explain": "Làm mát bằng nước mát sạch 15–20 phút giúp giảm nhiệt sâu trong mô; kem đánh răng/đá lạnh làm nặng thêm tổn thương và tăng nguy cơ nhiễm trùng.",
+    "lessonId": "health-2"
   },
   {
     "pillarId": "health",
@@ -1037,7 +1116,8 @@
       "Chạy ra bấm thang máy xuống tầng hầm lấy xe."
     ],
     "correct": 1,
-    "explain": "Cửa nóng nghĩa là lửa/khói độc cực đậm đặc ngay bên ngoài; cố thủ ngăn khói và báo vị trí ở ban công thoáng khí là phương án sống còn."
+    "explain": "Cửa nóng nghĩa là lửa/khói độc cực đậm đặc ngay bên ngoài; cố thủ ngăn khói và báo vị trí ở ban công thoáng khí là phương án sống còn.",
+    "lessonId": "health-6"
   },
   {
     "pillarId": "health",
@@ -1050,7 +1130,8 @@
       "Cạy miệng nhét chiếc đũa bọc khăn vào giữa hai hàm răng để bé không cắn lưỡi."
     ],
     "correct": 0,
-    "explain": "Nhét vật cứng vào miệng trẻ co giật dễ gây gãy răng và tắc đường thở; đặt nằm nghiêng bảo vệ đường thở và theo dõi thời gian là chuẩn y khoa."
+    "explain": "Nhét vật cứng vào miệng trẻ co giật dễ gây gãy răng và tắc đường thở; đặt nằm nghiêng bảo vệ đường thở và theo dõi thời gian là chuẩn y khoa.",
+    "lessonId": "health-7"
   },
   {
     "pillarId": "health",
@@ -1063,7 +1144,8 @@
       "Giữ nguyên tư thế bất động tại chỗ, giữ ấm."
     ],
     "correct": 3,
-    "explain": "Di chuyển sai cách khi nghi gãy cổ xương đùi gây di lệch mạch máu nặng; người dùng thuốc chống đông còn có nguy cơ tụ máu nội sọ muộn."
+    "explain": "Di chuyển sai cách khi nghi gãy cổ xương đùi gây di lệch mạch máu nặng; người dùng thuốc chống đông còn có nguy cơ tụ máu nội sọ muộn.",
+    "lessonId": "health-7"
   },
   {
     "pillarId": "health",
@@ -1076,7 +1158,8 @@
       "Gỡ bỏ lớp gạc cũ ra rửa lại bằng nước rồi thay lớp gạc mới."
     ],
     "correct": 2,
-    "explain": "Gỡ lớp gạc cũ sẽ phá vỡ cục máu đông vừa hình thành khiến máu chảy ồ ạt trở lại."
+    "explain": "Gỡ lớp gạc cũ sẽ phá vỡ cục máu đông vừa hình thành khiến máu chảy ồ ạt trở lại.",
+    "lessonId": "health-4"
   },
   {
     "pillarId": "health",
@@ -1089,7 +1172,8 @@
       "Tạt ngay 1 xô nước lạnh vào chảo dầu đang cháy."
     ],
     "correct": 1,
-    "explain": "Nước gặp dầu sôi lập tức hóa hơi gây nổ bắn dầu lửa khắp bếp; cắt nguồn nhiệt và cắt oxy bằng vung kín mới an toàn."
+    "explain": "Nước gặp dầu sôi lập tức hóa hơi gây nổ bắn dầu lửa khắp bếp; cắt nguồn nhiệt và cắt oxy bằng vung kín mới an toàn.",
+    "lessonId": "health-6"
   },
   {
     "pillarId": "health",
@@ -1102,7 +1186,8 @@
       "Chuyển thử 1 triệu vào tài khoản \"tạm giữ\" để chứng minh vô tội."
     ],
     "correct": 2,
-    "explain": "Không bao giờ bấm link lạ/cài file .apk hay chuyển tiền xác minh qua điện thoại dưới bất kỳ danh nghĩa cơ quan nào."
+    "explain": "Không bao giờ bấm link lạ/cài file .apk hay chuyển tiền xác minh qua điện thoại dưới bất kỳ danh nghĩa cơ quan nào.",
+    "lessonId": "health-3"
   },
   {
     "pillarId": "health",
@@ -1115,7 +1200,8 @@
       "Cho uống ngay 15g đường hấp thu nhanh."
     ],
     "correct": 3,
-    "explain": "Hạ đường huyết tụt rất nhanh; 15g đường nhanh giúp nâng đường máu an toàn trong 15 phút (nếu đã lơ mơ/bất tỉnh thì KHÔNG đổ nước mà gọi 115 ngay)."
+    "explain": "Hạ đường huyết tụt rất nhanh; 15g đường nhanh giúp nâng đường máu an toàn trong 15 phút (nếu đã lơ mơ/bất tỉnh thì KHÔNG đổ nước mà gọi 115 ngay).",
+    "lessonId": "health-7"
   },
   {
     "pillarId": "health",
@@ -1128,7 +1214,8 @@
       "50% rau củ – 25% đạm nạc – 25% tinh bột tốt."
     ],
     "correct": 3,
-    "explain": "Chất xơ và đạm ăn trước tạo lớp đệm làm phẳng đường cong đường huyết sau ăn, giảm rõ rệt cơn buồn ngủ chiều."
+    "explain": "Chất xơ và đạm ăn trước tạo lớp đệm làm phẳng đường cong đường huyết sau ăn, giảm rõ rệt cơn buồn ngủ chiều.",
+    "lessonId": "health-1"
   },
   {
     "pillarId": "health",
@@ -1141,7 +1228,8 @@
       "Hô hấp nhân tạo ngay tại chỗ trước khi ngắt điện."
     ],
     "correct": 2,
-    "explain": "Nguyên tắc D (Danger) trong DRSABCD: bảo vệ bản thân khỏi nguồn điện trước để không trở thành nạn nhân thứ hai."
+    "explain": "Nguyên tắc D (Danger) trong DRSABCD: bảo vệ bản thân khỏi nguồn điện trước để không trở thành nạn nhân thứ hai.",
+    "lessonId": "health-4"
   },
   {
     "pillarId": "health",
@@ -1154,7 +1242,8 @@
       "Chuyển vị trí đặt tay lên giữa xương ức."
     ],
     "correct": 3,
-    "explain": "Với phụ nữ mang thai giai đoạn cuối hoặc người quá béo phì, chuẩn y khoa chuyển sang ép ngực (Chest Thrusts) tại giữa xương ức."
+    "explain": "Với phụ nữ mang thai giai đoạn cuối hoặc người quá béo phì, chuẩn y khoa chuyển sang ép ngực (Chest Thrusts) tại giữa xương ức.",
+    "lessonId": "health-2"
   },
   {
     "pillarId": "health",
@@ -1167,7 +1256,8 @@
       "Phun lên trần nhà để bột rơi xuống đám cháy."
     ],
     "correct": 0,
-    "explain": "Phun vào gốc lửa mới cắt được nguồn cháy; phun vào đỉnh ngọn lửa chỉ làm lãng phí hết bình mà lửa vẫn bùng lại."
+    "explain": "Phun vào gốc lửa mới cắt được nguồn cháy; phun vào đỉnh ngọn lửa chỉ làm lãng phí hết bình mà lửa vẫn bùng lại.",
+    "lessonId": "health-6"
   },
   {
     "pillarId": "learn",
@@ -1180,7 +1270,8 @@
       "Vì ghi nhớ chỉ phụ thuộc vào trí thông minh bẩm sinh."
     ],
     "correct": 2,
-    "explain": "Make It Stick chứng minh nỗ lực tự truy xuất ký ức (Active Recall) là yếu tố tạo trí nhớ bền vững mạnh nhất."
+    "explain": "Make It Stick chứng minh nỗ lực tự truy xuất ký ức (Active Recall) là yếu tố tạo trí nhớ bền vững mạnh nhất.",
+    "lessonId": "learn-3"
   },
   {
     "pillarId": "learn",
@@ -1193,7 +1284,8 @@
       "Không kẻ khung bằng thước kẻ thẳng."
     ],
     "correct": 0,
-    "explain": "Sức mạnh của Cornell nằm ở việc tự tạo câu hỏi kiểm tra ở cột trái và viết tóm tắt bằng lời của mình trong vòng 24 giờ."
+    "explain": "Sức mạnh của Cornell nằm ở việc tự tạo câu hỏi kiểm tra ở cột trái và viết tóm tắt bằng lời của mình trong vòng 24 giờ.",
+    "lessonId": "learn-2"
   },
   {
     "pillarId": "learn",
@@ -1206,7 +1298,8 @@
       "Mua 10 cuốn sách giáo trình dày nhất và đọc hết trước khi thực hành."
     ],
     "correct": 1,
-    "explain": "Phân rã kỹ năng (Deconstruction) và thực hành đều đặn có vòng phản hồi nhanh giúp vượt qua rào cản nản chí ban đầu."
+    "explain": "Phân rã kỹ năng (Deconstruction) và thực hành đều đặn có vòng phản hồi nhanh giúp vượt qua rào cản nản chí ban đầu.",
+    "lessonId": "learn-4"
   },
   {
     "pillarId": "learn",
@@ -1219,7 +1312,8 @@
       "2_Areas (Lĩnh vực duy trì liên tục)."
     ],
     "correct": 3,
-    "explain": "Projects có deadline kết thúc; Areas là các lĩnh vực cần duy trì tiêu chuẩn liên tục như Tài chính, Sức khỏe, Nhà cửa."
+    "explain": "Projects có deadline kết thúc; Areas là các lĩnh vực cần duy trì tiêu chuẩn liên tục như Tài chính, Sức khỏe, Nhà cửa.",
+    "lessonId": "learn-5"
   },
   {
     "pillarId": "learn",
@@ -1232,7 +1326,8 @@
       "Áp dụng bắt buộc cho cả tiểu thuyết và truyện ngắn giải trí."
     ],
     "correct": 0,
-    "explain": "SQ3R giúp đọc có mục đích với sách kiến thức; với tiểu thuyết giải trí thì không cần áp dụng."
+    "explain": "SQ3R giúp đọc có mục đích với sách kiến thức; với tiểu thuyết giải trí thì không cần áp dụng.",
+    "lessonId": "learn-1"
   },
   {
     "pillarId": "learn",
@@ -1245,7 +1340,8 @@
       "Đặt 1 câu hỏi trung tâm, chọn 3–5 nguồn đa góc nhìn."
     ],
     "correct": 3,
-    "explain": "Syntopical Reading đặt nhiều nguồn uy tín lên cùng một ma trận đối chiếu để loại bỏ thiên kiến của nguồn đơn lẻ."
+    "explain": "Syntopical Reading đặt nhiều nguồn uy tín lên cùng một ma trận đối chiếu để loại bỏ thiên kiến của nguồn đơn lẻ.",
+    "lessonId": "learn-6"
   },
   {
     "pillarId": "learn",
@@ -1258,7 +1354,8 @@
       "Bạn cần mở lại sách để kiểm tra 1 con số thống kê chi tiết."
     ],
     "correct": 0,
-    "explain": "Dùng biệt ngữ để che lấp chỗ ngập ngừng là biểu hiện của Ảo giác Năng lực; Feynman ép bóc trần chính những lỗ hổng này."
+    "explain": "Dùng biệt ngữ để che lấp chỗ ngập ngừng là biểu hiện của Ảo giác Năng lực; Feynman ép bóc trần chính những lỗ hổng này.",
+    "lessonId": "learn-7"
   },
   {
     "pillarId": "learn",
@@ -1271,7 +1368,8 @@
       "Đặt lại thẻ đó về chu kỳ ngắn để củng cố lại ký ức trước khi giãn khoảng cách."
     ],
     "correct": 3,
-    "explain": "Spaced Repetition thích ứng theo độ nhớ: nhớ tốt thì giãn xa, quên thì kéo về chu kỳ ngắn ngay."
+    "explain": "Spaced Repetition thích ứng theo độ nhớ: nhớ tốt thì giãn xa, quên thì kéo về chu kỳ ngắn ngay.",
+    "lessonId": "learn-3"
   },
   {
     "pillarId": "learn",
@@ -1284,7 +1382,8 @@
       "Hoàn toàn khả thi nếu luyện mắt đảo theo hình chữ Z."
     ],
     "correct": 2,
-    "explain": "Hiệu quả đọc nằm ở khả năng chọn lọc nội dung quan trọng (SQ3R/Syntopical), không phải ép mắt lướt siêu tốc."
+    "explain": "Hiệu quả đọc nằm ở khả năng chọn lọc nội dung quan trọng (SQ3R/Syntopical), không phải ép mắt lướt siêu tốc.",
+    "lessonId": "learn-6"
   },
   {
     "pillarId": "learn",
@@ -1297,7 +1396,8 @@
       "Đổi tên thành \"Final_Cuoi_Chot\" rồi đẩy ra màn hình Desktop."
     ],
     "correct": 2,
-    "explain": "Đưa dự án hoàn thành vào Archives giữ cho 1_Projects luôn gọn sạch và vẫn bảo toàn toàn bộ tài liệu để tra cứu."
+    "explain": "Đưa dự án hoàn thành vào Archives giữ cho 1_Projects luôn gọn sạch và vẫn bảo toàn toàn bộ tài liệu để tra cứu.",
+    "lessonId": "learn-5"
   },
   {
     "pillarId": "learn",
@@ -1310,7 +1410,8 @@
       "30% Nạp vào : 70% Thực hành & Tạo sản phẩm đầu ra."
     ],
     "correct": 3,
-    "explain": "Học tập hướng đầu ra (Output-Driven) biến kiến thức thụ động thành năng lực giải quyết vấn đề thực tế."
+    "explain": "Học tập hướng đầu ra (Output-Driven) biến kiến thức thụ động thành năng lực giải quyết vấn đề thực tế.",
+    "lessonId": "learn-7"
   },
   {
     "pillarId": "learn",
@@ -1323,7 +1424,8 @@
       "Ghi nhớ thuộc lòng từng định nghĩa mà không cần làm bài tập."
     ],
     "correct": 2,
-    "explain": "Tổng hợp đa nguồn hiệu quả nhất khi bạn đã có nền tảng cơ bản; người mới số 0 cần 1 bộ khung chuẩn trước để tránh loạn."
+    "explain": "Tổng hợp đa nguồn hiệu quả nhất khi bạn đã có nền tảng cơ bản; người mới số 0 cần 1 bộ khung chuẩn trước để tránh loạn.",
+    "lessonId": "learn-6"
   },
   {
     "pillarId": "learn",
@@ -1336,7 +1438,8 @@
       "HopDong_MoiNhat_Final_OK2.pdf."
     ],
     "correct": 1,
-    "explain": "Đặt tên có mốc thời gian YYYY-MM ở đầu giúp file tự sắp xếp theo trình tự thời gian và tìm cực nhanh qua thanh tìm kiếm."
+    "explain": "Đặt tên có mốc thời gian YYYY-MM ở đầu giúp file tự sắp xếp theo trình tự thời gian và tìm cực nhanh qua thanh tìm kiếm.",
+    "lessonId": "learn-5"
   },
   {
     "pillarId": "learn",
@@ -1349,7 +1452,8 @@
       "Vừa học vừa nghe nhạc sôi động và nhắn tin với bạn."
     ],
     "correct": 0,
-    "explain": "Thực tế cuộc sống không gắn nhãn sẵn dạng bài; Interleaving giúp rèn kỹ năng chọn đúng công cụ cho đúng tình huống."
+    "explain": "Thực tế cuộc sống không gắn nhãn sẵn dạng bài; Interleaving giúp rèn kỹ năng chọn đúng công cụ cho đúng tình huống.",
+    "lessonId": "learn-3"
   },
   {
     "pillarId": "learn",
@@ -1362,7 +1466,8 @@
       "Các nguyên tắc sơ cứu khẩn cấp sống còn (DRSABCD, F.A.S.T, 5 vỗ lưng – 5 ấn ngực)."
     ],
     "correct": 1,
-    "explain": "Não dùng để tư duy và phản xạ cốt lõi; dữ liệu tra cứu ít dùng hãy giao cho \"Bộ não thứ hai\" lưu trữ."
+    "explain": "Não dùng để tư duy và phản xạ cốt lõi; dữ liệu tra cứu ít dùng hãy giao cho \"Bộ não thứ hai\" lưu trữ.",
+    "lessonId": "learn-3"
   },
   {
     "pillarId": "legal",
@@ -1375,7 +1480,8 @@
       "Bản thân 13,5 triệu/tháng · Người phụ thuộc 5 triệu/tháng."
     ],
     "correct": 0,
-    "explain": "Từ kỳ tính thuế 2026 áp dụng mức giảm trừ bản thân 15,5 triệu/tháng (186 triệu/năm), mỗi người phụ thuộc 6,2 triệu/tháng và biểu thuế 5 bậc."
+    "explain": "Từ kỳ tính thuế 2026 áp dụng mức giảm trừ bản thân 15,5 triệu/tháng (186 triệu/năm), mỗi người phụ thuộc 6,2 triệu/tháng và biểu thuế 5 bậc.",
+    "lessonId": "legal-2"
   },
   {
     "pillarId": "legal",
@@ -1388,7 +1494,8 @@
       "Chấm dứt HĐLĐ đúng luật, đã đóng BHTN đủ 18 tháng trong 24 tháng trước nghỉ."
     ],
     "correct": 3,
-    "explain": "Điều kiện lõi: chấm dứt HĐLĐ đúng luật + đủ 12 tháng đóng BHTN trong 24 tháng (hoặc 36 tháng với HĐ ngắn hạn) + nộp trong 3 tháng."
+    "explain": "Điều kiện lõi: chấm dứt HĐLĐ đúng luật + đủ 12 tháng đóng BHTN trong 24 tháng (hoặc 36 tháng với HĐ ngắn hạn) + nộp trong 3 tháng.",
+    "lessonId": "legal-5"
   },
   {
     "pillarId": "legal",
@@ -1401,7 +1508,8 @@
       "Chỉ áp dụng cho người làm việc tại Vùng I."
     ],
     "correct": 2,
-    "explain": "Luật Việc làm 74/2025/QH15 rút ngắn thời gian chờ xuống ngày làm việc thứ 11 và bổ sung hỗ trợ tiền ăn cho người học nâng cao kỹ năng nghề."
+    "explain": "Luật Việc làm 74/2025/QH15 rút ngắn thời gian chờ xuống ngày làm việc thứ 11 và bổ sung hỗ trợ tiền ăn cho người học nâng cao kỹ năng nghề.",
+    "lessonId": "legal-5"
   },
   {
     "pillarId": "legal",
@@ -1414,7 +1522,8 @@
       "Hợp pháp nếu hai bên cùng ký thỏa thuận."
     ],
     "correct": 2,
-    "explain": "Điều 17 BLLĐ 2019 nghiêm cấm giữ bản chính giấy tờ tùy thân/văn bằng hoặc buộc NLĐ đặt cọc tiền/tài sản để thực hiện HĐLĐ."
+    "explain": "Điều 17 BLLĐ 2019 nghiêm cấm giữ bản chính giấy tờ tùy thân/văn bằng hoặc buộc NLĐ đặt cọc tiền/tài sản để thực hiện HĐLĐ.",
+    "lessonId": "legal-1"
   },
   {
     "pillarId": "legal",
@@ -1427,7 +1536,8 @@
       "Tối đa 20%/năm của khoản tiền vay."
     ],
     "correct": 3,
-    "explain": "Điều 468 BLDS 2015 giới hạn lãi suất vay dân sự tối đa 20%/năm; cho vay từ 100%/năm trở lên (gấp 5 lần) có thể bị truy cứu hình sự."
+    "explain": "Điều 468 BLDS 2015 giới hạn lãi suất vay dân sự tối đa 20%/năm; cho vay từ 100%/năm trở lên (gấp 5 lần) có thể bị truy cứu hình sự.",
+    "lessonId": "legal-6"
   },
   {
     "pillarId": "legal",
@@ -1440,7 +1550,8 @@
       "Chuyển tiền cọc vào tài khoản của người môi giới giữ hộ cho yên tâm."
     ],
     "correct": 1,
-    "explain": "Tài sản chung vợ chồng thiếu chữ ký đồng sở hữu rất dễ bị tuyên vô hiệu; Vi bằng chỉ ghi nhận sự kiện giao tiền chứ không thay thế công chứng hợp đồng."
+    "explain": "Tài sản chung vợ chồng thiếu chữ ký đồng sở hữu rất dễ bị tuyên vô hiệu; Vi bằng chỉ ghi nhận sự kiện giao tiền chứ không thay thế công chứng hợp đồng.",
+    "lessonId": "legal-6"
   },
   {
     "pillarId": "legal",
@@ -1453,7 +1564,8 @@
       "Chỉ bên bán chịu trách nhiệm, người mua hoàn toàn vô can."
     ],
     "correct": 1,
-    "explain": "Hợp đồng hai giá tiềm ẩn rủi ro pháp lý trốn thuế và rủi ro mất trắng phần chênh lệch nếu giao dịch xảy ra tranh chấp."
+    "explain": "Hợp đồng hai giá tiềm ẩn rủi ro pháp lý trốn thuế và rủi ro mất trắng phần chênh lệch nếu giao dịch xảy ra tranh chấp.",
+    "lessonId": "legal-6"
   },
   {
     "pillarId": "legal",
@@ -1466,7 +1578,8 @@
       "Tải thẳng file PDF gốc lên để AI đọc đầy đủ cả chữ ký và con dấu."
     ],
     "correct": 0,
-    "explain": "Ẩn danh dữ liệu mật trước khi nhập và kiểm chứng chéo đầu ra (chống ảo giác AI) là hai nguyên tắc cốt lõi khi dùng AI."
+    "explain": "Ẩn danh dữ liệu mật trước khi nhập và kiểm chứng chéo đầu ra (chống ảo giác AI) là hai nguyên tắc cốt lõi khi dùng AI.",
+    "lessonId": "legal-3"
   },
   {
     "pillarId": "legal",
@@ -1479,7 +1592,8 @@
       "Không có quyền gì vì trước đây đã lỡ bấm \"Đồng ý điều khoản\" — dựa vào thông lệ cũ từ các năm trước mà chưa kiểm tra lại mốc hiệu lực và quyền lợi mới nhất năm 2026."
     ],
     "correct": 1,
-    "explain": "Điều 9 Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) quy định rõ quyền rút lại sự đồng ý và quyền yêu cầu xóa dữ liệu của chủ thể dữ liệu."
+    "explain": "Điều 9 Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) quy định rõ quyền rút lại sự đồng ý và quyền yêu cầu xóa dữ liệu của chủ thể dữ liệu.",
+    "lessonId": "legal-8"
   },
   {
     "pillarId": "legal",
@@ -1492,7 +1606,8 @@
       "Lời hứa miệng của chủ nhà hôm đi xem phòng."
     ],
     "correct": 0,
-    "explain": "Video hiện trạng có dấu mốc thời gian gửi qua tin nhắn ngay ngày nhận phòng là chứng cứ khách quan cực mạnh."
+    "explain": "Video hiện trạng có dấu mốc thời gian gửi qua tin nhắn ngay ngày nhận phòng là chứng cứ khách quan cực mạnh.",
+    "lessonId": "legal-1"
   },
   {
     "pillarId": "legal",
@@ -1505,7 +1620,8 @@
       "Đăng công khai ảnh con mặc đồng phục rõ tên trường, lớp."
     ],
     "correct": 3,
-    "explain": "Đăng công khai thông tin trường lớp của con (Sharenting) cung cấp dữ liệu thật cho kẻ lừa đảo dựng kịch bản gọi báo con bị tai nạn."
+    "explain": "Đăng công khai thông tin trường lớp của con (Sharenting) cung cấp dữ liệu thật cho kẻ lừa đảo dựng kịch bản gọi báo con bị tai nạn.",
+    "lessonId": "legal-7"
   },
   {
     "pillarId": "legal",
@@ -1518,7 +1634,8 @@
       "Tối đa 90 ngày · Lương thử việc ≥ 70% lương chính."
     ],
     "correct": 0,
-    "explain": "Điều 25 và Điều 26 BLLĐ 2019: thử việc tối đa 60 ngày (với công việc cần trình độ CĐ trở lên) và lương thử việc ít nhất 85% mức lương công việc đó."
+    "explain": "Điều 25 và Điều 26 BLLĐ 2019: thử việc tối đa 60 ngày (với công việc cần trình độ CĐ trở lên) và lương thử việc ít nhất 85% mức lương công việc đó.",
+    "lessonId": "legal-1"
   },
   {
     "pillarId": "legal",
@@ -1531,7 +1648,8 @@
       "Giữ tạm giấy đăng ký xe của bạn mà không cần viết giấy vay."
     ],
     "correct": 1,
-    "explain": "Giấy vay đầy đủ nhân thân + hạn trả rõ + sao kê chuyển khoản ghi rõ mục đích \"Cho vay\" là bộ chứng cứ đầy đủ nhất theo BLDS 2015."
+    "explain": "Giấy vay đầy đủ nhân thân + hạn trả rõ + sao kê chuyển khoản ghi rõ mục đích \"Cho vay\" là bộ chứng cứ đầy đủ nhất theo BLDS 2015.",
+    "lessonId": "legal-6"
   },
   {
     "pillarId": "legal",
@@ -1544,7 +1662,8 @@
       "Quay video liền mạch quá trình mở hộp và giữ hóa đơn điện tử."
     ],
     "correct": 3,
-    "explain": "Video mở hộp liền mạch thấy rõ mã vận đơn là bằng chứng quyết định để sàn TMĐT và cơ quan bảo vệ người tiêu dùng giải quyết hoàn tiền."
+    "explain": "Video mở hộp liền mạch thấy rõ mã vận đơn là bằng chứng quyết định để sàn TMĐT và cơ quan bảo vệ người tiêu dùng giải quyết hoàn tiền.",
+    "lessonId": "legal-4"
   },
   {
     "pillarId": "legal",
@@ -1557,6 +1676,7 @@
       "Kiểm tra trên ứng dụng ngân hàng nhận lương."
     ],
     "correct": 2,
-    "explain": "Có trường hợp doanh nghiệp trừ 10,5% trên phiếu lương nhưng chậm nộp/nợ đóng BHXH — kiểm tra định kỳ trên VssID giúp phát hiện sớm để bảo vệ quyền lợi."
+    "explain": "Có trường hợp doanh nghiệp trừ 10,5% trên phiếu lương nhưng chậm nộp/nợ đóng BHXH — kiểm tra định kỳ trên VssID giúp phát hiện sớm để bảo vệ quyền lợi.",
+    "lessonId": "legal-2"
   }
 ]

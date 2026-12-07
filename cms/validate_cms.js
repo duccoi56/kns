@@ -31,6 +31,7 @@ const missingDepth = [];
 const missingTool = [];
 const missingMicro = [];
 const prereqGraph = {};
+const lessonPillarMap = new Map();
 
 for (const rel of manifest.pillarFiles) {
   const doc = JSON.parse(fs.readFileSync(path.join(CMS, rel), 'utf8'));
@@ -45,6 +46,7 @@ for (const rel of manifest.pillarFiles) {
     if (!l.relatedTool || l.relatedTool === 'none') missingTool.push(l.id || rel);
     if (!l.microAction || !l.microAction.prompt || !l.microAction.deliverable) missingMicro.push(l.id || rel);
     prereqGraph[l.id] = Array.isArray(l.prerequisites) ? l.prerequisites : [];
+    lessonPillarMap.set(l.id, l.pillarId);
   }
 }
 
@@ -112,6 +114,10 @@ else pass(`Tỷ lệ đáp án ngắn nhất là đúng: ${qShortestCorrect}/${q
 const repeatedTails = Object.entries(tailCounts).filter(([, c]) => c >= 2);
 if (repeatedTails.length > 0) fail(`Phát hiện ${repeatedTails.length} đuôi độn "; …" lặp lại trong phương án sai.`);
 else pass(`Không có đuôi độn "; …" lặp lại trong phương án trắc nghiệm.`);
+
+const invalidQuizLesson = quizzes.filter(q => !q.lessonId || lessonPillarMap.get(q.lessonId) !== q.pillarId);
+if (invalidQuizLesson.length > 0) fail(`${invalidQuizLesson.length}/${quizzes.length} câu trắc nghiệm thiếu hoặc sai lessonId theo pillarId.`);
+else pass(`100% (${quizzes.length}/${quizzes.length}) câu trắc nghiệm đã gắn đúng lessonId theo trụ cột.`);
 
 console.log('\n=== 3. KIỂM ĐỊNH 16 KỊCH BẢN MÔ PHỎNG 3 VÒNG (112 NÚT) ===');
 const scenarios = JSON.parse(fs.readFileSync(path.join(CMS, 'scenarios.json'), 'utf8'));
@@ -195,6 +201,32 @@ if (fs.existsSync(indexPath)) {
   }
   if (foundStale.length > 0) fail(`Phát hiện nhãn/con số cố định lỗi thời trong index.html: ${foundStale.join(', ')}`);
   else pass(`Không còn con số/nhãn cố định lỗi thời trong index.html.`);
+}
+
+
+console.log('\n=== 5. KIỂM ĐỊNH P2: 128 THẺ SRS (whenNotToUse) & 64 SƠ ĐỒ SVG ===');
+const missingWhenNot = [];
+const allDiagramTypes = new Set();
+for (const rel of manifest.pillarFiles) {
+  const doc = JSON.parse(fs.readFileSync(path.join(CMS, rel), 'utf8'));
+  for (const l of doc.lessons) {
+    if (!l.depth || !l.depth.whenNotToUse || String(l.depth.whenNotToUse).trim().length < 20) {
+      missingWhenNot.push(l.id);
+    }
+    if (l.diagramType) allDiagramTypes.add(l.diagramType);
+  }
+}
+if (missingWhenNot.length > 0) fail(`${missingWhenNot.length}/64 chuyên đề thiếu depth.whenNotToUse cho bộ 128 thẻ SRS.`);
+else pass(`64/64 chuyên đề có đầy đủ depth.whenNotToUse (đủ 128 thẻ SRS Cốt lõi + Ngoại lệ).`);
+
+const diagFile = path.join(ROOT, 'assets', 'js', 'diagrams.js');
+if (!fs.existsSync(diagFile)) {
+  fail('Thiếu tệp assets/js/diagrams.js.');
+} else {
+  const diagSrc = fs.readFileSync(diagFile, 'utf8');
+  const missingDiags = [...allDiagramTypes].filter(dt => !diagSrc.includes(`case '${dt}':`) && !diagSrc.includes(`case "${dt}":`));
+  if (missingDiags.length > 0) fail(`Thiếu ${missingDiags.length} sơ đồ SVG trong diagrams.js: ${missingDiags.join(', ')}`);
+  else pass(`100% (${allDiagramTypes.size}/${allDiagramTypes.size}) sơ đồ diagramType đều có trong assets/js/diagrams.js.`);
 }
 
 console.log('\n=== KẾT QUẢ KIỂM ĐỊNH ===');

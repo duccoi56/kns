@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "2026.6",
-  "appVersion": "6.6.2",
+  "schemaVersion": "2026.7",
+  "appVersion": "7.0.2",
   "lastBuildDate": "2026-12-07",
   "nextAnnualReviewDate": "2027-01-15",
   "editorialPolicy": {
@@ -18,7 +18,8 @@
     "personaPacks": 6,
     "guidedTracks": 4,
     "scenarioNodes": 112,
-    "microActions": 64
+    "microActions": 64,
+    "srsCards": 128
   },
   "pillarFiles": [
     "pillars/eq.json",
