@@ -6,7 +6,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kỹ Năng Sống" />
-  <meta id="meta-theme-color" name="theme-color" content="#114B5F" />
+  <meta id="meta-theme-color" name="theme-color" content="#FAF7F0" />
+  <script>
+    (function(){
+      try {
+        var raw = localStorage.getItem('lifeSkillsApp_v5') || localStorage.getItem('lifeSkillsApp_v4');
+        var st = raw ? JSON.parse(raw) : null;
+        var t = st && st.theme ? st.theme : 'system';
+        var dark = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#0B1220';
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', '#0B1220');
+        }
+      } catch(e) {}
+    })();
+  </script>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <title>Cẩm Nang Kỹ Năng Sống Toàn Diện — 8 Trụ cột · 64 Chuyên đề</title>
@@ -66,7 +82,8 @@
     }
     .skip-to-main:focus { left: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background-color: #FAF7F0; color-scheme: light; }
+    html.dark { background-color: #0B1220; color-scheme: dark; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FAF7F0;
@@ -78,38 +95,49 @@
     html.dark body { background-color: #0B1220; color: #E2E8F0; }
     html.dark header, html.dark footer { background-color: rgba(11, 18, 32, 0.96) !important; border-color: #1E293B !important; }
     html.dark .bg-white { background-color: #162033 !important; }
-    html.dark .bg-cream, html.dark .bg-cream\/60, html.dark .bg-cream\/50, html.dark .bg-cream\/70 { background-color: #0F172A !important; }
+    html.dark .bg-white\/95 { background-color: rgba(15, 23, 42, 0.96) !important; }
+    html.dark .bg-white\/90, html.dark .bg-white\/85, html.dark .bg-white\/80, html.dark .bg-white\/70, html.dark .bg-white\/60 { background-color: rgba(22, 32, 51, 0.9) !important; }
+    html.dark .bg-cream, html.dark .bg-cream\/60, html.dark .bg-cream\/50, html.dark .bg-cream\/70, html.dark .bg-\[\#FAF7F0\] { background-color: #0F172A !important; }
     html.dark .bg-sand, html.dark .bg-sand\/70, html.dark .bg-sand\/80 { background-color: #243247 !important; }
-    html.dark .bg-sageLight, html.dark .bg-sageLight\/60, html.dark .bg-sageLight\/80 { background-color: rgba(107, 144, 128, 0.2) !important; }
+    html.dark .bg-sand\/60 { background-color: #1E293B !important; }
+    html.dark .bg-sageLight, html.dark .bg-sageLight\/60, html.dark .bg-sageLight\/80 { background-color: rgba(56, 189, 248, 0.16) !important; }
     html.dark .bg-\[\#FAF3E3\] { background-color: #1E293B !important; }
-    html.dark .border-\[\#E8E2D5\], html.dark .border-slate-200, html.dark .border-slate-300, html.dark .border-slate-100 { border-color: #2B3B52 !important; }
+    html.dark .bg-slate-50 { background-color: #162033 !important; border-color: #2B3B52 !important; }
+    html.dark .bg-slate-100 { background-color: #1E293B !important; }
+    html.dark .bg-slate-200 { background-color: #2B3B52 !important; }
+    html.dark .hover\:bg-cream:hover, html.dark .hover\:bg-sand:hover, html.dark .hover\:bg-sand\/70:hover { background-color: #2B3B52 !important; }
+    html.dark .hover\:bg-sageLight:hover { background-color: rgba(56, 189, 248, 0.24) !important; }
+    html.dark .border-\[\#E8E2D5\], html.dark .border-\[\#E8E2D5\]\/60, html.dark .border-slate-200, html.dark .border-slate-300, html.dark .border-slate-100 { border-color: #2B3B52 !important; }
     html.dark .text-tealDeep { color: #7DD3FC !important; }
+    html.dark .hover\:text-tealDeep:hover { color: #BAE6FD !important; }
     html.dark .text-slate-800, html.dark .text-slate-700 { color: #E2E8F0 !important; }
     html.dark .text-slate-600, html.dark .text-slate-500 { color: #94A3B8 !important; }
     html.dark input, html.dark select, html.dark textarea { background-color: #0F172A !important; color: #F1F5F9 !important; border-color: #334155 !important; }
 
-    /* Dark Mode for Pastel Callouts (Do/Don't/Scripts/SOS) */
-    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.14) !important; border-color: rgba(16, 185, 129, 0.35) !important; }
-    html.dark .text-emerald-800, html.dark .text-emerald-900, html.dark .text-emerald-950 { color: #A7F3D0 !important; }
-    html.dark .bg-rose-50, html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.14) !important; border-color: rgba(244, 63, 94, 0.35) !important; }
-    html.dark .text-rose-700, html.dark .text-rose-800, html.dark .text-rose-900, html.dark .text-rose-950 { color: #FECDD3 !important; }
-    html.dark .bg-amber-50, html.dark .bg-amber-50\/80 { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
-    html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-950 { color: #FDE68A !important; }
-    html.dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.14) !important; border-color: rgba(249, 115, 22, 0.35) !important; }
-    html.dark .text-orange-700, html.dark .text-orange-800, html.dark .text-orange-900 { color: #FED7AA !important; }
-    html.dark .bg-blue-50, html.dark .bg-sky-50 { background-color: rgba(56, 189, 248, 0.14) !important; border-color: rgba(56, 189, 248, 0.35) !important; }
-    html.dark .text-blue-700, html.dark .text-blue-900 { color: #BAE6FD !important; }
+    /* Dark Mode for Pastel Callouts, Badges & Borders (Do/Don't/Scripts/SOS) */
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50\/40, html.dark .bg-emerald-100, html.dark .bg-lime-50 { background-color: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.35) !important; }
+    html.dark .border-emerald-200, html.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.38) !important; }
+    html.dark .text-emerald-700, html.dark .text-emerald-700\/80, html.dark .text-emerald-800, html.dark .text-emerald-900, html.dark .text-emerald-950, html.dark .text-lime-800 { color: #A7F3D0 !important; }
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/70, html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.16) !important; border-color: rgba(244, 63, 94, 0.35) !important; }
+    html.dark .border-rose-200, html.dark .border-rose-300 { border-color: rgba(244, 63, 94, 0.38) !important; }
+    html.dark .text-rose-700, html.dark .text-rose-700\/80, html.dark .text-rose-800, html.dark .text-rose-900, html.dark .text-rose-950 { color: #FECDD3 !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/80, html.dark .bg-amber-50\/70, html.dark .bg-amber-100, html.dark .bg-yellow-100 { background-color: rgba(245, 158, 11, 0.16) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+    html.dark .border-amber-200, html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.38) !important; }
+    html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900, html.dark .text-amber-950 { color: #FDE68A !important; }
+    html.dark .bg-orange-50, html.dark .bg-orange-100 { background-color: rgba(249, 115, 22, 0.16) !important; border-color: rgba(249, 115, 22, 0.35) !important; }
+    html.dark .border-orange-200 { border-color: rgba(249, 115, 22, 0.38) !important; }
+    html.dark .text-orange-700, html.dark .text-orange-700\/80, html.dark .text-orange-800, html.dark .text-orange-900 { color: #FED7AA !important; }
+    html.dark .bg-blue-50, html.dark .bg-sky-50, html.dark .bg-sky-100, html.dark .bg-cyan-50 { background-color: rgba(56, 189, 248, 0.16) !important; border-color: rgba(56, 189, 248, 0.35) !important; }
+    html.dark .border-blue-200, html.dark .border-blue-200\/80, html.dark .border-blue-300 { border-color: rgba(56, 189, 248, 0.38) !important; }
+    html.dark .text-blue-700, html.dark .text-blue-700\/80, html.dark .text-blue-900, html.dark .text-sky-700, html.dark .text-cyan-900 { color: #BAE6FD !important; }
     html.dark .bg-indigo-50\/70, html.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(129, 140, 248, 0.35) !important; }
-    html.dark .text-indigo-800, html.dark .text-indigo-950 { color: #C7D2FE !important; }
-    html.dark .bg-teal-50\/70, html.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.15) !important; border-color: rgba(45, 212, 191, 0.35) !important; }
-    html.dark .text-teal-800, html.dark .text-teal-950 { color: #99F6E4 !important; }
-    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
-    html.dark .bg-emerald-50\/40 { background-color: rgba(16, 185, 129, 0.12) !important; border-color: rgba(16, 185, 129, 0.35) !important; }
-    html.dark .bg-slate-50 { background-color: #162033 !important; border-color: #2B3B52 !important; }
-    html.dark .bg-sand\/60 { background-color: #1E293B !important; }
-    html.dark .bg-white\/85, html.dark .bg-white\/80, html.dark .bg-white\/60, html.dark .bg-white\/90 { background-color: rgba(22, 32, 51, 0.9) !important; }
+    html.dark .border-indigo-200 { border-color: rgba(129, 140, 248, 0.38) !important; }
+    html.dark .text-indigo-700, html.dark .text-indigo-800, html.dark .text-indigo-950 { color: #C7D2FE !important; }
+    html.dark .bg-teal-50\/70, html.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.16) !important; border-color: rgba(45, 212, 191, 0.35) !important; }
+    html.dark .border-teal-200 { border-color: rgba(45, 212, 191, 0.38) !important; }
+    html.dark .text-teal-800, html.dark .text-teal-900, html.dark .text-teal-950 { color: #99F6E4 !important; }
 
-    /* True Semantic Dark Mode for SVG Diagrams (Preserves Emerald/Rose/Amber/Teal Hues!) */
+    /* True Semantic Dark Mode for ALL 28 SVG Diagrams */
     .diagram-svg {
       background-color: var(--svg-bg);
       border-color: var(--svg-border);
@@ -122,29 +150,77 @@
     html.dark .diagram-svg rect[fill="#FFFFFF"],
     html.dark .diagram-svg rect[fill="#FAF7F0"],
     html.dark .diagram-svg rect[fill="#F8FAFC"],
+    html.dark .diagram-svg rect[fill="#F1F5F9"],
+    html.dark .diagram-svg rect[fill="#E2E8F0"],
     html.dark .diagram-svg circle[fill="#FFF"],
     html.dark .diagram-svg circle[fill="#FFFFFF"] {
       fill: var(--svg-card) !important;
     }
     html.dark .diagram-svg rect[fill="#E8F1EC"],
-    html.dark .diagram-svg rect[fill="#F2ECE1"],
+    html.dark .diagram-svg rect[fill="#E6F4F1"],
+    html.dark .diagram-svg rect[fill="#ECFDF5"],
+    html.dark .diagram-svg polygon[fill="#E8F1EC"] {
+      fill: rgba(16, 185, 129, 0.15) !important;
+    }
     html.dark .diagram-svg rect[fill="#FEF3C7"],
-    html.dark .diagram-svg rect[fill="#DBEAFE"],
+    html.dark .diagram-svg rect[fill="#FFFBEB"],
+    html.dark .diagram-svg rect[fill="#FFF7ED"],
+    html.dark .diagram-svg rect[fill="#FFEDD5"],
+    html.dark .diagram-svg rect[fill="#F2ECE1"] {
+      fill: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .diagram-svg rect[fill="#FFF1F2"],
+    html.dark .diagram-svg rect[fill="#FFF1EE"],
+    html.dark .diagram-svg rect[fill="#FEF2F2"],
     html.dark .diagram-svg rect[fill="#FCE7F3"],
-    html.dark .diagram-svg rect[fill="#ECFDF5"] {
-      fill: #1E293B !important;
+    html.dark .diagram-svg circle[fill="#FFF1F2"] {
+      fill: rgba(244, 63, 94, 0.16) !important;
+    }
+    html.dark .diagram-svg rect[fill="#E0F2FE"],
+    html.dark .diagram-svg rect[fill="#DBEAFE"] {
+      fill: rgba(56, 189, 248, 0.16) !important;
     }
     html.dark .diagram-svg text[fill="#1E293B"],
     html.dark .diagram-svg text[fill="#0F172A"],
     html.dark .diagram-svg text[fill="#334155"] {
       fill: var(--svg-text) !important;
     }
-    html.dark .diagram-svg text[fill="#114B5F"] {
-      fill: #7DD3FC !important;
-    }
     html.dark .diagram-svg text[fill="#64748B"],
     html.dark .diagram-svg text[fill="#475569"] {
       fill: var(--svg-muted) !important;
+    }
+    html.dark .diagram-svg text[fill="#114B5F"],
+    html.dark .diagram-svg text[fill="#0369A1"],
+    html.dark .diagram-svg text[fill="#075985"],
+    html.dark .diagram-svg text[fill="#1A6B7C"],
+    html.dark .diagram-svg text[fill="#3B5284"] {
+      fill: #7DD3FC !important;
+    }
+    html.dark .diagram-svg text[fill="#047857"],
+    html.dark .diagram-svg text[fill="#065F46"],
+    html.dark .diagram-svg text[fill="#166534"],
+    html.dark .diagram-svg text[fill="#2D5A4C"],
+    html.dark .diagram-svg text[fill="#2D6A4F"],
+    html.dark .diagram-svg text[fill="#4F772D"] {
+      fill: #6EE7B7 !important;
+    }
+    html.dark .diagram-svg text[fill="#92400E"],
+    html.dark .diagram-svg text[fill="#78350F"],
+    html.dark .diagram-svg text[fill="#B45309"],
+    html.dark .diagram-svg text[fill="#9A3412"],
+    html.dark .diagram-svg text[fill="#9A6700"],
+    html.dark .diagram-svg text[fill="#D97706"] {
+      fill: #FCD34D !important;
+    }
+    html.dark .diagram-svg text[fill="#BE123C"],
+    html.dark .diagram-svg text[fill="#881337"],
+    html.dark .diagram-svg text[fill="#9F1239"],
+    html.dark .diagram-svg text[fill="#B84A39"] {
+      fill: #FDA4AF !important;
+    }
+    html.dark .diagram-svg path[stroke="#114B5F"],
+    html.dark .diagram-svg line[stroke="#114B5F"] {
+      stroke: #38BDF8 !important;
     }
 
     /* Reader Font Scales */
@@ -178,7 +254,7 @@
       body.printing-lesson main { display: none !important; }
       body.printing-lesson #lesson-modal { position: static !important; display: block !important; background: #FFFFFF !important; padding: 0 !important; overflow: visible !important; }
       body.printing-lesson #lesson-modal > div { box-shadow: none !important; border: none !important; max-width: 100% !important; margin: 0 !important; }
-      body.printing-lesson .reader-tab-panel { display: block !important; page-break-inside: avoid; }
+      body.printing-lesson [data-reader-pane] { display: block !important; page-break-inside: avoid; }
     }
     /* iOS Safe-Area, Touch Targets & Sticky Header/Modal Optimizations */
     body {
@@ -2772,7 +2848,7 @@
           ${tr.milestones.map((m, idx) => {
             const checked = ts.doneIndices.includes(idx);
             return `
-              <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 p-3 rounded-xl bg-white border ${checked ? 'border-emerald-300 bg-emerald-50/64' : 'border-slate-200'}">
+              <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 p-3 rounded-xl bg-white border ${checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
                 <label class="flex items-start gap-2.5 cursor-pointer flex-1">
                   <input type="checkbox" data-tr-idx="${idx}" ${checked ? 'checked' : ''} class="track-ms-chk mt-1 w-4 h-4 accent-tealDeep rounded" />
                   <div class="text-xs sm:text-sm">
@@ -3168,8 +3244,9 @@
     function applyTheme() {
       const isDark = isDarkTheme();
       document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#FAF7F0';
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#114B5F');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#FAF7F0');
       const btn = document.getElementById('theme-toggle-btn');
       btn.innerHTML = isDark ? '<i data-lucide="sun" class="w-4 h-4 text-amberWarm"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>';
       updateAllChartsTheme();
@@ -3215,7 +3292,6 @@
         if (active) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
-      const mobNav = document.getElementById('mobile-nav'); if (mobNav) mobNav.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (viewName === 'home') renderHome();
@@ -3564,7 +3640,7 @@
         </div>
 
         <!-- Reader 3-Tab Segmented Navigation -->
-        <div class="sticky top-0 z-10 -mx-1 px-1 py-1.5 bg-white/95 backdrop-blur-md border-b border-[#E8E2D5] no-print">
+        <div class="no-print">
           <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-sand/70" role="tablist" aria-label="Phân tầng bài học">
             <button type="button" role="tab" data-reader-tab="core" aria-selected="true" class="reader-tab-btn is-active px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cốt lõi
