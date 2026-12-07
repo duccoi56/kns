@@ -42,3 +42,4 @@
   .lg\:rounded-b-none{border-bottom-left-radius:0;border-bottom-right-radius:0}
   .lg\:rounded-r-3xl{border-top-right-radius:1.5rem;border-bottom-right-radius:1.5rem}
 }
+/* v7.0.2 missing Tailwind utilities patch */.max-w-xl{max-width:36rem}.hover\:opacity-80:hover{opacity:.8}.group:hover .group-hover\:underline{text-decoration-line:underline}.group:hover .group-hover\:text-tealDeep{color:#114b5f}html.dark .group:hover .group-hover\:text-tealDeep{color:#7dd3fc}@media (min-width:640px){.sm\:justify-between{justify-content:space-between}.sm\:p-7{padding:1.75rem}}
