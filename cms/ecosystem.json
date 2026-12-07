@@ -1,0 +1,951 @@
+{
+  "situationHub": [
+    {
+      "id": "sit-burnout",
+      "icon": "🔋",
+      "title": "Đang quá tải & kiệt sức",
+      "desc": "Cắt tải, ổn định cảm xúc và lấy lại năng lượng",
+      "lessons": [
+        "eq-4",
+        "eq-2",
+        "time-1"
+      ],
+      "tool": "focus",
+      "toolLabel": "Mở Bài tập Thở 4-7-8"
+    },
+    {
+      "id": "sit-job",
+      "icon": "💼",
+      "title": "Sắp phỏng vấn & đàm phán lương",
+      "desc": "Kể chuyện S.T.A.R, tính Net 2026 và viết email BLUF",
+      "lessons": [
+        "comm-4",
+        "legal-2",
+        "time-4"
+      ],
+      "tool": "budget",
+      "toolLabel": "Mở Quy đổi Gross → Net 2026"
+    },
+    {
+      "id": "sit-rent",
+      "icon": "🏠",
+      "title": "Chuẩn bị thuê nhà / ký hợp đồng",
+      "desc": "Bảo vệ tiền cọc, đọc điều khoản và giữ ranh giới",
+      "lessons": [
+        "legal-1",
+        "comm-3",
+        "fin-1"
+      ],
+      "tool": "templates",
+      "toolLabel": "Mở Mẫu bàn giao phòng trọ"
+    },
+    {
+      "id": "sit-money",
+      "icon": "💰",
+      "title": "Quản lý tiền & thoát nợ thẻ",
+      "desc": "Ngân sách 50/30/20, quỹ khẩn cấp và xóa nợ Snowball",
+      "lessons": [
+        "fin-1",
+        "fin-2",
+        "fin-4",
+        "fin-3"
+      ],
+      "tool": "budget",
+      "toolLabel": "Mở Máy tính Tài chính"
+    },
+    {
+      "id": "sit-learn",
+      "icon": "📚",
+      "title": "Cần học nhanh kỹ năng mới",
+      "desc": "Lộ trình 20 giờ, đọc SQ3R, ghi Cornell & chống quên",
+      "lessons": [
+        "learn-4",
+        "learn-1",
+        "learn-2",
+        "learn-3"
+      ],
+      "tool": null
+    },
+    {
+      "id": "sit-sos",
+      "icon": "🚨",
+      "title": "Sự cố khẩn cấp / nghi lừa đảo",
+      "desc": "Sơ cứu chuẩn, nhận diện Deepfake & bảo vệ mua sắm",
+      "lessons": [
+        "health-2",
+        "health-4",
+        "health-3",
+        "legal-4"
+      ],
+      "tool": "sos",
+      "toolLabel": "Mở Thẻ SOS Khẩn cấp"
+    },
+    {
+      "id": "sit-insurance",
+      "icon": "🛡️",
+      "title": "Sắp mua bảo hiểm nhân thọ / sức khỏe",
+      "desc": "Tránh bẫy ILP, kiểm tra kê khai & 21 ngày vàng",
+      "lessons": [
+        "fin-6",
+        "fin-2",
+        "think-3"
+      ],
+      "tool": "decision",
+      "toolLabel": "Mở Cây QĐ Bảo hiểm"
+    },
+    {
+      "id": "sit-freelance",
+      "icon": "💼",
+      "title": "Làm Freelancer / Thu nhập đa nguồn",
+      "desc": "Tách tài khoản, chống Scope Creep & thuế 10%",
+      "lessons": [
+        "fin-7",
+        "legal-1",
+        "legal-2"
+      ],
+      "tool": "templates",
+      "toolLabel": "Mở Mẫu HĐ Freelance"
+    },
+    {
+      "id": "sit-loan",
+      "icon": "🤝",
+      "title": "Bạn bè / Người thân hỏi vay tiền hoặc đặt cọc",
+      "desc": "Giấy vay chuẩn BLDS 2015, trần lãi 20% & cọc đất",
+      "lessons": [
+        "legal-6",
+        "comm-3",
+        "think-7"
+      ],
+      "tool": "decision",
+      "toolLabel": "Mở Cây QĐ Cho vay"
+    },
+    {
+      "id": "sit-fire",
+      "icon": "🔥",
+      "title": "Phòng cháy chung cư – nhà ống & Thoát khói",
+      "desc": "Quy tắc P.A.S.S, thử cửa mu bàn tay & cố thủ",
+      "lessons": [
+        "health-6",
+        "health-5",
+        "health-2"
+      ],
+      "tool": "sos",
+      "toolLabel": "Mở Cẩm nang SOS"
+    },
+    {
+      "id": "sit-boss",
+      "icon": "📈",
+      "title": "Quản lý sếp & Đồng bộ ưu tiên công việc",
+      "desc": "Managing Up, công thức 1-3-1 & Họp tinh gọn",
+      "lessons": [
+        "comm-6",
+        "time-6",
+        "time-4"
+      ],
+      "tool": "templates",
+      "toolLabel": "Mở Mẫu Managing Up"
+    },
+    {
+      "id": "sit-familycare",
+      "icon": "👨‍👩‍👧",
+      "title": "Chăm sóc trẻ nhỏ & người cao tuổi tại nhà",
+      "desc": "Hóc dị vật <1 tuổi, sốt co giật & phòng té ngã",
+      "lessons": [
+        "health-7",
+        "health-2",
+        "legal-7"
+      ],
+      "tool": "sos",
+      "toolLabel": "Mở SOS Trẻ em & Người già"
+    },
+    {
+      "id": "sit-present",
+      "icon": "📊",
+      "title": "Chuẩn bị thuyết trình & báo cáo lãnh đạo",
+      "desc": "Data Storytelling, Action Title & khung S-C-Q-A",
+      "lessons": [
+        "comm-7",
+        "time-4",
+        "learn-7"
+      ],
+      "tool": "templates",
+      "toolLabel": "Mở Khung 8 Slide"
+    },
+    {
+      "id": "sit-mental",
+      "icon": "🌿",
+      "title": "Đang lo âu kéo dài hoặc nghi trầm cảm",
+      "desc": "Phân biệt stress – lo âu – trầm cảm & ngưỡng khám",
+      "lessons": [
+        "eq-6",
+        "eq-7",
+        "eq-4"
+      ],
+      "tool": "decision",
+      "toolLabel": "Mở Cây QĐ Tâm lý"
+    },
+    {
+      "id": "sit-privacy",
+      "icon": "🔒",
+      "title": "Bảo vệ dữ liệu cá nhân & An toàn số gia đình",
+      "desc": "Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15), Family Link & chống lộ thông tin",
+      "lessons": [
+        "legal-7",
+        "health-3",
+        "legal-3"
+      ],
+      "tool": "templates",
+      "toolLabel": "Mở Mẫu Yêu cầu Xóa DL"
+    }
+  ],
+  "templates": [
+    {
+      "title": "1. Email Đàm phán lương sau khi nhận Offer",
+      "tag": "Sự nghiệp · STAR",
+      "body": "Tiêu đề: Phản hồi thư mời nhận việc vị trí [Tên vị trí] – [Họ tên]\n\nKính gửi anh/chị [Tên],\n\nCảm ơn anh/chị và công ty đã tin tưởng gửi thư mời nhận việc. Em rất hào hứng với định hướng của nhóm và mong muốn đồng hành lâu dài.\n\nDựa trên [số năm] kinh nghiệm cùng kết quả [nêu 1 thành tựu có số liệu] và mặt bằng thị trường hiện tại, em mong muốn đề xuất điều chỉnh mức lương từ [Mức offer] lên [Mức đề xuất] Gross (hoặc lộ trình xét tăng lương sau 6 tháng gắn KPI rõ ràng).\n\nRất mong nhận được phản hồi của anh/chị. Trân trọng cảm ơn!"
+    },
+    {
+      "title": "2. Tin nhắn Từ chối việc ngoài giờ / Quá tải",
+      "tag": "Ranh giới · Công việc",
+      "body": "Em đã nhận được yêu cầu về [Tên việc]. Hiện trong khung giờ này/tuần này em đang ưu tiên hoàn thành [Việc A] và [Việc B] đúng hạn [Ngày/giờ].\n\nĐể đảm bảo chất lượng tốt nhất, em đề xuất gửi trước phần tóm tắt cốt lõi vào [Thời điểm 1] và hoàn thiện đầy đủ vào [Thời điểm 2], hoặc anh/chị ưu tiên lùi đầu việc nào giúp em để em tập trung xử lý phần này trước ạ?"
+    },
+    {
+      "title": "3. Mẫu góp ý đồng nghiệp theo chuẩn NVC 4 bước",
+      "tag": "Giao tiếp · NVC",
+      "body": "Chào [Tên], mình muốn trao đổi nhanh một chút để hai bên phối hợp mượt hơn:\n1. [Quan sát]: Trong 2 tuần gần đây, file số liệu thường được gửi vào chiều thứ Hai.\n2. [Cảm xúc]: Mình thấy khá bị động và căng thời gian tổng hợp.\n3. [Nhu cầu]: Vì mình cần ít nhất 3 tiếng kiểm tra chéo trước buổi họp sáng thứ Ba.\n4. [Đề nghị]: Chúng ta có thể thống nhất gửi bản nháp trước 16h thứ Sáu hàng tuần được không?"
+    },
+    {
+      "title": "4. Checklist & Biên bản Bàn giao Phòng trọ (Chống mất cọc)",
+      "tag": "Pháp lý · Thuê nhà",
+      "body": "BIÊN BẢN HIỆN TRẠNG NHẬN PHÒNG [Số phòng / Địa chỉ] – Ngày [__/__/2026]\n- Chỉ số điện ban đầu: [___] kWh (Đơn giá: ___ đ/kWh)\n- Chỉ số nước ban đầu: [___] m3 (Đơn giá: ___ đ/m3)\n- Tình trạng tường/trần/sàn: [Ghi rõ vết xước/ố có sẵn + đính kèm video]\n- Thiết bị bàn giao: Điều hòa [Hoạt động tốt], Bình nóng lạnh [___], Khóa cửa [___], Số chìa khóa: [___]\n- Tiền đặt cọc: [___] VNĐ (Chuyển khoản ngày __/__). Điều kiện hoàn cọc: Báo trước [30] ngày.\nXác nhận Bên cho thuê & Bên thuê: [Ký tên / Xác nhận qua tin nhắn]"
+    },
+    {
+      "title": "5. Khung Ghi chép Cuộc họp Chuẩn Cornell",
+      "tag": "Học tập · Hiệu suất",
+      "body": "CHỦ ĐỀ HỌP: [___] | NGÀY: [__/__/2026] | THÀNH PHẦN: [___]\n\n[CỘT TRÁI — HÀNH ĐỘNG & HẠN CHÓT]\n- [Tên A]: Làm việc X (Hạn: __/__ )\n- [Tên B]: Làm việc Y (Hạn: __/__ )\n\n[CỘT PHẢI — NỘI DUNG TRAO ĐỔI CHÍNH]\n• Vấn đề 1: ...\n• Phương án thống nhất: ...\n\n[TÓM TẮT ĐÁY — 3 QUYẾT ĐỊNH CHỐT]\n1. ...\n2. ...\n3. ..."
+    },
+    {
+      "title": "6. Mẫu Câu lệnh AI chuẩn R.C.T.F (An toàn dữ liệu)",
+      "tag": "Công dân số · AI",
+      "body": "[Role]: Đóng vai chuyên gia [Lĩnh vực, VD: nhân sự / tài chính cá nhân].\n[Context]: Mình đang xử lý tình huống [Mô tả bối cảnh đã ẩn danh tên thật & dữ liệu mật].\n[Task]: Hãy phân tích 3 phương án giải quyết kèm ưu/nhược điểm và chỉ ra 2 rủi ro lớn nhất cần tránh.\n[Format]: Trình bày ngắn gọn dưới dạng bảng so sánh và 3 bước hành động cụ thể."
+    },
+    {
+      "title": "7. Giấy Vay Tiền Dân Sự Chuẩn BLDS 2015",
+      "tag": "Pháp lý · Cho vay",
+      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nGIẤY VAY TIỀN\nHôm nay, ngày [DD/MM/YYYY], tại [Địa chỉ], chúng tôi gồm:\n1. Bên cho vay: [Họ tên] · CCCD: [Số] · Địa chỉ: [...] · SĐT: [...]\n2. Bên vay: [Họ tên] · CCCD: [Số] · Địa chỉ: [...] · SĐT: [...]\n\nNội dung thỏa thuận:\n- Số tiền vay: [Số tiền bằng số] VNĐ (Bằng chữ: [...]).\n- Hình thức giao nhận: Chuyển khoản từ TK [...] sang TK [...] với nội dung \"Cho [Họ tên] vay tiền theo giấy ngày [DD/MM/YYYY]\".\n- Lãi suất: [0% hoặc ≤ 20%/năm theo Điều 468 BLDS 2015].\n- Thời hạn hoàn trả: Chậm nhất ngày [DD/MM/YYYY].\n\nHai bên tự nguyện ký xác nhận (lập thành 02 bản có giá trị như nhau).\nBÊN CHO VAY (Ký, ghi rõ họ tên)        BÊN VAY (Ký, ghi rõ họ tên)"
+    },
+    {
+      "title": "8. Hợp đồng Đặt cọc Mua bán Tài sản (Tóm lược Cốt lõi)",
+      "tag": "Pháp lý · Đặt cọc",
+      "body": "THỎA THUẬN ĐẶT CỌC MUA BÁN [NHÀ ĐẤT / Ô TÔ]\nNgày [DD/MM/YYYY]:\n- Bên đặt cọc (Mua): [Họ tên, CCCD, SĐT]\n- Bên nhận cọc (Bán): [Họ tên đủ các đồng sở hữu/vợ chồng, CCCD, SĐT]\n- Tài sản giao dịch: [Mô tả rõ theo Sổ đỏ số... / Giấy đăng ký xe số...]\n- Tổng giá chuyển nhượng: [Số tiền] · Tiền đặt cọc: [Số tiền] (chuyển đúng TK chính chủ).\n- Thời hạn ký công chứng chuyển nhượng: Trong vòng [X] ngày (chậm nhất [DD/MM/YYYY]).\n- Điều khoản phạt cọc (Điều 328 BLDS 2015): Bên mua bỏ cọc mất cọc; bên bán từ chối bán hoặc tài sản bị tranh chấp/quy hoạch không sang tên được phải trả lại cọc + bồi thường tương đương [100%] tiền cọc.\n(Lưu ý: Với tiền cọc nhà đất lớn, ưu tiên ký công chứng tại Văn phòng công chứng)."
+    },
+    {
+      "title": "9. Email Managing Up — Đồng bộ Ưu tiên khi Nhận Việc mới",
+      "tag": "Sự nghiệp · Managing Up",
+      "body": "Tiêu đề: Đồng bộ thứ tự ưu tiên tuần này: [Dự án A] & [Yêu cầu mới B]\n\nChào anh/chị [Tên],\n\nEm đã nắm rõ yêu cầu mới về [B] (cần cho [mục tiêu/cuộc họp]). Hiện tại quỹ thời gian đến hết Thứ Sáu của em đang dành cho [A] (hạn [giờ/ngày]).\n\nĐể đảm bảo chất lượng tốt nhất, em đề xuất 2 phương án:\n- Phương án 1 (Khuyến nghị): Ưu tiên hoàn thành trọn vẹn [B] trước [giờ/ngày] và dời hạn bản đầy đủ của [A] sang [ngày mới].\n- Phương án 2: Giữ nguyên tiến độ [A] và gửi bản tóm tắt số liệu cốt lõi của [B] trước.\n\nAnh/chị xác nhận giúp em phương án phù hợp nhất để em triển khai ngay nhé ạ!"
+    },
+    {
+      "title": "10. Hợp đồng Dịch vụ Freelance 1 Trang (Chống Scope Creep)",
+      "tag": "Freelancer · Hợp đồng",
+      "body": "THỎA THUẬN CUNG CẤP DỊCH VỤ DỰ ÁN: [Tên dự án]\n1. Phạm vi bàn giao (Scope): [Liệt kê rõ 3–4 đầu ra cụ thể].\n2. Số vòng chỉnh sửa: Tối đa [02] vòng chỉnh sửa trong phạm vi ban đầu. Mọi yêu cầu mới ngoài danh mục trên sẽ được báo giá và tính thời gian riêng.\n3. Tiến độ & Thanh toán: Tổng phí [Số tiền] VNĐ (đã/chưa gồm khấu trừ thuế TNCN 10%).\n   - Đợt 1: Tạm ứng 50% ([Số tiền]) để khóa lịch bắt đầu.\n   - Đợt 2: Thanh toán 50% còn lại trong vòng 05 ngày làm việc sau khi duyệt bản xem trước; bàn giao trọn bộ file gốc ngay khi hoàn tất thanh toán.\n4. Chứng từ thuế: Bên thuê cung cấp Chứng từ khấu trừ thuế TNCN điện tử (nếu có khấu trừ 10%)."
+    },
+    {
+      "title": "11. Email Nhắc Thanh toán Quá hạn Lịch sự (Freelancer)",
+      "tag": "Freelancer · Công nợ",
+      "body": "Tiêu đề: Nhắc lịch thanh toán Đợt 2 dự án [Tên dự án] – [Tên của bạn]\n\nChào anh/chị [Tên],\n\nCảm ơn anh/chị đã phối hợp hoàn thiện dự án [Tên dự án]. Theo thỏa thuận ngày [DD/MM], khoản thanh toán Đợt 2 trị giá [Số tiền] VNĐ có hạn hoàn tất vào ngày [DD/MM] (đã quá [X] ngày).\n\nEm gửi lại thông tin chuyển khoản [STK – Ngân hàng – Chủ TK] để anh/chị tiện chuyển bộ phận kế toán xử lý trong tuần này (trước [Ngày]). Sau khi nhận thanh toán, em sẽ gửi ngay bộ file gốc hoàn chỉnh ạ.\n\nCảm ơn anh/chị rất nhiều!"
+    },
+    {
+      "title": "12. Checklist 6 Điểm Rà soát Hợp đồng Bảo hiểm (21 Ngày)",
+      "tag": "Tài chính · Bảo hiểm",
+      "body": "CHECKLIST KIỂM TRA HỢP ĐỒNG BẢO HIỂM TRONG 21 NGÀY CÂN NHẮC:\n[ ] 1. Tổng phí năm có nằm trong ngưỡng an toàn ≤ 8–10% thu nhập năm không?\n[ ] 2. Người được bảo hiểm chính có đúng là Người trụ cột tạo thu nhập không?\n[ ] 3. Toàn bộ tiền sử bệnh cũ/khám chữa bệnh đã được kê khai trung thực 100% chưa?\n[ ] 4. Đã xem cột Giá trị hoàn lại ở mức lãi suất thấp/đảm bảo (năm thứ 3, 5, 10) chưa?\n[ ] 5. Đã đọc kỹ trang Điều khoản Loại trừ và Thời gian chờ (30 ngày / 90 ngày) chưa?\n[ ] 6. Đã ghi nhớ hạn cuối của 21 ngày kể từ ngày ký nhận hợp đồng để quyền hủy nhận lại 100% phí còn hiệu lực?"
+    },
+    {
+      "title": "13. Email Giao việc Chuẩn 5 Rõ (Delegation)",
+      "tag": "Quản lý · Giao việc",
+      "body": "Tiêu đề: [Giao việc] Phụ trách [Tên đầu việc] – Hạn [DD/MM]\n\nChào [Tên],\n\nAnh/chị giao em phụ trách [Đầu việc X] vì mục tiêu [Bối cảnh/tác động].\n1. Tiêu chuẩn đầu ra (Definition of Done): [3 tiêu chí đo được].\n2. Quyền tự chủ: Em được chủ động quyết định trong phạm vi [ngân sách/quy trình]; chỉ cần báo khi vượt [ngưỡng].\n3. Mốc kiểm tra: Gửi bản nháp 30% vào [giờ/ngày] để hai anh em rà hướng sớm; bản hoàn chỉnh nộp lúc [giờ/ngày].\n\nEm xem qua rồi nhắn lại trong hôm nay nếu cần làm rõ hoặc cần hỗ trợ nguồn lực nhé!"
+    },
+    {
+      "title": "14. Biên bản Tổng kết Họp 1 Trang (Chuẩn BLUF + W-W-W)",
+      "tag": "Hiệu suất · Cuộc họp",
+      "body": "TÓM TẮT CUỘC HỌP: [Tên cuộc họp] · Ngày [DD/MM/YYYY]\n1. KẾT LUẬN & QUYẾT ĐỊNH CHỐT (BLUF):\n   - Quyết định 1: [...]\n   - Quyết định 2: [...]\n2. BẢNG HÀNH ĐỘNG (W-W-W):\n   - [Ai - 1 người duy nhất] | [Đầu ra cụ thể] | [Hạn chót DD/MM HH:MM]\n   - [Ai - 1 người duy nhất] | [Đầu ra cụ thể] | [Hạn chót DD/MM HH:MM]\n3. ĐIỂM CẦN THEO DÕI / CHƯA CHỐT: [...]"
+    },
+    {
+      "title": "15. Khung Thuyết trình Data Storytelling (8 Slide)",
+      "tag": "Giao tiếp · Thuyết trình",
+      "body": "CẤU TRÚC 8 SLIDE THUYẾT TRÌNH SẮC BÉN (10 PHÚT NÓI + 5 PHÚT Q&A):\n- Slide 1 (Bìa): Tên đề xuất + 1 dòng Kết luận chính.\n- Slide 2 (Tóm tắt BLUF): Quyết định cần duyệt ngay hôm nay & 3 lý do số liệu.\n- Slide 3 (Bối cảnh – S): Hiện trạng hai bên cùng đồng thuận.\n- Slide 4 (Vấn đề – C): Biểu đồ 1 điểm nhấn chỉ ra nút thắt/cơ hội.\n- Slide 5–6 (Giải pháp – A): Phương án đề xuất + So sánh 2 lựa chọn (chi phí/lợi ích).\n- Slide 7 (Kế hoạch & Rủi ro): Mốc triển khai 30-60-90 ngày + Rào chắn rủi ro.\n- Slide 8 (Chốt quyết định): W-W-W hành động ngay (+ Phụ lục số liệu chi tiết phía sau)."
+    },
+    {
+      "title": "16. Checklist An toàn Cháy nổ Chung cư & Nhà ống",
+      "tag": "Sinh tồn · PCCC",
+      "body": "CHECKLIST AN TOÀN CHÁY NỔ GIA ĐÌNH (RÀ SOÁT 6 THÁNG/LẦN):\n[ ] 1. Cả nhà (kể cả trẻ em/ông bà) đều biết vị trí cầu thang bộ thoát hiểm & lối thoát thứ 2 (ban công/chuồng cọp có cửa mở).\n[ ] 2. Không sạc xe điện qua đêm không người trông và không để xe chắn cửa ra vào tầng 1.\n[ ] 3. Ổ cắm công suất lớn (bếp từ, ấm siêu tốc, lò vi sóng) cắm riêng, không dùng chung ổ nối dài rẻ tiền.\n[ ] 4. Đã trang bị: 01 bình chữa cháy mini (kiểm tra kim đồng hồ áp suất ở vạch xanh), mặt nạ lọc khói cho từng người, đèn pin & đầu báo khói.\n[ ] 5. Đã lưu số 114 & hướng dẫn cả nhà quy tắc: Mu bàn tay thử cửa → Khăn ẩm cúi sát sàn → Cấm thang máy."
+    },
+    {
+      "title": "17. Bản Cam kết An toàn Số cho Trẻ em & Gia đình",
+      "tag": "Công dân số · Gia đình",
+      "body": "QUY ƯỚC SỬ DỤNG INTERNET AN TOÀN CỦA GIA ĐÌNH\n1. Khung giờ & Không gian: Dùng thiết bị tại phòng sinh hoạt chung; sạc toàn bộ điện thoại/iPad ngoài phòng ngủ trước [21h00].\n2. Bảo mật thông tin: Không gửi ảnh cá nhân, địa chỉ nhà, tên trường lớp hay mật khẩu cho bất kỳ ai trên mạng; không bấm link nhận quà/nạp game miễn phí.\n3. Đồng hành không phán xét: Khi gặp tin nhắn lạ, nội dung gây sợ hãi hoặc người lạ đe dọa/xin gặp mặt, con chụp màn hình và báo bố mẹ ngay — bố mẹ cam kết lắng nghe và cùng xử lý, không mắng phạt.\n4. Phụ huynh làm gương: Bố mẹ không đăng công khai ảnh trường lớp của con và không xem điện thoại trong bữa cơm."
+    },
+    {
+      "title": "18. Mẫu Yêu cầu Xóa Dữ liệu Cá nhân (Theo Luật BVDLCN 2025 (91/2025/QH15))",
+      "tag": "Pháp lý · Quyền riêng tư",
+      "body": "Tiêu đề: Yêu cầu rút lại sự đồng ý và xóa dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15)\n\nKính gửi: Bộ phận Bảo vệ dữ liệu cá nhân / CSKH [Tên Công ty],\n\nTôi là [Họ tên], SĐT [Số], Email [Email]. Căn cứ Điều 9 Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) của Chính phủ về Bảo vệ dữ liệu cá nhân, tôi chính thức rút lại sự đồng ý đối với việc xử lý dữ liệu cá nhân của tôi cho mục đích quảng cáo/tiếp thị và yêu cầu Quý công ty:\n1. Ngừng toàn bộ cuộc gọi, tin nhắn, email quảng cáo tới thông tin liên hệ trên.\n2. Xóa dữ liệu cá nhân của tôi không còn cần thiết cho nghĩa vụ pháp lý trong thời hạn quy định.\n\nĐề nghị Quý công ty phản hồi xác nhận qua email này. Trân trọng cảm ơn!"
+    },
+    {
+      "title": "19. Đơn Đề nghị Chốt sổ BHXH & Cấp Chứng từ Nghỉ việc",
+      "tag": "Pháp lý · Lao động",
+      "body": "Tiêu đề: Đề nghị hoàn tất thủ tục chốt sổ BHXH và chứng từ thuế khi chấm dứt HĐLĐ\n\nKính gửi Phòng Nhân sự Công ty [Tên công ty],\n\nTheo Thông báo/Thỏa thuận chấm dứt HĐLĐ đúng luật có hiệu lực từ ngày [DD/MM/YYYY], tôi kính đề nghị Quý công ty hoàn tất và bàn giao đầy đủ trong vòng 14 ngày làm việc (theo Điều 48 BLLĐ 2019) các giấy tờ sau:\n1. Quyết định chấm dứt HĐLĐ.\n2. Xác nhận hoàn tất chốt sổ BHXH/BHTN (cập nhật đủ tháng trên VssID).\n3. Chứng từ khấu trừ thuế TNCN điện tử của thời gian làm việc trong năm.\n\nTrân trọng cảm ơn sự hỗ trợ của Quý công ty!"
+    },
+    {
+      "title": "20. Hồ sơ Y tế & Thuốc Khẩn cấp Gia đình (Dán Tủ lạnh)",
+      "tag": "Sức khỏe · Gia đình",
+      "body": "HỒ SƠ Y TẾ KHẨN CẤP GIA ĐÌNH (ĐƯA NGAY CHO BÁC SĨ 115 KHI CẦN)\n- Họ tên: [Ông/Bà/Bé...] · Năm sinh: [...] · Nhóm máu: [...]\n- Mã thẻ BHYT: [...] · Nơi ĐKKCB ban đầu: [...]\n- Bệnh nền: [Huyết áp / Tiểu đường / Tim mạch / Hen suyễn...]\n- Dị ứng thuốc / thức ăn: [Ghi rõ, in đậm]\n- Thuốc đang uống hàng ngày (LƯU Ý ĐẶC BIỆT THUỐC CHỐNG ĐÔNG MÁU): [Tên thuốc + Liều]\n- Người liên hệ khẩn cấp (ICE 1 & ICE 2): [Họ tên + SĐT]"
+    },
+    {
+      "title": "21. Kế hoạch 30–60–90 Ngày Nhận việc Mới",
+      "tag": "Sự nghiệp · Thử việc",
+      "body": "KẾ HOẠCH 30–60–90 NGÀY CHO VỊ TRÍ [TÊN VỊ TRÍ]\n- 30 ngày đầu (Học & Hiểu): Nắm rõ sản phẩm, quy trình, KPI của sếp (Managing Up), gặp gỡ 1-1 các đồng nghiệp liên quan và hoàn thành 1–2 \"chiến thắng nhỏ\" sớm.\n- 60 ngày tiếp (Đóng góp độc lập): Chủ động vận hành trọn vẹn các đầu việc chính, đề xuất 1 cải tiến quy trình nhỏ có đo lường, xin phản hồi giữa kỳ từ quản lý.\n- 90 ngày (Tạo tác động): Hoàn thành vượt mức KPI thử việc, chốt kế hoạch mục tiêu 6 tháng tiếp theo gắn lộ trình phát triển."
+    },
+    {
+      "title": "22. Thỏa thuận Quỹ Chung – Quỹ Riêng Gia đình (Mô hình 3 Quỹ)",
+      "tag": "Tài chính · Gia đình",
+      "body": "THỎA THUẬN QUẢN TRỊ TÀI CHÍNH GIA ĐÌNH (RÀ SOÁT 6 THÁNG/LẦN)\n1. Tỷ lệ đóng góp Quỹ Chung: Theo tỷ lệ thu nhập ([Vợ X% – Chồng Y%]) vào ngày [5] hàng tháng.\n2. Phạm vi Quỹ Chung: Tiền nhà/trả góp, điện nước, ăn uống, học phí con, BHYT/bảo hiểm trụ cột, Quỹ khẩn cấp 6–12 tháng và tích sản mục tiêu chung.\n3. Quỹ Riêng cá nhân: Mỗi người giữ [Z triệu/tháng] tự do chi tiêu cá nhân/sở thích không cần giải trình.\n4. Ngưỡng hội ý: Mọi khoản chi hoặc cho vay vượt quá [X triệu] đều trao đổi thống nhất giữa hai vợ chồng trước khi quyết định."
+    },
+    {
+      "title": "23. Báo cáo Tự đánh giá Hiệu suất cuối Quý (STAR + BLUF)",
+      "tag": "Sự nghiệp · Đánh giá",
+      "body": "TỰ ĐÁNH GIÁ HIỆU SUẤT QUÝ [Q/2026] – [HỌ TÊN]\n1. 3 KẾT QUẢ NỔI BẬT NHẤT (CÓ SỐ LIỆU):\n   - [Dự án 1]: Đạt [chỉ số %/doanh thu/tiết kiệm giờ] so với mục tiêu [X].\n   - [Dự án 2]: [...]\n2. ĐIỂM CẦN CẢI THIỆN & KẾ HOẠCH KHẮC PHỤC:\n   - [1 điểm hạn chế cụ thể] → Hành động cải thiện trong quý tới: [...].\n3. MỤC TIÊU QUÝ TỚI & HỖ TRỢ CẦN TỪ QUẢN LÝ: [...]"
+    },
+    {
+      "title": "24. Bảng Đọc Tổng hợp Đa nguồn (Syntopical Matrix)",
+      "tag": "Học tập · Nghiên cứu",
+      "body": "TỔNG HỢP ĐA NGUỒN — CHỦ ĐỀ: [Câu hỏi trung tâm]\n- Nguồn 1 (Chính thống/Luật): [Tên + Năm]\n- Nguồn 2 (Sách/Chuyên gia): [Tên + Năm]\n- Nguồn 3 (Phản biện/Thực tế VN): [Tên + Năm]\n\n1. ĐIỂM CÁC NGUỒN ĐỒNG THUẬN CAO: [3 nguyên tắc cốt lõi]\n2. ĐIỂM KHÁC BIỆT / PHỤ THUỘC BỐI CẢNH: [2 điểm tranh luận]\n3. KẾT LUẬN ĐỘC LẬP & 1 HÀNH ĐỘNG ÁP DỤNG CỦA TÔI: [...]"
+    }
+  ],
+  "personaPacks": {
+    "freelancer": {
+      "title": "Bộ Cẩm nang Bỏ túi: Freelancer & Người làm Tự do",
+      "summary": "Tối ưu cho người có thu nhập biến động theo dự án, tự lo bảo hiểm và tự bảo vệ quyền lợi hợp đồng.",
+      "points": [
+        {
+          "t": "Lập ngân sách theo \"tháng thấp nhất\" & Quỹ khẩn cấp 6–9 tháng",
+          "d": "Lấy mức thu nhập của tháng ít việc nhất làm chuẩn chi cố định; tháng dự án lớn dồn ngay phần dư vào quỹ đệm và đầu tư."
+        },
+        {
+          "t": "Hợp đồng dịch vụ & Quy tắc đặt cọc 30–50%",
+          "d": "Luôn ký thỏa thuận phạm vi công việc (SOW), giới hạn tối đa 2 vòng chỉnh sửa miễn phí và yêu cầu đặt cọc 30–50% trước khi bắt đầu."
+        },
+        {
+          "t": "Chủ động BHXH tự nguyện, BHYT & Thuế thu nhập vãng lai (2026)",
+          "d": "Mua BHYT hộ gia đình để bảo vệ rủi ro y tế; lưu đầy đủ chứng từ khấu trừ thuế 10% vãng lai để quyết toán/hoàn thuế trên eTax Mobile cuối năm."
+        }
+      ],
+      "lessons": [
+        "fin-7",
+        "fin-1",
+        "fin-2",
+        "legal-1",
+        "legal-2",
+        "time-7"
+      ]
+    },
+    "manager": {
+      "title": "Bộ Cẩm nang Bỏ túi: Quản lý Cấp trung Mới lên chức",
+      "summary": "Giúp chuyển dịch mượt mà từ \"chuyên viên tự làm giỏi\" sang \"người dẫn dắt đội ngũ hiệu quả mà không kiệt sức\".",
+      "points": [
+        {
+          "t": "Ủy thác 5 bước thay vì ôm hết việc vào mình",
+          "d": "Giao rõ: Kết quả mong đợi + Hạn chót + Mức quyền tự quyết + Mốc kiểm tra tiến độ — tránh vi quản lý từng thao tác nhỏ."
+        },
+        {
+          "t": "Góp ý nhân sự chuẩn S.B.I (Situation – Behavior – Impact)",
+          "d": "Nêu rõ Bối cảnh cụ thể → Hành vi quan sát được → Tác động lên dự án, sau đó cùng nhân viên chốt giải pháp khắc phục."
+        },
+        {
+          "t": "Đàm phán nguồn lực hai chiều & Phòng Burnout cho nhóm",
+          "d": "Khi cấp trên giao thêm việc vượt năng lực nhóm, dùng bảng ưu tiên Eisenhower trình bày rõ đánh đổi thay vì ép nhân viên tăng ca triền miên."
+        }
+      ],
+      "lessons": [
+        "comm-6",
+        "time-6",
+        "comm-2",
+        "comm-3",
+        "comm-7",
+        "eq-4"
+      ]
+    },
+    "parent": {
+      "title": "Bộ Cẩm nang Bỏ túi: Phụ huynh có Con nhỏ",
+      "summary": "Tập trung vào an toàn y tế cho trẻ, giữ cân bằng tinh thần cha mẹ và xây dựng nền tảng tài chính – giáo dục sớm.",
+      "points": [
+        {
+          "t": "Sơ cứu ưu tiên cho trẻ nhỏ (Hóc dị vật, Bỏng, Đuối nước, Sốt cao)",
+          "d": "Nắm vững thao tác vỗ lưng – ấn ngực (trẻ <1 tuổi) / Heimlich (trẻ >1 tuổi), xả nước mát 15–20p khi bỏng và tuyệt đối không dốc ngược trẻ đuối nước."
+        },
+        {
+          "t": "Quản lý thời gian bằng \"Khối nhỏ 15 phút\" & Chia sẻ việc nhà",
+          "d": "Thay vì chờ 2 tiếng rảnh liên tục, tận dụng các khối 15–20 phút để đọc/nghe bài học và thống nhất lịch chia ca chăm con minh bạch giữa hai vợ chồng."
+        },
+        {
+          "t": "Tài chính gia đình 3 Quỹ & Dạy con 3 hũ tiền từ 5 tuổi",
+          "d": "Ưu tiên Quỹ khẩn cấp 6 tháng + BHYT/bảo hiểm bảo vệ người trụ cột trước; cho con làm quen 3 hũ: Chi tiêu – Tiết kiệm – Chia sẻ."
+        }
+      ],
+      "lessons": [
+        "health-7",
+        "health-6",
+        "legal-7",
+        "comm-5",
+        "fin-6",
+        "eq-2"
+      ]
+    },
+    "student": {
+      "title": "Bộ Cẩm nang Bỏ túi: Sinh viên & Fresher Mới ra trường",
+      "summary": "Tối ưu cho giai đoạn 18–24 tuổi: học nhanh, phỏng vấn S.T.A.R, đọc HĐLĐ/thuê nhà đầu tiên và tránh bẫy tài chính sớm.",
+      "points": [
+        {
+          "t": "Học sâu 20 giờ + Kỹ thuật Feynman & CV S.T.A.R",
+          "d": "Biến kiến thức đại học thành sản phẩm thực tế đo được để nổi bật khi phỏng vấn và đàm phán mức lương đầu tiên."
+        },
+        {
+          "t": "Đọc kỹ Hợp đồng Thuê nhà & HĐLĐ thử việc (60 ngày, ≥ 85% lương)",
+          "d": "Quay video hiện trạng phòng ngày dọn vào; tuyệt đối không nộp bản gốc CCCD/Bằng đại học cho công ty giữ."
+        },
+        {
+          "t": "Xây Quỹ khẩn cấp mini đầu tiên & Chống lừa đảo việc nhẹ lương cao",
+          "d": "Tách ngay 10–20% thu nhập đầu đời, nắm chắc Quy tắc 3 KHÔNG chống lừa đảo trực tuyến và không dính bẫy app vay nhanh."
+        }
+      ],
+      "lessons": [
+        "comm-4",
+        "legal-1",
+        "fin-1",
+        "learn-4",
+        "learn-7",
+        "health-3"
+      ]
+    },
+    "midcareer": {
+      "title": "Bộ Cẩm nang Bỏ túi: Chuyên viên 25–35 tuổi Tăng tốc Sự nghiệp",
+      "summary": "Dành cho giai đoạn bứt phá thu nhập và vị thế: Managing Up, thuyết trình dữ liệu, đầu tư tích sản và vay mua nhà an toàn.",
+      "points": [
+        {
+          "t": "Managing Up + Data Storytelling + Tư duy Bậc hai",
+          "d": "Đồng bộ kỳ vọng với sếp bằng 1-3-1, thuyết trình bằng Tiêu đề Kết luận và tính kỹ Chi phí cơ hội trước mọi bước ngoặt."
+        },
+        {
+          "t": "Tích sản kỷ luật (DCA) & Quy tắc vay mua nhà 28/36",
+          "d": "Kiểm tra phiếu lương Gross↔Net 2026, tự động hóa 20% tích sản dài hạn và chỉ vay mua nhà khi vượt qua Stress Test lãi suất +3%."
+        },
+        {
+          "t": "Bảo vệ trụ cột bằng Bảo hiểm chuẩn & Phòng chống Burnout",
+          "d": "Tách bạch Bảo vệ (≤ 8–10% thu nhập) và Đầu tư; giữ ranh giới giờ giấc để không kiệt sức ở giai đoạn áp lực cao."
+        }
+      ],
+      "lessons": [
+        "comm-6",
+        "comm-7",
+        "fin-3",
+        "fin-5",
+        "fin-6",
+        "think-6"
+      ]
+    },
+    "preretire": {
+      "title": "Bộ Cẩm nang Bỏ túi: Gia đình Đa thế hệ & Chuẩn bị Nghỉ hưu",
+      "summary": "Tập trung vào bảo toàn tài sản, pháp lý giao dịch dân sự, sơ cứu người cao tuổi và chống lừa đảo Deepfake.",
+      "points": [
+        {
+          "t": "Bảo toàn vốn, Pháp lý đặt cọc – cho vay & Bảo hiểm y tế liên tục",
+          "d": "Nắm chắc trần lãi suất 20%/năm, công chứng tài sản lớn, duy trì BHYT 5 năm liên tục và không bỏ tiền hưu trí vào kênh lãi cao mập mờ."
+        },
+        {
+          "t": "Sơ cứu đặc thù Người cao tuổi & An toàn Cháy nổ tại nhà",
+          "d": "Lắp thanh vịn chống trượt, nắm quy trình F.A.S.T đột quỵ, hạ đường huyết 15-15, bất động khi ngã đau háng và dán Hồ sơ thuốc tại tủ lạnh."
+        },
+        {
+          "t": "Lá chắn chống lừa đảo Deepfake & Giao tiếp Liên thế hệ",
+          "d": "Thiết lập \"câu hỏi mật gia đình\" xác minh chéo mọi cuộc gọi vay tiền/giả công an và giữ hòa khí tôn trọng ranh giới giữa các thế hệ."
+        }
+      ],
+      "lessons": [
+        "health-7",
+        "health-6",
+        "legal-6",
+        "health-3",
+        "comm-5",
+        "eq-6"
+      ]
+    }
+  },
+  "guidedTracks": [
+    {
+      "id": "track-burnout",
+      "duration": "21 ngày",
+      "icon": "🔋",
+      "title": "21 Ngày Thiết lập Ranh giới & Thoát Kiệt sức",
+      "kpiLabel": "Mức độ bình tĩnh, năng lượng & làm chủ ranh giới (1–10)",
+      "summary": "Dành cho người thường xuyên tăng ca, khó nói \"Không\" hoặc thấy mệt rũ dù ngủ đủ giấc. Đo điểm trước & sau 21 ngày.",
+      "milestones": [
+        {
+          "day": "Ngày 1–3",
+          "title": "Đo nền & Ngắt kích hoạt căng thẳng cấp",
+          "task": "Tự chấm điểm Burnout, thực hành Thở 4-7-8 (4 chu kỳ/tối) và đặt báo thức tắt màn hình lúc 22h15.",
+          "lessonId": "eq-2",
+          "tool": "focus"
+        },
+        {
+          "day": "Ngày 4–6",
+          "title": "Cắt tải Góc 3 & Bảo vệ 1 buổi tối không việc",
+          "task": "Phân loại lại toàn bộ đầu việc bằng Ma trận Eisenhower; cắt hoặc giãn ít nhất 1 đầu việc không trọng yếu.",
+          "lessonId": "time-1",
+          "tool": "eisenhower"
+        },
+        {
+          "day": "Ngày 7–9",
+          "title": "Thực hành Positive No (Có – Không – Có)",
+          "task": "Áp dụng câu đệm 5 phút trước khi nhận việc mới và dùng Positive No từ chối khéo 1 yêu cầu ngoài sức chứa.",
+          "lessonId": "comm-3",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 10–12",
+          "title": "Đồng bộ ưu tiên với Quản lý (Managing Up)",
+          "task": "Gửi bản tóm tắt ưu tiên tuần (hoặc đề xuất 1-3-1) để chốt lại khối lượng công việc thực tế với sếp.",
+          "lessonId": "comm-6",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 13–15",
+          "title": "Phục hồi sinh học: Giấc ngủ & 7 Loại Nghỉ ngơi",
+          "task": "Ngưng caffeine sau 14h, đi bộ sáng 20 phút 3 buổi và bổ sung 2 loại nghỉ ngơi đang thiếu nhất (giác quan/sáng tạo).",
+          "lessonId": "eq-4",
+          "tool": "focus"
+        },
+        {
+          "day": "Ngày 16–18",
+          "title": "Tự trắc ẩn & Kiểm tra ngưỡng Sức khỏe Tâm thần",
+          "task": "Chạy Cây quyết định Sức khỏe Tâm thần; thực hành tách lỗi công việc khỏi giá trị cá nhân.",
+          "lessonId": "eq-6",
+          "tool": "decision"
+        },
+        {
+          "day": "Ngày 19–21",
+          "title": "Khóa hệ thống & Chấm điểm Đầu ra",
+          "task": "Viết bản Tổng kết tuần 5 phút, lưu 3 quy tắc bảo vệ ranh giới cá nhân và chấm lại điểm năng lượng sau 21 ngày.",
+          "lessonId": "eq-7",
+          "tool": ""
+        }
+      ]
+    },
+    {
+      "id": "track-finance",
+      "duration": "30 ngày",
+      "icon": "💰",
+      "title": "30 Ngày Làm sạch Dòng tiền & Xây Quỹ Khẩn Cấp",
+      "kpiLabel": "Mức độ an tâm tài chính & kiểm soát dòng tiền (1–10)",
+      "summary": "Thiết lập tự động hóa dòng tiền, kiểm tra thuế/BH 2026, chặn rò rỉ nợ lãi cao và kích hoạt Quỹ khẩn cấp tách biệt.",
+      "milestones": [
+        {
+          "day": "Ngày 1–4",
+          "title": "Kiểm toán phiếu lương 2026 & Sao kê 30 ngày",
+          "task": "Chạy Công cụ Gross ↔ Net 2026 (đúng Vùng I–IV, phụ cấp) và kiểm tra quá trình đóng BHXH trên VssID.",
+          "lessonId": "legal-2",
+          "tool": "budget"
+        },
+        {
+          "day": "Ngày 5–8",
+          "title": "Tách tài khoản & Cài lệnh 50/30/20 tự động",
+          "task": "Tách riêng tài khoản tích lũy không gắn app mua sắm; cài chuyển tự động 10–20% ngay ngày nhận lương.",
+          "lessonId": "fin-1",
+          "tool": "budget"
+        },
+        {
+          "day": "Ngày 9–12",
+          "title": "Khởi tạo Quỹ Khẩn Cấp (Mốc 1 tháng → 6 tháng)",
+          "task": "Tính chính xác 6 tháng chi phí thiết yếu, mở sổ tiết kiệm online riêng biệt đầu tiên và nạp khoản khởi đầu.",
+          "lessonId": "fin-2",
+          "tool": "budget"
+        },
+        {
+          "day": "Ngày 13–16",
+          "title": "Chặn lãi cao & Tối ưu trả nợ (Avalanche)",
+          "task": "Cài thanh toán tự động 100% dư nợ thẻ tín dụng; chạy Công cụ So sánh Avalanche vs. Snowball nếu có nợ.",
+          "lessonId": "fin-4",
+          "tool": "budget"
+        },
+        {
+          "day": "Ngày 17–21",
+          "title": "Rà soát Lá chắn Bảo hiểm & Thuế Đa nguồn",
+          "task": "Chạy Cây quyết định Bảo hiểm (giữ phí ≤ 8–10% thu nhập), kiểm tra thẻ BHYT & cài eTax Mobile.",
+          "lessonId": "fin-6",
+          "tool": "decision"
+        },
+        {
+          "day": "Ngày 22–26",
+          "title": "Thiết lập kế hoạch Tích sản Dài hạn (DCA)",
+          "task": "Chạy Máy tính Lãi suất Kép cho mục tiêu 10–15 năm và xác định tỷ trọng tài sản an toàn vs. tăng trưởng.",
+          "lessonId": "fin-3",
+          "tool": "budget"
+        },
+        {
+          "day": "Ngày 27–30",
+          "title": "Chuẩn hóa Dòng tiền Freelance / Đa nguồn & Tổng kết",
+          "task": "Nếu có thu nhập phụ, lập Hũ Thuế 10–15% + lưu chứng từ khấu trừ; chấm lại điểm an tâm tài chính sau 30 ngày.",
+          "lessonId": "fin-7",
+          "tool": "budget"
+        }
+      ]
+    },
+    {
+      "id": "track-learning",
+      "duration": "14 ngày",
+      "icon": "🧠",
+      "title": "14 Ngày Xây Hệ thống Học sâu & Bộ não Thứ hai",
+      "kpiLabel": "Tốc độ tra cứu, ghi nhớ & chuyển hóa tri thức (1–10)",
+      "summary": "Dọn dẹp toàn bộ file rác về 4 thư mục P.A.R.A, thiết lập thói quen ôn 1–3–7–21 và đóng gói 1 sản phẩm đầu ra bằng Kỹ thuật Feynman.",
+      "milestones": [
+        {
+          "day": "Ngày 1–2",
+          "title": "Thiết lập 4 thư mục P.A.R.A & Dọn Desktop",
+          "task": "Tạo 1_Projects, 2_Areas, 3_Resources, 4_Archives; gom toàn bộ file cũ vào Archives và chuẩn hóa tên [YYYY-MM].",
+          "lessonId": "learn-5",
+          "tool": ""
+        },
+        {
+          "day": "Ngày 3–4",
+          "title": "Khóa lịch Deep Work 45 phút mỗi sáng",
+          "task": "Tắt thông báo pop-up không khẩn, chạy tối thiểu 2 phiên tập trung sâu bằng Đồng hồ Pomodoro trong Công cụ.",
+          "lessonId": "time-2",
+          "tool": "focus"
+        },
+        {
+          "day": "Ngày 5–7",
+          "title": "Đọc chủ động SQ3R + Ghi chú 3 vùng Cornell",
+          "task": "Áp dụng SQ3R & Mẫu Cornell cho 1 chương sách hoặc 1 tài liệu chuyên môn trọng tâm tuần này.",
+          "lessonId": "learn-2",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 8–10",
+          "title": "Kích hoạt Ôn ngắt quãng 1–3–7–21 ngày",
+          "task": "Ôn tối thiểu 15 Flashcards trong ứng dụng và dùng chức năng lọc \"Đến hạn hôm nay\" 5 phút mỗi ngày.",
+          "lessonId": "learn-3",
+          "tool": ""
+        },
+        {
+          "day": "Ngày 11–12",
+          "title": "Tự động hóa 5 phím tắt & Bộ lọc Email",
+          "task": "Cài 5 phím tắt gõ nhanh trên iPhone/máy tính và tạo 2 bộ lọc Gmail giữ hộp thư gọn sạch.",
+          "lessonId": "time-7",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 13–14",
+          "title": "Đóng gói 1 Sản phẩm Đầu ra bằng Kỹ thuật Feynman",
+          "task": "Giải thích lại 1 chủ đề khó bằng 4 câu đơn giản hoặc chia sẻ 5 phút cho đồng nghiệp; chấm điểm đầu ra sau 14 ngày.",
+          "lessonId": "learn-7",
+          "tool": ""
+        }
+      ]
+    },
+    {
+      "id": "track-shield",
+      "duration": "21 ngày",
+      "icon": "🛡️",
+      "title": "21 Ngày Xây Lá chắn Pháp lý, An toàn Số & Sơ cứu",
+      "kpiLabel": "Mức độ sẵn sàng ứng phó sự cố của gia đình (1–10)",
+      "summary": "Hoàn thiện toàn bộ lớp bảo vệ thiết yếu cho cá nhân và gia đình: hợp đồng, cho vay, chống Deepfake, PCCC chung cư và sơ cứu chuẩn y khoa.",
+      "milestones": [
+        {
+          "day": "Ngày 1–3",
+          "title": "Rà soát Hợp đồng Lao động / Thuê nhà hiện tại",
+          "task": "Kiểm tra 5 điểm chốt HĐLĐ, chụp lưu hợp đồng + ảnh hiện trạng phòng lên đám mây.",
+          "lessonId": "legal-1",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 4–6",
+          "title": "Nắm luật Giao dịch Dân sự (Cho vay & Đặt cọc)",
+          "task": "Lưu Mẫu Giấy vay tiền chuẩn BLDS 2015 (trần lãi 20%/năm) và chơi Kịch bản mô phỏng 10 (Bạn thân hỏi vay).",
+          "lessonId": "legal-6",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 7–9",
+          "title": "Khóa 3 lớp An toàn Số & Mật khẩu Gia đình",
+          "task": "Bật 2FA cho Email/Zalo/Ngân hàng, thống nhất 1 \"câu hỏi mật chống Deepfake\" với bố mẹ và người thân.",
+          "lessonId": "health-3",
+          "tool": "sos"
+        },
+        {
+          "day": "Ngày 10–12",
+          "title": "Bảo vệ Dữ liệu Cá nhân (Luật BVDLCN 2025 (91/2025/QH15)) & Trẻ em",
+          "task": "Thu hồi quyền Vị trí/Micro của app thừa, ẩn ảnh công khai trường lớp của con và bật Screen Time / Family Link.",
+          "lessonId": "legal-7",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 13–15",
+          "title": "Diễn tập Sơ cứu Chuẩn Y khoa (F.A.S.T & Trẻ <1 tuổi)",
+          "task": "Nắm chắc 5 vỗ lưng – 5 ấn ngực cho trẻ <1 tuổi (CẤM Heimlich), chơi Kịch bản 14 và in Thẻ SOS bỏ ví từ PDF A4.",
+          "lessonId": "health-7",
+          "tool": "sos"
+        },
+        {
+          "day": "Ngày 16–18",
+          "title": "Kiểm toán An toàn Cháy nổ Chung cư / Nhà ống",
+          "task": "Chạy Checklist PCCC 5 điểm, kiểm tra 2 lối thoát nạn, vị trí bình chữa cháy và chơi Kịch bản 11 (Báo cháy 2h sáng).",
+          "lessonId": "health-6",
+          "tool": "templates"
+        },
+        {
+          "day": "Ngày 19–21",
+          "title": "Hoàn thiện Hồ sơ Y tế Gia đình & Chấm điểm Đầu ra",
+          "task": "Dán Hồ sơ Thuốc/Bệnh nền/ICE tại tủ lạnh (nhất là người cao tuổi dùng thuốc chống đông) và chấm lại điểm sẵn sàng.",
+          "lessonId": "health-2",
+          "tool": "sos"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Ikigai",
+      "cat": "Cảm xúc",
+      "def": "Triết lý Nhật Bản tìm lẽ sống tại giao điểm 4 yếu tố: Điều bạn thích, Điều bạn giỏi, Điều thế giới cần và Điều tạo thu nhập."
+    },
+    {
+      "term": "Kỹ thuật S.T.O.P",
+      "cat": "Cảm xúc",
+      "def": "4 bước tạo khoảng dừng khi nóng giận: Stop (Dừng) – Take a breath (Thở sâu) – Observe (Quan sát) – Proceed (Hành động có chủ đích)."
+    },
+    {
+      "term": "Burnout (Kiệt sức)",
+      "cat": "Cảm xúc",
+      "def": "Trạng thái cạn kiệt thể chất và tinh thần kéo dài do căng thẳng công việc mãn tính không được giải tỏa, khác với mệt mỏi tạm thời."
+    },
+    {
+      "term": "Imposter Syndrome",
+      "cat": "Cảm xúc",
+      "def": "Hội chứng Kẻ mạo danh — tâm lý tự nghi ngờ năng lực bản thân và sợ bị phát hiện \"không đủ giỏi\" dù đã có thành tựu thực tế."
+    },
+    {
+      "term": "NVC (Giao tiếp Phi bạo lực)",
+      "cat": "Giao tiếp",
+      "def": "Mô hình 4 bước (Quan sát – Cảm xúc – Nhu cầu – Đề nghị) giúp góp ý thẳng thắn mà không phán xét hay gây phòng thủ."
+    },
+    {
+      "term": "Mô hình S.T.A.R",
+      "cat": "Giao tiếp",
+      "def": "Khung trả lời phỏng vấn bằng câu chuyện thực tế: Situation (Bối cảnh) – Task (Nhiệm vụ) – Action (Hành động của bạn) – Result (Kết quả số liệu)."
+    },
+    {
+      "term": "Thiên kiến Xác nhận",
+      "cat": "Tư duy",
+      "def": "Xu hướng não bộ chỉ tìm và tin thông tin ủng hộ định kiến sẵn có, bỏ qua bằng chứng trái chiều."
+    },
+    {
+      "term": "Sunk Cost (Chi phí chìm)",
+      "cat": "Tư duy",
+      "def": "Bẫy tâm lý cố theo đuổi một lựa chọn sai lầm chỉ vì tiếc thời gian, công sức hoặc tiền bạc đã lỡ bỏ ra trước đó."
+    },
+    {
+      "term": "5 Whys",
+      "cat": "Tư duy",
+      "def": "Kỹ thuật hỏi \"Tại sao?\" liên tiếp 3–5 tầng để đi từ triệu chứng bề nổi xuống nguyên nhân gốc rễ hệ thống."
+    },
+    {
+      "term": "Ruin Risk (Rủi ro phá sản)",
+      "cat": "Tư duy",
+      "def": "Loại rủi ro nếu xảy ra sẽ khiến bạn mất toàn bộ khả năng gượng dậy (không bao giờ được đánh cược)."
+    },
+    {
+      "term": "Ma trận Eisenhower",
+      "cat": "Thời gian",
+      "def": "Khung phân loại công việc theo 2 trục Khẩn cấp và Quan trọng thành 4 góc: Làm ngay – Lên lịch – Ủy thác – Loại bỏ."
+    },
+    {
+      "term": "Deep Work (Tập trung sâu)",
+      "cat": "Thời gian",
+      "def": "Trạng thái làm việc cường độ cao không bị gián đoạn giúp tạo ra giá trị chất lượng lớn trong thời gian ngắn."
+    },
+    {
+      "term": "Pomodoro",
+      "cat": "Thời gian",
+      "def": "Kỹ thuật quản lý sự tập trung theo chu kỳ 25 phút làm việc sâu xen kẽ 5 phút nghỉ hồi phục."
+    },
+    {
+      "term": "BLUF",
+      "cat": "Thời gian",
+      "def": "Bottom Line Up Front — nguyên tắc viết email/báo cáo đưa Kết luận hoặc Yêu cầu hành động lên ngay 2 dòng đầu tiên."
+    },
+    {
+      "term": "Quy tắc 50/30/20",
+      "cat": "Tài chính",
+      "def": "Phân bổ thu nhập thực nhận: 50% Nhu cầu thiết yếu, 30% Mong muốn cá nhân và 20% Tiết kiệm & Đầu tư."
+    },
+    {
+      "term": "Quỹ Khẩn Cấp",
+      "cat": "Tài chính",
+      "def": "Khoản tiền dự phòng thanh khoản cao tương đương 3–6 tháng chi tiêu thiết yếu để ứng phó biến cố mất việc hoặc ốm đau."
+    },
+    {
+      "term": "Quy tắc 72",
+      "cat": "Tài chính",
+      "def": "Công thức nhẩm nhanh số năm tài sản nhân đôi nhờ lãi suất kép: Lấy 72 chia cho tỷ suất sinh lời (%/năm)."
+    },
+    {
+      "term": "DCA (Trung bình giá)",
+      "cat": "Tài chính",
+      "def": "Chiến lược đầu tư một số tiền cố định đều đặn hàng tháng bất kể thị trường lên xuống để giảm rủi ro sai thời điểm."
+    },
+    {
+      "term": "Snowball vs. Avalanche",
+      "cat": "Tài chính",
+      "def": "Hai phương pháp xóa nợ: Snowball trả khoản nhỏ nhất trước lấy động lực; Avalanche trả khoản lãi suất cao nhất trước để tiết kiệm lãi tối đa."
+    },
+    {
+      "term": "Quy tắc 28/36",
+      "cat": "Tài chính",
+      "def": "Trần an toàn khi vay mua nhà: Trả nợ nhà tối đa 28% thu nhập tháng; tổng mọi khoản trả nợ tối đa 36% thu nhập tháng."
+    },
+    {
+      "term": "F.A.S.T (Đột quỵ)",
+      "cat": "Sức khỏe",
+      "def": "4 dấu hiệu nhận diện đột quỵ: Face (Méo mặt) – Arms (Yếu tay) – Speech (Nói ngọng) – Time (Gọi 115 ngay lập tức)."
+    },
+    {
+      "term": "D.R.S.A.B.C & CPR 30:2",
+      "cat": "Sức khỏe",
+      "def": "Quy trình sơ cứu chuẩn và tỷ lệ hồi sinh tim phổi: 30 lần ép tim (sâu 5–6cm, 100–120 lần/phút) xen kẽ 2 lần thổi ngạt (hoặc Hands-only CPR)."
+    },
+    {
+      "term": "Heimlich",
+      "cat": "Sức khỏe",
+      "def": "Thủ thuật ép bụng hướng vào trong và lên trên (ngay trên rốn) để đẩy dị vật khỏi đường thở khi nạn nhân bị hóc nghẹn."
+    },
+    {
+      "term": "2FA (Xác thực 2 lớp)",
+      "cat": "An toàn số",
+      "def": "Lớp bảo vệ thứ hai ngoài mật khẩu (mã OTP qua ứng dụng xác thực/sinh trắc học) giúp chống chiếm đoạt tài khoản."
+    },
+    {
+      "term": "SQ3R",
+      "cat": "Học tập",
+      "def": "5 bước đọc chủ động: Survey (Khảo sát) – Question (Đặt câu hỏi) – Read (Đọc) – Recite (Diễn đạt lại) – Review (Ôn tập)."
+    },
+    {
+      "term": "Active Recall & Spaced Rep.",
+      "cat": "Học tập",
+      "def": "Tự lục tìm câu trả lời trong trí nhớ (Gợi nhớ chủ động) kết hợp ôn lại theo chu kỳ 1–3–7–21 ngày (Lặp lại ngắt quãng)."
+    },
+    {
+      "term": "Hệ thống P.A.R.A",
+      "cat": "Học tập",
+      "def": "4 thư mục tổ chức tri thức số (Second Brain): Projects (Dự án) – Areas (Lĩnh vực) – Resources (Tài nguyên) – Archives (Lưu trữ)."
+    },
+    {
+      "term": "Lương Gross vs. Net",
+      "cat": "Pháp lý",
+      "def": "Gross là tổng thu nhập trước khi trừ bảo hiểm (10,5%) và thuế TNCN; Net là số tiền thực nhận về tài khoản hàng tháng."
+    },
+    {
+      "term": "Giảm trừ gia cảnh 2026",
+      "cat": "Pháp lý",
+      "def": "Theo Luật Thuế TNCN 109/2025/QH15 từ 2026: Bản thân được giảm trừ 15,5 triệu/tháng và mỗi người phụ thuộc 6,2 triệu/tháng (biểu 5 bậc)."
+    },
+    {
+      "term": "BHTN 2026 (Luật Việc làm 2025)",
+      "cat": "Pháp lý",
+      "def": "Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
+    }
+  ],
+  "legal2026": {
+    "effectiveDate": "2026-01-01",
+    "sourceNote": "Nghị định 293/2025/NĐ-CP (lương tối thiểu vùng), Luật Việc làm 74/2025/QH15, biểu thuế TNCN 5 bậc & giảm trừ gia cảnh 2026. Rà soát mỗi tháng 1 hàng năm.",
+    "baseReferenceSalary": 2340000,
+    "bhxhCapMultiplier": 20,
+    "bhtnCapMultiplier": 20,
+    "regionalMinWages": [
+      {
+        "region": 1,
+        "label": "Vùng I (HN, TP.HCM, Hải Phòng, Bình Dương…)",
+        "amount": 5310000
+      },
+      {
+        "region": 2,
+        "label": "Vùng II (Đà Nẵng, Cần Thơ, Bắc Ninh…)",
+        "amount": 4730000
+      },
+      {
+        "region": 3,
+        "label": "Vùng III (TP trực thuộc tỉnh, huyện phát triển…)",
+        "amount": 4140000
+      },
+      {
+        "region": 4,
+        "label": "Vùng IV (Các địa bàn còn lại)",
+        "amount": 3700000
+      }
+    ],
+    "insuranceRates": {
+      "bhxh": 0.08,
+      "bhyt": 0.015,
+      "bhtn": 0.01
+    },
+    "deductions": {
+      "personal": 15500000,
+      "dependent": 6200000
+    },
+    "pitBrackets": [
+      {
+        "upTo": 10000000,
+        "rate": 0.05,
+        "quickSub": 0
+      },
+      {
+        "upTo": 30000000,
+        "rate": 0.1,
+        "quickSub": 500000
+      },
+      {
+        "upTo": 60000000,
+        "rate": 0.2,
+        "quickSub": 3500000
+      },
+      {
+        "upTo": 100000000,
+        "rate": 0.3,
+        "quickSub": 9500000
+      },
+      {
+        "upTo": null,
+        "rate": 0.35,
+        "quickSub": 14500000
+      }
+    ],
+    "mentalHealthHotlines": [
+      {
+        "number": "115",
+        "name": "Cấp cứu Y tế khẩn cấp 24/7 (toàn quốc)"
+      },
+      {
+        "number": "111",
+        "name": "Tổng đài Quốc gia Bảo vệ Trẻ em (miễn phí 24/7)"
+      },
+      {
+        "number": "096 306 1414",
+        "name": "Đường dây nóng Ngày Mai (hỗ trợ trầm cảm & khủng hoảng tâm lý)"
+      },
+      {
+        "number": "1900 1267",
+        "name": "Hỗ trợ tâm lý & trầm cảm (BV Tâm thần TP.HCM)"
+      },
+      {
+        "number": "1900 9095",
+        "name": "Đường dây nóng Bộ Y tế"
+      }
+    ]
+  }
+}

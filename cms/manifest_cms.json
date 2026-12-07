@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2026.6",
+  "appVersion": "6.6.0",
+  "lastBuildDate": "2026-12-07",
+  "nextAnnualReviewDate": "2027-01-15",
+  "editorialPolicy": {
+    "highMedical": "Rà soát nội bộ đối chiếu khuyến cáo phổ biến của AHA, WHO & Hội Chữ thập đỏ; chưa kiểm định y khoa độc lập — không thay thế tư vấn bác sĩ.",
+    "highLegal": "Rà soát nội bộ đối chiếu VBQPPL Việt Nam hiệu lực 2026 (Luật BVDLCN 91/2025/QH15, NĐ 293/2025/NĐ-CP, Luật Việc làm 74/2025/QH15); rà soát mỗi tháng 1.",
+    "highMental": "Rà soát nội bộ kèm ranh giới tự hỗ trợ vs. chuyên khoa và đường dây nóng khủng hoảng tại Việt Nam (115, 111, 096 306 1414, 1900 1267)."
+  },
+  "stats": {
+    "pillars": 8,
+    "lessons": 64,
+    "quizzes": 120,
+    "scenarios": 16,
+    "templates": 24,
+    "situationHub": 15,
+    "personaPacks": 6,
+    "guidedTracks": 4,
+    "scenarioNodes": 112,
+    "microActions": 64
+  },
+  "pillarFiles": [
+    "pillars/eq.json",
+    "pillars/comm.json",
+    "pillars/think.json",
+    "pillars/time.json",
+    "pillars/finance.json",
+    "pillars/health.json",
+    "pillars/learn.json",
+    "pillars/legal.json"
+  ]
+}
