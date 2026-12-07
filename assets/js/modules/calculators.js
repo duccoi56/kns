@@ -1,0 +1,106 @@
+// Cẩm Nang Kỹ Năng Sống v8.0.0 — Pure Financial Calculators Module (2026)
+(function (global) {
+  'use strict';
+
+  function calcFromGross2026(legalCfg, gross, deps, insMode, regionMin = 5310000, customInsBase = 8000000, exemptAllowance = 0) {
+    const L = legalCfg || {};
+    const rates = L.insuranceRates || { bhxh: 0.08, bhyt: 0.015, bhtn: 0.01 };
+    const deducts = L.deductions || { personal: 15500000, dependent: 6200000 };
+    const brackets = Array.isArray(L.pitBrackets) ? L.pitBrackets : [];
+
+    const safeGross = Math.max(0, Number(gross) || 0);
+    const safeDeps = Math.max(0, Math.min(20, Math.round(Number(deps) || 0)));
+    const safeExempt = Math.max(0, Math.min(safeGross, Number(exemptAllowance) || 0));
+    const salaryForTaxAndIns = Math.max(0, safeGross - safeExempt);
+    const effRegionMin = Number(regionMin) || 5310000;
+    const bhtnCap = effRegionMin * (L.bhtnCapMultiplier || 20);
+    const bhxhCap = (L.baseReferenceSalary || 2340000) * (L.bhxhCapMultiplier || 20);
+
+    let baseRef = salaryForTaxAndIns;
+    if (insMode === 'base5') baseRef = Math.min(salaryForTaxAndIns, effRegionMin);
+    else if (insMode === 'custom') baseRef = Math.min(salaryForTaxAndIns, Math.max(0, Number(customInsBase) || 0));
+
+    const insBase = Math.min(baseRef, bhxhCap);
+    const bhtnBase = Math.min(baseRef, bhtnCap);
+    const bhxh = insBase * (rates.bhxh || 0.08);
+    const bhyt = insBase * (rates.bhyt || 0.015);
+    const bhtn = bhtnBase * (rates.bhtn || 0.01);
+    const totalIns = bhxh + bhyt + bhtn;
+
+    const deduct = (deducts.personal || 15500000) + safeDeps * (deducts.dependent || 6200000);
+    const taxable = Math.max(0, salaryForTaxAndIns - totalIns - deduct);
+    let pit = 0;
+    for (const b of brackets) {
+      if (b.upTo === null || taxable <= b.upTo) {
+        pit = taxable * b.rate - b.quickSub;
+        break;
+      }
+    }
+    pit = Math.max(0, pit);
+    return {
+      gross: safeGross,
+      net: Math.max(0, safeGross - totalIns - pit),
+      bhxh, bhyt, bhtn, pit, taxable, deduct,
+      exemptAllowance: safeExempt
+    };
+  }
+
+  function calcNetToGross2026(legalCfg, targetNet, deps, insMode, regionMin, customInsBase, exemptAllowance) {
+    const val = Math.max(0, Number(targetNet) || 0);
+    let lo = val;
+    let hi = val * 1.8 + 5000000;
+    for (let i = 0; i < 45; i++) {
+      const mid = (lo + hi) / 2;
+      if (calcFromGross2026(legalCfg, mid, deps, insMode, regionMin, customInsBase, exemptAllowance).net < val) lo = mid;
+      else hi = mid;
+    }
+    return calcFromGross2026(legalCfg, (lo + hi) / 2, deps, insMode, regionMin, customInsBase, exemptAllowance);
+  }
+
+  function calcBHTN2026(avgSal, paidMonths, minRegion = 5310000) {
+    const safeSal = Math.max(0, Number(avgSal) || 0);
+    const safeMonths = Math.max(0, Math.round(Number(paidMonths) || 0));
+    const safeMin = Number(minRegion) || 5310000;
+    const cap = safeMin * 5;
+    const monthly = safeMonths >= 12 ? Math.min(safeSal * 0.6, cap) : 0;
+    let dur = 0;
+    if (safeMonths >= 12) {
+      dur = safeMonths <= 36 ? 3 : Math.min(12, 3 + Math.floor((safeMonths - 36) / 12));
+    }
+    return { cap, monthly, duration: dur, total: monthly * dur, eligible: safeMonths >= 12 };
+  }
+
+  function calcCompoundSeries(principal, monthly, annualRatePct, years) {
+    const p0 = Math.max(0, Number(principal) || 0);
+    const m0 = Math.max(0, Number(monthly) || 0);
+    const rate = Math.max(0, Math.min(40, Number(annualRatePct) || 0)) / 100;
+    const yrs = Math.max(1, Math.min(40, Math.round(Number(years) || 10)));
+    const labels = [];
+    const contribSeries = [];
+    const totalSeries = [];
+    let balance = p0;
+    let totalContrib = p0;
+    const monthlyRate = rate / 12;
+    for (let y = 1; y <= yrs; y++) {
+      for (let m = 0; m < 12; m++) {
+        balance = (balance + m0) * (1 + monthlyRate);
+        totalContrib += m0;
+      }
+      labels.push(`Năm ${y}`);
+      contribSeries.push(Math.round(totalContrib / 1e6));
+      totalSeries.push(Math.round(balance / 1e6));
+    }
+    return { labels, contribSeries, totalSeries, totalContrib, finalBalance: balance, totalInterest: Math.max(0, balance - totalContrib) };
+  }
+
+  global.KNSModules = global.KNSModules || {};
+  global.KNSModules.calculators = {
+    calcFromGross2026,
+    calcNetToGross2026,
+    calcBHTN2026,
+    calcCompoundSeries
+  };
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = global.KNSModules.calculators;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

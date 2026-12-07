@@ -171,7 +171,7 @@ function buildICSContent({ summary, description, rrule, startDate, durationMin =
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Cam Nang Ky Nang Song//iOS Offline PWA v7.0//VI',
+    'PRODID:-//Cam Nang Ky Nang Song//iOS Offline PWA v8.0//VI',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

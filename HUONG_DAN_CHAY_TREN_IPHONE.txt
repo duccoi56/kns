@@ -1,4 +1,4 @@
-HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V7.0.2 TRÊN iPHONE (iOS)
+HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V8.0.0 TRÊN iPHONE (iOS)
 ============================================================
 
 Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (tích hợp sẵn Tailwind CSS, Chart.js và bộ icon Lucide tinh gọn), tối ưu cho iPhone (Safe-Area tai thỏ, chế độ Sáng/Tối tự động theo hệ thống, nút chạm ≥ 44px và lưu tiến độ tự động).
@@ -16,11 +16,11 @@ Vì ứng dụng tải dữ liệu từ assets/data/core.json để đạt tốc
 - Bằng Node: chạy `npx serve .` trong thư mục CamNangKyNangSong_iOS.
 
 --- DANH SÁCH TỆP TRONG GÓI ---
-- index.html             : Giao diện & logic ứng dụng (tinh gọn còn ~348 KB).
-- assets/content.json    : Toàn bộ dữ liệu 8 trụ cột, 64 chuyên đề, 128 thẻ SRS Flashcards (64 Cốt lõi + 64 Ngoại lệ), 120 trắc nghiệm, 16 mô phỏng, 24 mẫu, 15 tình huống, 6 persona, 4 lộ trình và hằng số pháp lý LEGAL_2026.
+- index.html             : Khung giao diện chính (đã tách gọn ~126 KB; CSS tách sang assets/css/app-theme.css và logic tách sang assets/js/app.js).
+- assets/data/*          : Dữ liệu tách mô-đun tối ưu tốc độ mở trang (core.json kèm chỉ mục tìm kiếm hợp nhất, 8 tệp pillars/*.json tải lười, quizzes.json và scenarios.json).
 - assets/img/*.webp      : 9 hình minh họa định dạng WebP tải lười (lazy-load).
 - assets/styles.min.css  : CSS Tailwind biên dịch sẵn (không cần mạng).
-- vendor/                : Chart.js và Lucide subset 56 icon (~23 KB, không cần mạng).
+- vendor/                : Chart.js và Lucide subset 57 icon (~23 KB, không cần mạng).
 - manifest.json, sw.js, icon-180.png, icon-192.png, icon-512.png, icon-maskable-512.png: Cấu hình PWA & Service Worker ngoại tuyến tự động báo cập nhật.
 - cam_nang_ky_nang_song_in_an_A4.pdf : Bản tóm tắt in ấn A4 (2 trang).
 - bo_the_hanh_dong_theo_persona_A4.pdf: Bộ thẻ hành động A4 theo 6 chân dung Persona.

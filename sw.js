@@ -1,5 +1,5 @@
 // Service Worker — Offline-First PWA Bundle (Auto-versioned by cms/build_from_cms.js)
-const CACHE_NAME = 'cam-nang-kns-v7.0.2-74b883e8';
+const CACHE_NAME = 'cam-nang-kns-v8.0.3-20261208';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,8 +9,15 @@ const CORE_ASSETS = [
   './icon-512.png',
   './icon-maskable-512.png',
   './assets/styles.min.css',
+  './assets/css/app-theme.css',
   './assets/js/utils.js',
   './assets/js/diagrams.js',
+  './assets/js/modules/calculators.js',
+  './assets/js/modules/decision-trees.js',
+  './assets/js/modules/templates-sos.js',
+  './assets/js/modules/scenarios.js',
+  './assets/js/modules/mobile-diagrams.js',
+  './assets/js/app.js',
   './assets/data/core.json',
   './assets/data/scenarios.json',
   './assets/data/quizzes.json',
@@ -63,12 +70,13 @@ self.addEventListener('fetch', (event) => {
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: isNav }).then((cached) => {
       if (cached) {
         return cached;
       }
       return fetch(req).then((networkRes) => {
-        if (networkRes && (networkRes.status === 200 || networkRes.type === 'opaque')) {
+        const sameOrigin = new URL(req.url).origin === self.location.origin;
+        if (sameOrigin && networkRes && networkRes.status === 200) {
           const copy = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
