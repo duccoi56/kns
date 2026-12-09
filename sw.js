@@ -1,5 +1,5 @@
 // Service Worker — Offline-First PWA Bundle (Auto-versioned by cms/build_from_cms.js)
-const CACHE_NAME = 'cam-nang-kns-v8.0.3-20261208';
+const CACHE_NAME = 'cam-nang-kns-v10.0.3-20261209';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,15 @@ const CORE_ASSETS = [
   './assets/js/modules/mobile-diagrams.js',
   './assets/js/app.js',
   './assets/data/core.json',
-  './assets/data/scenarios.json',
+  './assets/data/scenarios/index.json',
+  './assets/data/scenarios/eq.json',
+  './assets/data/scenarios/comm.json',
+  './assets/data/scenarios/think.json',
+  './assets/data/scenarios/time.json',
+  './assets/data/scenarios/finance.json',
+  './assets/data/scenarios/health.json',
+  './assets/data/scenarios/learn.json',
+  './assets/data/scenarios/legal.json',
   './assets/data/quizzes.json',
   './assets/data/pillars/eq.json',
   './assets/data/pillars/comm.json',
@@ -67,6 +75,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const req = event.request;
+  if (!req.url || !req.url.startsWith('http')) return;
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
   event.respondWith(

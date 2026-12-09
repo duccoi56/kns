@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "sc-time-1",
+    "title": "35. Ngày làm việc 10 tiếng bận tối mặt nhưng việc lớn đứng yên",
+    "tag": "Ma trận Eisenhower (Góc 2)",
+    "lessonId": "time-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · 8h30 sáng đầy thông báo và việc nhờ vả",
+        "situation": "Sáng thứ Hai, bạn có 1 việc chiến lược rất quan trọng (lập kế hoạch quý — Góc 2, hạn cuối tuần). Nhưng vừa mở máy đã có 14 tin nhắn hỏi vặt, 2 lời mời họp không rõ mục tiêu và 1 đồng nghiệp nhờ sửa hộ slide (Góc 3).",
+        "choices": [
+          {
+            "text": "A. Lọc ngay bằng Ma trận Eisenhower: khóa lịch 9h00–11h00 cho việc Góc 2 (kế hoạch quý), hỏi lại mục tiêu 2 cuộc họp Góc 3 trước khi nhận, và hẹn xử lý nhóm tin nhắn hỏi vặt vào 11h15 theo lô.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá chuẩn! Đến 11h00 bạn đã hoàn thành 60% bản kế hoạch quý trong trạng thái cực kỳ tỉnh táo, còn 1 cuộc họp vô ích được hủy chuyển sang gửi tóm tắt 5 dòng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Trả lời từng tin nhắn ngay khi vừa ting, vào ngồi đủ cả 2 cuộc họp và sửa hộ slide trước cho 'trống việc' rồi chiều mới làm kế hoạch quý.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "17h30 bạn mệt rã rời, đã làm suốt 9 tiếng nhưng file kế hoạch quý vẫn trắng trơn — đúng bẫy bận rộn Góc 3!",
+            "metrics": {
+              "eff": 3,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Lướt mạng đọc tin tức 45 phút cho 'tỉnh táo' trước khi bắt đầu ngày làm việc.",
+            "score": 2,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn vừa đốt mất khung giờ vàng năng lượng nhất trong ngày vào Góc 4.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử lý yêu cầu 'gấp' từ người khác",
+        "situation": "10h15 đang làm dở việc Góc 2, một đồng nghiệp sang bàn nhờ bạn kiểm tra gấp một báo cáo nhỏ của họ (thực tế chiều mai mới cần).",
+        "choices": [
+          {
+            "text": "A. Hỏi rõ hạn chót thực sự ('Chiều mai mới cần đúng không?'), giữ nguyên khung Góc 2 và hẹn rõ: '14h chiều nay mình xem kỹ và gửi lại bạn nhé'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! Bạn vừa giữ trọn thiện chí hỗ trợ đồng nghiệp, vừa không để việc Góc 3 cắt nát giờ vàng của mình.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dừng ngay việc Góc 2 đang làm để hỗ trợ họ luôn cho nhanh.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Bạn mất thêm 20 phút để vào lại mạch suy nghĩ sau khi bị ngắt quãng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 8,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Gắt lên từ chối thẳng thừng: 'Mình bận lắm, tự làm đi!'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bảo vệ thời gian nhưng làm tổn hại quan hệ đồng nghiệp không cần thiết.",
+            "metrics": {
+              "eff": 5,
+              "rel": 2,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Kéo lại nhịp sau khi mất buổi sáng",
+        "situation": "Đã 11h trưa mà bạn chưa làm được gì đáng kể cho mục tiêu chính.",
+        "choices": [
+          {
+            "text": "A. Viết nhanh 3 việc quan trọng nhất cho buổi chiều, cắt sạch Góc 4 và khóa cứng khung 13h30–15h30 hoàn thành khung kế hoạch quý.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời kéo lại quyền chủ động trong buổi chiều!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nghĩ 'hôm nay hỏng rồi, để mai làm lại từ đầu' rồi tiếp tục lướt web.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Việc Góc 2 bị đẩy dần sang Góc 1 (khẩn cấp) vào cuối tuần, gây stress nặng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Bỏ bữa trưa để làm bù.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Bỏ ăn làm tụt đường huyết khiến buổi chiều càng kém tập trung.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Khi Góc 2 biến thành khủng hoảng Góc 1",
+        "situation": "Tối thứ Năm, bản kế hoạch quý mai phải nộp mà bạn mới làm được 20% vì cả tuần bị cuốn vào việc vặt Góc 3.",
+        "choices": [
+          {
+            "text": "A. Tắt hết thông báo, tập trung hoàn thành phần lõi 80/20 cho kịp sáng mai; đồng thời rút kinh nghiệm khóa cố định 2 tiếng Góc 2 mỗi sáng từ tuần tới.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Cứu kịp hạn chót và quan trọng nhất là bạn thấy rõ bài học: bỏ bê Góc 2 sẽ luôn đẻ ra khủng hoảng Góc 1.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 8
+            }
+          },
+          {
+            "text": "B. Tiếp tục trả lời tin nhắn nhóm chat song song lúc thức đêm làm kế hoạch.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Chất lượng kế hoạch rất thấp và bạn kiệt sức hoàn toàn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Xin dời hạn mà không thay đổi cách xếp lịch hàng ngày.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Tuần sau kịch bản bận rộn không kết quả lại lặp lại y nguyên.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Duy trì tỷ lệ 60%+ cho Góc 2",
+        "situation": "Hết tuần, bạn hoàn thành sớm kế hoạch quý và vẫn có thời gian tập thể dục. Làm sao giữ nhịp này mỗi tuần?",
+        "choices": [
+          {
+            "text": "A. Dành 10 phút tối Chủ nhật chọn 3 việc Góc 2 lớn nhất tuần và khóa sẵn khung giờ lên lịch trước khi các việc Góc 3 lấp đầy.",
+            "score": 10,
+            "reply": "Hoàn hảo! Quy tắc 'Đặt đá tảng Góc 2 vào bình trước, cát sỏi Góc 3 tự lọt khe sau'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để lịch trống hoàn toàn cho linh hoạt, ai gọi gì làm nấy.",
+            "score": 4,
+            "reply": "Lịch trống không có chủ đích sẽ luôn bị người khác điền đầy bằng ưu tiên của họ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Từ chối giúp đỡ mọi đồng nghiệp để chỉ làm việc của mình.",
+            "score": 4,
+            "reply": "Cần cân bằng: vẫn hỗ trợ đồng nghiệp nhưng gom vào khung giờ hợp lý ngoài giờ Góc 2.",
+            "metrics": {
+              "eff": 5,
+              "rel": 3,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Cắt gọn việc Góc 3",
+        "situation": "Bạn thấy mình vẫn mất khoảng 2 tiếng/ngày cho các yêu cầu hỏi vặt lặp đi lặp lại.",
+        "choices": [
+          {
+            "text": "A. Viết sẵn 1 trang hướng dẫn câu hỏi thường gặp gửi chung cho nhóm và chỉ kiểm tra chat theo 3 khung giờ cố định mỗi ngày.",
+            "score": 10,
+            "reply": "Rất thông minh! Gom lô (batching) + tự phục vụ giúp giải phóng ngay 1–2 giờ quý giá mỗi ngày.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục trả lời lẻ tẻ ngay lập tức suốt cả ngày.",
+            "score": 4,
+            "reply": "Chi phí chuyển đổi ngữ cảnh (context switching) làm giảm tới 40% hiệu suất trí óc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bỏ không đọc tin nhắn cả tuần.",
+            "score": 2,
+            "reply": "Cực đoan gây tắc nghẽn phối hợp công việc chung.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thiết lập lại bộ lọc sáng mai",
+        "situation": "Kết tuần trong mệt mỏi vì làm nhiều nhưng việc quan trọng chưa xong. Sáng thứ Hai bạn đổi 1 thói quen nào trước?",
+        "choices": [
+          {
+            "text": "A. Áp dụng câu hỏi 15 giây mỗi sáng: 'Hôm nay 1 việc Góc 2 duy nhất nào xong sẽ làm cả tuần nhẹ hẳn đi?' và làm nó đầu tiên 60 phút trước khi mở chat.",
+            "score": 9,
+            "reply": "Thay đổi nhỏ nhưng đảo ngược hoàn toàn hiệu suất cả tuần của bạn!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Mua thêm 3 cuốn sổ kế hoạch thật đẹp nhưng vẫn trả lời tin nhắn trước.",
+            "score": 3,
+            "reply": "Công cụ đẹp không thay thế được thứ tự ưu tiên đúng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chấp nhận tăng ca đến 21h mỗi ngày như chuyện hiển nhiên.",
+            "score": 2,
+            "reply": "Làm dài giờ hơn không giải quyết gốc rễ mà dẫn thẳng tới kiệt sức.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-2",
+    "title": "36. Cứ 5 phút lại cầm điện thoại khi cần viết báo cáo sâu",
+    "tag": "Deep Work & Pomodoro",
+    "lessonId": "time-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Dọn môi trường trước khi tập trung sâu",
+        "situation": "Bạn cần hoàn thành bản phân tích chiến lược đòi hỏi tư duy sâu trong 3 giờ. Nhưng điện thoại đặt ngay cạnh chuột liên tục sáng màn hình báo Zalo, Shopee và nhóm chat công ty.",
+        "choices": [
+          {
+            "text": "A. Dọn môi trường trong 2 phút: đặt trạng thái 'Đang tập trung sâu 9h–10h30, việc gấp gọi điện', bật Focus Mode cất điện thoại ra xa tầm tay, đóng hết tab thừa và bấm 1 phiên Pomodoro 25–45 phút cho đúng 1 việc.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Hiệu quả kinh ngạc! Không bị ngắt mạch 15–23 phút mỗi lần liếc thông báo, bạn viết xong toàn bộ khung phân tích chỉ trong 2 phiên tập trung sâu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để điện thoại úp ngay trên bàn, tự nhủ 'mình sẽ dùng ý chí không cầm lên'.",
+            "score": 5,
+            "nextNodeId": "r2_a",
+            "reply": "Chỉ cần máy rung nhẹ 1 tiếng là não bị kéo sự chú ý sang ngay (hiệu ứng Brain Drain). Bạn mất gấp đôi thời gian dự kiến.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Vừa viết báo cáo vừa bật song song chat nhóm và 1 video YouTube nền cho đỡ chán.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Đa nhiệm (multitasking) làm não liên tục chuyển ngữ cảnh — sau 2 giờ bạn mới viết được nửa trang đầy lỗi logic.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử lý ý nghĩ xen ngang & Giờ nghỉ 5 phút",
+        "situation": "Đang giữa phút thứ 15 của phiên Pomodoro, bạn chợt nhớ ra 'quên chưa đóng tiền điện' và muốn mở app ngân hàng làm ngay. Sau đó chuông báo hết 25 phút vang lên.",
+        "choices": [
+          {
+            "text": "A. Ghi nhanh 'Đóng tiền điện' ra mảnh giấy nháp bên cạnh để não yên tâm, làm nốt 10 phút phiên Pomodoro; đến 5 phút nghỉ thì đứng dậy uống nước, nhìn ra xa (KHÔNG lướt mạng xã hội).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Đỉnh cao Deep Work! Sổ nháp chống phân tâm giữ mạch tư duy nguyên vẹn, còn nghỉ rời màn hình giúp não phục hồi thực sự cho phiên kế tiếp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dừng ngang mở điện thoại đóng tiền điện, tiện tay lướt luôn mạng xã hội 20 phút.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Một hành động nhỏ phá vỡ hoàn toàn trạng thái dòng chảy (Flow) bạn vừa mất 15 phút xây dựng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Cố làm thông 3 tiếng không nghỉ phút nào cho xong nhanh.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Không nghỉ ngắn khiến độ sắc bén giảm mạnh sau phút thứ 50 và dễ đau đầu, mỏi mắt.",
+            "metrics": {
+              "eff": 6,
+              "rel": 7,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Giảm ma sát phân tâm thực sự",
+        "situation": "Dù đã úp điện thoại, bạn vẫn vô thức cầm lên kiểm tra 4 lần trong 30 phút.",
+        "choices": [
+          {
+            "text": "A. Bật chế độ Tập trung (Focus Mode), bỏ điện thoại vào ngăn kéo/phòng khác và dùng đồng hồ Pomodoro trong app này để chạy phiên 25 phút sạch sẽ.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Môi trường luôn thắng ý chí! Vừa cất máy khỏi tầm mắt, bạn tập trung liền mạch được ngay.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự mắng mình kém tập trung rồi tiếp tục để máy trên bàn.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Không thay đổi vị trí vật lý của tác nhân gây xao nhãng thì phản xạ cầm máy vẫn lặp lại.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Chỉ tắt tiếng nhưng vẫn để màn hình sáng thông báo.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Ánh sáng thông báo trong tầm mắt vẫn kéo sự chú ý của não.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Ngắt chế độ đa nhiệm",
+        "situation": "Đã trưa mà báo cáo mới xong 15%, đầu óc bạn ong ong vì nhảy qua nhảy lại giữa 10 cửa sổ.",
+        "choices": [
+          {
+            "text": "A. Đóng sạch mọi tab không liên quan, tắt video, ăn trưa nghỉ 20 phút rồi chạy 3 phiên Pomodoro 25p–5p chỉ tập trung duy nhất vào báo cáo.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Đơn nhiệm (monotasking) giúp bạn hoàn thành 85% còn lại nhanh hơn gấp 3 lần buổi sáng!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Mở thêm 1 cốc cà phê lớn và tiếp tục làm đa nhiệm nhanh hơn.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Caffeine cộng đa nhiệm chỉ khiến bạn bồn chồn và sai sót nhiều hơn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chuyển sang làm việc vặt khác cho đỡ căng.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Trì hoãn việc sâu sẽ đẩy bạn vào thế gấp rút cuối ngày.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Điều chỉnh độ dài phiên theo nhịp cá nhân",
+        "situation": "Bạn thấy khi đang vào mạch viết sâu, chuông 25 phút reo đôi lúc hơi cắt ngang dòng suy nghĩ.",
+        "choices": [
+          {
+            "text": "A. Linh hoạt chuyển sang phiên Deep Work 45 phút (nghỉ 10 phút) cho việc sáng tạo/phân tích sâu, và giữ 25 phút cho việc cần phá băng khởi động.",
+            "score": 10,
+            "reply": "Quá chuẩn! Công cụ phục vụ nhịp sinh học của bạn, không phải ép cứng một con số duy nhất.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bỏ luôn mọi khung giờ tập trung vì thấy 25 phút không hợp.",
+            "score": 4,
+            "reply": "Chỉ cần đổi sang phiên 45p là giải quyết trọn vẹn thay vì bỏ luôn thói quen tốt.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Làm liên tục 5 tiếng không nghỉ khi đang có hứng.",
+            "score": 5,
+            "reply": "Thiếu quãng nghỉ ngắn dễ gây cạn năng lượng đột ngột vào cuối ngày.",
+            "metrics": {
+              "eff": 6,
+              "rel": 7,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Bảo vệ khung Deep Work hàng ngày",
+        "situation": "Bạn hoàn thành báo cáo kịp giờ và thấy rõ sức mạnh của tập trung sâu.",
+        "choices": [
+          {
+            "text": "A. Đặt lịch cố định 90 phút Deep Work mỗi sáng trên lịch chung của nhóm để đồng nghiệp biết khung giờ không làm phiền.",
+            "score": 10,
+            "reply": "Tuyệt vời! Minh bạch lịch tập trung giúp bảo vệ hiệu suất bền vững mà vẫn tôn trọng đồng đội.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ dùng Pomodoro khi nào gần sát deadline.",
+            "score": 5,
+            "reply": "Duy trì hàng ngày giúp bạn không bao giờ phải chạy sát deadline.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Trong 5 phút nghỉ giữa phiên, tranh thủ mở TikTok/Facebook xem tin.",
+            "score": 4,
+            "reply": "Lướt mạng xã hội làm quá tải dopamine và kéo tụt khả năng tập trung của phiên sau.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thử thách 1 phiên sạch đầu tiên",
+        "situation": "Bạn thấy mình khó ngồi yên quá 10 phút vì quen cầm điện thoại liên tục.",
+        "choices": [
+          {
+            "text": "A. Bắt đầu từ phiên Pomodoro Nhanh 15 phút (cất điện thoại sang phòng khác) trong 3 ngày đầu rồi tăng dần lên 25 phút.",
+            "score": 9,
+            "reply": "Rất khoa học! Cơ bắp tập trung cần luyện tăng dần như tập tạ vậy.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nghĩ mình bị mất khả năng tập trung vĩnh viễn nên bỏ cuộc.",
+            "score": 2,
+            "reply": "Não bộ có tính dẻo thần kinh — chỉ sau 1–2 tuần luyện đơn nhiệm, khả năng tập trung sẽ phục hồi rõ rệt.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tiếp tục vừa làm vừa lướt điện thoại vì thấy quen rồi.",
+            "score": 2,
+            "reply": "Thói quen phân mảnh chú ý âm thầm làm giảm cả chất lượng công việc lẫn niềm vui sống.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-3",
+    "title": "37. Biến ước mơ 'giỏi tiếng Anh năm nay' thành kế hoạch S.M.A.R.T",
+    "tag": "Mục tiêu S.M.A.R.T & Kế hoạch tuần",
+    "lessonId": "time-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cụ thể hóa mục tiêu mơ hồ",
+        "situation": "Đầu năm bạn viết vào sổ: 'Năm nay phải giỏi tiếng Anh và tiết kiệm thật nhiều tiền!'. Đã 3 tháng trôi qua mà bạn chưa học buổi nào và tài khoản vẫn nguyên như cũ.",
+        "choices": [
+          {
+            "text": "A. Chuyển sang khung S.M.A.R.T gắn chỉ số dẫn dắt (Lead Measure): 'Đến 30/09, đạt IELTS 6.5 / giao tiếp họp trôi chảy bằng cách học 45 phút lúc 20h00 thứ 2–6 (20 từ + 1 bài nghe/tuần) và trích tự động 3 triệu/tháng ngay ngày nhận lương'.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá sắc nét! Khi mục tiêu có hành động đo được hàng tuần và gắn vào khung giờ cụ thể, bạn bắt đầu chạy đều ngay từ tuần đầu tiên.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Viết lại khẩu hiệu to hơn dán lên gương: 'QUYẾT TÂM GIỎI TIẾNG ANH TRONG NĂM NAY!'.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Khẩu hiệu thiếu con số đo và hành động cụ thể không cho não biết tối nay 20h phải làm gì.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đặt cùng lúc 8 mục tiêu khổng lồ (giỏi tiếng Anh, giảm 15kg, học lập trình, đọc 60 cuốn sách, tăng gấp đôi thu nhập...) trong 6 tháng.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Quá tải mục tiêu (vi phạm tiêu chí A – Khả thi) khiến bạn choáng ngợp và bỏ sạch sau 2 tuần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Rà soát kế hoạch tuần 15 phút",
+        "situation": "Hết tháng đầu tiên, bạn thấy 2 tuần cuối bị lỡ lịch học tối thứ Năm vì hay phải họp muộn với đối tác.",
+        "choices": [
+          {
+            "text": "A. Dùng 15 phút Tổng kết Tuần tối Chủ nhật để điều chỉnh hệ thống: dời buổi học tối thứ Năm sang 6h30 sáng thứ Năm (hoặc sáng thứ Bảy) để khớp thực tế lịch làm việc.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn mực S.M.A.R.T linh hoạt! Điều chỉnh kế hoạch theo dữ liệu thực tế thay vì bỏ cuộc khi lịch thay đổi.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy bị lệch lịch 2 buổi nên nản chí nghỉ học luôn cả tháng sau.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Mục tiêu thất bại hiếm khi vì khó, mà vì người đặt bỏ cuộc ngay lần vấp đầu tiên.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Giữ nguyên lịch tối thứ Năm và hy vọng tháng sau không bị họp muộn nữa.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Hy vọng không phải là chiến lược — xung đột lịch sẽ tiếp tục lặp lại.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Chuyển từ khẩu hiệu sang chỉ số dẫn dắt",
+        "situation": "Hết tháng thứ 4 vẫn chưa có tiến triển gì. Bạn dùng Xưởng Ghép Khung S.M.A.R.T trong app để viết lại.",
+        "choices": [
+          {
+            "text": "A. Chỉ chọn 2 mục tiêu quan trọng nhất (Tiếng Anh + Tích lũy), định rõ hành động hàng tuần đo được và mốc kiểm tra sau 90 ngày.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Rõ ràng ngay lập tức! Bạn đã có lộ trình tuần cụ thể để hành động từ tối nay.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ đặt mục tiêu đầu ra 'đạt 7.0 IELTS' mà không lên lịch học hàng tuần.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Có chỉ số kết quả (Lag) nhưng thiếu chỉ số dẫn dắt (Lead) khiến ngày thường bạn vẫn không hành động.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Dời toàn bộ mục tiêu sang năm sau cho 'đúng ngày mùng 1 Tết'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Trì hoãn theo mốc đầu năm làm lãng phí trọn 8 tháng còn lại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Cắt tỉa để tập trung đúng trọng tâm",
+        "situation": "Ôm 8 mục tiêu cùng lúc khiến ngày nào bạn cũng thấy mình thất bại vì không kịp làm hết.",
+        "choices": [
+          {
+            "text": "A. Áp dụng quy tắc 'Tối đa 2–3 mục tiêu lớn mỗi quý': giữ 2 mục tiêu khớp nhất với giai đoạn sống hiện tại (R – Relevant), đưa 6 mục tiêu còn lại vào danh sách 'Để sau'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Nhẹ gánh ngay lập tức! Tập trung nguồn lực vào 2 mục tiêu giúp bạn hoàn thành thật thay vì làm dở cả 8.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố thức khuya thêm 2 tiếng mỗi ngày để giữ cả 8 mục tiêu.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đốt sức khỏe sẽ làm sụp đổ tất cả mục tiêu cùng lúc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Xóa sạch hết bảng mục tiêu và sống 'tới đâu hay tới đó'.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bỏ cực đoan này sang cực đoan khác làm bạn mất đi la bàn tăng trưởng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm tra mốc 90 ngày",
+        "situation": "Đến mốc kiểm tra giữa kỳ (sau 90 ngày), điểm nghe tiếng Anh của bạn tăng rõ rệt và quỹ tiết kiệm đúng tiến độ.",
+        "choices": [
+          {
+            "text": "A. Ghi nhận thành quả trong Sổ Tổng kết, kiểm tra kỹ năng nào còn yếu nhất (VD: nói phản xạ) để tinh chỉnh kế hoạch S.M.A.R.T cho 90 ngày tiếp theo.",
+            "score": 10,
+            "reply": "Hoàn hảo! Vòng lặp S.M.A.R.T → Hành động tuần → Đánh giá 90 ngày tạo nên tiến bộ chắc chắn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy tiến bộ nên ngừng theo dõi lịch tuần.",
+            "score": 5,
+            "reply": "Ngừng đo lường thường khiến nhịp hành động lỏng dần sau 2–3 tuần.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Đổi sang mục tiêu khác hoàn toàn trước khi về đích.",
+            "score": 4,
+            "reply": "Hội chứng 'vật sáng lấp lánh' khiến bạn bỏ dở ngay khi sắp hái quả.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Khóa nhịp kế hoạch tuần",
+        "situation": "Mục tiêu đã rõ nhưng bạn hay quên lịch học giữa tuần bận rộn.",
+        "choices": [
+          {
+            "text": "A. Dùng nút xuất lịch nhắc `.ics` trên Lịch iPhone cố định 15 phút tối Chủ nhật lên kế hoạch tuần và nhắc giờ học hàng ngày.",
+            "score": 10,
+            "reply": "Tận dụng lịch nhắc tự động giúp biến mục tiêu trên giấy thành hành động đều đặn!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ học dồn 5 tiếng vào mỗi sáng Chủ nhật.",
+            "score": 5,
+            "reply": "Học dồn kém hiệu quả gấp nhiều lần học rải đều 30–45 phút mỗi ngày.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Để đó khi nào nhớ thì học.",
+            "score": 3,
+            "reply": "Không có lịch cố định thì mục tiêu sẽ luôn bị công việc thường ngày lấn át.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Khởi động lại siêu gọn trong 1 tuần",
+        "situation": "Bạn từng bỏ dở mục tiêu nhiều lần và hơi mất niềm tin vào bản thân.",
+        "choices": [
+          {
+            "text": "A. Đặt 1 mục tiêu S.M.A.R.T cực kỳ vừa sức cho đúng 14 ngày tới (VD: học 20 phút/ngày × 5 ngày/tuần) để tạo thắng lợi nhỏ lấy lại đà tin tưởng.",
+            "score": 9,
+            "reply": "Thắng lợi nhỏ đo đếm được là cách nhanh nhất để khôi phục sự tự tin và kỷ luật!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Thề không bao giờ đặt mục tiêu nữa.",
+            "score": 3,
+            "reply": "Không có mục tiêu không giúp bạn bớt áp lực mà chỉ khiến thời gian trôi qua mơ hồ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tiếp tục đặt mục tiêu khổng lồ gấp đôi để 'ép bản thân'.",
+            "score": 2,
+            "reply": "Mục tiêu phi thực tế chỉ lặp lại chu kỳ thất bại cũ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-4",
+    "title": "38. Gửi email xin duyệt đề xuất nhưng 3 ngày sếp chưa trả lời (BLUF)",
+    "tag": "Email & Báo cáo BLUF",
+    "lessonId": "time-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cấu trúc email để sếp duyệt trong 60 giây",
+        "situation": "Bạn cần sếp duyệt chọn nhà cung cấp B (rẻ hơn 15%, giao sớm 3 ngày) trước 16h thứ Năm để kịp sự kiện. Bạn chuẩn bị soạn email gửi sếp — người mỗi ngày nhận hơn 120 email.",
+        "choices": [
+          {
+            "text": "A. Áp dụng chuẩn BLUF: Tiêu đề '[Cần duyệt trước 16h T5] Đề xuất chọn NCC B cho sự kiện Q4'; 2 dòng đầu nêu thẳng kết luận & yêu cầu duyệt; 3 gạch đầu dòng số liệu so sánh; chốt rõ bước tiếp theo.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá sắc bén! Chỉ 20 phút sau sếp trả lời ngay: 'Duyệt phương án B, em triển khai ký hợp đồng sáng thứ Sáu nhé!'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đặt tiêu đề 'Báo cáo sự kiện' rồi viết 4 đoạn văn dài kể tường tận quá trình đi tìm 5 nhà cung cấp từ tuần trước, mãi dòng cuối mới hỏi ý kiến sếp.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Sếp mở trên điện thoại thấy tường chữ dài quá nên đánh dấu 'để tối đọc' rồi quên bẵng suốt 3 ngày!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chỉ đính kèm file Excel 8 sheet và viết 1 câu: 'Em gửi anh xem giúp ạ'.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Sếp không rõ bạn muốn sếp duyệt cái gì, hạn bao giờ và phải tự lội 8 sheet số liệu nên đẩy lùi việc xử lý.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử lý chuỗi email có nhiều bên liên quan",
+        "situation": "Sau khi sếp duyệt, bạn cần thông báo cho 3 phòng ban (Kế toán, Vận hành, Marketing) cùng phối hợp triển khai trong tuần tới.",
+        "choices": [
+          {
+            "text": "A. Gửi 1 email tóm tắt gọn theo bảng 3 cột (Phòng ban – Việc cần làm – Hạn chót), dùng đúng trường To (người hành động) và CC (người chỉ cần biết).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Mọi phòng ban nhìn 10 giây là biết chính xác phần việc của mình — không phát sinh thêm 20 email hỏi qua hỏi lại!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chuyển tiếp nguyên chuỗi 15 email cũ dài lê thê kèm câu 'Nhờ mọi người xem bên dưới và triển khai'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Không ai biết việc của ai, dẫn đến chậm trễ và đùn đẩy trách nhiệm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Gọi điện riêng lẻ từng người giải thích miệng mà không gửi văn bản chốt.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Tốn nhiều thời gian và dễ sai lệch thông tin vì không có bản ghi chung.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Sửa email nhắc khéo sau 2 ngày chưa có phản hồi",
+        "situation": "Đã sáng thứ Tư (còn hơn 1 ngày tới hạn) mà sếp vẫn chưa trả lời email đính kèm file Excel kia.",
+        "choices": [
+          {
+            "text": "A. Reply ngay trên chuỗi cũ với cấu trúc BLUF 5 dòng: tóm tắt 3 con số cốt lõi từ file Excel, nêu rõ đề xuất chọn NCC B và hỏi xin phê duyệt trước 16h thứ Năm.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sếp duyệt ngay sau 15 phút vì không còn phải tải file Excel nặng trên điện thoại nữa!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gửi lại đúng 1 dòng: 'Anh ơi anh xem mail em chưa ạ?'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Vẫn bắt sếp phải tự mở file Excel lục tìm nên tiếp tục bị chậm.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Tự ý ký luôn với nhà cung cấp mà không chờ duyệt.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Vượt quyền phê duyệt ngân sách gây rủi ro kỷ luật và pháp lý nghiêm trọng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Tóm gọn tường chữ khi sát hạn chót",
+        "situation": "Sáng thứ Năm sếp nhắn: 'Mail em dài quá anh chưa kịp đọc kỹ, em tóm lại cho anh trong 3 gạch đầu dòng đi'.",
+        "choices": [
+          {
+            "text": "A. Gửi ngay bản tóm tắt BLUF 3 gạch đầu dòng (Giá – Tiến độ – Bảo hành) + câu chốt đề xuất duyệt trước 16h hôm nay.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Sếp duyệt kịp giờ! Bạn thấy ngay sức mạnh của việc viết ngược kết luận lên đầu.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Copy lại nguyên 2 đoạn giữa của email dài gửi qua chat.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Vẫn dài dòng khó đọc trên màn hình điện thoại.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Xin đặt cuộc họp 45 phút chỉ để đọc lại email đó.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Lãng phí 45 phút cho việc có thể xử lý bằng 5 dòng văn bản sắc bén.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chuẩn hóa giao tiếp văn bản hàng ngày",
+        "situation": "Sếp khen email của bạn rất dễ đọc và nhanh ra quyết định. Khi nào KHÔNG nên dùng BLUF quá ngắn gọn?",
+        "choices": [
+          {
+            "text": "A. Khi báo tin xấu nhạy cảm hoặc góp ý cảm xúc sâu: cần 1–2 câu mở đầu êm dịu, giàu ngữ cảnh/thấu cảm trước khi nêu đề xuất (hoặc gọi trao đổi trực tiếp).",
+            "score": 10,
+            "reply": "Chuẩn mực bậc thầy! Hiểu rõ cả điểm mạnh lẫn ngoại lệ của BLUF giúp giao tiếp vừa sắc bén vừa tinh tế.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dùng BLUF cụt lủn 2 dòng cho cả việc thông báo cắt giảm nhân sự hay chia buồn.",
+            "score": 2,
+            "reply": "Thiếu tinh tế sẽ gây sốc và tổn thương sâu sắc cho người nhận.",
+            "metrics": {
+              "eff": 3,
+              "rel": 1,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Không cần ngoại lệ nào, cứ ngắn nhất có thể trong mọi tình huống.",
+            "score": 4,
+            "reply": "Ngắn nhưng thiếu bối cảnh hoặc thiếu thấu cảm ở tình huống nhạy cảm sẽ phản tác dụng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Rà soát 10 giây trước khi bấm Gửi",
+        "situation": "Bạn muốn mọi email quan trọng sau này đều được phản hồi nhanh hơn.",
+        "choices": [
+          {
+            "text": "A. Kiểm tra 3 điểm trước khi bấm Gửi: Tiêu đề có mục đích + hạn chưa? 2 dòng đầu đã rõ kết luận chưa? Người đọc có đọc lướt được trong 15 giây trên điện thoại không?",
+            "score": 10,
+            "reply": "Rất thực tế! Checklist 10 giây này tiết kiệm hàng giờ chờ đợi mỗi tuần.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đánh dấu 'Khẩn cấp (High Importance)' cho tất cả mọi email gửi đi.",
+            "score": 3,
+            "reply": "Lạm dụng nhãn Khẩn cấp khiến người nhận nhờn và bỏ qua khi có việc gấp thật.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Viết thật dài để chứng tỏ mình làm việc chăm chỉ.",
+            "score": 3,
+            "reply": "Người bận rộn đánh giá cao sự cô đọng, không phải độ dài số chữ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Luyện lại bằng Xưởng Ghép Khung BLUF",
+        "situation": "Chuỗi email rối rắm vừa rồi làm trễ tiến độ cả nhóm. Bạn cải thiện thế nào?",
+        "choices": [
+          {
+            "text": "A. Dùng ngay Xưởng Ghép Khung BLUF trong app cho 5 email quan trọng tiếp theo để hình thành phản xạ viết sắc bén.",
+            "score": 9,
+            "reply": "Luyện 5 lần có cấu trúc là đủ để bạn viết email chuyên nghiệp hơn hẳn!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chuyển sang chỉ nhắn tin thoại dài 5 phút qua Zalo cho nhanh.",
+            "score": 3,
+            "reply": "Tin nhắn thoại dài không thể tìm kiếm lại và rất bất tiện cho người nhận đang họp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đổ lỗi cho mọi người 'lười đọc email'.",
+            "score": 2,
+            "reply": "Trách nhiệm làm cho thông điệp dễ tiếp nhận thuộc về người gửi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-5",
+    "title": "39. Trì hoãn cả tuần trước dự án khó vì sợ làm không hoàn hảo",
+    "tag": "Quản lý Năng lượng & Chống Trì hoãn",
+    "lessonId": "time-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Nhận diện gốc rễ cảm xúc của sự trì hoãn",
+        "situation": "Bạn có 1 bản đề án quan trọng cần nộp thứ Sáu. Từ thứ Hai đến thứ Tư, cứ định mở file ra là bạn lại thấy ngợp, rồi quay sang dọn bàn, kiểm tra email vặt và xem video ngắn hết cả buổi tối.",
+        "choices": [
+          {
+            "text": "A. Nhận diện đúng gốc rễ: mình không lười mà đang né cảm giác 'mơ hồ & sợ không hoàn hảo'; áp dụng Quy tắc 5 phút: đặt hẹn giờ 5 phút và làm bước nhỏ nhất là mở file gõ đúng 3 gạch đầu dòng nháp xấu.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Phá băng ngoạn mục! Hết 5 phút ma sát khởi động biến mất, bạn cuốn theo mạch viết liền 40 phút và xong toàn bộ dàn ý!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự chửi bản thân 'vô kỷ luật, lười biếng', ngồi nhìn màn hình trắng 2 tiếng chờ 'cảm hứng hoàn hảo' tới.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Tự chỉ trích làm tăng căng thẳng cảm xúc, khiến não càng muốn trốn sang mạng xã hội để xoa dịu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Để mặc đến tối thứ Năm rồi thức trắng 1 đêm uống 3 ly cà phê làm 1 lèo cho 'có áp lực mới ra kim cương'.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Đánh cược vào nước rút phút chót khiến chất lượng đề án nông, đầy lỗi đánh máy và bạn kiệt quệ cả cuối tuần.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xếp việc khớp Đường cong Năng lượng (Chronotype)",
+        "situation": "Bạn để ý sáng 8h30–11h đầu óc mình cực kỳ sắc bén, nhưng từ 14h–15h30 rất buồn ngủ và chậm chạp. Bạn xếp phần viết đề án khó vào khung giờ nào?",
+        "choices": [
+          {
+            "text": "A. Xếp phần tư duy khó (viết phân tích đề án) vào giờ đỉnh năng lượng 8h30–11h; đẩy việc nhẹ (trả lời email, nhập liệu, dọn file) sang khung năng lượng thấp 14h–15h30.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Cực kỳ khoa học! Cùng 3 giờ làm việc nhưng đặt đúng giờ đỉnh giúp chất lượng vượt trội và ít tốn sức hơn hẳn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Sáng trả lời email cho rảnh, chiều 14h buồn ngủ mới lôi đề án khó ra viết.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Làm ngược nhịp sinh học khiến bạn dễ nản và lại quay về trì hoãn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Uống cà phê lúc 17h chiều để ép não tỉnh làm đêm.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Caffeine cuối chiều phá giấc ngủ đêm, tạo nợ ngủ làm sáng hôm sau mất luôn giờ đỉnh năng lượng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Phá vỡ bẫy cầu toàn",
+        "situation": "Đã chiều thứ Tư, bạn vẫn sợ viết ra 'bản nháp dở' nên chưa gõ được dòng nào.",
+        "choices": [
+          {
+            "text": "A. Cho phép mình viết một 'bản nháp xấu xí' trong đúng 10 phút đầu (đóng tắt chế độ tự phê bình), sau đó mới biên tập lại ở vòng 2.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Bạn không thể sửa một trang giấy trắng! Bản nháp đầu tiên xong mở khóa ngay toàn bộ đề án.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục tìm đọc thêm 15 tài liệu tham khảo nữa cho 'thật chắc kiến thức' rồi mới viết.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Đây là 'trì hoãn ngụy trang dưới vỏ bọc chăm chỉ' (productive procrastination).",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Bỏ đi chơi cho khuây khỏa, tối mai tính tiếp.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Áp lực càng phình to vào ngày cuối.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Hồi phục sau đêm thức trắng nước rút",
+        "situation": "Bạn nộp kịp đề án sáng thứ Sáu nhưng đầu đau như búa bổ và chiều thứ Sáu gần như không làm nổi việc gì.",
+        "choices": [
+          {
+            "text": "A. Ngủ bù hợp lý tối thứ Sáu, đồng thời chia nhỏ dự án tuần tới ngay từ sáng thứ Hai bằng Quy tắc 5 phút để không bao giờ phải chạy đêm nữa.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Chuyển từ quản lý khủng hoảng sang quản lý năng lượng chủ động!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tự hào nghĩ mình 'làm việc dưới áp lực cực đỉnh' và tiếp tục để nước tới chân mới nhảy.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đó là ảo giác do adrenaline — về dài hạn nó tàn phá tim mạch, giấc ngủ và trần chất lượng công việc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Ngủ bù đến 14h chiều thứ Bảy làm đảo lộn hoàn toàn đồng hồ sinh học.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Lệch múi giờ xã hội (social jetlag) khiến tối Chủ nhật mất ngủ và sáng thứ Hai lại uể oải.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Tái tạo 4 nguồn năng lượng",
+        "situation": "Bạn nộp đề án sớm hơn hạn 1 ngày với chất lượng rất cao. Làm sao giữ phong độ ổn định cả năm?",
+        "choices": [
+          {
+            "text": "A. Chăm đủ 4 nguồn năng lượng (Thể chất: ngủ/vận động · Cảm xúc: nghỉ ngắn · Trí tuệ: đơn nhiệm · Ý nghĩa: rõ mục đích) thay vì chỉ vắt kiệt thời gian.",
+            "score": 10,
+            "reply": "Hoàn hảo! Quản lý năng lượng là gốc rễ của hiệu suất bền vững.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy còn dư 1 ngày nên nhồi thêm thật nhiều việc không cần thiết cho kín lịch.",
+            "score": 5,
+            "reply": "Bỏ mất khoảng đệm hồi phục sẽ khiến bạn nhanh xuống pin ở tuần sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Cắt giấc ngủ xuống 5 tiếng để có thêm thời gian rảnh.",
+            "score": 2,
+            "reply": "Thiếu ngủ là kẻ hủy diệt năng lượng nhanh nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Thiết kế điểm khởi động không ma sát",
+        "situation": "Bạn muốn lần sau gặp dự án khó không bị chần chừ mất 2 ngày đầu nữa.",
+        "choices": [
+          {
+            "text": "A. Cuối mỗi ngày làm việc, viết sẵn bước nhỏ nhất (5 phút) cho sáng hôm sau để sáng ra vào việc ngay không cần nghĩ.",
+            "score": 10,
+            "reply": "Mẹo cực hay! Giảm chi phí quyết định đầu ngày xóa tan sự trì hoãn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chờ đến khi nào thật hứng thú mới bắt đầu.",
+            "score": 3,
+            "reply": "Hành động tạo ra động lực, không phải chờ động lực mới hành động.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Uống cà phê ngay khi vừa mở mắt lúc 6h sáng.",
+            "score": 5,
+            "reply": "Nên uống nước lọc và chờ 60–90 phút sau khi thức dậy để tránh tụt năng lượng đột ngột buổi chiều.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thoát vòng lặp trì hoãn mãn tính",
+        "situation": "Bạn thấy mình đang mắc kẹt trong chu kỳ: trì hoãn → áy náy → kiệt sức → lại trì hoãn.",
+        "choices": [
+          {
+            "text": "A. Tha thứ cho mình vì sự trì hoãn cũ (giảm áp lực cảm xúc), chọn 1 việc khó duy nhất và đặt đồng hồ đúng 5 phút làm bước ngớ ngẩn nhỏ nhất ngay bây giờ.",
+            "score": 9,
+            "reply": "Nghiên cứu tâm lý cho thấy tự tha thứ + bước nhỏ 5 phút là cách cắt vòng lặp trì hoãn hiệu quả nhất!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Xem thêm 5 video 'cách hết lười' trên YouTube rồi tối mai mới làm.",
+            "score": 2,
+            "reply": "Tiêu thụ nội dung về năng suất cũng là một dạng trì hoãn tinh vi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tự phạt mình không được nghỉ ngơi cuối tuần.",
+            "score": 3,
+            "reply": "Tự trừng phạt càng làm cạn pin và kích hoạt lại trì hoãn vào thứ Hai.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-6",
+    "title": "40. Lịch kín 6 cuộc họp/ngày & Bẫy ôm đồm không dám giao việc",
+    "tag": "Quản trị Cuộc họp & Giao việc 5 Rõ",
+    "lessonId": "time-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Lọc cuộc họp vô ích bằng Bộ lọc 3 câu",
+        "situation": "Thứ Ba của bạn kín 6 cuộc họp liên tiếp, trong đó có 2 cuộc họp cập nhật tiến độ 1 chiều kéo dài 60 phút không có Agenda và 1 cuộc họp mời 12 người dù chỉ 3 người cần quyết.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Bộ lọc 3 câu: đề xuất chuyển 2 cuộc cập nhật 1 chiều sang báo cáo văn bản BLUF, rút gọn cuộc họp chính xuống 25 phút với Agenda rõ, chỉ mời đúng người cần ra quyết định và chốt bảng W-W-W (Who – What – When).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Giải phóng ngay 2,5 tiếng cho cả bạn lẫn đồng nghiệp! Cuộc họp 25 phút chốt quyết định nhanh gấp đôi trước đây.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vào ngồi đủ cả 6 cuộc họp, vừa họp vừa tắt mic làm việc riêng trên máy tính.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Cả họp lẫn việc riêng đều làm nửa vời; cuối ngày bạn phải ở lại tăng ca để làm việc chính.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tự ý từ chối sạch cả 6 cuộc họp không giải thích lý do.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Bỏ lỡ 1 quyết định quan trọng và khiến đồng nghiệp thấy bạn thiếu tinh thần hợp tác.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Giao việc chuẩn 5 Rõ thay vì ôm đồm",
+        "situation": "Bạn cần giao đầu việc chuẩn bị sự kiện khách hàng cho nhân sự mới (Lan). Bạn từng ngại giao vì nghĩ 'tự làm cho nhanh, giao cho người khác làm không được 100% ý mình'.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Quy tắc 70% + Giao việc 5 Rõ: nêu rõ Mục tiêu, Bối cảnh, 3 Tiêu chuẩn đầu ra, Quyền hạn quyết định (ngân sách <5tr tự duyệt) và Mốc kiểm tra bản nháp vào 15h thứ Tư.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá mượt! Lan nắm rõ tiêu chuẩn nên làm đạt 85% ngay bản nháp đầu, bạn chỉ cần góp ý 10 phút là hoàn chỉnh — nhân rộng được cả năng lực nhóm!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giao mơ hồ 1 câu: 'Em lo giúp anh sự kiện tuần sau nhé, có gì báo anh' rồi không hẹn mốc kiểm tra.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Sát ngày sự kiện Lan làm lệch hoàn toàn kỳ vọng vì thiếu tiêu chuẩn và mốc rà soát, bạn lại phải thức đêm sửa từ đầu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Giao cho Lan nhưng cứ 1 tiếng lại sang đứng sau lưng soi từng dòng chỉnh sửa từng dấu phẩy (micromanage).",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Bạn vẫn mất thời gian như tự làm, còn Lan thì mất tự tin và ỷ lại hoàn toàn vào bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Sửa cách từ chối họp chuyên nghiệp",
+        "situation": "Trưởng dự án nhắn hỏi vì sao bạn từ chối lời mời họp sáng nay mà không báo trước.",
+        "choices": [
+          {
+            "text": "A. Xin lỗi vì phản hồi vội, hỏi rõ đầu việc cần bạn góp ý trong cuộc họp đó và đề xuất gửi phần đóng góp bằng văn bản hoặc vào đúng 15 phút có phần của bạn.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Cách xử lý lịch sự và giải quyết được mục tiêu chung, trưởng dự án đồng ý ngay.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đáp cứng: 'Em thấy họp nhiều mất thời gian nên em không vào'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Thái độ thiếu xây dựng làm xấu mối quan hệ phối hợp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Xin lỗi rồi từ nay lại vào ngồi đủ mọi cuộc họp vô bổ cho yên chuyện.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Quay về bẫy lịch kín họp không còn giờ làm việc chính.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Thoát khỏi vòng lặp họp thừa + tự ôm việc",
+        "situation": "19h tối bạn vẫn ở văn phòng làm bù vì ban ngày mất 5 tiếng ngồi họp và tự tay sửa chi tiết việc của nhân sự.",
+        "choices": [
+          {
+            "text": "A. Rà lại lịch tuần sau: cắt/rút gọn 50% cuộc họp cập nhật 1 chiều, và viết bản giao việc 5 Rõ cho 2 đầu việc lặp lại để chuyển giao cho nhóm.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quyết định đòn bẩy! Tuần sau bạn về đúng 17h30 mà sản lượng cả đội vẫn tăng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục tự ôm hết vì nghĩ 'chỉ mình làm mới chuẩn'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn tự biến mình thành nút cổ chai chặn đà phát triển của cả đội lẫn chính mình.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Bắt cả đội ở lại tăng ca cùng cho công bằng.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Hủy hoại tinh thần nhóm chỉ vì quản trị họp và giao việc kém.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kết thúc mọi cuộc họp bằng W-W-W",
+        "situation": "Cuộc họp 25 phút vừa xong rất sôi nổi, mọi người chuẩn bị tắt máy đứng dậy.",
+        "choices": [
+          {
+            "text": "A. Dành 2 phút cuối đọc to và gửi ngay 3 dòng W-W-W (Who: Ai làm · What: Đầu ra gì · When: Hạn chót lúc nào) vào nhóm chat dự án.",
+            "score": 10,
+            "reply": "Hoàn hảo! Cuộc họp không có W-W-W chỉ là buổi trò chuyện — chốt rõ giúp 100% hành động đi vào thực tế.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tắt máy ngay, tin rằng mọi người tự nhớ việc của mình.",
+            "score": 4,
+            "reply": "1 tuần sau hỏi lại thì ai cũng tưởng người kia làm.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Hẹn thêm 1 cuộc họp 30 phút ngày mai để tổng kết lại cuộc họp hôm nay.",
+            "score": 2,
+            "reply": "Đẻ họp từ họp là căn bệnh kinh điển cần cắt bỏ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Trao quyền đi đôi với điểm kiểm tra",
+        "situation": "Bạn thấy vẫn hơi lo mỗi khi giao việc cho người trẻ hơn.",
+        "choices": [
+          {
+            "text": "A. Chấp nhận Quy tắc 70% (nếu họ làm đạt 70% chuẩn của bạn thì cứ giao), chỉ kiểm tra ở 1 mốc bản nháp giữa kỳ và góp ý mang tính xây dựng.",
+            "score": 10,
+            "reply": "Chuẩn mực phát triển đội ngũ! Sau 3 lần làm, họ sẽ đạt 95–100% và giải phóng hàng trăm giờ cho bạn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giành lại làm cho nhanh mỗi khi thấy họ làm hơi khác cách mình.",
+            "score": 3,
+            "reply": "Giành lại việc sẽ triệt tiêu động lực học hỏi của nhân sự.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Giao xong bỏ mặc hoàn toàn không bao giờ hỏi han hỗ trợ.",
+            "score": 4,
+            "reply": "Giao việc không phải là bỏ rơi — cần 1 mốc check-in ngắn để gỡ vướng kịp thời.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thiết lập lại kỷ luật họp & giao việc",
+        "situation": "Tuần vừa rồi vừa mất nhiều giờ họp vừa phải làm lại việc giao chưa rõ. Bạn bắt đầu sửa từ đâu?",
+        "choices": [
+          {
+            "text": "A. Áp dụng ngay 2 quy tắc từ thứ Hai: 'Không Agenda = Không họp' và dùng mẫu Email Giao việc 5 Rõ trong Kho Mẫu biểu.",
+            "score": 9,
+            "reply": "Hai đòn bẩy đơn giản nhưng cắt giảm ngay một nửa lãng phí thời gian mỗi tuần!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chấp nhận số phận 'làm quản lý thì phải họp cả ngày'.",
+            "score": 2,
+            "reply": "Họp thiếu kiểm soát là lựa chọn, không phải định mệnh.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Không giao việc cho ai nữa để đỡ phải sửa.",
+            "score": 2,
+            "reply": "Tự ôm hết sẽ chặn đứng khả năng mở rộng quy mô công việc của bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-7",
+    "title": "41. Tốn 5 tiếng mỗi tuần cho hóa đơn, email & gõ lặp lại",
+    "tag": "Tự động hóa Việc lặp lại",
+    "lessonId": "time-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Kiểm toán việc lặp lại & Ưu tiên tự động hóa",
+        "situation": "Tháng nào bạn cũng quên đóng tiền điện/internet bị phạt, ngày nào cũng gõ đi gõ lại số tài khoản, địa chỉ nhà, email báo giá 10 lần, và hộp thư đến có 2.400 email quảng cáo chưa đọc.",
+        "choices": [
+          {
+            "text": "A. Dành đúng 30 phút cuối tuần thiết lập 3 lớp tự động hóa không cần code: (1) Auto-debit hóa đơn + chuyển khoản tiết kiệm định kỳ đầu tháng, (2) Cài 5 phím tắt gõ nhanh (Text Replacement) trên iPhone (`@@stk`, `@@mail`, `@@dc`), (3) Tạo bộ lọc Email tự phân loại quảng cáo.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Đầu tư 30 phút một lần, tiết kiệm 3–5 giờ mỗi tuần suốt cả năm và không bao giờ quên đóng hóa đơn hay tiết kiệm nữa!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy tốn thời gian thiết lập nên cứ tiếp tục gõ tay và tự nhớ ngày đóng tiền như cũ.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn tiếp tục bị kiệt sức quyết định (decision fatigue) bởi hàng trăm thao tác vụn mỗi tháng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Mua ngay 4 phần mềm tự động hóa phức tạp mất 2 triệu/tháng rồi bỏ xó vì quá rắc rối.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Bẫy 'tự động hóa quá đà' (over-engineering) tốn tiền mà không giải quyết nhu cầu đơn giản hàng ngày.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Chuẩn hóa mẫu biểu & AI nháp việc lặp",
+        "situation": "Công việc của bạn mỗi tuần phải gửi khoảng 8 email phản hồi khách hàng có cấu trúc giống nhau đến 80%.",
+        "choices": [
+          {
+            "text": "A. Lưu sẵn 3 mẫu chuẩn có điền nhanh biến số `[...]` (như Kho 24 Mẫu biểu có Auto-fill trong app này) và chỉ cá nhân hóa 20% chi tiết riêng của từng khách.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tốc độ phản hồi nhanh gấp 4 lần, không còn lỗi chính tả mà khách vẫn thấy rất chu đáo!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mỗi lần lại ngồi gõ lại từ đầu chữ 'Kính gửi...' suốt 15 phút.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Lãng phí hàng chục giờ mỗi năm cho nội dung giống hệt nhau.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Bật bot tự động gửi 100% không kiểm tra, gửi nhầm tên khách hàng A sang khách hàng B.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Tự động hóa khâu gửi ra ngoài mà bỏ qua bước rà soát con người dễ gây sự cố mất uy tín.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Bắt đầu từ 1 tự động hóa mang lại giá trị lớn nhất",
+        "situation": "Tháng này bạn lại bị cắt mạng nửa ngày vì quên đóng cước internet và quên trích tiền tiết kiệm đầu tháng.",
+        "choices": [
+          {
+            "text": "A. Cài ngay lệnh trích tự động tiết kiệm & thanh toán hóa đơn trên app ngân hàng trong 10 phút hôm nay.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tự động hóa tài chính là điểm đòn bẩy số 1 — loại bỏ hoàn toàn sự cố quên đóng phí và bảo vệ quỹ tích lũy!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dán thêm 5 tờ giấy nhớ lên tường cho đỡ quên.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Vẫn phải tự nhớ và tự thao tác tay mỗi tháng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Đợi khi nào nhà mạng nhắn tin nhắc khóa dịch vụ mới đóng.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Gây gián đoạn công việc và tốn thêm phí phạt/điểm tín dụng xấu (nhất là với thẻ tín dụng).",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Tinh gọn hệ thống tự động hóa",
+        "situation": "Bạn tốn 2 tuần mày mò 4 công cụ trả phí phức tạp mà vẫn chưa tự động được việc gì ra hồn.",
+        "choices": [
+          {
+            "text": "A. Hủy các gói trả phí chưa cần thiết, quay về công cụ có sẵn miễn phí (Auto-debit ngân hàng, Thay thế văn bản trên iPhone, Lịch định kỳ, Bộ lọc Gmail).",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Đơn giản, miễn phí và chạy bền bỉ 100% — tự động hóa tốt nhất là thứ bạn không cần phải bảo trì mỗi tuần!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Mua thêm khóa học lập trình nâng cao để tự viết app riêng quản lý hóa đơn.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Dùng dao mổ trâu giết gà — tốn hàng trăm giờ cho việc ngân hàng làm sẵn trong 2 phút.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bỏ hết tự động hóa, quay về làm thủ công 100%.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bỏ phí những công cụ miễn phí siêu tiện có sẵn ngay trên iPhone.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm tra an toàn cho hệ thống tự động",
+        "situation": "Hệ thống tự động trích tiền & mẫu biểu của bạn chạy rất êm. Bạn duy trì kiểm soát thế nào để không gặp rủi ro?",
+        "choices": [
+          {
+            "text": "A. Dành 5 phút đầu tháng rà soát sao kê các khoản trích tự động (hủy ngay dịch vụ không còn dùng) và luôn kiểm tra lại tên/số liệu trước khi gửi email mẫu quan trọng.",
+            "score": 10,
+            "reply": "Hoàn hảo! Tự động hóa + kiểm định định kỳ 5 phút/tháng = vừa nhàn vừa an toàn tuyệt đối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cài tự động xong bỏ mặc 2 năm không bao giờ xem sao kê thẻ.",
+            "score": 3,
+            "reply": "Dễ bị trừ tiền âm thầm bởi các gói đăng ký (subscription) cũ hoặc sai sót hóa đơn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Lưu luôn mật khẩu ngân hàng và mã PIN vào phím tắt gõ nhanh trên điện thoại.",
+            "score": 1,
+            "reply": "Cực kỳ mất an toàn bảo mật! Phím tắt gõ nhanh chỉ dùng cho thông tin không mật (email, địa chỉ, số tài khoản nhận tiền).",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Mở rộng thêm 1 tự động hóa nhỏ",
+        "situation": "Bạn đã thấy rõ lợi ích sau khi cài tự động tài chính. Bước kế tiếp gọn nhẹ nhất là gì?",
+        "choices": [
+          {
+            "text": "A. Cài 5 phím tắt gõ nhanh trên iPhone (Cài đặt → Bàn phím → Thay thế văn bản) và hủy đăng ký (Unsubscribe) 10 bản tin email rác.",
+            "score": 10,
+            "reply": "Chỉ tốn 5 phút nhưng giúp iPhone của bạn gõ nhanh và hộp thư sạch hơn mỗi ngày!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thôi đủ rồi, không cần tối ưu thêm gì nữa.",
+            "score": 6,
+            "reply": "Cũng ổn nhưng bỏ lỡ một cải tiến 5 phút rất đáng giá.",
+            "metrics": {
+              "eff": 6,
+              "rel": 7,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Cài 10 app ghi chú mới cùng lúc.",
+            "score": 3,
+            "reply": "Quá nhiều công cụ chỉ làm phân tán dữ liệu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Kiểm toán 7 ngày đơn giản",
+        "situation": "Bạn vẫn thấy mình mất rất nhiều thời gian cho các việc lặt vặt lặp đi lặp lại.",
+        "choices": [
+          {
+            "text": "A. Ghi lại 3 thao tác mình phải lặp ≥ 2 lần/tuần rồi chọn đúng 1 thao tác dễ nhất để tự động hóa vào Chủ nhật này.",
+            "score": 9,
+            "reply": "Bắt đầu từ 1 việc lặp gây khó chịu nhất sẽ cho bạn thấy hiệu quả tức thì!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nghĩ tự động hóa chỉ dành cho dân IT lập trình.",
+            "score": 3,
+            "reply": "90% tự động hóa cá nhân mạnh nhất (Auto-debit, Text Replacement, Bộ lọc Email, Mẫu biểu) không cần 1 dòng code nào.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tiếp tục chấp nhận mất 5 tiếng/tuần làm tay.",
+            "score": 2,
+            "reply": "Mỗi năm bạn mất hơn 250 giờ (tương đương 1 tháng làm việc) cho các việc máy làm được trong 1 giây.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  },
+  {
+    "id": "sc-time-8",
+    "title": "42. Mất 4,5 tiếng/ngày lướt điện thoại & Mất ngủ vì thông báo",
+    "tag": "Digital Minimalism & Focus Mode",
+    "lessonId": "time-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Kiểm toán thời gian màn hình & Quy tắc 3 lớp thông báo",
+        "situation": "Xem mục Thời gian sử dụng (Screen Time) trên iPhone, bạn giật mình thấy mình dùng 4,5 tiếng/ngày cho mạng xã hội và video ngắn — sáng vừa mở mắt đã cầm máy 40 phút, tối lướt đến 1h sáng mới ngủ.",
+        "choices": [
+          {
+            "text": "A. Thiết lập Quy tắc 3 lớp thông báo + Tạo ma sát lành mạnh: tắt toàn bộ thông báo đẩy từ mạng xã hội/sàn TMĐT (chỉ giữ Cuộc gọi, Tin nhắn người thân, Lịch), gỡ app gây nghiện khỏi màn hình chính, và sạc điện thoại ngoài phòng ngủ.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Thay đổi ngoạn mục! Chỉ sau 5 ngày, thời gian màn hình giảm từ 4,5 tiếng xuống 1,5 tiếng, bạn ngủ sớm hơn 1 tiếng và sáng dậy tỉnh táo hẳn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự hứa trong đầu 'từ mai mình sẽ ít lướt hơn' nhưng vẫn giữ nguyên 30 app bật thông báo ting ting và sạc máy ngay đầu giường.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Ý chí không thể đấu lại thuật toán gây nghiện được thiết kế bởi hàng nghìn kỹ sư; sau 2 ngày mọi thứ y nguyên như cũ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Đập bỏ smartphone mua điện thoại cục gạch ngay lập tức dù công việc cần dùng app xác thực và bản đồ.",
+            "score": 4,
+            "nextNodeId": "r2_c",
+            "reply": "Cực đoan gây bất tiện lớn cho công việc (ngân hàng, VNeID, gọi xe) khiến bạn phải quay lại smartphone sau 3 ngày.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Bảo vệ 60 phút đầu ngày & 45 phút trước ngủ",
+        "situation": "Bạn đã tắt bớt thông báo, nhưng tối lúc 22h30 lên giường vẫn thấy tay hơi 'ngứa' muốn cầm máy xem nốt vài video ngắn.",
+        "choices": [
+          {
+            "text": "A. Bật Chế độ Tập trung 'Ngủ' (Sleep Focus) tự động từ 22h15, đặt đồng hồ báo thức rời và để sẵn 1 cuốn sách giấy / sổ tay trên tủ đầu giường thay thế thói quen cầm máy.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! Bạn không chỉ 'cắt bỏ' thói quen xấu mà còn 'thay thế' bằng hoạt động giúp não thư giãn thật sự trước giấc ngủ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự nhủ 'xem đúng 5 phút thôi rồi tắt'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Thuật toán cuộn vô tận biến 5 phút thành 1 tiếng rưỡi lúc nào không hay.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Bật chế độ Màn hình Đen Trắng (Grayscale) vào buổi tối để giảm sức hút thị giác của app.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Mẹo iOS cực kỳ hiệu quả! Mất màu sắc rực rỡ, mạng xã hội lập tức trở nên nhàm chán hơn hẳn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Dùng ma sát thiết kế thay cho ý chí",
+        "situation": "Hết tuần kiểm tra lại Screen Time vẫn ở mức 4,3 tiếng/ngày. Bạn đổi chiến thuật thế nào?",
+        "choices": [
+          {
+            "text": "A. Cài Giới hạn Ứng dụng (App Limits 30 phút/ngày) trên iPhone, tắt dấu chấm đỏ thông báo và chỉ cho phép lướt mạng xã hội trên trình duyệt web thay vì app.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Ma sát tăng thêm 10 giây đủ để ngắt phản xạ mở app vô thức hàng chục lần mỗi ngày!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tắt luôn tính năng thống kê Screen Time để 'nhìn đỡ thấy tội lỗi'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Che mắt trước số liệu không làm vấn đề biến mất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Xóa app mạng xã hội 1 ngày rồi hôm sau lại tải về.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Thiếu hoạt động thay thế lành mạnh (đọc sách, đi bộ, gặp bạn) sẽ khiến bạn nhanh chóng quay lại cảm giác buồn chán và tải lại app.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Dùng công nghệ có chủ đích thay vì cực đoan",
+        "situation": "Bạn quay lại dùng iPhone vì cần cho công việc. Làm sao để điện thoại phục vụ mình thay vì kiểm soát mình?",
+        "choices": [
+          {
+            "text": "A. Thiết lập 2 Chế độ Tập trung (Focus Mode) trên iPhone: 'Làm việc' (chỉ hiện lịch, ghi chú, gọi khẩn) và 'Cá nhân' (ẩn hoàn toàn app công việc sau 18h30).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Đỉnh cao Digital Minimalism trên iPhone! Tận dụng trọn vẹn sức mạnh công nghệ mà vẫn giữ chủ quyền sự chú ý.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để mọi app trộn lẫn trên 1 màn hình chính và bật lại toàn bộ thông báo.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Nhanh chóng quay lại vòng xoáy xao nhãng cũ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tắt Wi-Fi/4G hoàn toàn cả ngày làm việc.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Có thể bỏ lỡ liên hệ khẩn cấp từ gia đình; Focus Mode lọc theo danh bạ thông minh hơn nhiều.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Duy trì nhịp sống bền vững cuối tuần",
+        "situation": "Sau 2 tuần, bạn dư thêm gần 2 tiếng rảnh mỗi ngày! Bạn dùng quỹ thời gian mới này thế nào?",
+        "choices": [
+          {
+            "text": "A. Lấp đầy bằng các hoạt động nạp pin thực sự (vận động, nấu ăn, trò chuyện trực tiếp với gia đình, học 1 kỹ năng yêu thích) và dành 1 khung 20 phút cố định nếu muốn xem tin giải trí.",
+            "score": 10,
+            "reply": "Hoàn hảo! Digital Minimalism không phải sống khổ hạnh mà là giành lại thời gian cho những điều thực sự mang lại hạnh phúc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Không biết làm gì nên chuyển sang xem TV/máy tính bảng thêm 3 tiếng.",
+            "score": 4,
+            "reply": "Chỉ đổi từ màn hình nhỏ sang màn hình lớn mà chưa nâng chất lượng sống.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bật lại toàn bộ thông báo để 'tự thưởng' dịp cuối tuần.",
+            "score": 4,
+            "reply": "Thông báo cuối tuần dễ phá vỡ trọn vẹn sự thư giãn bạn vừa xây dựng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Xây 1 vùng không màn hình trong nhà",
+        "situation": "Bạn đã giảm được một phần thời gian màn hình nhưng vẫn hay cầm điện thoại lúc ăn cơm và mới ngủ dậy.",
+        "choices": [
+          {
+            "text": "A. Chốt 2 vùng bất khả xâm phạm: 'Bàn ăn không điện thoại' và '60 phút đầu ngày không lướt mạng xã hội'.",
+            "score": 10,
+            "reply": "Rất rõ ràng và dễ giữ! Cả gia đình cùng kết nối sâu hơn hẳn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ đặt quy tắc cho con/người thân còn mình vẫn cầm máy.",
+            "score": 3,
+            "reply": "Làm gương trực tiếp hiệu quả gấp nhiều lần lời nhắc nhở.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Để điện thoại ngay cạnh đĩa cơm nhưng hứa không bấm.",
+            "score": 5,
+            "reply": "Chỉ cần đặt máy trên bàn ăn cũng đủ làm giảm độ sâu của cuộc trò chuyện.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · 1 thao tác 30 giây tối nay",
+        "situation": "Bạn thấy mình vẫn bị điện thoại hút sạch năng lượng mỗi tối. Bạn chọn làm ngay 1 việc nhỏ nhất tối nay?",
+        "choices": [
+          {
+            "text": "A. Cắm sạc điện thoại ở bàn làm việc ngoài phòng ngủ và tắt thông báo của 3 app tiêu tốn nhiều thời gian nhất trong Screen Time ngay bây giờ.",
+            "score": 9,
+            "reply": "Thao tác 30 giây nhưng mang lại ngay một đêm ngủ sâu và buổi sáng tỉnh táo hơn rõ rệt!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Lướt nốt 1 tiếng nữa rồi mai mới tính.",
+            "score": 2,
+            "reply": "Vòng lặp thiếu ngủ và mệt mỏi lại tiếp diễn sang ngày mai.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Nghĩ 'ai bây giờ chẳng nghiện điện thoại' nên mặc kệ.",
+            "score": 2,
+            "reply": "Số đông làm theo thói quen không có nghĩa là nó tốt cho sức khỏe và sự nghiệp của bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "time"
+  }
+]

@@ -1,0 +1,2220 @@
+[
+  {
+    "id": "sc-career",
+    "title": "7. Quyết định nhảy việc trong bất định",
+    "tag": "Tư duy & Ra quyết định",
+    "lessonId": "think-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn nhận lời mời từ một startup nhỏ trả lương cao hơn 35% nhưng sản phẩm mới ra mắt 6 tháng và chưa hòa vốn. Hiện bạn chỉ có 1 tháng chi tiêu trong Quỹ khẩn cấp.",
+        "choices": [
+          {
+            "text": "A. Từ chối thẳng vì sợ mọi rủi ro mới dù công việc cũ đã hết cơ hội phát triển 2 năm nay.",
+            "score": 5,
+            "nextNodeId": "r2_c",
+            "reply": "Bạn giữ được sự an toàn trước mắt nhưng cảm thấy chững lại rõ rệt vì công việc cũ lặp đi lặp lại không tăng lương.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "B. Nhận ngay lập tức vì tăng 35% lương quá hấp dẫn, không cần kiểm tra tài chính công ty mới.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Sau 4 tháng làm việc, startup gặp khó gọi vốn và thông báo cắt giảm 40% nhân sự trong vòng 30 ngày tới.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Áp dụng Tư duy Xác suất & 10-10-10: hỏi kỹ đường băng tài chính (runway) của startup, đồng thời so sánh kịch bản xấu nhất với Quỹ khẩn cấp hiện tại.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Founder chia sẻ công ty có vốn vận hành đủ 18 tháng, nhưng lịch làm việc khá căng trong 6 tháng đầu và chưa có quỹ thưởng cố định.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh ứng phó biến cố cắt giảm nhân sự",
+        "situation": "Startup vừa thông báo tái cơ cấu và vị trí của bạn nằm trong diện có thể bị cắt giảm sau 30 ngày. Bạn xử lý thế nào để chuyển mình an toàn?",
+        "choices": [
+          {
+            "text": "A. Hy vọng phép màu công ty đổi ý nên không chuẩn bị CV hay tài chính dự phòng. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "reply": "Trông chờ thụ động khiến bạn rơi vào thế bị động hoàn toàn vào ngày cuối cùng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Kích hoạt ngay kế hoạch 60 ngày: kiểm tra quyền lợi chấm dứt HĐLĐ đúng luật & BHTN 2026, bật Ngân sách thời chiến, cập nhật CV S.T.A.R với thành tựu 4 tháng qua và chủ động phỏng vấn ngay.",
+            "score": 9,
+            "reply": "Rất bản lĩnh! Nhờ chủ động ngay trong 30 ngày báo trước và giữ đúng quyền lợi pháp lý, bạn biến cú sốc thành bước đệm chuyển việc an toàn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Hoang mang tự viết đơn xin nghỉ ngang luôn trong tuần này cho đỡ áp lực. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "reply": "Nghỉ ngang trái luật khiến bạn mất sạch quyền lợi trợ cấp mất việc/BHTN trong lúc Quỹ khẩn cấp còn mỏng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh thiết kế rào chắn trước khi quyết định",
+        "situation": "Bạn biết startup có runway 18 tháng nhưng 6 tháng đầu rất căng và Quỹ khẩn cấp hiện tại của bạn mới chỉ có 1 tháng. Bạn chọn phương án quản trị rủi ro nào?",
+        "choices": [
+          {
+            "text": "A. Nhận offer kèm \"Rào chắn an toàn\": cam kết trích toàn bộ phần lương tăng thêm 35% trong 4 tháng đầu để nạp đầy Quỹ khẩn cấp lên 4–6 tháng, đồng thời đặt mốc đánh giá lại (Kill Criteria) sau 6 tháng.",
+            "score": 10,
+            "reply": "Tư duy xác suất đỉnh cao! Bạn vừa nắm bắt cơ hội tăng trưởng thu nhập 35%, vừa bịt chặt \"Rủi ro Phá sản\" bằng Quỹ khẩn cấp và ngưỡng đánh giá rõ ràng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Nhận việc rồi nâng cấp ngay mức sống (thuê nhà đắt hơn, mua xe trả góp) theo mức lương mới. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "reply": "Lạm phát lối sống ngay khi rủi ro startup còn cao khiến bạn mất sạch khả năng chống đỡ nếu có biến cố.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Hỏi xong lại thấy lo nên từ chối mà không có kế hoạch phát triển nào khác. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 5,
+            "reply": "An toàn ngắn hạn nhưng bỏ phí dữ liệu tốt vừa thu thập được.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh tạo phương án C (An toàn nhưng vẫn tăng trưởng)",
+        "situation": "Bạn đã chọn ở lại công ty cũ để giữ sự ổn định, nhưng nếu giữ nguyên hiện trạng 1 năm nữa giá trị thị trường của bạn sẽ tụt hậu. Bạn làm gì tiếp theo?",
+        "choices": [
+          {
+            "text": "A. Tiếp tục làm việc cầm chừng mỗi ngày, chờ công ty tự tăng lương.",
+            "score": 3,
+            "reply": "Sự trì trệ kéo dài là loại rủi ro âm thầm nguy hiểm nhất với sự nghiệp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Dành 6 tháng tới xây xong Quỹ khẩn cấp 6 tháng + dùng công thức 20 giờ học 1 kỹ năng giá trị cao để sẵn sàng nắm bắt cơ hội tốt hơn với vị thế vững vàng.",
+            "score": 9,
+            "reply": "Chiến lược rất thực tế! Bạn dùng sự ổn định hiện tại làm bàn đạp xây \"lá chắn tài chính\" và nâng cấp năng lực trước khi nhảy việc.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Phàn nàn với đồng nghiệp về công ty cũ nhưng không thay đổi điều gì.",
+            "score": 2,
+            "reply": "Tiêu hao năng lượng tinh thần mà không tạo ra bước tiến thực tế nào.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"7. Quyết định nhảy việc trong bất định\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"7. Quyết định nhảy việc trong bất định\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"7. Quyết định nhảy việc trong bất định\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-cofounder",
+    "title": "15. Mâu thuẫn góp vốn mở quán với người quen",
+    "tag": "Tư duy · Đàm phán Win-Win",
+    "lessonId": "think-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn và một người anh quen định góp 600 triệu mở quán cà phê (bạn góp 200tr + đứng vận hành toàn thời gian; anh góp 400tr nhưng không tham gia vận hành). Hai bên đang bế tắc: anh đòi 67% cổ phần theo tỷ lệ tiền, bạn đòi 55% vì bỏ công sức vận hành. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Tách Lập trường khỏi Lợi ích cốt lõi: đề xuất tách riêng \"Lương quản lý vận hành\" (tính vào chi phí quán) + \"Tỷ lệ chia lợi nhuận theo vốn\" hoặc cơ chế Vesting tăng cổ phần khi quán đạt mốc doanh thu/hoàn vốn.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Người anh đồng tình: \"Tách lương vận hành riêng và thưởng cổ phần khi đạt KPI rất công bằng! Nhưng anh vẫn lo nếu sau 6 tháng quán lỗ thì ai chịu và dừng lúc nào?\""
+          },
+          {
+            "text": "B. Nhượng bộ ký luôn 33% cổ phần không có lương vận hành vì sợ mất nhà đầu tư. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Sau 4 tháng làm việc 12 tiếng/ngày không lương mà chỉ được chia 33% lợi nhuận nhỏ, bạn kiệt sức và bất mãn gay gắt với người góp vốn."
+          },
+          {
+            "text": "C. Giữ cứng yêu cầu 55%, nói thẳng \"không có em vận hành thì tiền của anh cũng vứt không\". Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 6
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Người anh tự ái tuyên bố rút vốn không hợp tác nữa."
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh tái đàm phán trước khi đổ vỡ",
+        "situation": "Tháng thứ 4 quán đã hòa vốn nhưng bạn đang làm 12 tiếng/ngày không lương và muốn bỏ cuộc. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Đóng cửa quán đột ngột không báo trước.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            },
+            "reply": "Gây thiệt hại lớn cho cả hai bên và phát sinh tranh chấp bồi thường.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Mang báo cáo số liệu doanh thu minh bạch ngồi nói chuyện thẳng bằng NVC & Win-Win: đề xuất bổ sung phụ lục trả mức lương quản lý theo giá thị trường từ dòng tiền dương của quán để đảm bảo quán vận hành bền vững lâu dài.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "reply": "Rất chuyên nghiệp! Dữ liệu quán đã hòa vốn là tiêu chuẩn khách quan mạnh nhất để tái đàm phán công bằng.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Âm thầm trích bớt doanh thu tiền mặt hàng ngày bù công sức mà không báo cổ đông.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "reply": "Vi phạm đạo đức và pháp luật (chiếm đoạt tài sản), phá hủy hoàn toàn uy tín.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh dựng Rào chắn Pre-mortem & Ngưỡng Cắt lỗ",
+        "situation": "Người anh hỏi về phương án khi quán lỗ sau 6 tháng. Bạn đề xuất điều khoản thỏa thuận cổ đông nào để cả hai hoàn toàn yên tâm xuống tiền?",
+        "choices": [
+          {
+            "text": "A. Chạy Pre-mortem và đưa ngay 3 điều khoản vào Thỏa thuận góp vốn bằng văn bản: (1) Minh bạch báo cáo thu–chi hàng tuần; (2) Chốt Ngưỡng Cắt lỗ (Kill Criteria) nếu sau 6 tháng không hòa vốn hoặc lỗ chạm mốc X triệu thì thanh lý chia theo tỷ lệ vốn; (3) Quy định rõ quyền rút vốn/chuyển nhượng.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "reply": "Chuẩn mực hợp tác kinh doanh! Rõ ràng ngay từ ngày đầu giúp bảo vệ cả vốn lẫn tình cảm anh em.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Bảo \"Nếu lỗ thì ai mất tiền người nấy tự chịu, cần gì viết giấy\". Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            },
+            "reply": "Thiếu thỏa thuận bằng văn bản sẽ dẫn tới tranh chấp gay gắt khi có biến cố.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Cam kết miệng \"Em đảm bảo 100% quán sẽ lãi lớn ngay tháng thứ 2, anh đừng lo gở miệng\". Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Thiên kiến lạc quan không có rào chắn rủi ro là nguyên nhân hàng đầu khiến các quán góp vốn đổ vỡ.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh kích hoạt BATNA sau khi thương lượng đổ vỡ",
+        "situation": "Cuộc đàm phán với người anh đã dừng lại. Bạn đánh giá lại BATNA (phương án tốt nhất tiếp theo) của chính mình thế nào?",
+        "choices": [
+          {
+            "text": "A. Vay nóng 400 triệu lãi suất cao để tự mở quán 600 triệu chứng minh mình không cần ai. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Quyết định vì cái tôi đẩy bạn thẳng vào Rủi ro Phá sản.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Rút bài học về cách giao tiếp tôn trọng giá trị của đối tác; đánh giá lại năng lực vốn 200 triệu của bản thân để chọn mô hình tinh gọn hơn (bán mang đi/online vốn nhỏ) hoặc chuẩn bị bản kế hoạch tài chính + cấu trúc tách lương/vốn minh bạch trước khi tìm nhà đầu tư mới.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "reply": "Tư duy trưởng thành! Một BATNA rõ ràng giúp bạn chủ động và đàm phán sắc bén hơn ở cơ hội tiếp theo.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Đi kể khắp nơi rằng người anh kia keo kiệt, không biết trọng người tài. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 4
+            },
+            "reply": "Tự làm hẹp mạng lưới cơ hội và uy tín của chính mình.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"15. Mâu thuẫn góp vốn mở quán với người quen\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"15. Mâu thuẫn góp vốn mở quán với người quen\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"15. Mâu thuẫn góp vốn mở quán với người quen\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-1",
+    "title": "29. Tin đồn 'sắp đổi chính sách' gây hoang mang trên mạng",
+    "tag": "Tư duy Phản biện & Thiên kiến",
+    "lessonId": "think-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Đối diện bài đăng viral gây sợ hãi",
+        "situation": "Nhóm cư dân chung cư và bạn bè đồng loạt chia sẻ bài đăng giật tít 'Ngân hàng X sắp mất thanh khoản, rút tiền gấp trước thứ Sáu!'. Bài viết có ảnh chụp màn hình mờ và giọng văn rất gấp gáp. Bạn đang gửi tiết kiệm 150 triệu tại đó.",
+        "choices": [
+          {
+            "text": "A. Áp dụng bộ lọc Phản biện 4 bước: tách Dữ kiện vs. Ý kiến, kiểm tra nguồn chính thống (Ngân hàng Nhà nước, báo chí chính thống, website chính thức ngân hàng X), tìm bằng chứng phản bác trước khi làm bất cứ điều gì.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá tỉnh táo! Kiểm tra trên cổng thông tin chính thức cho thấy tin đồn xuất phát từ 1 tài khoản ẩn danh cắt ghép ảnh cũ từ 3 năm trước; ngân hàng X vẫn hoạt động bình thường.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lập tức tất toán sổ tiết kiệm trước hạn (mất toàn bộ lãi 8 tháng) và chia sẻ tiếp bài viết đó vào nhóm gia đình 'cho mọi người cảnh giác'.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Bạn dính trọn bẫy Thiên kiến Bầy đàn (Bandwagon) và Thiên kiến Cảm xúc: mất oan tiền lãi và vô tình lan truyền tin giả gây hoang mang cho người thân.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chỉ tìm đọc các bình luận đồng tình bên dưới bài viết đó để xem 'mọi người nói sao'.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Đây là Thiên kiến Xác nhận (Confirmation Bias): càng đọc bình luận cùng chiều sợ hãi, bạn càng tin tin đồn là thật.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Tranh luận với người thân đang hoang mang",
+        "situation": "Bác của bạn gọi điện giục: 'Cháu rút ngay đi, hàng xóm bác ai cũng đi rút rồi, không có lửa sao có khói!'.",
+        "choices": [
+          {
+            "text": "A. Bình tĩnh lắng nghe nỗi lo của bác, gửi link thông báo chính thức của Ngân hàng Nhà nước và giải thích nhẹ sự khác biệt giữa tin đồn mạng xã hội với dữ kiện kiểm chứng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Bác dịu xuống hẳn và không bị mất oan lãi tiết kiệm. Bạn giữ được cả lý trí lẫn tình cảm gia đình.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chê thẳng: 'Bác cả tin thế, trên mạng người ta lừa suốt mà bác không biết phân biệt à!'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Lời nói châm biếm khiến bác tự ái và càng cố chấp giữ quan điểm cũ (hiệu ứng phản tác dụng).",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Nghe bác nói đông người rút quá nên đâm ra lung lay, chạy ra quầy rút theo cho 'yên tâm'.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bỏ dữ kiện xác thực để nghe theo đám đông khiến bạn mất tiền oan.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Phá vỡ vòng lặp Thiên kiến Xác nhận",
+        "situation": "Sau 30 phút đọc bình luận hoang mang, bạn bắt đầu đổ mồ hôi tay và định mở app tất toán sổ.",
+        "choices": [
+          {
+            "text": "A. Dừng lại áp dụng Steelmanning: tự hỏi 'Bằng chứng mạnh nhất bác bỏ tin đồn này là gì?' rồi tra thẳng cổng thông tin Ngân hàng Nhà nước và báo chính thống.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Kịp thời kéo phanh! Bạn phát hiện ra tin đồn vô căn cứ trước khi bấm nút mất lãi.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bấm tất toán ngay lập tức mà không kiểm tra thêm nguồn nào.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn mất sạch lãi suất có kỳ hạn chỉ vì phản ứng theo cảm xúc bầy đàn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Hỏi thêm 1 người bạn làm tài chính có chuyên môn để kiểm chứng góc nhìn ngược.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kiểm chứng chéo từ người có chuyên môn giúp bạn thoát khỏi buồng vang thông tin.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Xử lý hậu quả khi lỡ chia sẻ tin giả",
+        "situation": "Chiều hôm đó cơ quan chức năng phát thông cáo bác bỏ tin đồn và xử phạt người tung tin thất thiệt. Trong nhóm gia đình vẫn còn bài bạn vừa chuyển tiếp.",
+        "choices": [
+          {
+            "text": "A. Xóa/thu hồi tin đồn cũ, gửi ngay đính chính kèm link thông cáo chính thức vào nhóm gia đình và xin lỗi mọi người vì đã vội chia sẻ khi chưa kiểm chứng.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Hành động cực kỳ có trách nhiệm! Bạn ngăn được tin giả lan tiếp và rút ra bài học đắt giá.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Im lặng coi như không biết gì vì ngại mất mặt.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Người thân vẫn tiếp tục lo lắng và có thể hành động sai theo tin bạn gửi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chống chế: 'Thà tin nhầm còn hơn bỏ sót!'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Tin nhầm tin giả không giúp an toàn mà gây thiệt hại tiền bạc và vi phạm quy định chia sẻ thông tin sai sự thật.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm chứng nhân quả trong công việc",
+        "situation": "Hôm sau ở công ty, đồng nghiệp chỉ biểu đồ nói: 'Tháng nào mình đổi màu nút mua hàng sang đỏ thì doanh số tăng 20%, vậy màu đỏ chắc chắn giúp tăng doanh số!'. Bạn nhận thấy tháng đó trùng dịp Tết.",
+        "choices": [
+          {
+            "text": "A. Chỉ ra nhẹ nhàng sự khác biệt giữa Tương quan (Correlation) và Nhân quả (Causation), đề xuất chạy thử nghiệm A/B cùng thời điểm để đo chính xác tác động của màu nút.",
+            "score": 10,
+            "reply": "Xuất sắc! Tư duy phản biện thực sự giúp tổ chức tránh ra quyết định sai lầm từ số liệu gây nhiễu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gật đầu đồng ý ngay vì thấy biểu đồ nhìn rất thuyết phục.",
+            "score": 4,
+            "reply": "Dính bẫy nhầm Tương quan thành Nhân quả — yếu tố mùa vụ (Tết) mới là nguyên nhân chính.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bác bỏ gay gắt mà không đưa ra cách kiểm chứng thay thế.",
+            "score": 5,
+            "reply": "Phản biện xây dựng luôn đi kèm phương pháp kiểm chứng khách quan.",
+            "metrics": {
+              "eff": 5,
+              "rel": 4,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Thiết lập bộ lọc thông tin 30 giây",
+        "situation": "Sau sự cố tin đồn, bạn đặt quy tắc nào cho bản thân trước mọi thông tin gây sốc?",
+        "choices": [
+          {
+            "text": "A. Không bao giờ quyết định tiền bạc hay bấm 'Chia sẻ' trong 10 phút đầu khi thấy tin gây sợ hãi/phẫn nộ; luôn kiểm tra nguồn gốc & bằng chứng ngược.",
+            "score": 10,
+            "reply": "Chuẩn mực Tư duy Phản biện! Khoảng dừng 10 phút giúp bạn miễn nhiễm với 95% tin giả.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ tin những bài có trên 1.000 lượt thích và chia sẻ.",
+            "score": 2,
+            "reply": "Độ lan truyền không đồng nghĩa với sự thật — tin giả thường lan nhanh gấp nhiều lần tin thật.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Nghi ngờ tất cả mọi thứ kể cả thông báo chính thức của cơ quan nhà nước.",
+            "score": 4,
+            "reply": "Phản biện khác với hoài nghi cực đoan (cynicism) — cần dựa trên bằng chứng và độ tin cậy nguồn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Bài học sau thiệt hại",
+        "situation": "Bạn vừa mất tiền lãi tiết kiệm vì tin đồn thất thiệt. Bạn thay đổi cách tiếp nhận thông tin thế nào?",
+        "choices": [
+          {
+            "text": "A. Lưu sẵn 3 nguồn tin chính thống uy tín để đối chiếu mỗi khi gặp tin nóng và tập thói quen tách Dữ kiện – Diễn giải – Ý kiến.",
+            "score": 9,
+            "reply": "Bài học đắt giá đã được chuyển hóa thành bộ lọc bảo vệ tài sản lâu dài!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đổ lỗi cho mạng xã hội rồi lần sau lại tiếp tục phản ứng vội vàng.",
+            "score": 2,
+            "reply": "Không nâng cấp bộ lọc cá nhân sẽ khiến bạn dễ lặp lại sai lầm tương tự.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Rút hết tiền mặt để ở nhà cho 'khỏi lo tin đồn'.",
+            "score": 3,
+            "reply": "Giữ tiền mặt lớn tại nhà vừa mất lãi kép/bị lạm phát bào mòn, vừa tiềm ẩn rủi ro trộm cắp và hỏa hoạn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-2",
+    "title": "30. Lỗi giao nhầm đơn hàng lặp lại 3 tháng liên tiếp (5 Whys)",
+    "tag": "Nguyên nhân Gốc rễ (5 Whys)",
+    "lessonId": "think-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Chữa triệu chứng hay đào tới gốc rễ?",
+        "situation": "Đội vận hành của bạn liên tục bị khách phàn nàn giao nhầm phiên bản sản phẩm (4–5 đơn/tháng). Một đồng nghiệp đề xuất: 'Cứ phạt 200k/lỗi vào lương nhân viên đóng gói là hết ngay!'.",
+        "choices": [
+          {
+            "text": "A. Đồng ý phạt tiền nhân viên đóng gói ngay để răn đe.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Nhân viên bất mãn, giấu lỗi khi có sự cố, còn tỷ lệ giao nhầm tháng sau vẫn xảy ra vì nguyên nhân hệ thống chưa hề được sửa.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          },
+          {
+            "text": "B. Tổ chức buổi 5 Whys không đổ lỗi dựa trên dữ kiện: hỏi 'Tại sao đóng nhầm?' → do nhìn nhầm mã SKU gần giống nhau → do tem in chữ quá nhỏ và không có bước quét mã vạch đối chiếu.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Trúng phóc nút thắt hệ thống! Hóa ra mã SP-108A và SP-108B đặt cạnh nhau trên cùng kệ, tem chữ 6pt mờ nhòe nên người cẩn thận nhất cũng dễ nhìn nhầm lúc cao điểm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Gửi email nhắc chung chung: 'Đề nghị mọi người làm việc cẩn thận hơn nữa!'.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Nhắc nhở thiện chí chỉ có tác dụng 3 ngày rồi lỗi cũ lại tái diễn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Thiết kế cơ chế chống sai (Poka-Yoke)",
+        "situation": "Đã tìm ra nguyên nhân gốc: 2 mã sản phẩm dễ nhầm nằm sát nhau và không có bước đối chiếu mã vạch. Bạn chọn giải pháp phòng ngừa nào?",
+        "choices": [
+          {
+            "text": "A. Áp dụng Poka-Yoke: tách 2 mã sang 2 kệ khác màu, in tem chữ lớn + bắt buộc quét mã vạch đơn hàng khớp sản phẩm mới in được phiếu giao (gắn rõ người phụ trách triển khai trong tuần).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Xuất sắc! Thiết kế quy trình khiến 'muốn làm sai cũng khó' đã đưa tỷ lệ giao nhầm về 0% suốt 3 tháng tiếp theo.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ tăng thêm 1 người đứng giám sát bằng mắt thường.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Tốn gấp đôi nhân lực nhưng mắt người vẫn có thể mỏi và nhìn nhầm lúc cao điểm.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Lập biên bản kỷ luật người đóng nhầm gần nhất dù đã biết lỗi do tem nhỏ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Đi ngược lại tinh thần sửa hệ thống, làm đội ngũ mất niềm tin.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Khi nhắc nhở không còn tác dụng",
+        "situation": "2 tuần sau email nhắc nhở, lại có thêm 3 đơn giao nhầm. Sếp yêu cầu bạn báo cáo nguyên nhân thật sự.",
+        "choices": [
+          {
+            "text": "A. Xuống trực tiếp khu đóng gói quan sát quy trình thật và chạy 5 Whys cùng nhân viên để tìm nút thắt vật lý/quy trình.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quan sát thực địa (Gemba) kết hợp 5 Whys lập tức lộ ra lỗi tem mờ và cách xếp kệ dễ nhầm!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gửi thêm email viết in hoa đỏ cảnh cáo nặng hơn.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Chữ to hơn không sửa được quy trình lỗi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tự mình xuống kiểm tra lại toàn bộ đơn hàng mỗi tối.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Bạn đang dùng sức người vá tạm lỗ hổng hệ thống — không thể bền vững khi đơn hàng tăng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Hậu quả của văn hóa đổ lỗi",
+        "situation": "Sau khi bị phạt lương, 1 nhân viên giỏi xin nghỉ và những người còn lại làm việc rất căng thẳng, sợ báo lỗi sớm.",
+        "choices": [
+          {
+            "text": "A. Dừng cơ chế phạt cảm tính, họp lắng nghe thẳng thắn cùng đội chạy 5 Whys tìm lỗi quy trình (tem nhãn, kệ hàng, bước đối chiếu) để sửa từ gốc.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Đội ngũ cởi mở chia sẻ ngay các điểm dễ nhầm mà trước đây họ ngại nói, giúp bạn tìm ra gốc rễ thật.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tăng mức phạt lên 500k/lỗi cho 'sợ mà chừa'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Đội ngũ tan rã và lỗi vẫn xảy ra với nhân sự mới.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đổi sang bộ phận khác tự đóng gói mà không sửa tem nhãn.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Đổi người nhưng giữ nguyên quy trình lỗi sẽ cho ra đúng kết quả lỗi cũ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm chứng hiệu quả sau 30 ngày",
+        "situation": "Hệ thống chống sai mới đã chạy được 1 tháng. Bạn làm gì để đảm bảo cải tiến bền vững?",
+        "choices": [
+          {
+            "text": "A. Đo lại tỷ lệ lỗi sau 30 ngày (từ 5 đơn/tháng xuống 0), ghi thành quy chuẩn hướng dẫn cho nhân sự mới và chia sẻ bài học với các nhóm khác.",
+            "score": 10,
+            "reply": "Hoàn hảo! Vòng khép kín 5 Whys → Poka-Yoke → Đo kiểm → Chuẩn hóa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy ổn rồi nên bỏ qua bước quét mã vạch lúc cao điểm cho nhanh.",
+            "score": 3,
+            "reply": "Cắt bỏ rào chắn chống sai đúng lúc áp lực cao nhất sẽ khiến lỗi quay lại ngay.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Không cần theo dõi số liệu nữa.",
+            "score": 5,
+            "reply": "Không đo kiểm sau cải tiến sẽ không biết biện pháp mới có phát sinh nút thắt phụ hay không.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chuẩn hóa chống lặp lỗi",
+        "situation": "Bạn đã nhận ra lỗi quy trình nhưng vẫn đang dùng kiểm tra thủ công là chính.",
+        "choices": [
+          {
+            "text": "A. Chuyển từ kiểm tra bằng trí nhớ sang thiết kế chống sai trực quan (màu sắc kệ, tem lớn, mã vạch) và đo kết quả sau 4 tuần.",
+            "score": 10,
+            "reply": "Rất sắc bén! Giảm phụ thuộc vào trí nhớ con người là bản chất của cải tiến hệ thống.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục kiểm tra tay thêm vài tháng nữa xem sao.",
+            "score": 5,
+            "reply": "Chi phí thời gian lớn và vẫn còn xác suất lỗi khi mệt mỏi.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Coi 3–4 đơn lỗi/tháng là 'bình thường không tránh được'.",
+            "score": 3,
+            "reply": "Chấp nhận lỗi hệ thống kéo dài sẽ bào mòn uy tín thương hiệu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Khởi động lại bằng tư duy hệ thống",
+        "situation": "Sự cố vẫn tái diễn sau nhiều biện pháp xử phạt. Bạn thay đổi cách tiếp cận thế nào?",
+        "choices": [
+          {
+            "text": "A. Áp dụng nguyên tắc 'Cứng rắn với quy trình, mềm mỏng với con người': chạy lại 5 Whys từ dữ kiện thực tế để thiết kế 1 biện pháp chống sai ngay tuần này.",
+            "score": 9,
+            "reply": "Chuyển đổi đúng hướng! Sửa gốc rễ quy trình luôn hiệu quả và bền vững hơn đổ lỗi cá nhân.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tuyển lại toàn bộ nhân sự mới nhưng giữ nguyên cách làm cũ.",
+            "score": 2,
+            "reply": "Chi phí tuyển dụng cao mà tỷ lệ lỗi cũ vẫn lặp lại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Giấu số liệu lỗi khi báo cáo lên trên.",
+            "score": 1,
+            "reply": "Che giấu sự cố khiến rủi ro tích tụ thành khủng hoảng lớn hơn.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-3",
+    "title": "31. Quyết định rút 300 triệu mở quán cà phê (10-10-10 & Pre-mortem)",
+    "tag": "Ra quyết định (10-10-10 & Pre-mortem)",
+    "lessonId": "think-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Phân loại Cửa 1 chiều & Lăng kính 10-10-10",
+        "situation": "Bạn thấy một mặt bằng sang nhượng giá 'hời' 300 triệu (gần như toàn bộ tiền tiết kiệm của bạn), chủ cũ giục đặt cọc ngay trong 48 giờ kẻo người khác lấy mất. Bạn rất hào hứng muốn làm chủ.",
+        "choices": [
+          {
+            "text": "A. Nhận diện đây là Quyết định Cửa 1 chiều (khó đảo ngược), từ chối bị ép thời gian; áp dụng 10-10-10 (10 phút hưng phấn, 10 tháng gánh lỗ nếu vắng khách, 10 năm mất vốn tích lũy) và chạy Pre-mortem liệt kê 3 nguyên nhân dễ thất bại nhất.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Cực kỳ bản lĩnh! Nhờ Pre-mortem, bạn phát hiện ra đoạn đường đó sắp sửa vỉa hè 6 tháng và không có chỗ đỗ xe máy — đúng lý do chủ cũ bán tháo!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đặt cọc ngay 100 triệu trong chiều nay vì sợ mất cơ hội 'ngàn năm có một'.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Dính bẫy khan hiếm giả tạo (FOMO)! Ký xong bạn mới biết hợp đồng nhà chỉ còn 8 tháng và chủ nhà sắp tăng tiền thuê 40%.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Suy nghĩ mông lung suốt 2 tháng không viết ra tiêu chí gì, cuối cùng không quyết định được việc gì cả.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Tê liệt vì thiếu khung tiêu chí khiến bạn mất thời gian mà vẫn không rút ra được bài học kinh doanh nào.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Thiết kế Rào chắn Rủi ro & Ngưỡng Cắt lỗ",
+        "situation": "Bạn bỏ qua mặt bằng rủi ro kia, nhưng vẫn muốn thử kinh doanh đồ uống bài bản hơn. Bạn thiết kế bước tiếp theo thế nào?",
+        "choices": [
+          {
+            "text": "A. Biến Cửa 1 chiều thành Cửa 2 chiều: thử mô hình tinh gọn vốn nhỏ (50 triệu, giữ nguyên Quỹ khẩn cấp) và đặt rõ Kill Criteria (nếu sau 6 tháng không hòa vốn vận hành thì dừng ngay).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tư duy doanh nhân chuẩn mực! Bạn học được trọn vẹn vận hành thực tế trong biên an toàn tài chính tuyệt đối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vay thêm 300 triệu nữa để mở quán thật to cho 'đẳng cấp, dễ hút khách'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Phóng đại rủi ro khi chưa kiểm chứng mô hình kinh doanh rất dễ dẫn tới phá sản.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chấm điểm 3 mặt bằng tiềm năng theo 5 tiêu chí trọng số (lưu lượng khách, chỗ đỗ xe, giá thuê, thời hạn HĐ, đối thủ) trước khi chọn.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Ma trận trọng số giúp bạn loại bỏ cảm tính và chọn mặt bằng tối ưu khách quan.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Thoát khỏi tê liệt phân tích",
+        "situation": "Bạn muốn phân biệt việc nào nên quyết nhanh, việc nào cần phân tích kỹ để không bị trì trệ.",
+        "choices": [
+          {
+            "text": "A. Áp dụng nguyên tắc Cửa 2 chiều (mua thiết bị nhỏ, chọn khóa học, thử menu) thì quyết trong 15 phút; chỉ dành phân tích Pre-mortem sâu cho Cửa 1 chiều (ký thuê nhà dài hạn, góp vốn lớn).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn xác! Năng lượng trí óc được dồn đúng chỗ tạo ra giá trị lớn nhất.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lập bảng Excel 20 tiêu chí cho cả việc chọn mua cái máy xay sinh tố 1 triệu.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Phân tích quá mức cho quyết định nhỏ gây kiệt sức quyết định (decision fatigue).",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Mọi quyết định lớn nhỏ đều tung đồng xu hoặc làm theo cảm hứng.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Rất nguy hiểm khi áp dụng cho các quyết định tài chính lớn khó đảo ngược.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Kích hoạt Ngưỡng Cắt lỗ sau khi lỡ cọc",
+        "situation": "Bạn đã lỡ đặt cọc 100 triệu và phát hiện ra mặt bằng cực kỳ bất lợi. Chủ cũ yêu cầu đóng nốt 200 triệu còn lại để bàn giao.",
+        "choices": [
+          {
+            "text": "A. Vượt qua Thiên kiến Chi phí chìm (Sunk Cost): đàm phán thu hồi một phần cọc nếu có lỗi che giấu thông tin hợp đồng, hoặc chấp nhận cắt lỗ 100 triệu thay vì ném thêm 200 triệu + chi phí lỗ hàng tháng vào cái hố không đáy.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định đau nhưng cực kỳ sáng suốt! Bảo toàn được 200 triệu còn lại và tránh chuỗi lỗ kéo dài 1–2 năm.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếc 100 triệu cọc nên đóng nốt 200 triệu làm liều với hy vọng 'biết đâu may mắn đông khách'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Bẫy Chi phí chìm khiến khoản lỗ phình từ 100 triệu lên 450 triệu sau 6 tháng gồng lỗ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Tìm luật sư/người có kinh nghiệm kiểm tra lại biên bản đặt cọc xem có điều khoản vô hiệu để đàm phán hoàn cọc.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Rất khôn ngoan! Nếu bên sang nhượng cố tình giấu việc hợp đồng sắp hết hạn, bạn có cơ sở thương lượng thu hồi lại tiền.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Đánh giá theo mốc Kill Criteria",
+        "situation": "Sau 6 tháng chạy mô hình tinh gọn, bạn nhìn lại sổ sách để quyết định mở rộng hay điều chỉnh.",
+        "choices": [
+          {
+            "text": "A. Đối chiếu đúng bảng tiêu chí & Kill Criteria đã viết trước khi bắt đầu (doanh thu, biên lợi nhuận, thời gian bỏ ra) rồi mới quyết định mở rộng có kiểm soát.",
+            "score": 10,
+            "reply": "Hoàn hảo! Kỷ luật ra quyết định dựa trên tiêu chí định trước giúp bạn tránh mọi cái bẫy cảm tính.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dời mốc Kill Criteria liên tục dù đang lỗ 6 tháng liền vì 'tiếc công'.",
+            "score": 3,
+            "reply": "Tự phá vỡ ngưỡng cắt lỗ khiến công cụ Pre-mortem mất hết tác dụng bảo vệ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Thấy tháng thứ 6 vừa hòa vốn là vay ngay 1 tỷ mở 3 chi nhánh.",
+            "score": 2,
+            "reply": "Mở rộng quá sớm trước khi quy trình ổn định là nguyên nhân số 1 khiến quán nhỏ sụp đổ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Lưu Nhật ký Quyết định (Decision Journal)",
+        "situation": "Trải nghiệm vừa rồi giúp bạn hiểu rõ hơn cách mình phản ứng dưới áp lực thời gian.",
+        "choices": [
+          {
+            "text": "A. Ghi 1 trang Nhật ký Quyết định: lý do chọn, 3 rủi ro Pre-mortem và bài học để kiểm chứng lại sau 6 tháng.",
+            "score": 10,
+            "reply": "Rất bài bản! Decision Journal giúp bạn nâng cấp chất lượng phán đoán theo cấp số nhân qua từng năm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Quên luôn vụ này, không cần ghi chép gì.",
+            "score": 5,
+            "reply": "Trí nhớ thường tự viết lại quá khứ theo hướng có lợi cho cái tôi, làm ta khó rút kinh nghiệm thật.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Từ bỏ hoàn toàn mọi ý định đầu tư/kinh doanh trong tương lai.",
+            "score": 4,
+            "reply": "Bài học là phải có quy trình lọc rủi ro, không phải sợ hãi đóng cửa mọi cơ hội.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Cắt lỗ & Phục hồi vốn",
+        "situation": "Khoản đầu tư cảm tính đang bào mòn tiền mặt mỗi tháng. Bạn chọn hướng xử lý nào?",
+        "choices": [
+          {
+            "text": "A. Chốt ngay ngưỡng cắt lỗ trong 30 ngày, thanh lý gọn tài sản thu hồi vốn, quay lại ổn định thu nhập chính và áp dụng 10-10-10 + Pre-mortem cho mọi quyết định lớn sau này.",
+            "score": 9,
+            "reply": "Dũng cảm cắt lỗ đúng lúc là kỹ năng sinh tồn tài chính cực kỳ quan trọng!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục vay nóng bù lỗ hàng tháng vì sợ bạn bè chê thất bại.",
+            "score": 1,
+            "reply": "Sĩ diện nhất thời cộng với lãi vay nóng sẽ kéo bạn vào khủng hoảng nợ nghiêm trọng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho vận xui.",
+            "score": 2,
+            "reply": "Không nhìn nhận lỗ hổng trong quy trình ra quyết định sẽ khiến rủi ro lặp lại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-4",
+    "title": "32. Chữa cháy tăng ca liên miên khiến lỗi càng nhiều (Systems Thinking)",
+    "tag": "Tư duy Hệ thống & Điểm đòn bẩy",
+    "lessonId": "think-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Nhận diện vòng xoáy phản hồi tăng cường",
+        "situation": "Đội phát triển sản phẩm của bạn đang trễ tiến độ. Sếp đề xuất: 'Cả đội tăng ca thêm 3 tiếng mỗi tối và bỏ qua bước kiểm thử (QA) để kịp ra mắt tuần này!'. Bạn thấy tháng trước làm vậy xong phải mất 2 tuần sửa lỗi phát sinh.",
+        "choices": [
+          {
+            "text": "A. Vẽ nhanh vòng lặp nhân quả cho sếp thấy: Tăng ca & bỏ QA → Nhiều lỗi hơn → Tốn thêm giờ chữa cháy → Càng trễ tiến độ hơn; đề xuất Điểm đòn bẩy: cắt 30% tính năng phụ (scope) và giữ nguyên QA cho 70% lõi.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Xuất sắc! Nhìn ra vòng lặp khuếch đại vấn đề và đánh đúng Điểm đòn bẩy (cắt scope phụ thay vì cắt chất lượng) giúp sếp đồng ý ngay.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Làm theo ngay không phản biện: bỏ QA và thức đêm gõ code cho kịp ngày ra mắt.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Sản phẩm lên sóng đúng ngày nhưng sập liên tục trong 48 giờ đầu, khách hàng phàn nàn dữ dội và cả đội kiệt sức.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Xin tuyển gấp thêm 3 người mới vào ngay tuần này để chạy kịp.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Bỏ qua Độ trễ (Time Delay) & Định luật Brooks: thêm người vào dự án đang trễ khiến nhân sự cũ mất thời gian hướng dẫn, tiến độ càng chậm thêm!",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Kiên trì vượt qua Độ trễ hệ thống",
+        "situation": "Sau 1 tuần giữ chuẩn QA và dọn nợ kỹ thuật, số tính năng hoàn thành tuần đầu nhìn có vẻ chậm hơn 10% so với trước. Một thành viên lo lắng muốn quay lại cách 'làm ẩu cho nhanh'.",
+        "choices": [
+          {
+            "text": "A. Giải thích về Độ trễ (Time Delay) của hệ thống: đầu tư chất lượng luôn cần 2–3 tuần mới thấy tốc độ bật lên nhờ giảm 80% thời gian chữa cháy; cùng đội đo chỉ số 'số lỗi phát sinh' để thấy tín hiệu tích cực sớm.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá chuẩn Tư duy Hệ thống! Sang tuần thứ 3, lỗi giảm 75% và tốc độ ra tính năng thực tế nhanh gấp rưỡi trước đây.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nóng ruột hủy bỏ chuẩn QA để lấy lại cảm giác 'nhanh' ngay lập tức.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Rút phích ngay trước ngưỡng độ trễ khiến mọi công sức tuần đầu đổ sông đổ biển.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Ép mọi người vừa giữ QA vừa tăng ca bù 10% kia.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Mệt mỏi sẽ âm thầm làm giảm chất lượng trở lại.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Xử lý tác dụng phụ của việc thêm người vội",
+        "situation": "3 nhân sự mới vào cần người kèm cặp nên tuần này tốc độ chung giảm mạnh hơn nữa.",
+        "choices": [
+          {
+            "text": "A. Điều chỉnh ngay: tách rõ 1 đầu mối hướng dẫn người mới với tài liệu chuẩn, đồng thời cắt giảm tính năng phụ cho đợt ra mắt tuần này.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kiểm soát lại cấu trúc hệ thống giúp cả nhóm sớm ổn định nhịp và tận dụng tốt nhân sự mới sau 3 tuần độ trễ.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục tuyển thêm 3 người nữa cho đủ tốc độ.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Vòng xoáy hỗn loạn càng phình to hơn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thả người mới tự bơi không hướng dẫn để tiết kiệm giờ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Sản phẩm phát sinh hàng loạt lỗi ngầm khó sửa về sau.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Phá vỡ vòng xoáy chữa cháy sau khi sập hệ thống",
+        "situation": "Hệ thống vừa ra mắt gặp 12 lỗi nghiêm trọng, khách hàng gọi liên tục. Sếp hỏi làm sao thoát cảnh này mãi mãi?",
+        "choices": [
+          {
+            "text": "A. Đề xuất 'đóng băng tính năng mới' 5 ngày để vá dứt điểm lỗi lõi, thiết lập bộ kiểm thử tự động cơ bản và quy tắc không bao giờ bỏ QA dù gấp.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Cắt đứt đúng điểm đòn bẩy của vòng xoáy! Sau 1 tuần ổn định, cả đội lấy lại nhịp làm việc bình thường.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục vừa vá tạm vừa đẩy thêm tính năng mới song song.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Hiệu ứng 'chữa chỗ này hỏng chỗ kia' khiến hệ thống ngày càng mong manh.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chuyển sang trực đêm xoay vòng để kịp sửa mỗi khi khách báo lỗi.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Chỉ giải quyết triệu chứng bề nổi mà không chặn nguồn sinh lỗi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Thiết lập cảnh báo sớm hệ thống",
+        "situation": "Hệ thống đã vận hành trơn tru trở lại. Bạn đặt chỉ số nào để không tái rơi vào vòng xoáy cũ?",
+        "choices": [
+          {
+            "text": "A. Theo dõi song song 2 chỉ số cân bằng: Tốc độ giao hàng + Tỷ lệ lỗi phát sinh (nếu lỗi vượt ngưỡng thì tự động ưu tiên dọn nợ kỹ thuật trước).",
+            "score": 10,
+            "reply": "Tuyệt vời! Cơ chế phản hồi cân bằng (Balancing Loop) giữ hệ thống khỏe mạnh dài hạn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ đo duy nhất số lượng tính năng ra mắt mỗi tuần.",
+            "score": 4,
+            "reply": "Đo lệch 1 chiều sẽ sớm đẩy đội quay lại bẫy làm nhanh làm ẩu (Hiệu ứng Rắn hổ mang).",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Không cần đo chỉ số nào, cứ cảm thấy ổn là được.",
+            "score": 5,
+            "reply": "Thiếu vòng phản hồi số liệu khiến rủi ro âm ỉ khó phát hiện sớm.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Đánh đúng điểm đòn bẩy",
+        "situation": "Tình hình tạm ổn nhưng vẫn tốn khá nhiều công sức duy trì thủ công.",
+        "choices": [
+          {
+            "text": "A. Dành 15% thời gian mỗi tuần đầu tư vào điểm đòn bẩy (tự động hóa kiểm thử & tài liệu chuẩn) để giảm công chữa cháy về lâu dài.",
+            "score": 10,
+            "reply": "Chuẩn mực Tư duy Hệ thống — tác động nhỏ nhưng cải thiện toàn cục!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đợi khi nào thật rảnh mới tối ưu quy trình.",
+            "score": 4,
+            "reply": "Trong một hệ thống nhiều lỗi, sẽ không bao giờ có 'lúc rảnh' nếu bạn không chủ động khóa lịch cải tiến.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tăng giờ làm thêm cố định vào sáng thứ Bảy.",
+            "score": 3,
+            "reply": "Đốt sức người chỉ tạo ra vòng xoáy mệt mỏi mới.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Dừng lại để nhìn toàn cảnh",
+        "situation": "Đội ngũ đang kiệt sức mà lỗi vẫn tăng. Bạn chọn bước thay đổi căn bản nào?",
+        "choices": [
+          {
+            "text": "A. Vẽ sơ đồ vòng lặp nguyên nhân cùng cả đội, cắt giảm khối lượng việc đang mở song song và khôi phục bước kiểm chuẩn chất lượng.",
+            "score": 9,
+            "reply": "Dừng đúng lúc để sửa cấu trúc hệ thống là con đường duy nhất thoát khỏi vòng xoáy chữa cháy!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục thúc ép tiến độ mạnh hơn nữa.",
+            "score": 2,
+            "reply": "Đẩy mạnh vào vòng lặp xấu chỉ làm hệ thống sụp đổ nhanh hơn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đổi sang dùng 1 công cụ quản lý dự án mới mà không đổi cách làm.",
+            "score": 4,
+            "reply": "Công cụ mới trên quy trình hỏng chỉ làm tăng thêm rắc rối.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-6",
+    "title": "33. Chọn nhận thưởng ngắn hạn hay đầu tư kỹ năng dài hạn?",
+    "tag": "Tư duy Bậc hai & Chi phí Cơ hội",
+    "lessonId": "think-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Nhìn xuyên qua hệ quả bậc 1",
+        "situation": "Bạn nhận được 2 đề nghị cùng lúc: (1) Job part-time nhập liệu lặp lại trả ngay 8 triệu/tháng (tốn 2,5 tiếng mỗi tối), hoặc (2) Dành 2 tiếng mỗi tối trong 6 tháng học sâu phân tích dữ liệu & tự động hóa (trước mắt 0 đồng, thậm chí tốn 5 triệu tiền tài liệu).",
+        "choices": [
+          {
+            "text": "A. Vẽ đủ 3 tầng hệ quả ('Và sau đó thì sao?') & tính Chi phí Cơ hội: nếu tài chính hiện tại đã đủ sống và có Quỹ khẩn cấp, chọn đầu tư 6 tháng học kỹ năng lõi (Bậc 1 hơi thiệt nhưng Bậc 2–3 giúp tăng thu nhập chính bền vững thêm 10–15 triệu/tháng).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Tư duy Bậc hai sắc bén! Bạn thấy rõ Chi phí Cơ hội ẩn sau 8 triệu nhập liệu chính là mất 6 tháng vàng để nâng cấp trần thu nhập cả sự nghiệp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chọn ngay việc nhập liệu 8 triệu/tháng mà không tính hệ quả sau 1–2 năm vì 'tiền tươi thóc thật là chắc ăn nhất'.",
+            "score": 5,
+            "nextNodeId": "r2_a",
+            "reply": "Hợp lý nếu bạn đang thiếu tiền sinh hoạt gấp, nhưng nếu không thiếu gấp thì sau 1 năm bạn vẫn ở nguyên mức kỹ năng cũ và kiệt sức mỗi tối.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Nhận cả hai cùng lúc, chấp nhận chỉ ngủ 4 tiếng mỗi đêm.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Hệ quả bậc 2 của thiếu ngủ là giảm trí nhớ, suy giảm hiệu suất công việc chính và dễ bỏ dở cả hai sau 3 tuần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Phát hiện Bẫy Tối ưu Cục bộ (Cobra Effect)",
+        "situation": "Ở công ty, bạn phụ trách thiết lập KPI cho đội CSKH. Có ý kiến đề xuất: 'Thưởng nóng theo số lượng cuộc gọi kết thúc càng nhanh càng tốt để giảm thời gian chờ!'. Bạn đánh giá hệ quả bậc 2 thế nào?",
+        "choices": [
+          {
+            "text": "A. Cảnh báo ngay Hiệu ứng Rắn hổ mang (Cobra Effect): nếu chỉ thưởng tốc độ cúp máy, nhân viên sẽ trả lời qua loa hoặc cúp sớm → khách phải gọi lại 3 lần → tổng tải cuộc gọi tăng gấp đôi! Đề xuất đo 'tỷ lệ giải quyết xong ngay lần gọi đầu (FCR)' + điểm hài lòng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá đẳng cấp! Bạn cứu công ty khỏi một thiết kế KPI phản tác dụng kinh điển.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đồng ý ngay vì thấy chỉ số 'thời gian trung bình mỗi cuộc gọi' sẽ giảm đẹp ngay tuần đầu.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bậc 1 nhìn rất đẹp, nhưng Bậc 2 là tỷ lệ khách phàn nàn và rời bỏ tăng vọt sau 1 tháng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Cho chạy thử 2 tuần nhưng theo dõi song song tỷ lệ khách gọi lại trong 48 giờ.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Rất khoa học! Đặt chỉ số đối trọng giúp phát hiện ngay tác dụng phụ bậc 2 trước khi nhân rộng.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Thoát bẫy bán thời gian lấy tiền mãi mãi",
+        "situation": "Sau 3 tháng làm nhập liệu buổi tối, bạn có thêm 24 triệu nhưng thấy mắt mờ, mệt mỏi và công việc chính bị chững lại.",
+        "choices": [
+          {
+            "text": "A. Dùng 24 triệu làm đệm tài chính rồi chủ động dừng việc nhập liệu, chuyển 2 tiếng buổi tối sang nâng cấp kỹ năng tạo đòn bẩy thu nhập cao hơn.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Bước chuyển mình cực kỳ thông minh — biến thu nhập ngắn hạn thành bàn đạp cho bậc 2–3!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhận thêm 1 job nhập liệu nữa vào cuối tuần cho đủ 12 triệu/tháng.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn đang đánh đổi sức khỏe và cơ hội tăng trưởng dài hạn lấy công việc dễ bị tự động hóa thay thế.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tự viết công cụ/Excel tự động hóa bớt 50% khâu nhập liệu để vừa giữ thu nhập vừa dư giờ học.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá sáng tạo! Bạn vừa thực hành kỹ năng tự động hóa thật, vừa giải phóng thời gian.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Trả giá vì bỏ qua Chi phí Cơ hội của giấc ngủ",
+        "situation": "Sau 2 tuần ngủ 4 tiếng/đêm, bạn làm sai báo cáo ở công ty chính và không nhớ nổi kiến thức vừa học tối qua.",
+        "choices": [
+          {
+            "text": "A. Dừng ngay việc ôm đồm, tính rõ Chi phí Cơ hội của việc đánh mất phong độ công việc chính; cắt việc nhập liệu để ưu tiên ngủ đủ 7 tiếng + học sâu 1 tiếng chất lượng.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Điều chỉnh kịp thời giúp bạn bảo vệ nguồn thu nhập cốt lõi và học thực sự hiệu quả.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Uống thêm nước tăng lực để cố giữ cả hai.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Hệ quả bậc 2–3 là suy kiệt sức khỏe và nguy cơ mất cả công việc chính.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Bỏ phần học, chỉ giữ việc nhập liệu vì thấy có tiền ngay.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Ổn định hơn trước mắt nhưng bạn vẫn cần kế hoạch nâng kỹ năng sau 3–6 tháng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Ứng dụng Tư duy Bậc hai vào đời sống",
+        "situation": "Bạn thấy thói quen hỏi 'Và sau đó thì sao?' giúp ích rất nhiều. Làm sao áp dụng đều đặn mà không bị chậm chạp?",
+        "choices": [
+          {
+            "text": "A. Dành đúng 30 giây đặt 2 câu hỏi trước mọi quyết định tài chính/sự nghiệp/thời gian lớn: 'Hệ quả sau 6 tháng–3 năm là gì?' và 'Chọn cái này thì mình đang nói KHÔNG với điều gì?'.",
+            "score": 10,
+            "reply": "Hoàn hảo! Nhanh gọn, sắc bén và bảo vệ bạn trước mọi lựa chọn 'ngon bậc 1, đắng bậc 2'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Suy diễn tới bậc 5, bậc 6 cho mọi việc nhỏ như chọn món ăn trưa.",
+            "score": 4,
+            "reply": "Quá đà sẽ gây lo âu và tốn thời gian vô ích.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Chỉ áp dụng khi bị sếp hỏi.",
+            "score": 5,
+            "reply": "Các quyết định cá nhân về tiền bạc, sức khỏe và thời gian mới là nơi Tư duy Bậc hai tạo lợi ích kép lớn nhất.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Tái phân bổ thời gian theo giá trị dài hạn",
+        "situation": "Bạn đã lấy lại cân bằng. Bước chốt để tối ưu Chi phí Cơ hội trong 6 tháng tới là gì?",
+        "choices": [
+          {
+            "text": "A. Dành cố định 5 giờ/tuần cho 1 kỹ năng đòn bẩy có tác động bậc 2–3 rõ rệt tới sự nghiệp.",
+            "score": 10,
+            "reply": "Kỷ luật nhỏ đều đặn tạo ra khoảng cách năng lực vượt trội sau 6–12 tháng!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giữ nguyên lịch trình cũ không thay đổi gì.",
+            "score": 4,
+            "reply": "Chi phí cơ hội của việc đứng yên là bị tụt hậu khi thị trường thay đổi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Thử nhảy sang 3 nghề phụ khác nhau cùng lúc.",
+            "score": 4,
+            "reply": "Phân tán nguồn lực khiến không mảng nào đủ sâu để tạo đột phá.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Rút bài học về Bẫy ngắn hạn",
+        "situation": "Nhìn lại hậu quả bậc 2 vừa xảy ra, bạn điều chỉnh nguyên tắc chọn việc thế nào?",
+        "choices": [
+          {
+            "text": "A. Luôn viết ra cả lợi ích tức thời lẫn cái giá phải trả sau 6–12 tháng trước khi gật đầu bất kỳ cam kết lớn nào.",
+            "score": 9,
+            "reply": "Thói quen đơn giản nhưng giúp bạn tránh hầu hết các cái bẫy tối ưu ngắn hạn!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục ưu tiên cảm giác có kết quả ngay hôm nay.",
+            "score": 2,
+            "reply": "Tư duy bậc 1 lặp lại sẽ tiếp tục mang lại những hệ quả dài hạn tốn kém.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Không nhận thêm bất kỳ thử thách mới nào nữa.",
+            "score": 3,
+            "reply": "Đóng cửa hoàn toàn cũng có chi phí cơ hội rất lớn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  },
+  {
+    "id": "sc-think-8",
+    "title": "34. AI viết báo cáo pháp lý cực mượt nhưng trích sai điều luật",
+    "tag": "AI Literacy & Chống Lệ thuộc",
+    "lessonId": "think-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tư duy trước — Prompt sau",
+        "situation": "Sếp cần bản tổng hợp nhanh quyền lợi nghỉ việc & trợ cấp thôi việc theo luật Việt Nam hiện hành trong chiều nay. Bạn hỏi AI và nhận được bài viết cực kỳ trôi chảy, trích dẫn rõ 'Điều 46 Bộ luật Lao động' cùng một số điều khoản nghe rất thuyết phục.",
+        "choices": [
+          {
+            "text": "A. Phân loại đây là đầu ra rủi ro cao (Pháp lý): áp dụng Kiểm chứng 3 điểm (Source · Logic · Edge Case), tự đối chiếu từng điều luật trên cổng vbpl.vn / văn bản gốc trước khi đưa vào báo cáo.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Cứu một bàn thua trông thấy! Khi đối chiếu văn bản gốc, bạn phát hiện AI đã bịa ra 1 khoản phụ và dùng mức lương tối thiểu cũ từ năm 2024 thay vì Nghị định 293/2025/NĐ-CP!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Copy nguyên văn gửi ngay cho sếp vì thấy AI viết hay, mạch lạc và có số điều luật đầy đủ.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Sếp gửi sang bộ phận Pháp chế và bị phát hiện trích sai điều luật + số liệu lỗi thời. Uy tín chuyên môn của bạn sụt giảm nghiêm trọng!",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Hỏi lại chính con AI đó: 'Mày chắc chắn thông tin trên đúng 100% không?' rồi tin câu trả lời 'Chắc chắn đúng!' của nó.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Bẫy ảo giác & tự xác nhận: AI có thể khẳng định rất tự tin ngay cả khi thông tin nó vừa sinh ra là sai!",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Chống Thiên kiến Nịnh hót (Sycophancy) của AI",
+        "situation": "Bạn đang phân vân 1 phương án kinh doanh mới và muốn dùng AI để kiểm tra tính khả thi. Nếu hỏi 'Ý tưởng này của tôi tuyệt vời đúng không?', AI thường khen hết lời.",
+        "choices": [
+          {
+            "text": "A. Tự viết 3 giả thuyết của mình trước (Think First), sau đó dùng Prompt Phản biện: 'Hãy đóng vai chuyên gia phản biện độc lập, chỉ ra 3 giả định yếu nhất và 2 kịch bản khiến phương án này thất bại'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Đỉnh cao AI Literacy! AI chỉ ra 2 lỗ hổng dòng tiền cực sắc mà bạn chưa nghĩ tới, biến AI thành đối tác phản biện thay vì cái máy khen nịnh.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhờ AI viết 10 lý do ủng hộ ý tưởng của mình cho thêm tự tin.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn đang dùng AI để khuếch đại Thiên kiến Xác nhận của chính mình.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Không dùng AI nữa vì sợ nó nói sai.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Cực đoan bỏ công cụ sẽ làm bạn mất lợi thế năng suất — quan trọng là dùng đúng cách có kiểm chứng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Sửa lỗi kiểm chứng chéo",
+        "situation": "Đồng nghiệp liếc qua bản nháp bạn định gửi và hỏi: 'Mức lương tối thiểu vùng này là số cũ từ 2024 mà, bạn đã kiểm tra nguồn gốc chưa?'.",
+        "choices": [
+          {
+            "text": "A. Cảm ơn đồng nghiệp, mở thẳng văn bản pháp luật gốc (vbpl.vn) đối chiếu lại toàn bộ số liệu và sửa chuẩn trước khi gửi sếp.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời chặn lỗi trước khi gửi ra ngoài và rút kinh nghiệm sâu sắc về nguyên tắc kiểm chứng 3 điểm.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Cãi lại: 'AI mới nhất nó trả lời thế mà, chắc chắn đúng!'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Tin mù quáng vào AI khiến báo cáo sai lệch nghiêm trọng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Xóa hết đoạn có số liệu đi cho khỏi phải kiểm tra.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Báo cáo trở nên chung chung, vô giá trị với người cần ra quyết định.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Khắc phục sau khi lỡ gửi thông tin AI bịa",
+        "situation": "Sếp nhắn lại rất nghiêm khắc: 'Lần sau đừng copy AI gửi thẳng cho anh nữa, sai luật thế này rất nguy hiểm!'.",
+        "choices": [
+          {
+            "text": "A. Nhận lỗi thẳng thắn không đổ cho công cụ, lập tức tra văn bản gốc gửi bản đính chính chuẩn xác kèm link nguồn pháp luật trong vòng 1 giờ.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Cách xử lý có trách nhiệm giúp giảm nhẹ thiệt hại uy tín; người chịu trách nhiệm cuối cùng luôn là con người, không phải AI.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đổ lỗi: 'Tại con AI nó bịa chứ em có biết đâu'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Đổ lỗi cho công cụ thể hiện sự thiếu trách nhiệm nghề nghiệp nặng nề.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Im lặng né tránh không gửi bản sửa lại.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Báo cáo sai vẫn treo đó và niềm tin của sếp chạm đáy.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Giữ sắc bén năng lực tự nghĩ lâu dài",
+        "situation": "Bạn dùng AI hàng ngày rất hiệu quả. Làm sao tránh bị 'teo cơ tư duy' do lệ thuộc AI?",
+        "choices": [
+          {
+            "text": "A. Giữ kỷ luật 'Think First': luôn tự phác thảo dàn ý 5 phút trước khi mở AI, dùng AI để phản biện/mở rộng và tự kiểm chứng mọi số liệu quan trọng.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn làm chủ AI như một đòn bẩy trí tuệ thay vì để nó nghĩ hộ mình.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để AI viết từ A–Z mọi email, kế hoạch và bài phân tích mà không tự nghĩ trước.",
+            "score": 3,
+            "reply": "Sau 6 tháng bạn sẽ mất dần khả năng lập luận độc lập khi họp trực tiếp không có máy tính.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Nhập luôn toàn bộ hợp đồng mật của công ty vào AI công cộng cho nó phân tích nhanh.",
+            "score": 1,
+            "reply": "Vi phạm nghiêm trọng bảo mật dữ liệu! Luôn ẩn danh thông tin nhạy cảm trước khi đưa vào AI.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Xây quy trình kiểm chứng 3 điểm",
+        "situation": "Bạn đã nhận ra rủi ro của ảo giác AI. Quy tắc cá nhân nào bạn sẽ áp dụng từ hôm nay?",
+        "choices": [
+          {
+            "text": "A. Phân tầng rủi ro: việc sáng tạo/nháp dùng AI tự do; việc Pháp lý/Y tế/Tài chính/Số liệu bắt buộc đối chiếu 100% nguồn gốc chính thức.",
+            "score": 10,
+            "reply": "Chuẩn xác và thực tế — vừa tận dụng tốc độ của AI, vừa an toàn tuyệt đối!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cấm tiệt bản thân dùng AI cho mọi việc.",
+            "score": 4,
+            "reply": "Từ chối công cụ hữu ích làm bạn thiệt thòi về năng suất.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Chỉ kiểm tra lại nếu thấy câu văn đọc có vẻ lạ.",
+            "score": 3,
+            "reply": "Ảo giác AI nguy hiểm nhất chính là khi nó viết cực kỳ mượt mà, tự tin.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Lấy lại quyền kiểm soát tư duy",
+        "situation": "Sau sai sót vì tin AI mù quáng, bạn thay đổi cách làm việc thế nào?",
+        "choices": [
+          {
+            "text": "A. Tự lập checklist 3 bước trước khi gửi bất kỳ tài liệu nào có hỗ trợ AI: Đã tự nghĩ trước chưa? Đã kiểm tra nguồn gốc số liệu chưa? Đã hỏi AI phản biện ngược chưa?",
+            "score": 9,
+            "reply": "Bước chuyển mình chuẩn mực giúp bạn dùng AI chuyên nghiệp và đáng tin cậy!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đổi sang một hãng AI khác rồi vẫn copy nguyên văn không kiểm tra.",
+            "score": 2,
+            "reply": "Mọi mô hình ngôn ngữ lớn đều có xác suất ảo giác — đổi công cụ không thay thế được tư duy kiểm chứng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Nhờ người khác ký tên chịu trách nhiệm thay cho mình.",
+            "score": 2,
+            "reply": "Trốn tránh trách nhiệm không giúp bạn trưởng thành nghề nghiệp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "think"
+  }
+]

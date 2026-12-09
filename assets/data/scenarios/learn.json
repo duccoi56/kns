@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "sc-info",
+    "title": "8. Quá tải thông tin & Mất dấu tài liệu",
+    "tag": "Học tập & P.A.R.A",
+    "lessonId": "learn-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn đăng ký cùng lúc 4 khóa học online, lưu hơn 200 bài viết và hàng chục file hợp đồng rải rác trên Desktop và Zalo. Hôm nay sếp hỏi lại số liệu dự án 3 tháng trước, bạn mất 30 phút tìm không ra.",
+        "choices": [
+          {
+            "text": "A. Mua thêm ứng dụng ghi chú đắt tiền và tạo 40 thư mục con theo từng chủ đề nhỏ. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Càng nhiều thư mục lồng nhau càng khó nhớ đã cất file ở đâu — sau 2 tuần bạn lại vứt hết file mới ra Desktop.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "B. Kệ nguyên đống file cũ vì thấy dọn mất thời gian. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Nợ thông tin tiếp tục phình to — tuần sau bạn lại gửi nhầm bản báo cáo cũ cho đối tác.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Dọn gọn toàn bộ về đúng 4 thư mục P.A.R.A (Projects – Areas – Resources – Archives), đặt tên file theo chuẩn [YYYY-MM]_[Loại]_[Tên] và chuyển ngay dự án cũ vào Archives.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Màn hình gọn gàng hẳn và bạn tìm lại mọi hợp đồng/báo cáo chỉ trong 5 giây! Tiếp theo bạn xử lý 4 khóa học đang dở thế nào?",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh tinh gọn lại hệ thống bị phức tạp hóa",
+        "situation": "Ứng dụng mới có tới 40 thư mục nhưng bạn không còn hứng mở lên vì mất quá nhiều công phân loại. Bạn sửa hệ thống thế nào để thực sự dùng được lâu dài?",
+        "choices": [
+          {
+            "text": "A. Quay về nguyên tắc tối giản: gom toàn bộ tài liệu cũ vào 1 thư mục \"4_Archives_Cu\", chỉ giữ đúng 4 thư mục P.A.R.A và áp dụng quy tắc 10 phút dọn file vào chiều thứ Sáu hàng tuần.",
+            "score": 10,
+            "reply": "Quá gọn gàng! Không cần hoàn hảo hóa quá khứ — chỉ cần 4 ngăn P.A.R.A và thói quen bảo trì 10 phút/tuần là hệ thống tự vận hành.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Tiếp tục tìm tải thêm ứng dụng ghi chú thứ 3 \"xịn hơn nữa\". Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 2,
+            "reply": "Bẫy công cụ (Shiny Object Syndrome): vấn đề nằm ở phương pháp phân loại chứ không phải ở phần mềm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Xóa sạch hết mọi ghi chú cũ vì thấy quá rối. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 3,
+            "reply": "Xóa vội dễ làm mất các tài liệu pháp lý hoặc số liệu quan trọng cần đối chiếu sau này.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh chuyển hóa 4 khóa học thành năng lực thật",
+        "situation": "Tài liệu đã ngăn nắp theo P.A.R.A. Còn 4 khóa học online bạn đã mua nhưng mới xem mỗi khóa 10% thì xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Chọn đúng 1 khóa phục vụ trực tiếp dự án hiện tại đưa vào thư mục Projects để học 20 giờ thực hành ra sản phẩm; 3 khóa còn lại cất tạm vào Resources/Archives để tránh áp lực FOMO.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn chuyển từ \"sưu tầm thông tin\" sang \"tạo ra giá trị thực tế\" đúng tinh thần Bộ não thứ hai.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Cố gắng học dàn trải cả 4 khóa cùng lúc mỗi ngày 15 phút.",
+            "score": 4,
+            "reply": "Chuyển ngữ cảnh liên tục khiến bạn khó đi sâu và dễ bỏ dở cả 4 khóa sau 2 tuần.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Mua thêm khóa thứ 5 về \"Kỹ năng học tập\" cho đủ bộ.",
+            "score": 2,
+            "reply": "Lại quay về vòng lặp tiêu thụ thông tin thụ động.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh sửa sai sau khi gửi nhầm phiên bản cũ",
+        "situation": "Do lưu 5 bản tên \"BaoCao_Final_Cuoi_Chot.xlsx\" ngoài Desktop, bạn vừa gửi nhầm bản cũ cho đối tác. Bạn xử lý ngay và phòng ngừa lâu dài thế nào?",
+        "choices": [
+          {
+            "text": "A. Đổi tên file mới thành \"BaoCao_Chot_ThatSu_Final2.xlsx\" để trên Desktop. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "reply": "Chỉ vài ngày nữa bạn sẽ lại nhầm giữa Final2 và Final3.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Im lặng hy vọng đối tác không phát hiện ra sai lệch số liệu. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 1,
+            "reply": "Rủi ro mất uy tín và thiệt hại hợp đồng nghiêm trọng khi đối tác phát hiện.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi email đính chính ngay bản đúng kèm lời xin lỗi gọn gàng; sau đó dành 20 phút thiết lập 4 thư mục P.A.R.A và chuẩn đặt tên [YYYY-MM-DD]_[DựÁn]_[v1/v2] cho toàn bộ file đang làm.",
+            "score": 9,
+            "reply": "Rất chuyên nghiệp! Bạn vừa xử lý khủng hoảng minh bạch vừa dựng rào chắn Poka-Yoke để không bao giờ gửi nhầm file nữa.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"8. Quá tải thông tin & Mất dấu tài liệu\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"8. Quá tải thông tin & Mất dấu tài liệu\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"8. Quá tải thông tin & Mất dấu tài liệu\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-1",
+    "title": "53. Đọc tài liệu chuyên môn 280 trang trong 5 ngày để chuẩn bị hội thảo (SQ3R)",
+    "tag": "Tự học • SQ3R",
+    "lessonId": "learn-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Sếp giao bạn đọc cuốn báo cáo chuyển đổi số dài 280 trang và tổng hợp khuyến nghị áp dụng cho phòng trong 5 ngày. Trước đây bạn hay đọc từ trang 1 theo kiểu gạch highlight kín trang, đến ngày thứ 3 mới xong 60 trang mà chẳng nhớ ý chính. Bước mở đầu tối ưu theo SQ3R là gì?",
+        "choices": [
+          {
+            "text": "A. Dành 15 phút đầu khảo sát (Survey) mục lục, tóm tắt điều hành, biểu đồ và tiêu đề từng chương; sau đó viết 5–7 câu hỏi trọng tâm (Question) mà phòng bạn cần trả lời.",
+            "score": 10,
+            "reply": "Tuyệt vời! Chỉ sau 15 phút Survey & Question, bạn phát hiện 60% giá trị thực tiễn nằm ở chương 3, 5 và 7, giúp bạn có bản đồ đọc rõ ràng ngay từ đầu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Mở trang 1 và đọc tuần tự thật chăm chỉ mỗi tối 60 trang, dùng bút nhớ dòng đánh dấu mọi câu thấy hay để cuối tuần xem lại.",
+            "score": 4,
+            "reply": "Đọc thụ động từ đầu đến cuối khiến bạn tốn 2 tối cho phần lịch sử bối cảnh ít liên quan, đến ngày thứ 3 vẫn chưa chạm tới giải pháp thực tế.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Chỉ đọc lướt lời mở đầu và phần kết luận 4 trang cuối, rồi tự suy diễn thêm cho nhanh để đỡ tốn thời gian đọc cả cuốn.",
+            "score": 2,
+            "reply": "Đọc quá hời hợt khiến bạn bỏ sót toàn bộ dữ liệu định lượng và điều kiện triển khai quan trọng ở các chương giữa.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Trong lúc đọc sâu (Read) chương 5 về quy trình triển khai, bạn thấy có nhiều số liệu và mô hình mới. Bạn xử lý thế nào sau mỗi mục lớn để kiến thức thực sự ở lại trong đầu?",
+        "choices": [
+          {
+            "text": "A. Gấp tài liệu lại 2 phút, tự diễn đạt lại ý chính bằng lời của mình (Recite) trả lời đúng câu hỏi đã đặt ở bước Question, rồi ghi vắn tắt 3 gạch đầu dòng.",
+            "score": 10,
+            "reply": "Rất sắc bén! Bước Recite buộc não chủ động truy xuất thông tin, biến văn bản dài dòng thành khung lập luận rõ ràng của chính bạn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Chép nguyên văn các đoạn định nghĩa dài vào sổ tay để đảm bảo không sót chữ nào.",
+            "score": 5,
+            "reply": "Chép nguyên văn tạo cảm giác 'đang học rất kỹ' nhưng thực chất chỉ là sao chép cơ học, rất tốn thời gian và khó trình bày tự nhiên.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 7
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Đọc liền mạch 40 trang không nghỉ vì đang có đà, nghĩ rằng đọc xong cả chương rồi tổng kết một thể.",
+            "score": 3,
+            "reply": "Đọc dồn quá dài khiến các ý đầu chương bị trôi sạch khi bạn đọc tới cuối chương, phải lật lại tìm từ đầu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Cuối ngày thứ 3 bạn mới đọc được 90 trang, trang nào cũng vàng rực bút highlight nhưng khi đồng nghiệp hỏi 'cuốn này đề xuất gì cho nhóm mình', bạn lại ấp úng. Bạn điều chỉnh ra sao?",
+        "choices": [
+          {
+            "text": "A. Dừng đọc tuyến tính ngay lập tức: quay lại mục lục lọc đúng 3 chương giải quyết bài toán của phòng, đặt câu hỏi cụ thể cho từng chương rồi đọc chọn lọc và tự tóm tắt sau mỗi mục.",
+            "score": 9,
+            "reply": "Chuyển hướng kịp thời! Việc bỏ thói quen đọc tuần tự và chuyển sang đọc theo câu hỏi giúp bạn tăng gấp 3 tốc độ nắm ý cốt lõi.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Thức khuya đến 2h sáng để cố đọc tiếp từ trang 91 cho hết sạch 280 trang.",
+            "score": 3,
+            "reply": "Thiếu ngủ làm giảm mạnh khả năng ghi nhớ và tổng hợp; đọc hết trang nhưng đầu óc rỗng tuếch.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đọc lại toàn bộ các dòng đã highlight trong 90 trang đầu rồi ghép thành slide thuyết trình.",
+            "score": 5,
+            "reply": "Bạn có vài ý từ phần đầu nhưng vẫn thiếu hoàn toàn khuyến nghị trọng tâm ở nửa sau báo cáo.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Khi trao đổi thử với trưởng nhóm, anh ấy hỏi ngược về phụ lục hợp đồng mẫu và các điều kiện ràng buộc pháp lý trong báo cáo. Bạn chưa hề đọc phần đó!",
+        "choices": [
+          {
+            "text": "A. Thẳng thắn hẹn bổ sung trong 24 giờ, sau đó dùng SQ3R đọc kỹ các chương trọng tâm; riêng phần điều khoản pháp lý và thông số ràng buộc thì đọc chậm, nguyên văn từng câu không đọc lướt.",
+            "score": 9,
+            "reply": "Rất tỉnh táo! Bạn vừa sửa sai kịp thời vừa nhớ nguyên tắc giới hạn của SQ3R: không bao giờ đọc lướt điều khoản pháp lý hoặc quy chuẩn an toàn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Trả lời đại khái rằng 'chắc cũng giống các dự án trước' để giữ thể diện trước nhóm.",
+            "score": 1,
+            "reply": "Suy đoán sai điều khoản ràng buộc có thể khiến cả phòng đề xuất phương án vi phạm quy định hoặc vượt ngân sách.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đọc lướt phụ lục pháp lý trong 3 phút rồi chép vài tiêu đề vào báo cáo.",
+            "score": 3,
+            "reply": "Đọc lướt văn bản pháp lý rất nguy hiểm vì dễ bỏ sót các ngoại lệ và điều kiện phạt quan trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Tối ngày thứ 4, bạn đã hoàn thành bản tóm tắt theo các câu hỏi cốt lõi. Trước buổi hội thảo sáng mai, bạn thực hiện bước Review (Ôn tập) và xử lý phần phụ lục kỹ thuật như thế nào?",
+        "choices": [
+          {
+            "text": "A. Ôn lại bảng câu hỏi–trả lời trong 20 phút mà không nhìn sách để kiểm tra độ trôi chảy; đồng thời rà soát nguyên văn các bảng thông số và điều kiện pháp lý quan trọng để đảm bảo trích dẫn chính xác 100%.",
+            "score": 10,
+            "reply": "Xuất sắc! Bạn làm chủ trọn vẹn SQ3R: nắm bức tranh lớn nhanh, nhớ sâu ý cốt lõi và biết khi nào cần đọc kỹ nguyên văn cho các dữ liệu nhạy cảm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đọc lại từ đầu cả 280 trang một lần nữa cho chắc ăn.",
+            "score": 4,
+            "reply": "Ôn lại toàn văn vừa bất khả thi về thời gian vừa gây quá tải trí nhớ trước giờ trình bày.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Không cần ôn lại vì đã ghi chép xong, sáng mai cứ cầm giấy đọc nguyên văn trước phòng.",
+            "score": 5,
+            "reply": "Đọc giấy khiến bài trình bày thiếu sức thuyết phục và dễ lúng túng khi sếp đặt câu hỏi mở rộng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Còn 1 buổi tối trước giờ báo cáo, bạn đã gom được các ý chính nhưng vẫn hơi rời rạc. Bạn hoàn thiện bước cuối ra sao?",
+        "choices": [
+          {
+            "text": "A. Gom toàn bộ ghi chú vào 1 trang duy nhất gồm: 5 câu hỏi của phòng, câu trả lời kèm số liệu kiểm chứng, và 3 hành động đề xuất; rồi tự thuyết trình nhẩm 2 lượt.",
+            "score": 9,
+            "reply": "Rất hiệu quả! Việc hệ thống hóa theo cấu trúc Hỏi–Đáp–Hành động giúp buổi trình bày mạch lạc và đi thẳng vào giá trị thực tế.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nhồi toàn bộ 25 trang ghi chú vào 40 slide PowerPoint để chứng tỏ mình đã đọc kỹ.",
+            "score": 4,
+            "reply": "Slide quá nhiều chữ làm người nghe mất tập trung và không thấy rõ đâu là khuyến nghị trọng tâm.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Để sáng mai tới công ty sớm 15 phút rồi lật tài liệu đến đâu nói đến đó.",
+            "score": 3,
+            "reply": "Ứng biến vội vàng dễ bỏ sót số liệu chính xác và làm giảm độ tin cậy của đề xuất.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sáng hội thảo đã đến gần mà bạn vẫn bị ngợp giữa đống thông tin chưa hệ thống. Bạn xoay xở thế nào để giảm thiểu rủi ro và rút kinh nghiệm?",
+        "choices": [
+          {
+            "text": "A. Trình bày trung thực phạm vi đã phân tích kỹ, thừa nhận các phần cần xác minh thêm trước khi chốt phương án, và từ tài liệu sau áp dụng quy trình SQ3R ngay từ phút đầu.",
+            "score": 8,
+            "reply": "Bản lĩnh và trung thực! Bạn tránh được rủi ro đưa khuyến nghị sai lệch và xác lập lại cách đọc chủ động cho các dự án tới.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nói chung chung thật dài để che giấu việc chưa nắm chắc nội dung.",
+            "score": 2,
+            "reply": "Lãnh đạo dễ dàng nhận ra khi đặt 1–2 câu hỏi đào sâu, làm mất uy tín nghiêm trọng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đổ lỗi rằng tài liệu quá dài và không đủ thời gian nên không ai đọc kịp.",
+            "score": 2,
+            "reply": "Đổ lỗi cho độ dài tài liệu không giải quyết vấn đề, trong khi phương pháp đọc chủ động hoàn toàn xử lý được trong 5 ngày.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-2",
+    "title": "54. Ghi chép khóa tập huấn chuyên sâu & họp dự án dày đặc (Cornell)",
+    "tag": "Tự học • Ghi chép Cornell",
+    "lessonId": "learn-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn tham gia khóa tập huấn 2 ngày về quản trị sản phẩm với lượng kiến thức rất dày và bài kiểm tra ứng dụng cuối tuần. Thông thường bạn hay chép kín từng dòng từ trên xuống dưới rồi bỏ xó quyển sổ. Bạn bố trí trang ghi chép theo phương pháp Cornell thế nào?",
+        "choices": [
+          {
+            "text": "A. Chia trang thành 3 vùng: cột phải rộng (~70%) để ghi ý chính bằng từ khóa/ký hiệu trong lúc nghe; cột trái (~30%) để trống ghi câu hỏi gợi nhớ sau buổi học; phần đáy để tóm tắt 2–3 câu.",
+            "score": 10,
+            "reply": "Chuẩn xác! Cấu trúc 3 vùng biến trang ghi chép từ 'bãi chứa chữ' thành công cụ tự kiểm tra kiến thức cực kỳ gọn gàng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Cố gắng gõ tốc ký nguyên văn từng câu giảng viên nói vào một file Word dài để không sót chữ nào.",
+            "score": 4,
+            "reply": "Chép nguyên văn khiến não bận gõ thay vì xử lý ý nghĩa; cuối ngày bạn có 12 trang chữ nhưng không phân biệt được ý cốt lõi với ví dụ phụ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Không cần ghi chép gì cả, chỉ chụp ảnh toàn bộ slide giảng viên rồi nghĩ tối về xem lại.",
+            "score": 2,
+            "reply": "Thư viện ảnh nhanh chóng chất đống 80 tấm ảnh slide rời rạc; bạn hầu như không bao giờ mở lại và quên sạch bối cảnh giảng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Buổi học ngày thứ nhất vừa kết thúc lúc 17h00. Theo nguyên tắc vàng của Cornell, bạn cần làm gì với cột trái (30%) và khung tóm tắt ở đáy trang?",
+        "choices": [
+          {
+            "text": "A. Dành 15 phút ngay trong vòng 24 giờ để lọc ý cột phải thành các câu hỏi gợi nhớ / từ khóa cốt lõi ở cột trái, và viết tóm tắt 2–3 câu bằng ngôn ngữ của mình ở cuối trang.",
+            "score": 10,
+            "reply": "Quá chuẩn! Xử lý lại ghi chú trong vòng 24 giờ giúp chốt chặt trí nhớ ngắn hạn và tạo sẵn bộ câu hỏi ôn tập cho cuối tuần.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Để trống cột trái và phần tóm tắt đến tận sát hôm thi cuối tuần mới ngồi điền một thể.",
+            "score": 5,
+            "reply": "Sau 4–5 ngày, bạn quên mất ngữ cảnh của nhiều từ viết tắt ở cột phải, việc đặt câu hỏi gợi nhớ trở nên khó khăn hơn nhiều.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Trang trí lại cột phải bằng 5 màu bút cho đẹp mắt nhưng không viết câu hỏi ở cột trái.",
+            "score": 4,
+            "reply": "Trang sổ trông rất đẹp nhưng thiếu cột câu hỏi gợi nhớ thì vẫn chưa kích hoạt được khả năng tự kiểm tra kiến thức.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Sau ngày 1, file ghi chép tốc ký của bạn dài 10 trang đặc chữ, bạn bắt đầu thấy ngán khi nhìn lại. Làm sao cứu vãn để ngày 2 và phần ôn tập hiệu quả hơn?",
+        "choices": [
+          {
+            "text": "A. Tách ý chính từ 10 trang đó thành 2 trang tóm tắt theo khung Cornell (cột trái là câu hỏi, cột phải là ý cô đọng, đáy là kết luận), và áp dụng trực tiếp khung Cornell cho ngày học thứ 2.",
+            "score": 9,
+            "reply": "Rất khoa học! Việc chắt lọc lại giúp bạn biến bản tốc ký thô thành tài liệu học tập tinh gọn, dễ tra cứu.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. In cả 10 trang ra rồi đọc đi đọc lại từ đầu đến cuối trước khi ngủ.",
+            "score": 4,
+            "reply": "Đọc thụ động văn bản dài dễ gây buồn ngủ và tạo ảo giác quen thuộc thay vì hiểu sâu.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Xóa bỏ ghi chép ngày 1 vì quá dài, chỉ xin slide của bạn cùng lớp.",
+            "score": 3,
+            "reply": "Slide thường chỉ có tiêu đề ngắn, thiếu mất các lập luận và ví dụ thực tế mà giảng viên đã giải thích.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Tối về mở 65 ảnh chụp slide ra, bạn thấy nhiều sơ đồ không hiểu tại sao lại có mũi tên như vậy vì không ghi chú lời giảng. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Chọn ra 5 chủ đề chính từ các ảnh slide, tự viết lại những gì còn nhớ theo mẫu Cornell, đánh dấu chỗ hổng để sáng mai hỏi giảng viên, và từ ngày 2 ghi chép chủ động thay vì chỉ chụp ảnh.",
+            "score": 9,
+            "reply": "Sửa sai rất thực tế! Bạn nhận ra chỗ mình thực sự chưa hiểu và kịp lấp đầy ngay trong ngày học tiếp theo.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Tiếp tục chụp ảnh cả ngày 2 cho đủ bộ rồi cuối tuần ngồi ghép ảnh thành PDF.",
+            "score": 2,
+            "reply": "Bạn sẽ có một file PDF đẹp mắt nhưng kiến thức vẫn nằm trên màn hình chứ không vào trong đầu.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Nhờ đồng nghiệp gửi bản ghi chép của họ để học thuộc lòng.",
+            "score": 4,
+            "reply": "Đọc ghi chép của người khác chỉ giúp tham khảo tạm, không thay thế được quá trình tự mã hóa thông tin của não bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Trước buổi kiểm tra ứng dụng cuối tuần, bạn dùng trang ghi chép Cornell đã hoàn thiện thế nào? Ngoài ra, tuần sau bạn còn phải làm thư ký biên bản họp giao nhận pháp lý — có nên dùng Cornell cho biên bản đó không?",
+        "choices": [
+          {
+            "text": "A. Che kín cột phải (70%), chỉ nhìn câu hỏi ở cột trái để tự trả lời thành tiếng rồi mở ra đối chiếu; còn biên bản pháp lý cần ghi nguyên văn đầy đủ thì KHÔNG dùng Cornell mà dùng mẫu biên bản chuẩn.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn vận dụng đúng sức mạnh tự kiểm tra (Active Recall) của Cornell và hiểu rõ ngoại lệ không dùng Cornell cho biên bản pháp lý cần nguyên văn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mở cả hai cột ra đọc lướt qua lại 3 lần, và áp dụng luôn Cornell cho biên bản họp pháp lý để cho gọn.",
+            "score": 3,
+            "reply": "Không che cột phải làm mất tác dụng tự kiểm tra; còn tóm tắt kiểu Cornell cho biên bản pháp lý có thể làm thiếu chi tiết ràng buộc quan trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Chỉ đọc phần tóm tắt 2 dòng ở đáy trang là đủ, không cần xem lại các câu hỏi cột trái.",
+            "score": 5,
+            "reply": "Phần tóm tắt chỉ giúp nhớ ý tổng quan, dễ thiếu các chi tiết vận dụng khi gặp câu hỏi tình huống.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Bạn đã có bản ghi chép Cornell cho phần lớn nội dung, nhưng một số chỗ còn ghi hơi dài dòng. Bạn tối ưu buổi ôn cuối tuần thế nào?",
+        "choices": [
+          {
+            "text": "A. Che cột phải để tự trả lời các câu hỏi ở cột trái, khoanh tròn những câu trả lời còn ấp úng để xem lại kỹ đúng phần đó thay vì đọc dàn trải.",
+            "score": 9,
+            "reply": "Rất trúng đích! Ôn tập tập trung vào các điểm yếu giúp tiết kiệm nửa thời gian mà hiệu quả ghi nhớ cao vượt trội.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chép lại toàn bộ sổ sang một quyển sổ mới cho sạch đẹp hơn.",
+            "score": 4,
+            "reply": "Chép lại lần nữa tiêu tốn nhiều giờ nhưng ít kích thích tư duy gợi nhớ bằng việc che cột phải tự trả lời.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Bỏ qua phần ôn tập vì nghĩ ghi chép xong là đã nhớ rồi.",
+            "score": 3,
+            "reply": "Không ôn lại bằng truy xuất chủ động khiến kiến thức nhanh chóng mờ đi sau vài ngày.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sát giờ kiểm tra bạn thấy mình nhớ rất lơ mơ dù đã ngồi nghe đủ 2 ngày. Bạn rút ra thay đổi cốt lõi nào cho các buổi học và họp chuyên môn tiếp theo?",
+        "choices": [
+          {
+            "text": "A. Chuẩn bị sẵn mẫu 3 vùng Cornell trước khi vào buổi học, chỉ ghi từ khóa ý chính trong lúc nghe, dành 15 phút trong 24h để viết câu hỏi cột trái & tóm tắt, và che cột phải khi ôn.",
+            "score": 8,
+            "reply": "Đúng trọng tâm! Áp dụng trọn chu trình 4 bước Cornell sẽ chấm dứt tình trạng 'ghi thật nhiều nhưng chẳng nhớ gì'.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Mua thêm máy ghi âm để thu lại toàn bộ 16 tiếng giảng rồi nghe lại sau.",
+            "score": 3,
+            "reply": "Hầu như không ai có đủ 16 tiếng rảnh để nghe lại băng ghi âm; tệ hơn, ỷ lại vào máy ghi âm khiến bạn càng ít tập trung khi nghe trực tiếp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chấp nhận rằng trí nhớ mình kém nên chỉ học những gì thật đơn giản.",
+            "score": 2,
+            "reply": "Vấn đề nằm ở phương pháp ghi chép thụ động chứ không phải năng lực trí nhớ bẩm sinh.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-3",
+    "title": "55. Ôn thi chứng chỉ nghề nghiệp trong 30 ngày & Chống quên (SRS + Active Recall)",
+    "tag": "Tự học • Lặp lại ngắt quãng",
+    "lessonId": "learn-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn có 30 ngày để ôn thi chứng chỉ chuyên môn với 12 chủ đề khái niệm và tình huống. Theo đường cong lãng quên Ebbinghaus, nếu học thụ động không ôn lại, bạn có thể quên tới ~70% kiến thức chỉ sau 24 giờ. Bạn thiết kế chiến lược học hằng ngày thế nào?",
+        "choices": [
+          {
+            "text": "A. Kết hợp Gợi nhớ chủ động (Active Recall — gấp sách tự viết/trả lời câu hỏi) với Lặp lại ngắt quãng (SRS) theo nhịp 1–3–7–21 ngày bằng bộ Flashcard gọn nhẹ.",
+            "score": 10,
+            "reply": "Chuẩn khoa học! Đưa não vào trạng thái phải 'lục tìm ký ức' đúng thời điểm sắp quên giúp củng cố trí nhớ dài hạn bền vững nhất.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Đọc đi đọc lại giáo trình từ trang đầu đến trang cuối 3 lượt trong 3 tuần, tuần cuối ngồi đọc lại tất cả phần bôi vàng.",
+            "score": 4,
+            "reply": "Đọc lại nhiều lần tạo 'ảo giác thông thạo' (thấy quen mắt tưởng đã thuộc) nhưng khi vào phòng thi không có sách gợi ý lại quên sạch.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Để 25 ngày đầu thong thả, 5 ngày cuối thức trắng đêm học nhồi (cramming) cho kiến thức còn 'nóng hổi' lúc vào thi.",
+            "score": 2,
+            "reply": "Học nhồi kết hợp thiếu ngủ làm suy giảm mạnh khả năng suy luận tình huống và khiến bạn quên sạch ngay sau khi thi xong.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Khi tạo Flashcard cho SRS, bạn gặp cả hai loại thông tin: (1) Các nguyên lý cốt lõi phải vận dụng nhanh khi thi, và (2) Bảng mã số tra cứu hiếm dùng có thể thay đổi theo từng năm. Bạn xử lý ra sao?",
+        "choices": [
+          {
+            "text": "A. Chỉ đưa các nguyên lý cốt lõi và câu hỏi tình huống (1 thẻ = 1 ý ngắn, rõ ràng) vào bộ Flashcard SRS; còn bảng mã số thay đổi theo năm thì lưu vào hệ thống tra cứu (như P.A.R.A) thay vì học thuộc máy móc.",
+            "score": 10,
+            "reply": "Cực kỳ tinh tế! Bạn không làm phình bộ thẻ bằng dữ liệu tra cứu biến động, giữ cho phiên ôn SRS mỗi ngày nhẹ nhàng và đúng trọng tâm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Nhồi toàn bộ cả đoạn văn dài 150 chữ và tất cả bảng mã số vào 500 thẻ Flashcard để học thuộc hết.",
+            "score": 4,
+            "reply": "Thẻ quá dài và quá nhiều thẻ dữ liệu rác khiến mỗi ngày bạn phải ôn 150 thẻ, nhanh chóng kiệt sức và bỏ cuộc giữa chừng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Chỉ lật mặt sau thẻ xem đáp án luôn cho nhanh vì thấy mặt trước cũng quen quen rồi.",
+            "score": 2,
+            "reply": "Lật xem đáp án trước khi tự trả lời đã vô hiệu hóa hoàn toàn cơ chế Active Recall!",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Hết tuần thứ 2, bạn đọc hết 1 lượt giáo trình và thử làm 1 đề thi thử thì chỉ đạt 48% điểm, rất nhiều khái niệm 'nhớ mang máng' nhưng không phân biệt được đáp án đúng. Bạn điều chỉnh thế nào?",
+        "choices": [
+          {
+            "text": "A. Bỏ cách đọc lại thụ động: chuyển ngay sang làm câu hỏi tự kiểm tra gấp sách, biến mọi câu làm sai hoặc phân vân thành Flashcard ngắn và ôn theo lịch ngắt quãng 1–3–7 ngày.",
+            "score": 9,
+            "reply": "Bước ngoặt cực kỳ đúng lúc! Việc tập trung gợi nhớ chủ động đúng vào các lỗ hổng giúp điểm thi thử tăng vọt chỉ sau 1 tuần.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Quay lại đọc giáo trình kỹ hơn lần 2 với tốc độ chậm gấp đôi.",
+            "score": 4,
+            "reply": "Đọc chậm lại vẫn là tiếp nhận thụ động, không rèn được phản xạ truy xuất thông tin dưới áp lực thời gian.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Chán nản nghĩ mình không hợp chứng chỉ này và định bỏ thi.",
+            "score": 2,
+            "reply": "Điểm thấp ở lần thử đầu chỉ báo hiệu phương pháp học chưa đúng, hoàn toàn có thể đảo ngược trong 2 tuần còn lại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Chỉ còn 6 ngày nữa là thi và bạn mới bắt đầu mở sách. Bạn xử lý thế nào để tối ưu phần thời gian ít ỏi mà không bị kiệt sức?",
+        "choices": [
+          {
+            "text": "A. Lọc 20% chủ đề trọng tâm chiếm 80% điểm số, chia thành các phiên Active Recall ngắn (tự làm đề và giải thích vì sao sai), ôn lặp lại các câu sai vào ngày 1–3–5 và giữ ngủ đủ giấc để não củng cố trí nhớ.",
+            "score": 9,
+            "reply": "Ứng biến rất bản lĩnh! Ngủ đủ giấc kết hợp gợi nhớ chủ động vào vùng trọng tâm hiệu quả hơn gấp nhiều lần việc thức trắng đọc chữ.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Uống 4 cốc cà phê mỗi ngày và thức xuyên 3 đêm liền để đọc hết 12 chủ đề.",
+            "score": 2,
+            "reply": "Thiếu ngủ nghiêm trọng làm tê liệt vùng hồi hải mã (nơi củng cố trí nhớ) và gây hoảng loạn trong phòng thi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Chỉ đọc đáp án mẫu của đề cũ rồi học vẹt chữ cái A/B/C.",
+            "score": 2,
+            "reply": "Đề thi thật chỉ cần đổi cách diễn đạt hoặc đảo thứ tự đáp án là bạn sẽ mất trắng điểm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Đến ngày thứ 24 (chu kỳ ôn ngày 21), bạn đã trả lời trôi chảy 90% bộ Flashcard, nhưng sợ mình chỉ đang 'thuộc mặt chữ trên thẻ' chứ chưa thực sự hiểu bản chất. Bạn kiểm chứng tầng sâu nhất thế nào?",
+        "choices": [
+          {
+            "text": "A. Kiểm tra bằng bước Feynman: chọn các khái niệm dễ nhầm nhất, gấp thẻ lại và tự giải thích bằng lời giản dị kèm một ví dụ thực tế ngoài sách, rồi làm 2 đề thi thử tính giờ thật.",
+            "score": 10,
+            "reply": "Tuyệt hảo! Kết hợp SRS + Active Recall + kiểm chứng Feynman đảm bảo bạn vừa nhớ chắc, vừa hiểu sâu bản chất để xử lý mọi câu hỏi biến tấu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Không cần kiểm tra hiểu bản chất, chỉ cần học thuộc y nguyên từng chữ mặt sau Flashcard là đủ.",
+            "score": 5,
+            "reply": "Thuộc mặt chữ giúp qua các câu hỏi định nghĩa nhưng dễ vấp khi gặp bài tập tình huống tổng hợp.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Xóa hết bộ Flashcard ngay lập tức vì nghĩ đã nhớ rồi nên không cần ôn nữa.",
+            "score": 4,
+            "reply": "Giữ lại một lượt ôn nhẹ các thẻ khó ở ngày 28 giúp khóa chặt trí nhớ trước ngày thi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Còn 3 ngày trước giờ thi, điểm thi thử của bạn đã lên 78% nhưng vẫn hay sai lặp lại ở khoảng 15 câu hỏi bẫy. Bạn dùng 3 ngày cuối thế nào?",
+        "choices": [
+          {
+            "text": "A. Gom riêng 15 câu hay sai đó thành một bộ thẻ ưu tiên, tự giải thích lý do bẫy của từng câu (Active Recall), ôn lặp lại mỗi sáng–tối và ngủ sớm trước ngày thi.",
+            "score": 9,
+            "reply": "Chiến thuật về đích quá sắc bén! Xử lý dứt điểm vùng hay sai giúp bạn bước vào phòng thi với tâm thế vững vàng.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tải thêm 500 câu hỏi mới tinh chưa từng gặp để làm thêm cho 'mở rộng'.",
+            "score": 4,
+            "reply": "Nhồi thêm quá nhiều kiến thức mới sát giờ thi dễ gây nhiễu và hoang mang thay vì củng cố chắc phần đã học.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bỏ qua 15 câu đó vì nghĩ xác suất trúng chắc thấp.",
+            "score": 4,
+            "reply": "Các câu hỏi bẫy thường rơi đúng vào kiến thức cốt lõi có tỷ trọng điểm cao.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sau kỳ thi thử không như ý vì thói quen học nhồi/đọc thụ động, bạn thiết kế lại kỷ luật học cho chu kỳ 30 ngày tới thế nào?",
+        "choices": [
+          {
+            "text": "A. Lập lịch học rải đều 30–45 phút/ngày ngay từ ngày 1, buộc bản thân gấp sách tự truy xuất (Active Recall) và đặt lịch nhắc ôn SRS vào mốc 1–3–7–21 ngày.",
+            "score": 8,
+            "reply": "Rất thực tế! Chia nhỏ và lặp lại ngắt quãng luôn đánh bại học nhồi cả về điểm số lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Quyết tâm lần sau sẽ dành 10 tiếng/ngày vào tuần cuối để học nhồi kỹ hơn.",
+            "score": 2,
+            "reply": "Tăng thời lượng học nhồi vẫn đi ngược cơ chế ghi nhớ tự nhiên của não bộ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tìm mua thêm 3 cuốn giáo trình dày hơn để đọc cho phong phú.",
+            "score": 3,
+            "reply": "Thiếu phương pháp gợi nhớ chủ động thì đọc thêm nhiều sách chỉ càng tăng cảm giác quá tải.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-4",
+    "title": "56. Học kỹ năng thuyết trình dữ liệu thực chiến trong 20 giờ (Quy tắc 20 giờ)",
+    "tag": "Tự học • Quy tắc 20 giờ",
+    "lessonId": "learn-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Công việc mới đòi hỏi bạn phải biết phân tích và trực quan hóa dữ liệu bằng công cụ BI trong vòng 1 tháng tới. Bạn hoàn toàn là người mới và cảm thấy choáng ngợp trước hàng trăm tính năng của phần mềm. Bạn bắt đầu theo phương pháp 20 giờ của Josh Kaufman như thế nào?",
+        "choices": [
+          {
+            "text": "A. Xác định mục tiêu cụ thể ('tự làm được 1 dashboard doanh thu phòng'), phân rã kỹ năng thành 3–4 kỹ năng con cốt lõi chiếm 80% nhu cầu (làm sạch bảng, nối dữ liệu, 4 loại biểu đồ chính), và chỉ học đủ tài liệu để bắt tay làm và tự sửa lỗi.",
+            "score": 10,
+            "reply": "Rất sắc bén! Phân rã 80/20 giúp bạn loại bỏ nỗi sợ 'mênh mông' và chạm vào kết quả thực tế ngay từ những giờ đầu tiên.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Mua một khóa học dài 60 tiếng dạy từ lịch sử phần mềm đến lập trình nâng cao, quyết tâm xem hết video lý thuyết rồi mới mở phần mềm thực hành.",
+            "score": 4,
+            "reply": "Rơi vào bẫy 'chỉ tiêu thụ lý thuyết'! Xem xong 15 tiếng video bạn vẫn lúng túng khi mở phần mềm thật và rất dễ bỏ cuộc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Tải phần mềm về rồi bấm thử lung tung mọi nút mà không đặt mục tiêu đầu ra cụ thể.",
+            "score": 3,
+            "reply": "Mò mẫm không có cấu trúc phân rã khiến bạn mất nhiều giờ cho các tính năng phụ mà không dựng được báo cáo hoàn chỉnh.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Đến giờ thực hành thứ 4, biểu đồ của bạn chạy sai số liên tục, giao diện trông rất xấu so với mẫu trên mạng. Cảm giác 'mình dốt quá' trỗi dậy khiến bạn muốn đóng máy lướt mạng xã hội. Bạn xử lý rào cản này ra sao?",
+        "choices": [
+          {
+            "text": "A. Nhận diện đây là 'ngưỡng chán nản tự nhiên' của những giờ đầu: cất điện thoại ra phòng khác để xóa rào cản sao nhãng, cam kết hoàn thành đủ 20 giờ (45 phút/ngày trong 1 tháng) trước khi tự đánh giá năng lực.",
+            "score": 10,
+            "reply": "Bản lĩnh tuyệt vời! Cam kết đi qua trọn vẹn 20 giờ thực hành chủ đích giúp bạn vượt qua giai đoạn lóng ngóng ban đầu nhanh hơn tưởng tượng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Nghỉ học 1 tuần để chờ 'có cảm hứng' rồi mới quay lại mở phần mềm.",
+            "score": 3,
+            "reply": "Nghỉ ngang ngay lúc gặp khó khiến chuỗi thói quen bị đứt gãy và nỗi ngại mở phần mềm tăng gấp đôi.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Dừng thực hành, quay lại mua thêm 2 cuốn sách lý thuyết để đọc cho đỡ áp lực.",
+            "score": 4,
+            "reply": "Đọc thêm lý thuyết là một dạng trì hoãn tinh vi nhằm né tránh sự khó chịu khi phải tự sửa lỗi thực tế.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Sau 10 ngày bạn mới xem được 12 tiếng video nhưng chưa tự tay tạo nổi một biểu đồ nào, bắt đầu thấy ngán và sợ không kịp hạn 1 tháng. Bạn xoay chuyển thế nào?",
+        "choices": [
+          {
+            "text": "A. Đóng khóa học dài dòng lại ngay: chọn đúng 1 bộ dữ liệu bán hàng mẫu của công ty, đặt hẹn giờ 45 phút/ngày để tự tay dựng biểu đồ và chỉ tra cứu đúng lỗi mình gặp phải.",
+            "score": 9,
+            "reply": "Quá đúng đắn! Chuyển từ 'xem người khác làm' sang 'tự làm và tự sửa lỗi' lập tức kéo tốc độ tiến bộ tăng vọt.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Bật tốc độ phát video 2x để cố cày nốt 48 tiếng video còn lại cho xong.",
+            "score": 3,
+            "reply": "Xem 2x không thực hành giúp xong thanh tiến độ khóa học nhưng kỹ năng thực tế vẫn gần bằng 0.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Chuyển sang tìm một khóa học khác ngắn hơn dài 25 tiếng để xem lại từ đầu.",
+            "score": 4,
+            "reply": "Nhảy từ khóa học này sang khóa học khác chỉ là lặp lại vòng luẩn quẩn học thụ động.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Sau 5 ngày bấm thử lung tung, file bài tập của bạn lỗi tùm lum không ra số đúng. Bạn cần thiết lập lại khung học thế nào?",
+        "choices": [
+          {
+            "text": "A. Dành 30 phút liệt kê 4 thao tác cốt lõi cần có cho báo cáo, tìm đúng 2–3 tài liệu hướng dẫn ngắn cho 4 thao tác đó để biết cách tự phát hiện lỗi, rồi luyện đều 45 phút/ngày đủ 20 giờ.",
+            "score": 9,
+            "reply": "Rất bài bản! Bạn kết hợp đúng 2 yếu tố: đủ kiến thức nền để tự sửa lỗi và kỷ luật thực hành đều đặn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Nhờ đồng nghiệp làm hộ luôn báo cáo tháng này rồi tính sau.",
+            "score": 2,
+            "reply": "Nhờ làm hộ giải quyết tạm 1 lần nhưng bạn vẫn hoàn toàn phụ thuộc và không hình thành được kỹ năng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 4
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Tiếp tục bấm thử ngẫu nhiên thêm 1 tuần nữa hy vọng tự nhiên hiểu.",
+            "score": 3,
+            "reply": "Thiếu cơ chế phản hồi và sửa lỗi chuẩn khiến bạn dễ học thuộc các thao tác sai lệch.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Sau 20 giờ thực hành đều đặn (45 phút/ngày), bạn đã tự dựng được dashboard rõ ràng, sạch đẹp cho phòng. Một người bạn thấy bạn học nhanh quá nên hỏi: 'Áp dụng quy tắc 20 giờ này để tự học chẩn đoán bệnh hay tự tính kết cấu xây nhà được không?' Bạn trả lời thế nào?",
+        "choices": [
+          {
+            "text": "A. Khẳng định rõ giới hạn: Quy tắc 20 giờ tuyệt vời để đạt mức 'dùng tốt thực chiến' ở kỹ năng mềm, công cụ văn phòng, ngoại ngữ giao tiếp cơ bản — nhưng TUYỆT ĐỐI KHÔNG thay thế đào tạo chính quy và chứng chỉ hành nghề ở các lĩnh vực an toàn sinh mạng như y khoa, hàng không hay kết cấu xây dựng.",
+            "score": 10,
+            "reply": "Chuẩn mực và có trách nhiệm! Bạn hiểu rõ cả sức mạnh lẫn ranh giới an toàn của phương pháp học siêu tốc 20 giờ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khuyên bạn cứ áp dụng 20 giờ cho mọi lĩnh vực, nghề nào cũng chỉ cần nắm 20% cốt lõi là đủ hành nghề.",
+            "score": 1,
+            "reply": "Rất nguy hiểm! Ngộ nhận quy tắc 20 giờ cho các ngành đòi hỏi chứng chỉ chuyên môn sâu có thể gây hậu quả nghiêm trọng về an toàn và pháp lý.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Nói rằng 20 giờ xong là mình đã thành chuyên gia BI hàng đầu rồi, không cần học thêm gì nữa.",
+            "score": 4,
+            "reply": "20 giờ đưa bạn từ số 0 lên mức làm việc tự tin hiệu quả, còn để thành chuyên gia sâu vẫn cần quá trình rèn luyện dài hạn tiếp theo.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Bạn đã đi được 14/20 giờ và dựng được 70% dashboard, còn 1 tuần nữa là đến buổi trình bày với sếp. Bạn chốt 6 giờ cuối thế nào?",
+        "choices": [
+          {
+            "text": "A. Dành 6 giờ còn lại tập trung sửa lỗi thực tế trên chính số liệu của phòng, kiểm tra chéo công thức và luyện trình bày 5 phút giải thích insight từ biểu đồ.",
+            "score": 9,
+            "reply": "Rất thực chiến! Bạn biến kỹ năng mới thành sản phẩm công việc có giá trị ngay trong tháng đầu tiên.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Dùng 6 giờ cuối để học thêm các hiệu ứng hoạt họa phức tạp cho đẹp mắt dù số liệu chưa kiểm tra chéo.",
+            "score": 4,
+            "reply": "Hiệu ứng đẹp không bù đắp được sai lệch số liệu trong báo cáo quản trị.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Dừng ở 14 giờ vì thấy cũng tạm ổn rồi.",
+            "score": 5,
+            "reply": "Bỏ dở 6 giờ cuối khiến bạn lỡ nhịp củng cố phản xạ và dễ gặp lỗi vặt lúc trình bày.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Tháng đầu trôi qua mà bạn vẫn chưa tự làm được báo cáo vì học đứt quãng và sa đà lý thuyết. Bạn khởi động lại theo đúng tinh thần 20 giờ thế nào?",
+        "choices": [
+          {
+            "text": "A. Chặn sẵn 1 khung giờ cố định 45 phút mỗi ngày trên lịch, dọn sạch yếu tố gây xao nhãng, tách nhỏ thành 3 kỹ năng con và theo dõi đủ 20 ô giờ thực hành bằng tay.",
+            "score": 8,
+            "reply": "Khởi đầu mới rất kỷ luật! Theo dõi trực quan từng giờ thực hành giúp bạn dễ dàng cán đích 20 giờ.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đăng ký thêm 2 khóa học nâng cao nữa để lấy động lực.",
+            "score": 2,
+            "reply": "Mua thêm khóa học chỉ tạo cảm giác tiến bộ giả tạo nếu bạn không dành thời gian thực hành trực tiếp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bỏ cuộc và kết luận mình không có năng khiếu công nghệ.",
+            "score": 2,
+            "reply": "Kỹ năng công cụ phần mềm hoàn toàn rèn được bằng thực hành phân rã, không phụ thuộc 'năng khiếu bẩm sinh'.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-6",
+    "title": "57. Đánh giá xu hướng công nghệ mới từ 5 báo cáo trái chiều (Đọc tổng hợp đa nguồn)",
+    "tag": "Tự học • Đọc tổng hợp đa nguồn",
+    "lessonId": "learn-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Công ty cân nhắc đầu tư hệ thống tự động hóa mới. Trên mạng có hàng chục bài viết: hãng bán phần mềm ca ngợi tiết kiệm 60% chi phí, còn một số diễn đàn lại cảnh báo thất bại tới 70%. Bạn áp dụng Đọc tổng hợp đa nguồn (Syntopical Reading) bắt đầu từ bước nào?",
+        "choices": [
+          {
+            "text": "A. Chốt 1 Câu hỏi nghiên cứu trung tâm (Central Research Question) cụ thể cho quy mô công ty mình, rồi chọn 3–5 nguồn đa dạng góc nhìn (nghiên cứu độc lập, báo cáo triển khai thực tế, phản biện kỹ thuật) để đối chiếu tam giác (Triangulation).",
+            "score": 10,
+            "reply": "Quá sắc sảo! Có câu hỏi trung tâm và nguồn đa góc nhìn giúp bạn tránh ngay bẫy thiên kiến xác nhận (chỉ đọc bài ủng hộ ý mình thích).",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Chỉ đọc thật kỹ tài liệu giới thiệu từ 2 nhà cung cấp lớn nhất vì họ là người hiểu sản phẩm nhất.",
+            "score": 3,
+            "reply": "Tài liệu bán hàng luôn tô hồng lợi ích và giấu chi phí ẩn; chỉ đọc một phía khiến đề xuất đầu tư tiềm ẩn rủi ro rất cao.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Đọc lướt 20 bài blog ngắn trên mạng xã hội rồi lấy ý kiến nào có nhiều lượt thích nhất làm kết luận.",
+            "score": 2,
+            "reply": "Độ phổ biến trên mạng xã hội không đồng nghĩa với độ chính xác hay sự phù hợp với bối cảnh doanh nghiệp bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Bạn đã chọn được 4 nguồn uy tín (1 báo cáo học thuật, 1 case study ngành tương đồng, 1 tài liệu kỹ thuật hãng, 1 bài phân tích rủi ro). Cả 4 tài liệu đều dài 50–120 trang. Bạn tổng hợp chúng thế nào?",
+        "choices": [
+          {
+            "text": "A. Lọc đúng các chương trả lời Câu hỏi trung tâm, rồi lập Ma trận so sánh 3 cột (Điểm đồng thuận / Điểm mâu thuẫn & điều kiện áp dụng / Khoảng trống cần kiểm chứng thêm) bằng hệ thuật ngữ thống nhất.",
+            "score": 10,
+            "reply": "Chuẩn mực nghiên cứu! Ma trận 3 cột làm lộ rõ ngay: các báo cáo mâu thuẫn không phải vì sai mà vì áp dụng cho quy mô doanh nghiệp và độ sạch dữ liệu khác nhau.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Đọc trọn vẹn cả 4 tài liệu từ trang đầu đến trang cuối rồi viết 4 bản tóm tắt riêng rẽ nối đuôi nhau.",
+            "score": 5,
+            "reply": "Tóm tắt nối đuôi từng nguồn khiến báo cáo dài dòng, thiếu đối chiếu trực diện giữa các quan điểm trái chiều.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 7
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Thấy nguồn nào đồng thuận với cảm tính của sếp thì trích dẫn, nguồn nào phản biện thì bỏ qua cho đỡ rắc rối.",
+            "score": 2,
+            "reply": "Cắt xén nguồn phản biện là sai lầm lớn nhất của người phân tích, dễ đẩy công ty vào quyết định đầu tư thiếu kiểm soát rủi ro.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Khi trình bày thử bản tổng hợp dựa trên tài liệu nhà cung cấp, giám đốc tài chính hỏi: 'Chi phí tích hợp, đào tạo lại nhân sự và rủi ro gián đoạn 6 tháng đầu thì sao?' Bạn nhận ra tài liệu hãng không hề nhắc tới!",
+        "choices": [
+          {
+            "text": "A. Tiếp nhận phản biện, bổ sung ngay 2–3 nguồn độc lập và báo cáo thực tế từ các doanh nghiệp đã triển khai thất bại/thành công, lập bảng đối chiếu lợi ích–chi phí ẩn–điều kiện cần.",
+            "score": 9,
+            "reply": "Điều chỉnh rất chuyên nghiệp! Đối chiếu đa nguồn giúp bản đề xuất trở nên khách quan và thuyết phục hơn hẳn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Gọi điện hỏi lại nhân viên kinh doanh của hãng để họ gửi thêm slide chứng minh hệ thống rất dễ triển khai.",
+            "score": 3,
+            "reply": "Tiếp tục lấy thêm nguồn từ cùng một phía có xung đột lợi ích sẽ không giải quyết được điểm mù dữ liệu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Ước lượng đại một con số chi phí đào tạo thêm 10% cho có mặt trong báo cáo.",
+            "score": 3,
+            "reply": "Con số ước lượng cảm tính không có nguồn kiểm chứng rất dễ bị chất vấn và sai lệch lớn khi triển khai thật.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Các bài mạng xã hội mỗi nơi nói một kiểu, có bài trích số liệu cũ từ 5 năm trước. Bạn chuyển sang phương pháp đọc tổng hợp bài bản thế nào?",
+        "choices": [
+          {
+            "text": "A. Gạt bỏ các bài thứ cấp không rõ nguồn, truy về 3–4 báo cáo gốc mới nhất (có phương pháp đo rõ ràng), đặt câu hỏi nghiên cứu cụ thể và lập ma trận đối chiếu các điểm đồng thuận–mâu thuẫn.",
+            "score": 9,
+            "reply": "Rất tỉnh táo! Truy về nguồn gốc và đối chiếu có hệ thống giúp loại bỏ hoàn toàn nhiễu thông tin.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Chọn bài viết của một KOL nổi tiếng nhất rồi tóm tắt lại theo quan điểm của họ.",
+            "score": 3,
+            "reply": "Phụ thuộc vào một cá nhân nổi tiếng vẫn là tư duy đơn nguồn, thiếu kiểm chứng độc lập.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gom tất cả ý kiến trái chiều vào báo cáo mà không phân tích nguyên nhân mâu thuẫn, để sếp tự chọn.",
+            "score": 4,
+            "reply": "Đưa đống dữ liệu thô chưa tổng hợp khiến lãnh đạo không thể ra quyết định và làm giảm giá trị tham mưu của bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Bạn đã có ma trận so sánh sắc nét và kết luận độc lập cho công ty. Bạn lưu trữ tri thức này ra sao? Đồng thời, nếu tuần tới bạn muốn học một ngành hoàn toàn mới mà mình đang ở mức số 0 (ví dụ: kế toán cơ bản), bạn có nên dùng Syntopical Reading ngay từ ngày đầu không?",
+        "choices": [
+          {
+            "text": "A. Lưu bản kết luận độc lập kèm trích dẫn nguồn vào hệ thống P.A.R.A để tái sử dụng; còn với môn mình đang ở mức số 0, KHÔNG đọc 5 nguồn cùng lúc ngay mà học chắc 1 giáo trình nền tảng trước để có khung khái niệm chuẩn.",
+            "score": 10,
+            "reply": "Đỉnh cao phương pháp! Bạn biết chuyển hóa tri thức vào kho P.A.R.A và hiểu đúng giới hạn của Syntopical Reading đối với người mới bắt đầu từ số 0.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đọc xong báo cáo xong thì xóa hết tài liệu cho nhẹ máy; và môn mới nào cũng nên đọc ngay 5 sách cùng lúc từ ngày đầu cho đa chiều.",
+            "score": 3,
+            "reply": "Không lưu trữ làm lãng phí công nghiên cứu; còn người ở mức 0 đọc 5 nguồn trái chiều ngay lập tức sẽ bị tẩu hỏa nhập ma vì chưa có nền tảng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Chỉ lưu đường link các bài báo gốc vào mục Bookmark trình duyệt mà không lưu ma trận so sánh.",
+            "score": 5,
+            "reply": "Link có thể hỏng theo thời gian và 6 tháng sau bạn sẽ phải tốn công đọc lại từ đầu nếu không lưu bản tổng hợp của chính mình.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Ma trận đối chiếu đã hoàn thành nhưng còn 1 điểm mâu thuẫn lớn về thời gian hoàn vốn (12 tháng vs 30 tháng). Bạn chốt kết luận độc lập thế nào trước khi gửi ban giám đốc?",
+        "choices": [
+          {
+            "text": "A. Chỉ rõ biến số gây chênh lệch (mức độ chuẩn hóa dữ liệu ban đầu và quy mô đơn hàng), từ đó đề xuất thử nghiệm nhỏ (pilot) 1 quy trình trong 60 ngày để đo dữ liệu thực tế của chính công ty, rồi lưu toàn bộ hồ sơ vào P.A.R.A.",
+            "score": 9,
+            "reply": "Rất thuyết phục! Kết luận độc lập có điều kiện rõ ràng kèm bước kiểm chứng pilot giúp giảm tối đa rủi ro đầu tư.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lấy trung bình cộng 12 và 30 thành 21 tháng cho công bằng.",
+            "score": 4,
+            "reply": "Cộng trung bình hai kịch bản có điều kiện nền khác nhau là lỗi phân tích kinh điển, không phản ánh thực tế công ty bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chọn con số 12 tháng cho hấp dẫn để dự án dễ được duyệt.",
+            "score": 2,
+            "reply": "Lạc quan quá mức thiếu căn cứ sẽ khiến dự án vỡ tiến độ và mất uy tín khi triển khai.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Đề xuất của bạn bị trả lại vì thiếu góc nhìn phản biện và nguồn dữ liệu không đồng nhất. Bạn làm lại quy trình nghiên cứu thế nào?",
+        "choices": [
+          {
+            "text": "A. Viết lại 1 Câu hỏi trung tâm rõ ràng, chọn ít nhất 3 nguồn độc lập đa chiều, lập bảng 3 cột (Đồng thuận / Mâu thuẫn / Cần kiểm chứng) và rút ra khuyến nghị gắn với số liệu thật của công ty.",
+            "score": 8,
+            "reply": "Đúng quy chuẩn Syntopical Reading! Bản báo cáo làm lại sẽ có chiều sâu và độ tin cậy cao hơn hẳn.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chỉnh sửa lại cách trình bày cho đẹp hơn nhưng vẫn giữ nguyên các nguồn cũ.",
+            "score": 3,
+            "reply": "Hình thức đẹp không thể che lấp lỗ hổng phương pháp và sự thiên lệch nguồn tin.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Xin rút khỏi dự án vì thấy các nguồn thông tin mâu thuẫn quá khó kết luận.",
+            "score": 2,
+            "reply": "Thông tin mâu thuẫn là điều bình thường trong thực tế — chính kỹ năng đọc tổng hợp đa nguồn sinh ra để giải quyết bài toán này.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-7",
+    "title": "58. Nắm vững kiến thức chuyên sâu & Truyền đạt lại cho đội ngũ (Kỹ thuật Feynman)",
+    "tag": "Tự học • Kỹ thuật Feynman",
+    "lessonId": "learn-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn vừa học xong một mô hình tài chính / kỹ thuật khá phức tạp và cuối tuần này phải hướng dẫn lại cho 4 nhân sự mới không cùng chuyên ngành. Bạn đọc tài liệu thấy 'có vẻ hiểu hết rồi', nhưng muốn kiểm chứng xem mình có thực sự hiểu sâu hay không. Bước 1 & 2 của Kỹ thuật Feynman yêu cầu gì?",
+        "choices": [
+          {
+            "text": "A. Lấy một tờ giấy trắng, viết tên 1 khái niệm cốt lõi lên đầu trang rồi tự giải thích lại toàn bộ cơ chế bằng ngôn ngữ đời thường sao cho một học sinh 12 tuổi cũng hiểu, tuyệt đối không trốn sau thuật ngữ chuyên ngành.",
+            "score": 10,
+            "reply": "Chuẩn xác! Ngay khi bỏ thuật ngữ hàn lâm ra, bạn lập tức phát hiện 2 mắt xích mà trước đó bạn chỉ thuộc tên chứ chưa thực sự hiểu cơ chế vận hành.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Chép nguyên văn các định nghĩa chuẩn xác nhất từ sách giáo khoa lên slide và đọc đi đọc lại cho thuộc lòng.",
+            "score": 4,
+            "reply": "Thuộc định nghĩa sách giáo khoa không có nghĩa là hiểu sâu; khi nhân sự mới hỏi 'tại sao lại thế', bạn rất dễ bị đứng hình.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Tìm một video giải thích hay trên YouTube để bật cho 4 bạn mới tự xem rồi hỏi lại có thắc mắc gì không.",
+            "score": 3,
+            "reply": "Bạn bỏ lỡ cơ hội tự tiêu hóa kiến thức và không thể giải đáp các câu hỏi gắn với công việc thực tế của đội nhóm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Khi tự giảng trên giấy trắng, đến đoạn liên kết giữa bước 2 và bước 3 bạn bỗng thấy mình phải nói vòng vo, ấp úng. Theo bước 3 của Feynman, bạn xử lý 'điểm nghẽn' này thế nào?",
+        "choices": [
+          {
+            "text": "A. Khoanh tròn đúng chỗ ấp úng, quay lại tài liệu gốc nghiên cứu sâu đúng mắt xích đó cho đến khi thông suốt, rồi viết lại lời giải thích bằng một phép so sánh (analogy) giản dị và trực quan.",
+            "score": 10,
+            "reply": "Tuyệt vời! Chính những chỗ khoanh tròn đó là vàng ròng của kỹ thuật Feynman — lấp xong chúng là bạn nắm trọn bản chất vấn đề.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Lướt nhanh qua đoạn đó trong buổi hướng dẫn, hy vọng các bạn mới không để ý hỏi tới.",
+            "score": 2,
+            "reply": "Che giấu lỗ hổng kiến thức không chỉ khiến bạn lúng túng nếu bị hỏi mà còn khiến nhân sự mới áp dụng sai quy trình.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Dùng lại 3 thuật ngữ tiếng Anh chuyên ngành thật kêu cho đoạn đó để nghe có vẻ chuyên nghiệp.",
+            "score": 3,
+            "reply": "Dùng thuật ngữ phức tạp để che chỗ chưa hiểu là cái bẫy kinh điển mà Richard Feynman luôn cảnh báo.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Trong buổi tập dượt với một đồng nghiệp, anh ấy bảo: 'Cậu nói toàn thuật ngữ cao siêu, tớ nghe xong vẫn chưa hình dung mai vào việc phải bấm hay làm bước nào trước!' Bạn sửa lại bài hướng dẫn ra sao?",
+        "choices": [
+          {
+            "text": "A. Gấp slide lý thuyết lại, viết lại cốt lõi vấn đề trên 1 trang giấy bằng ngôn ngữ giản dị nhất kèm 1 ví dụ đời thực, khoanh vùng chỗ mình giải thích còn rối để tra lại gốc rồi mới lên khung slide.",
+            "score": 9,
+            "reply": "Rất cầu thị! Cách tiếp cận từ ngôn ngữ giản dị giúp người nghe nắm bắt bản chất chỉ trong 10 phút.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Thêm 10 trang phụ lục giải thích từng thuật ngữ vào cuối slide cho đầy đủ.",
+            "score": 4,
+            "reply": "Nhồi thêm bảng thuật ngữ chỉ khiến người mới càng ngợp thay vì hiểu luồng vận hành cốt lõi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Nghĩ rằng do đồng nghiệp chưa chịu tìm hiểu trước nên giữ nguyên bài giảng hàn lâm.",
+            "score": 2,
+            "reply": "Mục tiêu đào tạo nội bộ là giúp người nghe làm được việc, không phải để phô diễn từ vựng khó.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Sau khi xem video mẫu, nhân sự mới hỏi: 'Áp dụng mô hình này vào dữ liệu đặc thù của công ty mình thì xử lý ngoại lệ ra sao?' Bạn nhận ra mình chưa tự chuyển hóa kiến thức nên lúng túng.",
+        "choices": [
+          {
+            "text": "A. Hẹn nhóm 30 phút chiều nay, dành thời gian tự viết sơ đồ giải thích theo kỹ thuật Feynman trên giấy trắng, tra kỹ phần ngoại lệ từ tài liệu gốc rồi tự tay hướng dẫn trực tiếp bằng 1 ví dụ của công ty.",
+            "score": 9,
+            "reply": "Xử lý rất chững chạc! Việc tự giảng lại (Teach Back) giúp cả bạn lẫn nhóm hiểu sâu gấp nhiều lần.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Gửi thêm 3 link video khác dài hơn để các bạn tự xem và tự suy ra.",
+            "score": 2,
+            "reply": "Đẩy trách nhiệm tự bơi cho người mới làm kéo dài thời gian hội nhập và giảm uy tín người hướng dẫn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đoán đại một cách xử lý ngoại lệ để trả lời cho xong buổi họp.",
+            "score": 2,
+            "reply": "Hướng dẫn sai quy trình ngoại lệ có thể gây lỗi dây chuyền trong công việc thực tế.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Bạn đã hiểu thông suốt và giảng rất dễ hiểu. Để hoàn tất bước 4 (Chuyển hóa thành sản phẩm — Learn in Public / Teach Back) và đồng thời đảm bảo độ chính xác khi viết tài liệu kỹ thuật/pháp lý chuẩn hóa cho công ty, bạn làm thế nào?",
+        "choices": [
+          {
+            "text": "A. Đóng gói buổi giảng thành một tài liệu hướng dẫn 1 trang (Playbook) có ví dụ trực quan và mời người mới tóm tắt ngược lại (Teach Back); riêng các định nghĩa pháp lý, hợp đồng hay thông số kỹ thuật bắt buộc thì GIỮ NGUYÊN thuật ngữ chuẩn song song với lời giải thích dễ hiểu, không đơn giản hóa làm sai lệch nghĩa.",
+            "score": 10,
+            "reply": "Hoàn mỹ! Bạn vừa chuyển hóa kiến thức thành tài sản dùng chung cho đội ngũ, vừa nắm vững nguyên tắc an toàn: không đơn giản hóa quá đà ở các thuật ngữ kỹ thuật/pháp lý/y khoa đòi hỏi độ chính xác tuyệt đối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giảng miệng xong là hết, không cần viết thành tài liệu; còn nếu có viết hợp đồng hay quy chuẩn kỹ thuật thì cũng bỏ hết thuật ngữ chuyên ngành cho trẻ con đọc cũng hiểu.",
+            "score": 3,
+            "reply": "Không đóng gói sản phẩm thì lần sau có người mới lại phải giảng lại từ đầu; còn bỏ thuật ngữ chuẩn trong văn bản pháp lý/kỹ thuật có thể gây sai lệch pháp lý nghiêm trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Lưu bản nháp viết tay của mình vào ngăn kéo giữ làm bí kíp riêng.",
+            "score": 5,
+            "reply": "Giữ riêng không chia sẻ làm mất đi lợi ích phản hồi và giá trị cộng hưởng của việc Learn in Public / Teach Back.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Buổi hướng dẫn diễn ra khá ổn nhưng 1 bạn mới vẫn chưa chắc chắn ở bước áp dụng thực tế. Bạn kết thúc quy trình chuyển hóa kiến thức thế nào?",
+        "choices": [
+          {
+            "text": "A. Yêu cầu các bạn tự giải thích lại quy trình trong 3 phút bằng lời của mình và cùng chạy thử 1 tình huống thật (Teach Back), sau đó cập nhật các câu hỏi hay gặp vào tài liệu hướng dẫn ngắn.",
+            "score": 9,
+            "reply": "Rất hiệu quả! Khi người mới tự giảng lại được nghĩa là kiến thức đã thực sự được chuyển giao thành công.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Giảng lại y nguyên bài vừa nãy thêm một lần nữa với tốc độ chậm hơn.",
+            "score": 5,
+            "reply": "Lặp lại một chiều ít hiệu quả bằng việc để người học tự diễn đạt lại để lộ rõ chỗ vướng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Bảo bạn đó cứ làm đi, sai đâu sửa đấy sau.",
+            "score": 4,
+            "reply": "Thiếu kiểm tra hiểu trước khi làm dễ phát sinh lỗi thực tế đáng tiếc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Buổi hướng dẫn chưa đạt kỳ vọng vì bạn chuẩn bị còn nặng tính sao chép lý thuyết. Bạn rút ra quy trình chuẩn cho lần học sâu tới ra sao?",
+        "choices": [
+          {
+            "text": "A. Luôn tự kiểm chứng hiểu biết bằng tờ giấy trắng (giải thích giản dị không dùng thuật ngữ rỗng), khoanh vùng lỗ hổng để tra lại gốc, và đóng gói thành bài viết/playbook ngắn cho nhóm.",
+            "score": 8,
+            "reply": "Rất chuẩn xác! Biến mỗi lần học thành một sản phẩm đầu ra cụ thể là cách học sâu nhanh và bền nhất.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Lần sau sẽ từ chối hướng dẫn người mới để đỡ lộ điểm yếu.",
+            "score": 2,
+            "reply": "Né tránh việc giảng lại sẽ tước đi công cụ kiểm tra trí hiểu mạnh mẽ nhất của chính bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Chép thật nhiều trích dẫn tiếng Anh vào slide để trông chuyên nghiệp hơn.",
+            "score": 2,
+            "reply": "Thêm thuật ngữ khó chỉ tạo khoảng cách với người nghe chứ không làm tăng sự thấu hiểu.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  },
+  {
+    "id": "sc-learn-8",
+    "title": "59. Học phân tích tài chính cùng AI mà không bị 'lệ thuộc máy' (AI Socratic Tutor)",
+    "tag": "Tự học • Học sâu cùng AI",
+    "lessonId": "learn-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn muốn tự học cách đọc báo cáo lưu chuyển tiền tệ của doanh nghiệp và có trợ lý AI bên cạnh. Trước đây bạn hay bảo AI 'tóm tắt và giải thích hết từ A đến Z', đọc thấy rất trôi chảy nhưng hôm sau mở báo cáo thật ra lại quên sạch. Bạn mở đầu phiên học với AI thế nào để không bị mất năng lực tự nghĩ?",
+        "choices": [
+          {
+            "text": "A. Áp dụng nguyên tắc 'Feynman First' + Chế độ Gia sư Socratic: tự viết trước cách hiểu hiện tại của bạn (dù còn thô), rồi yêu cầu AI chỉ ra lỗ hổng tư duy và đặt từng câu hỏi gợi mở để bạn tự tìm ra câu trả lời thay vì đưa sẵn đáp án.",
+            "score": 10,
+            "reply": "Xuất sắc! Buộc não tự suy nghĩ trước rồi mới dùng AI phản biện giúp bạn rèn cơ bắp tư duy thay vì biến mình thành người đọc thụ động.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Yêu cầu AI viết một bài tóm tắt 2.000 chữ thật chi tiết về báo cáo lưu chuyển tiền tệ rồi copy lưu vào Notion để đọc dần.",
+            "score": 4,
+            "reply": "AI làm hết phần tiêu hóa thông tin hộ bạn — đọc bài AI viết thấy rất 'mượt' nhưng tạo ảo giác đã hiểu mà thực tế không nhớ được bao lâu.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Tải thẳng một báo cáo tài chính lên bảo AI 'phân tích giúp tôi xem công ty này tốt hay xấu' rồi tin luôn kết luận của AI.",
+            "score": 2,
+            "reply": "Ủy quyền tư duy hoàn toàn cho AI khiến bạn vừa không học được kỹ năng đọc báo cáo vừa chịu rủi ro rất lớn nếu AI tính sai hoặc ảo giác số liệu.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "AI Socratic đã dẫn dắt bạn hiểu được 3 dòng tiền (Kinh doanh, Đầu tư, Tài chính). Để kiểm tra xem mình có thực sự phân biệt được các trường hợp phức tạp ngoài đời thực không, bạn đề nghị AI làm gì tiếp theo?",
+        "choices": [
+          {
+            "text": "A. Yêu cầu AI tạo 3 tình huống 'vùng xám' thực tế (ví dụ: doanh nghiệp có lãi kế toán cao nhưng dòng tiền kinh doanh âm liên tiếp 3 năm) để bạn tự phân tích nguyên nhân, sau đó AI chấm điểm lập luận và phản biện điểm còn yếu.",
+            "score": 10,
+            "reply": "Rất đỉnh cao! Thực chiến với các bài tập vùng xám giúp bạn luyện phản xạ phân tích sắc bén hơn hẳn việc chỉ làm câu hỏi trắc nghiệm dễ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Bảo AI khen ngợi và tóm tắt lại 5 ý chính để kết thúc buổi học cho nhẹ nhàng.",
+            "score": 5,
+            "reply": "Kết thúc sớm mà không thử thách bằng tình huống thực tế khiến kiến thức mới chỉ dừng ở mức lý thuyết bề mặt.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Hỏi AI cho 10 câu trắc nghiệm định nghĩa cơ bản để trả lời đúng 10/10 cho vui.",
+            "score": 4,
+            "reply": "Câu hỏi quá dễ chỉ tạo cảm giác tự tin ảo, không rèn được khả năng xử lý số liệu phức tạp.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Bạn có 15 trang ghi chú copy từ AI trong Notion, nhưng khi đồng nghiệp hỏi sự khác nhau giữa lợi nhuận ròng và dòng tiền thuần, bạn lại mở Notion tìm chứ không giải thích nổi. Bạn thay đổi cách học thế nào?",
+        "choices": [
+          {
+            "text": "A. Ngừng copy lời AI: gấp tài liệu lại, tự viết lại lời giải thích bằng ngôn ngữ của mình (Feynman First), rồi gửi cho AI nhờ đóng vai người phản biện chỉ ra chỗ chưa chính xác.",
+            "score": 9,
+            "reply": "Chuyển đổi rất kịp thời! Tự viết lại bằng lời của chính mình là bước bắt buộc để tri thức thực sự thuộc về bạn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Nhờ AI tóm tắt 15 trang đó xuống còn 1 trang gạch đầu dòng rồi copy lại lần nữa.",
+            "score": 4,
+            "reply": "Vẫn là AI nghĩ hộ bạn; rút ngắn văn bản không thay thế được quá trình tự tư duy.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Tiếp tục đọc đi đọc lại 15 trang AI viết mỗi tối trước khi ngủ.",
+            "score": 3,
+            "reply": "Đọc thụ động văn bản AI tạo ra rất nhanh quên và không rèn được kỹ năng giải quyết bài toán thực.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Trong lúc giải thích, AI trích dẫn một quy định chuẩn mực kế toán Việt Nam (VAS) nghe rất thuyết phục kèm một công thức tính tỷ số tài chính. Bạn xử lý thông tin AI vừa đưa ra thế nào?",
+        "choices": [
+          {
+            "text": "A. KHÔNG tin ngay: mở văn bản chuẩn mực kế toán VAS gốc hoặc giáo trình chính thống để kiểm chứng (cross-check) từng con số và định nghĩa, vì AI có thể 'ảo giác' trích dẫn luật, số liệu khoa học hoặc công thức.",
+            "score": 10,
+            "reply": "Tuyệt đối chuẩn xác! Trong khoa học chính xác, tài chính, pháp luật và y khoa, kiểm chứng lại nguồn sơ cấp là nguyên tắc bất di bất dịch khi học cùng AI.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Tin luôn vì AI diễn đạt rất tự tin, có cả số hiệu văn bản rõ ràng.",
+            "score": 1,
+            "reply": "Rất rủi ro! AI thường tạo ra số hiệu văn bản hoặc công thức sai nghe cực kỳ chuyên nghiệp (hallucination).",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Hỏi lại chính con AI đó: 'Bạn có chắc chắn 100% không?' rồi nếu nó bảo chắc thì tin.",
+            "score": 2,
+            "reply": "AI rất dễ tự khẳng định lại thông tin sai của chính nó; bạn phải đối chiếu với nguồn sơ cấp bên ngoài.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Kết thúc buổi học sâu 60 phút với AI Socratic, bạn đã giải thích trôi chảy các tình huống vùng xám và tự kiểm chứng xong số liệu chuẩn mực gốc. Bước cuối cùng để khóa chặt kiến thức vào bộ não là gì?",
+        "choices": [
+          {
+            "text": "A. Tắt cửa sổ chat AI, tự viết lại bản ghi chú tổng kết (3 nguyên tắc + 2 bẫy thường gặp) hoàn toàn bằng lời văn của chính mình vào sổ tay/P.A.R.A, và kiểm chứng nguồn gốc với mọi quy định kế toán/pháp lý đã nhắc tới.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn đã biến AI thành huấn luyện viên tư duy đắc lực mà vẫn giữ 100% quyền làm chủ bộ não và độ chính xác nguồn tin.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Export toàn bộ lịch sử chat 10 trang thành PDF để đó là xong, không cần tự viết lại.",
+            "score": 4,
+            "reply": "Lịch sử chat dài dòng hiếm khi được đọc lại và không kích hoạt bước tự mã hóa trí nhớ cuối cùng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Yêu cầu AI viết sẵn một bài báo cáo phân tích mẫu để mai copy nộp sếp cho nhanh.",
+            "score": 3,
+            "reply": "Copy nguyên văn bài AI dễ bị sai bối cảnh thực tế và làm mất đi cơ hội rèn luyện năng lực cốt lõi của bản thân.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Bạn phát hiện AI đã trích nhầm một điều khoản chuẩn mực kế toán khi đối chiếu với văn bản gốc. Bạn tận dụng phát hiện này thế nào?",
+        "choices": [
+          {
+            "text": "A. Ghi chú lại lỗi sai đó kèm trích dẫn văn bản gốc chuẩn, tự viết lại bản tóm tắt bằng lời mình và tiếp tục dùng AI ở vai trò đặt câu hỏi phản biện cho bài tập tình huống thay vì làm nguồn chân lý duy nhất.",
+            "score": 9,
+            "reply": "Tư duy phản biện quá vững! Biết rõ điểm mạnh (đặt câu hỏi, mô phỏng tình huống) và điểm yếu (ảo giác nguồn gốc) của AI giúp bạn học cực kỳ hiệu quả.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Xóa tài khoản AI và thề không bao giờ dùng AI để học nữa.",
+            "score": 4,
+            "reply": "Cực đoan không cần thiết — AI vẫn là công cụ Socratic tuyệt vời nếu bạn kiểm chứng nguồn sơ cấp ở các thông tin chính xác.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Bỏ qua lỗi nhỏ đó vì nghĩ chỉ cần hiểu ý đại khái là được.",
+            "score": 3,
+            "reply": "Trong tài chính, kế toán, luật hay y tế, một sai sót định nghĩa nhỏ cũng có thể dẫn tới quyết định sai lầm lớn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Bạn nhận ra sau 2 tuần dùng AI kiểu 'hỏi–copy–đọc lướt', khả năng tự phân tích của mình gần như không tiến bộ. Bạn thiết lập lại kỷ luật học cùng AI thế nào?",
+        "choices": [
+          {
+            "text": "A. Áp dụng 4 quy tắc cứng: (1) Tự giải thích trước (Feynman First), (2) Bật chế độ Socratic chỉ hỏi gợi mở, (3) Luyện tình huống vùng xám & kiểm chứng nguồn sơ cấp, (4) Tự viết lại ghi chú bằng lời của mình.",
+            "score": 8,
+            "reply": "Rất rõ ràng và kỷ luật! Đây là công thức chuẩn giúp AI khuếch đại trí tuệ của bạn thay vì làm nó teo đi.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tìm câu lệnh (prompt) xịn hơn để AI viết bài tóm tắt hay và dài hơn nữa.",
+            "score": 3,
+            "reply": "Prompt dài hơn chỉ tạo ra văn bản mượt hơn chứ không giúp bạn rèn tư duy nếu bạn không tự động não trước.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chuyển sang dùng 3 công cụ AI cùng lúc để xem công cụ nào giải bài hộ nhanh nhất.",
+            "score": 2,
+            "reply": "Dùng nhiều AI để làm hộ chỉ nhân rộng sự lệ thuộc thay vì xây dựng năng lực thật.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "learn"
+  }
+]

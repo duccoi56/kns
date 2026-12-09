@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "sc-finance",
+    "title": "3. Giảm 40% thu nhập bất ngờ",
+    "tag": "Tài chính cá nhân",
+    "lessonId": "fin-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Công ty cắt giảm giờ làm khiến thu nhập của bạn giảm từ 18 triệu xuống 11 triệu/tháng trong 3–4 tháng tới. Bạn đang có 25 triệu Quỹ khẩn cấp và chi tiêu cũ là 14 triệu/tháng.",
+        "choices": [
+          {
+            "text": "A. Rút hết 25 triệu Quỹ khẩn cấp đem đầu tư lướt sóng mong gỡ nhanh. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Thị trường biến động khiến bạn lỗ 40% chỉ sau 3 tuần (chỉ còn 15 triệu), mất gần nửa tấm đệm an toàn duy nhất.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "B. Kích hoạt \"Ngân sách thời chiến\": cắt tối đa chi Mong muốn, tối ưu chi cố định đưa tổng chi về ~10 triệu/tháng để bảo toàn Quỹ khẩn cấp 25 triệu.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Rất bản lĩnh! Dòng tiền tháng đầu đã cân bằng. Sang tháng thứ 2, xe máy của bạn bất ngờ hỏng nặng cần sửa 3,5 triệu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Giữ mức sống cũ 14 triệu, quẹt thẻ tín dụng bù 3 triệu mỗi tháng rồi tính sau. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 2,
+            "nextNodeId": "r2_a",
+            "reply": "Sau 2 tháng, dư nợ thẻ tín dụng cộng lãi suất ~30%/năm bắt đầu phình to gây áp lực tâm lý nặng nề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh cắt lỗ nợ thẻ tín dụng",
+        "situation": "Tháng thứ 3, dư nợ thẻ tín dụng đã lên 6,5 triệu và bắt đầu bị tính lãi cao, trong khi thu nhập vẫn là 11 triệu/tháng. Bạn xử lý thế nào ngay lập tức?",
+        "choices": [
+          {
+            "text": "A. Mở thêm thẻ tín dụng ngân hàng khác để đảo nợ.",
+            "score": 1,
+            "reply": "Đảo nợ thẻ đẩy bạn vào bẫy nợ chồng nợ và nguy cơ nợ xấu CIC rất nhanh.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Trích ngay 6,5 triệu từ Quỹ khẩn cấp tất toán sạch thẻ tín dụng để chặn lãi 30%/năm, cất thẻ đi và lập tức kích hoạt Ngân sách thời chiến ≤ 10 triệu/tháng.",
+            "score": 10,
+            "reply": "Quyết định dứt khoát và đúng nguyên tắc! Bạn chặn đứng vòng xoáy nợ lãi cao và vẫn còn 18,5 triệu Quỹ khẩn cấp làm lá chắn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Chỉ trả mức tối thiểu 5% mỗi tháng cho thẻ tín dụng để giữ nguyên 25 triệu Quỹ khẩn cấp.",
+            "score": 3,
+            "reply": "Sai lầm toán học: giữ tiền gửi lãi 5%/năm trong khi trả lãi thẻ 30%/năm khiến bạn mất ròng 25%/năm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh sử dụng Quỹ khẩn cấp đúng mục đích",
+        "situation": "Xe máy là phương tiện đi làm duy nhất bất ngờ hỏng nặng cần 3,5 triệu tiền sửa ngay trong tuần. Dòng tiền tháng này chỉ dư 1 triệu. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Bỏ luôn không sửa xe, ngày nào cũng đi xe công nghệ mất 120.000đ/ngày. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "reply": "Chỉ sau 1 tháng tiền đi lại sẽ vượt chi phí sửa xe mà phương tiện vẫn hỏng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Trích 3,5 triệu từ Quỹ khẩn cấp (đạt đủ 3 tiêu chí: bất ngờ, bắt buộc, ảnh hưởng sinh kế) để sửa xe dứt điểm, sau đó lập kế hoạch bù lại quỹ khi thu nhập phục hồi.",
+            "score": 10,
+            "reply": "Chính xác tuyệt đối! Đây đúng là lý do Quỹ khẩn cấp tồn tại. Bạn giữ được công việc, không mang nợ và vẫn còn 21,5 triệu dự phòng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Vay nóng qua app vay nhanh 3,5 triệu vì \"tiếc không muốn đụng vào Quỹ khẩn cấp\". Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 2,
+            "reply": "Đi ngược hoàn toàn mục đích của Quỹ khẩn cấp — lãi và phí app vay nhanh sẽ bào mòn dòng tiền đang eo hẹp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh bảo toàn phần vốn còn lại",
+        "situation": "Quỹ khẩn cấp của bạn vừa bị lỗ từ 25 triệu xuống còn 15 triệu sau 3 tuần lướt sóng. Bạn đang rất muốn gỡ lại 10 triệu đã mất. Bạn chọn phương án nào?",
+        "choices": [
+          {
+            "text": "A. Vay thêm 15 triệu dùng đòn bẩy để gỡ lại 10 triệu đã lỗ trong 1 tuần. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "reply": "Nguy cơ mất trắng toàn bộ kèm khoản nợ mới cực kỳ cao.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Để mặc 15 triệu đó trong tài khoản rủi ro cao và chuyển sang quẹt thẻ tín dụng để sống. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 2,
+            "reply": "Bạn vừa gánh rủi ro thị trường vừa gánh lãi suất thẻ tín dụng 30%/năm cùng lúc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Dừng lướt sóng ngay lập tức, rút 15 triệu còn lại về sổ tiết kiệm an toàn để làm Quỹ khẩn cấp, kích hoạt Ngân sách thời chiến 10 triệu/tháng và tìm thêm việc làm thêm chắc chắn.",
+            "score": 9,
+            "reply": "Bản lĩnh cắt lỗ kịp thời! Bạn thắng được bẫy tâm lý \"gỡ gạc\" (Chi phí chìm) và giữ lại được 1,5 tháng chi phí sống an toàn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"3. Giảm 40% thu nhập bất ngờ\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"3. Giảm 40% thu nhập bất ngờ\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"3. Giảm 40% thu nhập bất ngờ\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-insurance",
+    "title": "9. Tư vấn Bảo hiểm Liên kết Đầu tư tại ngân hàng",
+    "tag": "Tài chính · Bảo hiểm",
+    "lessonId": "fin-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn mang 100 triệu ra ngân hàng gửi tiết kiệm. Giao dịch viên mời chuyển sang gói Bảo hiểm Liên kết Đầu tư (ILP) đóng 45 triệu/năm (~22% thu nhập năm của bạn) và nói \"như gửi tiết kiệm lãi cao, 5 năm rút cả gốc lẫn lãi\". Bạn phản ứng thế nào?",
+        "choices": [
+          {
+            "text": "A. Nổi nóng mắng giao dịch viên lừa đảo ngay tại quầy rồi bỏ về không gửi tiết kiệm nữa. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 4,
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 7
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Bạn không bị ký nhầm hợp đồng nhưng để 100 triệu nằm im trong tài khoản thanh toán lãi 0,1%/năm suốt nhiều tháng."
+          },
+          {
+            "text": "B. Từ chối ký vội; giữ nguyên sổ tiết kiệm, hỏi rõ đây là sản phẩm bảo hiểm gì, yêu cầu gửi bảng minh họa cột lãi đảm bảo về nhà đọc kỹ và đối chiếu ngưỡng phí ≤ 8–10% thu nhập năm.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Bạn giữ nguyên 100 triệu trong sổ tiết kiệm an toàn. Hôm sau tư vấn viên gửi bảng minh họa gói bảo vệ 16 triệu/năm (~8% thu nhập) nhưng nhắc khéo \"bệnh đau dạ dày cũ nhẹ lắm, anh khỏi cần kê khai kẻo bị tăng phí\"."
+          },
+          {
+            "text": "C. Tin lời giao dịch viên ngân hàng và ký ngay hợp đồng để được tặng quà mở sổ. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Bạn vừa ký xong gói 45 triệu/năm. 5 ngày sau nhận bộ hợp đồng giấy, bạn giật mình thấy cột Giá trị hoàn lại năm thứ 5 chỉ khoảng 55% tổng phí đã đóng và có điều khoản loại trừ bệnh cũ."
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh tận dụng quyền 21 ngày cân nhắc",
+        "situation": "Bạn mới nhận bộ hợp đồng giấy được 5 ngày và phát hiện gói 45 triệu/năm vượt quá sức đóng dài hạn. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Kệ bộ hợp đồng cất tủ không đọc tiếp, tới đâu hay tới đó.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "reply": "Bỏ lỡ 21 ngày vàng sẽ khiến bạn mắc kẹt trong cam kết phí quá sức nhiều năm.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Thực hiện ngay quyền hủy hợp đồng trong thời hạn 21 ngày cân nhắc theo Luật KDBH 2022 để nhận lại 100% phí đã đóng, sau đó tính lại gói bảo vệ phù hợp ≤ 8–10% thu nhập.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            },
+            "reply": "Cứu nguy xuất sắc! Bạn tận dụng đúng quyền 21 ngày cân nhắc nên lấy lại trọn vẹn 45 triệu và tránh mất trắng về sau.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Cố gắng đóng năm đầu rồi sang năm thứ 2 mới hủy cho đỡ ngại tư vấn viên.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Hủy ở năm thứ 2 gần như mất sạch 90–100% số tiền đã đóng do chi phí phân bổ ban đầu rất cao.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh xử lý yêu cầu giấu bệnh có sẵn",
+        "situation": "Gói bảo vệ mới có phí hợp lý 16 triệu/năm (~8% thu nhập), nhưng tư vấn viên khuyên bạn bỏ qua không kê khai tiền sử đau dạ dày cũ. Bạn quyết định thế nào?",
+        "choices": [
+          {
+            "text": "A. Để tư vấn viên tự điền toàn bộ hồ sơ rồi mình chỉ việc ký tên. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 7,
+              "safe": 1
+            },
+            "reply": "Chữ ký của bạn đồng nghĩa bạn chịu hoàn toàn trách nhiệm pháp lý trước những thông tin tư vấn viên điền sai.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Nghe theo tư vấn viên bỏ trống mục bệnh cũ cho nhanh duyệt. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 7,
+              "safe": 1
+            },
+            "reply": "Cực kỳ nguy hiểm — nếu sau này cần chi trả, công ty bảo hiểm có quyền tra cứu hồ sơ bệnh án cũ và từ chối bồi thường toàn bộ.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Kiên quyết tự tay kê khai trung thực 100% tiền sử khám chữa bệnh (kèm lưu tin nhắn xác nhận) để đảm bảo hợp đồng có hiệu lực chi trả vững chắc, không để kẽ hở bị từ chối bồi thường.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Chuẩn mực tuyệt đối! Kê khai trung thực 100% là lá chắn pháp lý quan trọng nhất bảo vệ quyền lợi chi trả của gia đình bạn.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh quay lại tối ưu tài chính cá nhân",
+        "situation": "100 triệu vẫn đang nằm tài khoản không kỳ hạn lãi 0,1%/năm, trong khi bạn vẫn muốn bảo vệ rủi ro y tế cho gia đình. Bạn hành động thế nào?",
+        "choices": [
+          {
+            "text": "A. Rút hết đem góp vào nhóm đầu tư lãi cao trên mạng cho nhanh sinh lời. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Nhảy từ rủi ro này sang rủi ro mất trắng lớn hơn nhiều.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Tách rõ 2 việc: gửi tiết kiệm online 100 triệu chia nhiều sổ nhỏ tại ngân hàng uy tín; riêng nhu cầu bảo vệ thì kiểm tra BHYT đầy đủ và tìm hiểu độc lập thẻ sức khỏe/bảo vệ thuần túy ≤ 8% thu nhập.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 10
+            },
+            "reply": "Rất sáng suốt! Tách bạch rành mạch Bảo vệ và Tích lũy giúp bạn kiểm soát 100% dòng tiền minh bạch.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Giữ tiền mặt ở nhà mãi vì mất niềm tin vào mọi định chế tài chính. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            },
+            "reply": "Tiền mặt để nhà bị lạm phát bào mòn và tiềm ẩn rủi ro mất cắp, cháy nổ.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"9. Tư vấn Bảo hiểm Liên kết Đầu tư tại ngân hàng\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"9. Tư vấn Bảo hiểm Liên kết Đầu tư tại ngân hàng\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"9. Tư vấn Bảo hiểm Liên kết Đầu tư tại ngân hàng\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-freelance",
+    "title": "13. Khách hàng Freelance chậm trả tiền & đòi sửa ngoài phạm vi",
+    "tag": "Tài chính · Freelancer",
+    "lessonId": "fin-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn nhận gói thiết kế 20 triệu (đã nhận cọc 50% = 10 triệu và chốt hợp đồng tối đa 2 vòng sửa). Sau khi hoàn thành xong vòng sửa thứ 2 đúng hạn, khách bất ngờ nhắn thêm 4 yêu cầu mới ngoài hợp đồng và nói \"làm xong hết phần này anh thanh toán nốt 10 triệu luôn nhé\". Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Nhắn gay gắt dọa khóa sản phẩm và đăng bài cảnh báo công ty khách hàng lên mạng.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Khách hàng tức giận chuyển hồ sơ sang pháp chế và trì hoãn thanh toán vô thời hạn."
+          },
+          {
+            "text": "B. Phản hồi chuyên nghiệp bằng email/tin nhắn: gửi biên bản nghiệm thu phần gốc đã hoàn tất (đề nghị tất toán đợt 2 đúng thỏa thuận), đồng thời báo giá & thời gian riêng cho 4 hạng mục phát sinh mới.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Khách hàng dịu giọng: \"Ừ đúng là 4 mục mới phát sinh thật, nhưng kế toán bên anh đang kẹt quy trình, anh thanh toán 10 triệu cũ vào thứ Sáu này rồi mình chốt phụ lục mới nhé.\""
+          },
+          {
+            "text": "C. Sợ mất nốt 10 triệu nên im lặng làm miễn phí toàn bộ 4 yêu cầu mới mất thêm 1 tuần.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Bạn làm miễn phí xong thì khách lại tiếp tục đòi thêm 3 hạng mục nữa vì thấy bạn rất dễ tính và vẫn chưa thanh toán."
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh chặn vòng xoáy tăng phạm vi (Scope Creep)",
+        "situation": "Khách lại nhắn thêm 3 yêu cầu nữa mà vẫn chưa trả 10 triệu cũ. Bạn dừng vòng xoáy này thế nào?",
+        "choices": [
+          {
+            "text": "A. Tạm dừng triển khai phần phát sinh, gửi tổng hợp rõ các hạng mục đã hoàn thành vượt phạm vi hợp đồng gốc và đề nghị thanh toán 10 triệu đợt 2 trước khi báo giá riêng gói mở rộng.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "reply": "Kịp thời kéo lại ranh giới chuyên nghiệp! Từ sau dự án này bạn nhớ luôn chặn Scope Creep ngay từ yêu cầu phát sinh đầu tiên.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Tự ý bỏ ngang không nhắn lại gì nữa, coi như mất 10 triệu. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            },
+            "reply": "Từ bỏ quyền lợi hợp pháp của chính mình quá sớm.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Tiếp tục làm thêm 3 mục nữa hy vọng lần này khách sẽ trả tiền. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Rơi sâu vào bẫy Chi phí Chìm — càng làm miễn phí càng mất vị thế thương lượng.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh chốt nghiệm thu, thuế & bàn giao an toàn",
+        "situation": "Khách hẹn thứ Sáu thanh toán 10 triệu cũ và muốn bạn gửi trước toàn bộ file gốc (source file) ngay hôm nay. Bạn xử lý thế nào cho chặt chẽ cả tài chính lẫn thuế?",
+        "choices": [
+          {
+            "text": "A. Không gửi cả bản xem trước, yêu cầu khách chuyển trước cả tiền gói mới 100%. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 4,
+            "metrics": {
+              "eff": 4,
+              "rel": 3,
+              "safe": 7
+            },
+            "reply": "Quá cứng nhắc khi khách đã thể hiện thiện chí tách rõ 2 phần.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Gửi trước bản xem trước có đóng dấu mờ (preview) để khách duyệt nội dung; xác nhận sẽ bàn giao trọn bộ file gốc ngay khi nhận đủ 10 triệu vào thứ Sáu, đồng thời nhắc xuất Chứng từ khấu trừ thuế TNCN 10% (nếu khách khấu trừ) để cuối năm quyết toán trên eTax Mobile.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Chuyên nghiệp 10/10! Bạn vừa bảo toàn quyền lợi thanh toán, vừa giữ uy tín hợp tác tiếp gói mở rộng và không bỏ sót chứng từ thuế.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Gửi luôn toàn bộ file gốc trước và quên không nhắc chứng từ khấu trừ thuế. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 4,
+            "metrics": {
+              "eff": 4,
+              "rel": 8,
+              "safe": 3
+            },
+            "reply": "Giao file gốc trước khi thanh toán làm mất đòn bẩy nghiệm thu và thiếu chứng từ thuế cuối năm sẽ mất quyền hoàn thuế.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh hạ nhiệt & thu hồi công nợ đúng luật",
+        "situation": "Căng thẳng đã leo thang sau lời đe dọa đăng mạng. Bạn cần lấy lại 10 triệu hợp pháp. Bước đi đúng là gì?",
+        "choices": [
+          {
+            "text": "A. Gọi điện liên tục 20 cuộc mỗi ngày cho giám đốc công ty khách.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 2
+            },
+            "reply": "Hành vi gây phiền nhiễu làm mất hoàn toàn thiện chí hợp tác.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Đăng ngay bài bóc phốt kèm tin nhắn riêng tư lên các hội nhóm Freelance.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "reply": "Rủi ro bị kiện ngược vi phạm bảo mật hợp đồng và xúc phạm uy tín doanh nghiệp.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi email chính thức lịch sự đính kèm hợp đồng và bằng chứng bàn giao đúng hạn, đề nghị đối chiếu nghiệm thu và ấn định hạn thanh toán 5 ngày làm việc theo điều khoản hợp đồng.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 7,
+              "safe": 9
+            },
+            "reply": "Quay về ngôn ngữ hợp đồng và bằng chứng giúp bộ phận kế toán/pháp chế đối tác dễ dàng phê duyệt thanh toán.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"13. Khách hàng Freelance chậm trả tiền & đòi sửa ngoài phạm vi\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"13. Khách hàng Freelance chậm trả tiền & đòi sửa ngoài phạm vi\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"13. Khách hàng Freelance chậm trả tiền & đòi sửa ngoài phạm vi\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-fin-1",
+    "title": "43. Lương 18 triệu nhưng ngày 22 hàng tháng đã sạch ví (50/30/20)",
+    "tag": "Quản lý Dòng tiền 50/30/20",
+    "lessonId": "fin-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Ngày nhận lương đầu tháng",
+        "situation": "Bạn vừa nhận lương Net 18 triệu đồng. Suốt 1 năm qua, dù thu nhập tăng thêm 4 triệu nhưng cuối tháng tài khoản vẫn còn dưới 200.000 đ vì tiền trà sữa, sàn TMĐT và ăn ngoài rò rỉ không rõ đi đâu.",
+        "choices": [
+          {
+            "text": "A. Áp dụng 'Trả cho bản thân trước': ngay sáng nhận lương trích tự động 20% (3,6 triệu) sang tài khoản tích lũy riêng; giữ tối đa 50% (9 triệu) cho Thiết yếu và 30% (5,4 triệu) cho Mong muốn.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Đỉnh cao kỷ luật dòng tiền! Tách riêng 3,6 triệu ngay đầu tháng khiến bạn chi tiêu gọn gàng trong 14,4 triệu còn lại mà không cần khổ sở đếm từng nghìn lẻ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để nguyên 18 triệu trong 1 tài khoản thanh toán, tự nhủ 'cuối tháng dư bao nhiêu thì gửi tiết kiệm bấy nhiêu'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Định luật Parkinson về chi tiêu: tiền còn trong tài khoản chính sẽ luôn tự tìm lý do để tiêu hết trước ngày 25!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Cắt sạch 100% chi phí giải trí, ăn uống kham khổ để ép tiết kiệm 70% lương ngay tháng đầu.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Quá cực đoan khiến bạn bị 'bùng nổ mua sắm bù' (revenge spending) vào tuần thứ 3 và tiêu lố hơn cả trước.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Săn sale nửa đêm & Kiểm soát quỹ Mong muốn",
+        "situation": "Giữa tháng có đợt siêu sale 9/9, giỏ hàng của bạn có đôi giày và tai nghe mới tổng 3,2 triệu, trong khi Quỹ Mong muốn (30%) tháng này chỉ còn 1,8 triệu.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Quy tắc 48 giờ: tạm chưa bấm mua, kiểm tra xem món nào thật sự cần; nếu muốn mua cả hai thì để dành sang tháng sau cộng dồn từ Quỹ Mong muốn, tuyệt đối không rút Quỹ Tích lũy 20%.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! 48 giờ sau cơn hưng phấn qua đi, bạn nhận ra tai nghe cũ vẫn dùng tốt và chỉ mua đúng món thật cần trong ngân sách.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Rút tạm 1,4 triệu từ Quỹ Tích lũy 20% để mua ngay cho kịp mã giảm giá.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Phá vỡ hàng rào 20% lần đầu sẽ tạo tiền lệ khiến quỹ tích lũy không bao giờ lớn lên được.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Quẹt thẻ tín dụng trả góp để 'tháng này không bị âm tiền mặt'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Đẩy chi tiêu cảm xúc sang tương lai làm thu hẹp dòng tiền của 3–6 tháng tới.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Điều chỉnh tỷ lệ cho thực tế & bền vững",
+        "situation": "Sau 2 tuần sống quá kham khổ, bạn thấy ngột ngạt và vừa lỡ tiêu một bữa tiệc + mua sắm hết 4 triệu để xả stress.",
+        "choices": [
+          {
+            "text": "A. Quay về tỷ lệ cân bằng 50/30/20 (hoặc 60/20/20 nếu tiền nhà cao) để có quỹ Mong muốn tận hưởng không tội lỗi, duy trì bền vững nhiều năm.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quản lý tài chính là chạy marathon, không phải chạy nước rút 2 tuần! Bạn thấy nhẹ nhõm và giữ đều được mỗi tháng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bỏ luôn kế hoạch tiết kiệm vì nghĩ 'mình không có duyên giữ tiền'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Từ bỏ hệ thống chỉ vì chọn tỷ lệ quá khắc nghiệt ban đầu là sai lầm rất đáng tiếc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tiếp tục ép mình nhịn ăn sáng cả tháng sau để bù lại 4 triệu kia.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Cắt vào sức khỏe thiết yếu sẽ làm giảm năng suất làm việc và tốn tiền thuốc về sau.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Kiểm toán 30 ngày thực chi tìm lỗ rò",
+        "situation": "Ngày 24 tài khoản lại chỉ còn 400.000 đ dù bạn không nhớ mình đã mua món gì lớn.",
+        "choices": [
+          {
+            "text": "A. Mở sao kê ngân hàng 30 ngày qua phân loại 3 nhóm (Thiết yếu – Mong muốn – Tích lũy), cắt ngay 2 khoản rò rỉ lớn nhất và đặt lệnh tự động trích 20% vào sáng mùng 1 tháng tới.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sao kê không biết nói dối! Bạn phát hiện ra 2,8 triệu/tháng bay vào đồ uống giao tận nơi + các gói app không dùng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vay tạm đồng nghiệp 2 triệu tiêu nốt cuối tháng rồi tháng sau tính.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Vay nóng đầu tháng sau trả khiến tháng tới tiếp tục bị hụt ngay từ ngày nhận lương.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Nghĩ 'do lương 18 triệu thấp quá không tiết kiệm nổi đâu' rồi giữ nguyên cách tiêu cũ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Nếu không kiểm soát dòng tiền ở mức 18 triệu, khi lương lên 35 triệu lạm phát lối sống cũng sẽ đốt sạch y hệt.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chống Lạm phát Lối sống khi được tăng lương",
+        "situation": "6 tháng sau bạn được tăng lương Net từ 18 lên 22 triệu (+4 triệu/tháng). Bạn phân bổ khoản tăng thêm này thế nào?",
+        "choices": [
+          {
+            "text": "A. Tự động nâng phần Tích lũy/Đầu tư thêm ít nhất 50–70% khoản tăng mới (2–2,8 triệu), chỉ dùng 30–50% còn lại để nâng nhẹ chất lượng sống.",
+            "score": 10,
+            "reply": "Hoàn hảo! Chặn đứng Lạm phát Lối sống giúp tốc độ đạt tự do tài chính của bạn rút ngắn đi nhiều năm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đổi ngay sang căn hộ đắt hơn 4 triệu/tháng cho 'xứng tầm lương mới'.",
+            "score": 4,
+            "reply": "Tiêu hết 100% phần tăng lương khiến tỷ lệ tích lũy giậm chân tại chỗ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Nâng cấp ngay điện thoại và xe máy trả góp hết phần tăng mới.",
+            "score": 3,
+            "reply": "Biến khoản tăng thu nhập thành nghĩa vụ trả nợ hàng tháng là cái bẫy rất phổ biến.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Tách tài khoản để khóa kỷ luật",
+        "situation": "Bạn đã bắt đầu tiết kiệm được nhưng vẫn hay tiêu lấn sang quỹ tích lũy khi có đợt giảm giá.",
+        "choices": [
+          {
+            "text": "A. Chuyển 20% tích lũy sang 1 ngân hàng khác không liên kết ví điện tử/sàn TMĐT để tạo ma sát lành mạnh chống rút vặt.",
+            "score": 10,
+            "reply": "Thiết kế hệ thống cực thông minh — khuất mắt là khỏi tiêu!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để chung hết vào 1 tài khoản nhưng tự ghi sổ Excel mỗi tối.",
+            "score": 6,
+            "reply": "Ghi sổ tốt nhưng tách riêng tài khoản tự động sẽ giảm 90% công sức ý chí.",
+            "metrics": {
+              "eff": 6,
+              "rel": 7,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Xóa sạch app ngân hàng khỏi điện thoại.",
+            "score": 4,
+            "reply": "Gây bất tiện không cần thiết khi cần thanh toán sinh hoạt hợp lệ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Khởi động lại với mục tiêu 5–10% đầu tiên",
+        "situation": "Bạn thấy mình vẫn chưa tích lũy được gì và hơi nản. Bước đầu tiên khả thi nhất tháng tới là gì?",
+        "choices": [
+          {
+            "text": "A. Bắt đầu nhẹ nhàng trích tự động 10% ngay ngày nhận lương sang sổ tiết kiệm online tách biệt, rồi tăng dần 2% mỗi quý lên 20%.",
+            "score": 9,
+            "reply": "Tuyệt vời! Bắt đầu ở mức vừa sức để thắng tâm lý quan trọng hơn hoàn hảo ngay ngày đầu.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chờ đến khi lương đạt 30 triệu mới bắt đầu tiết kiệm.",
+            "score": 2,
+            "reply": "Thói quen quản lý tiền không tự sinh ra khi thu nhập tăng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tìm kênh đầu tư 'lãi 30%/tháng' để làm giàu nhanh bù lại.",
+            "score": 1,
+            "reply": "Mọi lời hứa lãi 30%/tháng đều mang dấu hiệu lừa đảo tài chính — tuyệt đối tránh xa!",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-fin-3",
+    "title": "44. Đầu tư dài hạn khi thị trường đỏ lửa giảm 25% (Lãi kép & DCA)",
+    "tag": "Lãi suất kép & Đầu tư An toàn",
+    "lessonId": "fin-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Chuẩn bị nền móng trước đồng tiền đầu tư đầu tiên",
+        "situation": "Bạn vừa có khoản thưởng 50 triệu và dư 4 triệu/tháng. Bạn chưa có Quỹ khẩn cấp và vẫn còn dư nợ thẻ tín dụng 15 triệu (lãi 28%/năm). Một người bạn rủ bỏ hết 50 triệu vào 1 mã cổ phiếu 'sắp nhân đôi'.",
+        "choices": [
+          {
+            "text": "A. Xây đủ nền móng trước: dùng 15 triệu tất toán sạch nợ thẻ tín dụng (tiết kiệm chắc chắn 28%/năm), giữ 35 triệu làm nền Quỹ khẩn cấp; chỉ dùng phần tiền nhàn rỗi dài hạn (>5 năm) tích sản định kỳ (DCA) vào quỹ chỉ số đa dạng hóa.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Chuẩn mực tài chính cá nhân! Không ai có thể đầu tư bình tĩnh nếu trên vai vẫn còn nợ lãi 28%/năm và không có quỹ dự phòng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bỏ toàn bộ 50 triệu vào 1 mã cổ phiếu theo lời bạn rủ để 'kiếm nhanh rồi trả thẻ sau'.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "All-in vào 1 mã đơn lẻ khi chưa có nền móng là rủi ro cực lớn: 2 tháng sau mã đó giảm 35%, trong khi nợ thẻ tín dụng tiếp tục đẻ lãi 28%/năm!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Đem toàn bộ 50 triệu gửi không kỳ hạn (lãi 0,1%/năm) suốt 10 năm vì sợ mọi kênh đầu tư.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "An toàn ngắn hạn nhưng lạm phát ~3–4%/năm sẽ âm thầm bào mòn sức mua tài sản của bạn trong dài hạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Giữ kỷ luật DCA khi thị trường giảm 25%",
+        "situation": "Sau 1 năm tích sản đều 4 triệu/tháng vào quỹ chỉ số đa dạng (mục tiêu 15 năm), thị trường chung bước vào đợt điều chỉnh mạnh, danh mục của bạn đang tạm âm 22%. Các diễn đàn tràn ngập tin bi quan.",
+        "choices": [
+          {
+            "text": "A. Giữ vững kỷ luật DCA: hiểu rằng mục tiêu còn 14 năm nữa, Quỹ khẩn cấp vẫn nguyên vẹn nên không cần bán tháo; tiếp tục mua đều hàng tháng để tích lũy được nhiều chứng chỉ quỹ hơn ở vùng giá rẻ.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Bản lĩnh nhà đầu tư dài hạn! 18 tháng sau thị trường hồi phục, các lô mua đều trong giai đoạn giảm giá giúp lợi nhuận kép của bạn bật tăng vượt trội.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Hoảng loạn bán sạch toàn bộ ở đáy để 'cắt lỗ cho đỡ đau tim'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Biến khoản lỗ tạm thời trên giấy thành lỗ thực vĩnh viễn và cắt đứt hoàn toàn đường cong lãi suất kép.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Rút hết Quỹ khẩn cấp và vay thêm margin để 'bắt đáy gỡ nhanh'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đòn bẩy margin và mất quỹ khẩn cấp có thể khiến bạn bị giải chấp (call margin) cháy tài khoản nếu thị trường giảm thêm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Hiểu Quy tắc 72 & Phân bổ theo thời hạn mục tiêu",
+        "situation": "Bạn tính bằng Quy tắc 72: với lãi suất 0,1% thì mất 720 năm mới nhân đôi, còn với 8–9%/năm dài hạn chỉ mất ~8–9 năm. Bạn cần 100 triệu mua xe sau 18 tháng và xây quỹ hưu trí cho 20 năm tới.",
+        "choices": [
+          {
+            "text": "A. Tách rõ 2 giỏ theo thời hạn: tiền mua xe (18 tháng — ngắn hạn) gửi tiết kiệm có kỳ hạn an toàn; tiền hưu trí (20 năm — dài hạn) mới tích sản định kỳ (DCA) đa dạng hóa.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn mực phân bổ tài sản! Không bao giờ đem tiền cần dùng trong < 3 năm vào tài sản biến động mạnh.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đem cả tiền mua xe sau 18 tháng đổ hết vào cổ phiếu để mong đủ tiền sớm.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Nếu thị trường giảm đúng tháng thứ 17, bạn sẽ buộc phải bán lỗ đúng lúc cần tiền.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chuyển sang gửi tiết kiệm kỳ hạn 6–12 tháng nhưng chưa dám phân bổ một phần nhỏ cho dài hạn.",
+            "score": 7,
+            "nextNodeId": "r3_mid",
+            "reply": "Tốt hơn nhiều so với 0,1% không kỳ hạn! Khi đã đủ Quỹ khẩn cấp, bạn có thể thử trích 10–20% đầu tư dài hạn để hiểu thị trường.",
+            "metrics": {
+              "eff": 7,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Cắt bỏ tư duy đánh bạc sau cú lỗ 35%",
+        "situation": "Mã cổ phiếu nghe phím đã giảm 35% (50tr còn 32,5tr) và thẻ tín dụng vẫn đang tính lãi 28%/năm. Bạn xử lý sao?",
+        "choices": [
+          {
+            "text": "A. Chấp nhận bài học đắt giá: cơ cấu lại, tất toán ngay nợ thẻ tín dụng lãi 28%/năm trước, xây Quỹ khẩn cấp rồi mới quay lại tích sản đa dạng hóa (ETF/quỹ mở uy tín).",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Tỉnh ngộ kịp thời! Dứt điểm nợ lãi cao luôn là 'khoản đầu tư' sinh lời chắc chắn nhất.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Vay thêm app tín dụng đen để 'trung bình giá' gỡ hòa mã đó.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cực kỳ nguy hiểm — con đường nhanh nhất dẫn tới vỡ nợ cá nhân!",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Tham gia nhóm 'phím lệnh VIP đóng phí 10 triệu' để gỡ lại tiền đã mất.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Tiếp tục rơi vào bẫy lùa gà thứ hai chồng lên khoản lỗ đầu tiên.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Tái cân bằng danh mục mỗi năm",
+        "situation": "Sau 3 năm kỷ luật DCA, phần tài sản tăng trưởng tăng mạnh khiến tỷ trọng rủi ro vượt kế hoạch ban đầu (từ 60/40 lên 78/22).",
+        "choices": [
+          {
+            "text": "A. Thực hiện Tái cân bằng (Rebalancing) mỗi năm 1 lần về lại đúng tỷ trọng mục tiêu (60/40) để tự động chốt bớt phần tăng nóng và giữ rủi ro trong ngưỡng an toàn.",
+            "score": 10,
+            "reply": "Hoàn hảo! Kỷ luật tái cân bằng là bí quyết bảo vệ thành quả lãi kép qua nhiều chu kỳ kinh tế.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy đang lãi lớn nên chuyển 100% tài sản sang kênh rủi ro cao nhất.",
+            "score": 3,
+            "reply": "Lòng tham lúc thị trường hưng phấn thường dẫn tới cú sụt giảm nặng nhất khi đảo chiều.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Rút hết tiền đầu tư ra mua xe sang tiêu dùng.",
+            "score": 4,
+            "reply": "Ngắt quãng sớm làm mất phần tăng tốc mạnh nhất của đường cong lãi kép ở các năm sau.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Tự động hóa tích sản dài hạn",
+        "situation": "Bạn đã có nền tảng an toàn và sẵn sàng để tiền làm việc đều đặn cho 10–15 năm tới.",
+        "choices": [
+          {
+            "text": "A. Đặt lệnh tự động tích sản định kỳ hàng tháng (DCA) vào danh mục đa dạng, chỉ kiểm tra 1 lần/quý thay vì xem bảng giá mỗi giờ.",
+            "score": 10,
+            "reply": "Tuyệt vời! Đầu tư tốt nhất thường khá 'nhàm chán' — càng ít bị cảm xúc bảng giá chi phối, kết quả dài hạn càng cao.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mở app xem bảng giá 20 lần mỗi ngày trong giờ làm việc.",
+            "score": 4,
+            "reply": "Vừa làm giảm hiệu suất công việc chính, vừa dễ kích hoạt giao dịch cảm xúc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đợi 'đúng đáy lịch sử' rồi mới dám giải ngân.",
+            "score": 4,
+            "reply": "Thời gian ở trong thị trường (time in the market) luôn thắng việc cố đoán đỉnh đáy.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây lại nguyên tắc đầu tư an toàn",
+        "situation": "Sau cú vấp đầu tư, bạn rút ra nguyên tắc cốt lõi nào để bảo vệ tài sản tương lai?",
+        "choices": [
+          {
+            "text": "A. Thứ tự bất biến: Sạch nợ lãi cao → Quỹ khẩn cấp 6 tháng → Đa dạng hóa & DCA bằng tiền nhàn rỗi > 5 năm → Nói KHÔNG với mọi cam kết lãi cao phi lý.",
+            "score": 9,
+            "reply": "Công thức chuẩn mực bảo vệ bạn vững vàng suốt cả cuộc đời tài chính!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tìm một kèo lướt sóng rủi ro cao hơn nữa để 'gỡ 1 phát ăn ngay'.",
+            "score": 1,
+            "reply": "Tâm lý gỡ gạc là nguyên nhân hàng đầu dẫn tới mất trắng tài sản.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Không bao giờ học thêm kiến thức tài chính nữa.",
+            "score": 3,
+            "reply": "Kiến thức tài chính là lá chắn duy nhất giúp bạn không bị lừa và không bị lạm phát bào mòn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-fin-4",
+    "title": "45. Nợ 3 khoản (thẻ tín dụng 28%) & Cám dỗ trả tối thiểu 5%",
+    "tag": "Thoát nợ & Thẻ tín dụng An toàn",
+    "lessonId": "fin-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cắt nguồn nợ mới & Lập bảng nợ minh bạch",
+        "situation": "Bạn đang có 3 khoản nợ: Thẻ tín dụng 25 triệu (lãi 28%/năm), Trả góp điện máy 12 triệu (18%/năm), Vay tiêu dùng 40 triệu (14%/năm). Tháng này bạn chỉ có 6 triệu để trả nợ và ngân hàng nhắn: 'Chỉ cần thanh toán tối thiểu 5% (1,25 triệu) là không bị nợ xấu!'.",
+        "choices": [
+          {
+            "text": "A. Nhận diện bẫy 'Thanh toán tối thiểu' (phần còn lại bị tính lãi 28%/năm từ ngày giao dịch!), khóa/cất thẻ tín dụng không phát sinh nợ mới, lập bảng nợ và áp dụng Avalanche (trả tối thiểu các khoản khác, dồn tối đa tiền xóa sạch thẻ tín dụng lãi 28% trước).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Cực kỳ sáng suốt! Chiến lược Avalanche giúp bạn tiết kiệm hàng triệu đồng tiền lãi so với trả dàn trải hay chỉ đóng tối thiểu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ đóng mức tối thiểu 5% cho nhẹ nhàng, phần tiền thừa đem đi mua sắm tiếp và rút tiền mặt từ thẻ tín dụng khi thiếu.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Bẫy tử thần của thẻ tín dụng! Rút tiền mặt chịu ngay phí 4% + lãi 28–35%/năm tính từ giây đầu tiên, nợ phình to mất kiểm soát.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Dồn tiền trả trước khoản Trả góp điện máy 12 triệu (số dư nhỏ nhất — Snowball) dù lãi thấp hơn thẻ tín dụng để có động lực xóa nhanh 1 đầu nợ.",
+            "score": 8,
+            "nextNodeId": "r2_a",
+            "reply": "Hoàn toàn hợp lệ nếu bạn đang rất căng thẳng tâm lý và cần thắng lợi nhanh sau 2–3 tháng để giữ kỷ luật — chỉ nhớ đóng đúng hạn tối thiểu 2 khoản kia!",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 8
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Áp dụng hiệu ứng tuyết lở khi xóa xong khoản đầu tiên",
+        "situation": "Sau 5 tháng kỷ luật, bạn đã xóa sạch khoản Thẻ tín dụng 25 triệu (lãi 28%)! Bây giờ mỗi tháng bạn dư hẳn phần tiền từng trả cho thẻ. Bạn làm gì tiếp?",
+        "choices": [
+          {
+            "text": "A. Không tiêu phung phí phần tiền vừa giải phóng: dồn trọn bộ ngân sách 6 triệu/tháng sang đánh gục khoản lãi cao tiếp theo (Trả góp 18%/năm), rồi cuối cùng là Vay tiêu dùng 14%.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sức mạnh của Tuyết lở! Bạn sạch bóng hoàn toàn 77 triệu nợ chỉ sau khoảng 15–16 tháng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Ăn mừng bằng cách quẹt lại thẻ tín dụng mua chiếc điện thoại 20 triệu trả góp mới.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Tự kéo mình quay lại vạch xuất phát chỉ vì mất cảnh giác quá sớm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Giảm tiền trả nợ xuống còn 3 triệu/tháng cho thong thả hơn.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Kéo dài thời gian trả nợ đồng nghĩa bạn phải trả thêm nhiều triệu tiền lãi cho ngân hàng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Kết hợp sức mạnh Snowball → Avalanche",
+        "situation": "Bạn vừa xóa xong gọn khoản 12 triệu sau 2,5 tháng và thấy tinh thần cực kỳ phấn chấn! Còn lại Thẻ tín dụng (28%) và Vay tiêu dùng (14%).",
+        "choices": [
+          {
+            "text": "A. Dồn toàn bộ ngân sách 6 triệu/tháng đánh thẳng vào Thẻ tín dụng lãi 28% (tuyệt đối không quẹt thêm) để cắt dòng chảy tiền lãi lớn nhất.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chiến thuật lai (Hybrid) quá đỉnh: vừa có thắng lợi tâm lý sớm từ Snowball, vừa tiết kiệm tối đa lãi suất với Avalanche!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dồn sang trả Vay tiêu dùng 14% trước, vẫn để Thẻ tín dụng 28% đóng tối thiểu.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Khoản lãi 28% gấp đôi 14% sẽ ngốn mất rất nhiều tiền của bạn một cách vô ích.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Chia đều 3 triệu mỗi khoản cho công bằng.",
+            "score": 6,
+            "nextNodeId": "r3_mid",
+            "reply": "Trả đều vẫn chậm hơn và tốn lãi hơn so với dồn hỏa lực vào khoản lãi 28%.",
+            "metrics": {
+              "eff": 6,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Phanh gấp trước khi rơi vào nợ xấu CIC",
+        "situation": "3 tháng đóng tối thiểu + rút tiền mặt khiến dư nợ thẻ tăng từ 25 lên 31 triệu, bạn bắt đầu trễ hạn và nhận cuộc gọi nhắc nợ.",
+        "choices": [
+          {
+            "text": "A. Dừng ngay việc quẹt/rút thẻ, gọi thẳng tổng đài ngân hàng hỏi phương án chuyển đổi dư nợ sang trả góp lãi suất thấp hơn (hoặc cơ cấu kỳ hạn), lập ngân sách siết chi để trả dứt từng khoản.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Chủ động đối diện với ngân hàng giúp bạn giảm mạnh lãi phạt và tránh bị ghi nhận nợ xấu nhóm 3–5 trên CIC.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Mở thêm thẻ tín dụng ngân hàng khác để 'đáo hạn' trả cho thẻ cũ.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Lấy nợ nuôi nợ qua dịch vụ đáo hạn chui vừa chịu phí cao, vừa tiềm ẩn rủi ro pháp lý và vỡ nợ dây chuyền!",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Tắt máy đổi SIM trốn nợ.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Lãi phạt quá hạn tiếp tục cộng dồn, lịch sử CIC xấu suốt 5 năm và đối mặt nguy cơ bị khởi kiện dân sự.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · 3 Quy tắc Vàng dùng Thẻ tín dụng sau khi sạch nợ",
+        "situation": "Bạn đã hoàn toàn sạch nợ! Ngân hàng mời bạn giữ lại thẻ tín dụng hạn mức 50 triệu để hưởng hoàn tiền. Bạn quyết định thế nào?",
+        "choices": [
+          {
+            "text": "A. Chỉ dùng thẻ khi tuân thủ tuyệt đối 3 Quy tắc Vàng: Thanh toán 100% dư nợ đúng hạn (bật auto-debit), chi tiêu < 30% hạn mức và KHÔNG BAO GIỜ rút tiền mặt; nếu thấy mình vẫn hay mua cảm xúc thì hủy thẻ luôn.",
+            "score": 10,
+            "reply": "Hoàn hảo! Thẻ tín dụng chỉ là công cụ tuyệt vời khi bạn làm chủ nó 100% — ngược lại, dùng thẻ ghi nợ (debit) luôn là lựa chọn an toàn nhất.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mở thêm 3 chiếc thẻ nữa cho nhiều ưu đãi giảm giá ăn uống.",
+            "score": 3,
+            "reply": "Quá nhiều thẻ dễ quên ngày sao kê, tốn phí thường niên và kích thích tiêu quá tay.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tiêu sát 100% hạn mức 50 triệu mỗi tháng rồi đến hạn xoay tiền trả.",
+            "score": 3,
+            "reply": "Tỷ lệ sử dụng hạn mức quá cao làm giảm điểm tín dụng và chỉ cần 1 sự cố nhỏ là bạn lại mắc nợ lãi 28%.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Giữ nhịp trả nợ không đứt đoạn",
+        "situation": "Lộ trình trả nợ đã đi vào quỹ đạo. Bạn làm gì để đẩy nhanh ngày sạch nợ?",
+        "choices": [
+          {
+            "text": "A. Dùng máy tính Xóa nợ trong app theo dõi số tháng còn lại mỗi tháng, và dồn 50–80% các khoản thưởng đột xuất vào gốc khoản nợ lãi cao nhất.",
+            "score": 10,
+            "reply": "Rất kỷ luật! Thấy dư nợ giảm đều từng tháng giúp bạn giữ lửa đến ngày tự do tài chính.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy đỡ căng rồi nên thỉnh thoảng bỏ qua 1 tháng trả thêm gốc để đi du lịch.",
+            "score": 5,
+            "reply": "Làm kéo dài thời gian chịu lãi và giảm tốc độ thoát nợ.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đem tiền trả nợ đi chơi chứng khoán ngắn hạn mong nhân đôi rồi trả.",
+            "score": 1,
+            "reply": "Đánh cược bằng tiền trả nợ có thể khiến nợ chồng thêm nợ.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Bước 0 khẩn cấp để thoát xoáy nợ",
+        "situation": "Nợ tiêu dùng đang đè nặng khiến bạn mất ngủ. Hành động đầu tiên phải làm ngay tuần này?",
+        "choices": [
+          {
+            "text": "A. Cắt/khóa thẻ tín dụng ngay, liệt kê trung thực 100% khoản nợ + lãi suất ra giấy, liên hệ ngân hàng cơ cấu lại và cam kết trả cố định hàng tháng không phát sinh nợ mới.",
+            "score": 9,
+            "reply": "Bước 0 (dừng chảy máu) + đối diện minh bạch là khởi đầu chắc chắn nhất để thoát khỏi bất kỳ khoản nợ nào!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Vay thêm các app vay nhanh trên mạng không rõ pháp lý.",
+            "score": 1,
+            "reply": "Bẫy tín dụng đen với lãi suất cắt cổ và khủng bố tinh thần — tuyệt đối không bao giờ chạm vào!",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Giấu kín gia đình và tiếp tục đảo nợ chui.",
+            "score": 2,
+            "reply": "Càng giấu lâu lãi kép nợ càng phình to vượt khả năng cứu vãn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-fin-5",
+    "title": "46. Chốt vay mua căn hộ 2,5 tỷ khi lãi thả nổi sắp tăng (28/36)",
+    "tag": "Vay mua nhà & Quy tắc 28/36",
+    "lessonId": "fin-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Kiểm định dòng tiền trước khi đặt cọc",
+        "situation": "Tổng thu nhập hai vợ chồng bạn là 45 triệu/tháng, tích lũy được 550 triệu. Môi giới giới thiệu căn hộ 2,5 tỷ rất đẹp, hỗ trợ vay 80% (2 tỷ) với lãi ưu đãi năm đầu 6,5% (trả 16 triệu/tháng), nhưng năm thứ 2 thả nổi dự kiến 10,5–11,5% (~22–24 triệu/tháng). Môi giới giục cọc ngay hôm nay.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Quy tắc 28/36 + Stress-test +3% lãi suất: thấy ngay vốn tự có mới đạt 22% (<30%), nếu cọc hết 550tr sẽ mất sạch Quỹ khẩn cấp, và khi thả nổi 11,5% tiền trả nợ lên tới ~50% thu nhập (vượt xa trần 28–36%). Quyết định chưa vay mua căn 2,5 tỷ lúc này.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quyết định cứu cả gia đình khỏi bẫy 'nô lệ trả nợ'! Bạn nhìn xuyên qua chiêu lãi suất ưu đãi năm đầu để bảo vệ dòng tiền 15–20 năm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy năm đầu trả 16 triệu vừa sức nên dốc sạch 550 triệu đặt cọc và vay 2 tỷ luôn.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Hết năm đầu ưu đãi, lãi thả nổi nhảy lên 11,5% đẩy tiền trả ngân hàng lên 23,5 triệu/tháng (>52% thu nhập), trong khi nhà không còn 1 đồng quỹ khẩn cấp!",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Vay thêm 250 triệu từ thẻ tín dụng và người thân cho đủ 30% vốn tự có để mua bằng được căn 2,5 tỷ.",
+            "score": 1,
+            "nextNodeId": "r2_a",
+            "reply": "Vay chồng vay làm tỷ lệ nợ/thu nhập vọt lên >60% — cực kỳ nguy hiểm chỉ cần 1 người giảm thu nhập là mất khả năng thanh toán!",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Tìm phương án an cư nằm trong biên an toàn",
+        "situation": "Bạn vẫn muốn mua nhà ổn định trong 1–2 năm tới. Bạn chọn lộ trình nào phù hợp với thu nhập 45 triệu và vốn 550 triệu hiện có?",
+        "choices": [
+          {
+            "text": "A. Thuê nhà hợp lý (7–8tr/tháng) thêm 18 tháng để tích lũy đủ ≥30% vốn tự có + giữ riêng 6 tháng Quỹ khẩn cấp, hoặc tìm căn hộ vừa tầm giá 1,6–1,8 tỷ sao cho gốc+lãi sau ưu đãi luôn ≤ 28–35% thu nhập.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá chuẩn mực! Bạn vẫn đạt mục tiêu an cư mà vẫn giữ trọn chất lượng sống và sự bình an tài chính.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Từ bỏ hẳn ý định tích lũy, tiêu hết 550 triệu mua ô tô mới.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Mua tiêu sản tốn chi phí nuôi hàng tháng sẽ đẩy mục tiêu an cư lùi lại rất xa.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Đem 550 triệu vay mua đất nền chưa có sổ ở vùng xa theo lời rủ 'lướt sóng ăn chênh lệch'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Rủi ro pháp lý và thanh khoản cực cao, dễ bị chôn vốn nhiều năm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Dừng phương án vay chồng vay",
+        "situation": "Tính lại tổng nợ hàng tháng (ngân hàng + trả người thân + thẻ tín dụng) lên tới 29 triệu/tháng, chưa kể tiền ăn học con nhỏ.",
+        "choices": [
+          {
+            "text": "A. Dừng ngay ý định vay chồng vay, hạ ngân sách mua nhà xuống phân khúc vừa sức hoặc thuê nhà tích lũy thêm 1–2 năm.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời rút chân khỏi bờ vực mất thanh khoản!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Cứ ký liều với hy vọng năm sau cả hai vợ chồng được tăng lương gấp rưỡi.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Xây khoản vay 20 năm trên giả định lạc quan nhất là công thức dẫn tới khủng hoảng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Nhờ bố mẹ hai bên thế chấp sổ đỏ nhà ở quê để vay thêm.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đặt tài sản dưỡng già của cha mẹ vào rủi ro tài chính lớn — không nên làm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Xử lý áp lực khi lãi thả nổi tăng vọt năm thứ 2",
+        "situation": "Bước sang năm thứ 2, tiền trả ngân hàng lên 23,5 triệu/tháng, gia đình bạn cực kỳ ngột ngạt và hay cãi vã vì tiền.",
+        "choices": [
+          {
+            "text": "A. So sánh biên độ lãi thả nổi & phí phạt trả trước hạn để đàm phán giảm lãi hoặc chuyển nợ sang ngân hàng có gói lãi tốt hơn, đồng thời cắt mạnh chi không thiết yếu và lập lại Quỹ đệm 3–6 tháng.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Xử lý chủ động giúp giảm được 2–3 triệu tiền lãi mỗi tháng và lấy lại không gian thở cho gia đình.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Bỏ đóng bảo hiểm y tế và rút thẻ tín dụng bù tiền trả ngân hàng mỗi tháng.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cắt lá chắn y tế và đắp nợ lãi 28% vào nợ nhà sẽ khiến khủng hoảng bùng nổ chỉ sau 1 đợt ốm.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Cố chịu đựng im lặng không kiểm tra lại hợp đồng tín dụng.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Nhiều ngân hàng có chính sách điều chỉnh lãi suất giữ chân khách hàng nếu bạn chủ động đàm phán.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm tra kỹ hợp đồng vay & pháp lý trước khi ký",
+        "situation": "18 tháng sau, bạn đã đủ 35% vốn tự có + Quỹ khẩn cấp 6 tháng riêng và chọn được căn hộ đúng chuẩn 28/36. Trước khi ký hợp đồng vay 15 năm, bạn kiểm tra kỹ điều khoản nào?",
+        "choices": [
+          {
+            "text": "A. So sánh ít nhất 3 ngân hàng về: công thức lãi thả nổi (lãi cơ sở + biên độ %), biểu phí phạt trả nợ trước hạn theo từng năm, không bị ép mua bảo hiểm nhân thọ trái quy định, và kiểm tra pháp lý sổ hồng/quy hoạch căn hộ.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn nắm trọn 100% quyền chủ động cả về tài chính lẫn pháp lý cho tài sản lớn nhất đời.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ nhìn con số lãi suất ưu đãi 6 tháng đầu thấp nhất rồi ký luôn không đọc biên độ thả nổi.",
+            "score": 3,
+            "reply": "Bẫy lãi suất mồi: 6 tháng đầu rẻ hơn 0,5% nhưng 14 năm sau biên độ thả nổi cao hơn 2% sẽ làm bạn thiệt hàng trăm triệu!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tin hoàn toàn lời nói miệng của môi giới mà không kiểm tra pháp lý chủ đầu tư / sổ hồng.",
+            "score": 2,
+            "reply": "Rủi ro pháp lý bất động sản có thể khiến bạn mất trắng hoặc không ra được sổ nhiều năm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Giữ an toàn dòng tiền dài hạn",
+        "situation": "Bạn đã kiểm soát được phương án vay. Nguyên tắc nào giúp khoản vay nhà không biến thành gánh nặng?",
+        "choices": [
+          {
+            "text": "A. Luôn giữ riêng Quỹ khẩn cấp 6 tháng (bao gồm cả tiền trả góp ngân hàng) và mua bảo hiểm nhân thọ bảo vệ người trụ cột tương ứng dư nợ vay.",
+            "score": 10,
+            "reply": "Chuẩn mực quản trị rủi ro gia đình! Dù có biến cố thu nhập hay sức khỏe, tổ ấm vẫn được bảo vệ nguyên vẹn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Có bao nhiêu tiền dư dồn hết trả trước hạn ngay cả khi chưa có quỹ dự phòng 1 tháng.",
+            "score": 5,
+            "reply": "Trả trước hạn tốt nhưng phải giữ lại tấm đệm khẩn cấp thanh khoản cao trước tiên.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Vay thêm mua xe hơi trả góp ngay sau khi nhận nhà.",
+            "score": 3,
+            "reply": "Đẩy tổng nợ vượt trần 36% sẽ làm dòng tiền gia đình nghẹt thở.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Tái cấu trúc trước khi quá muộn",
+        "situation": "Khoản vay quá sức đang khiến gia đình kiệt quệ tài chính. Giải pháp tỉnh táo nhất là gì?",
+        "choices": [
+          {
+            "text": "A. Cân nhắc phương án quyết đoán: cho thuê lại căn lớn để thuê căn nhỏ hơn bù dòng tiền, hoặc chuyển nhượng sang căn hộ vừa túi tiền chuẩn 28/36 để cứu lại chất lượng sống.",
+            "score": 9,
+            "reply": "Lùi một bước để giữ bình an và tái thiết tài chính luôn sáng suốt hơn cố gồng đến vỡ nợ!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục vay nóng bên ngoài để đóng ngân hàng qua tháng.",
+            "score": 1,
+            "reply": "Sẽ phá hủy toàn bộ tài sản gia đình chỉ trong vài tháng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Bỏ đóng ngân hàng mặc cho bị phát mãi tài sản.",
+            "score": 2,
+            "reply": "Chủ động bán/cơ cấu luôn giữ được giá trị tài sản cao hơn nhiều so với bị phát mãi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  },
+  {
+    "id": "sc-fin-8",
+    "title": "47. Vừa lo học phí con, vừa lo viện phí cha mẹ & Quỹ hưu trí",
+    "tag": "Tài chính Thế hệ Kẹp giữa",
+    "lessonId": "fin-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Kiểm toán chi phí 2 đầu & Bảo vệ lá chắn y tế",
+        "situation": "Hai vợ chồng bạn thu nhập 50 triệu/tháng, có 2 con nhỏ và bố mẹ 68 tuổi không có lương hưu. Hiện gia đình chưa có quỹ hưu trí riêng, bố mẹ chưa khám tổng quát định kỳ và bạn định rút toàn bộ tiền tiết kiệm cho con học trường quốc tế 25 triệu/tháng.",
+        "choices": [
+          {
+            "text": "A. Cân đối theo thứ tự sinh tồn: (1) Đảm bảo 100% BHYT đúng tuyến + quỹ y tế dự phòng cho bố mẹ, (2) Khóa cứng 10–15% thu nhập vào Quỹ Hưu trí cá nhân trước (Pay Yourself First) để sau này không thành gánh nặng cho con, (3) Chọn mức học phí con phù hợp ngân sách bền vững.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Tầm nhìn cực kỳ chín chắn! 'Con có thể vay học đại học hoặc học trường phù hợp, nhưng không ngân hàng nào cho vay để nghỉ hưu'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dồn 50% thu nhập cho con học trường đắt nhất, bỏ trống hoàn toàn Quỹ Hưu trí vì nghĩ 'sau này con giỏi sẽ nuôi lại mình'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Vô tình truyền tiếp vòng lặp áp lực Thế hệ Kẹp giữa sang chính đôi vai con bạn 25 năm sau, đồng thời cực kỳ mong manh nếu bố mẹ nhập viện bất ngờ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Không đặt ngân sách cố định cho cha mẹ, cứ hễ ở quê cần gì lại rút tiền tiết kiệm gửi về không bàn trước với anh em.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Chi phí phát sinh đột biến không kiểm soát khiến tài chính vợ chồng luôn bị động và dễ nảy sinh bất hòa.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Minh bạch ngân sách phụng dưỡng với anh chị em",
+        "situation": "Bố cần làm thủ thuật y tế tốn 40 triệu (sau khi trừ BHYT). Bạn có 2 người em đều đã đi làm nhưng từ trước tới nay bạn hay tự trả hết.",
+        "choices": [
+          {
+            "text": "A. Trao đổi minh bạch, ấm áp trong nhóm anh em: chia sẻ rõ hóa đơn dự kiến 40 triệu, đề xuất cùng lập Quỹ Y tế Bố Mẹ chung đóng góp theo khả năng thực tế của mỗi người.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá văn minh! Cả hai em đều đồng ý góp sức, giúp bố được chăm sóc tốt nhất mà không đánh sập tài chính của riêng nhà bạn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự vay thẻ tín dụng trả trọn 40 triệu cho 'ra dáng anh cả' rồi về nhà than thở với vợ/chồng.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Sĩ diện nhất thời tạo gánh nặng nợ lãi cao và làm rạn nứt tình cảm vợ chồng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đòi chia cứng bằng nhau từng đồng kể cả với người em đang mới mất việc.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Thiếu linh hoạt theo năng lực thực tế dễ gây tổn thương tình cảm anh em; người có ít tiền có thể góp thêm công chăm sóc.",
+            "metrics": {
+              "eff": 5,
+              "rel": 3,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Thiết lập ngân sách hỗ trợ cố định & minh bạch",
+        "situation": "Vợ/chồng bạn bắt đầu căng thẳng vì tháng trước bạn gửi về quê 3 lần tổng 15 triệu mà không nằm trong kế hoạch thu chi.",
+        "choices": [
+          {
+            "text": "A. Ngồi lại thống nhất rõ ràng: cố định 1 khoản phụng dưỡng hàng tháng cho cả nội và ngoại công bằng + 1 quỹ y tế dự phòng riêng, mọi khoản đột xuất > 3 triệu đều bàn bạc trước.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sự minh bạch lập tức giải tỏa căng thẳng hôn nhân và giúp việc phụng dưỡng cha mẹ trở nên bền vững, vui vẻ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lập tài khoản bí mật tự gửi về không cho vợ/chồng biết nữa.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Giấu giếm tài chính sẽ phá hủy niềm tin vợ chồng nghiêm trọng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Cắt hẳn tiền biếu bố mẹ để khỏi cãi nhau.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Cực đoan gây áy náy và bỏ bê nhu cầu thực tế của cha mẹ lớn tuổi.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Điều chỉnh lại khi dòng tiền căng cứng",
+        "situation": "Sau 1 năm đóng học phí chiếm 50% thu nhập, bố phải nhập viện và bạn nhận ra tài khoản dự phòng bằng 0.",
+        "choices": [
+          {
+            "text": "A. Tái cấu trúc ngay: chuyển con sang ngôi trường chất lượng tốt vừa tầm ngân sách (10–12tr), ưu tiên dựng lại Quỹ khẩn cấp 6 tháng + BHYT đầy đủ cho bố mẹ + bắt đầu Quỹ Hưu trí.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định bản lĩnh vì lợi ích dài hạn của cả 3 thế hệ — một gia đình bình an tài chính là môi trường giáo dục tốt nhất cho con!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Rút BHXH 1 lần để đóng học phí năm tiếp theo.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Rút BHXH 1 lần làm mất quyền hưởng lương hưu và thẻ BHYT miễn phí tuổi già — rất thiệt thòi dài hạn!",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Vay tiêu dùng đóng học phí tiếp vì sợ con buồn khi chuyển trường.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Vay nợ tiêu dùng để đóng học phí hàng tháng sẽ đẩy gia đình vào vòng xoáy vỡ nợ.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Bảo vệ Quỹ Hưu trí tự chủ",
+        "situation": "Dòng tiền 3 thế hệ đã ổn định, Quỹ Hưu trí cá nhân của bạn bắt đầu tích lũy đều đặn. Làm sao bảo vệ nó khỏi bị rút dọc đường?",
+        "choices": [
+          {
+            "text": "A. Giữ vững BHXH đủ năm hưởng lương hưu kết hợp quỹ đầu tư hưu trí dài hạn tách biệt hoàn toàn với tài khoản chi tiêu, rà soát lại mỗi năm 1 lần.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn đang chấm dứt vòng lặp Thế hệ Kẹp giữa ngay ở thế hệ của mình — món quà lớn nhất dành cho con cái tương lai.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thỉnh thoảng rút Quỹ Hưu trí đi du lịch sang chảnh rồi hứa 'sau này bù'.",
+            "score": 4,
+            "reply": "Phá vỡ lãi suất kép của quỹ hưu trí rất khó bù lại khi bước qua tuổi 45–50.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Đem toàn bộ Quỹ Hưu trí đi đầu tư lướt sóng tiền ảo rủi ro cao.",
+            "score": 1,
+            "reply": "Quỹ Hưu trí cần sự an toàn và đa dạng hóa dài hạn, tuyệt đối không đánh bạc.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Phòng ngừa chi phí y tế bất ngờ",
+        "situation": "Bạn muốn hạn chế tối đa các cú sốc viện phí bất ngờ của cha mẹ lớn tuổi.",
+        "choices": [
+          {
+            "text": "A. Duy trì đóng BHYT liên tục 5 năm không gián đoạn cho cha mẹ (để hưởng quyền lợi miễn cùng chi trả khi vượt ngưỡng), khám tổng quát 6–12 tháng/lần để phát hiện sớm bệnh nền.",
+            "score": 10,
+            "reply": "Phòng bệnh và giữ BHYT liên tục là khoản đầu tư y tế sinh lời cao nhất cho cả gia đình!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mua thực phẩm chức năng đắt tiền qua quảng cáo mạng thay vì đi khám định kỳ.",
+            "score": 3,
+            "reply": "Tốn kém mà không thay thế được tầm soát y khoa chuẩn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Chỉ đưa đi bệnh viện khi nào bệnh đã rất nặng.",
+            "score": 2,
+            "reply": "Chi phí điều trị giai đoạn muộn thường gấp 5–10 lần và nguy hiểm hơn nhiều.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thiết lập lại thứ tự ưu tiên tài chính",
+        "situation": "Gia đình đang rất căng thẳng giữa 3 đầu chi phí. Bạn chốt lại nguyên tắc nào ngay hôm nay?",
+        "choices": [
+          {
+            "text": "A. Kiểm toán toàn bộ thu chi 2 đầu thế hệ, ưu tiên cắt nợ nóng + giữ BHYT + bàn minh bạch với anh chị em và khóa lại tối thiểu 10% cho Quỹ Hưu trí tương lai.",
+            "score": 9,
+            "reply": "Minh bạch và đúng thứ tự ưu tiên sẽ nhanh chóng kéo gia đình ra khỏi áp lực!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục tự gồng một mình không nói chuyện tiền bạc với ai.",
+            "score": 2,
+            "reply": "Gồng một mình sẽ dẫn tới cả khủng hoảng tài chính lẫn kiệt sức cảm xúc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Cắt BHYT của bố mẹ để tiết kiệm vài trăm nghìn/năm.",
+            "score": 1,
+            "reply": "Sai lầm cực kỳ tốn kém — 1 đợt nằm viện không BHYT có thể tốn hàng chục đến hàng trăm triệu!",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "finance"
+  }
+]

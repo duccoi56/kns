@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "sc-work",
+    "title": "1. Sếp giao việc gấp 19h30 tối",
+    "tag": "Giao tiếp & Ranh giới",
+    "lessonId": "comm-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "19h30 tối thứ Năm, bạn đang ăn tối cùng gia đình thì sếp nhắn: \"Em làm gấp giúp anh bản slide 15 trang, sáng mai 8h họp nhé!\". Bạn biết phần này chỉ cần số liệu chính cho cuộc họp sáng, còn phần chi tiết trưa mới cần.",
+        "choices": [
+          {
+            "text": "A. Nhắn gay gắt: \"Ngoài giờ hành chính em không làm việc, để mai em mới xem.\"",
+            "score": 4,
+            "nextNodeId": "r2_c",
+            "reply": "Sếp nhắn lại khá căng thẳng: \"Cuộc họp 8h sáng mai rất quan trọng với khách hàng, em không hỗ trợ thì mai lấy gì trình bày?\"",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 3
+            }
+          },
+          {
+            "text": "B. Nhắn bình tĩnh: Xác nhận thông tin, đề xuất gửi trước 3 slide số liệu cốt lõi cho cuộc họp 8h sáng và hoàn thiện đủ 15 trang vào 11h trưa.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Sếp trả lời: \"Ồ, 3 slide số liệu chính cho buổi 8h là đủ rồi, nhưng anh hơi lo đối tác hỏi thêm biểu đồ so sánh quý trước.\"",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Im lặng bỏ bữa cơm, thức đến 1h sáng làm hết 15 trang để ghi điểm.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn làm xong hết lúc 1h sáng nhưng hôm sau kiệt sức. Sếp thấy bạn luôn sẵn sàng 24/7 nên 21h tối thứ Sáu lại tiếp tục nhắn giao thêm việc gấp.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh phục hồi ranh giới (tối thứ Sáu 21h)",
+        "situation": "21h tối thứ Sáu, sếp lại nhắn: \"Tiện tay em sửa giúp anh bộ tài liệu 20 trang này, sáng thứ Hai cần dùng nhé!\". Bạn đang rất mệt sau đêm thức khuya hôm qua. Bạn xử lý thế nào để thiết lập lại ranh giới?",
+        "choices": [
+          {
+            "text": "A. Dùng Positive No: \"Em đã nhận thông tin ạ. Vì sáng thứ Hai mới cần nên em xin phép xử lý dứt điểm vào sáng thứ Bảy/đầu giờ thứ Hai để đảm bảo chất lượng tốt nhất, tối nay em đang có việc gia đình ạ.\"",
+            "score": 10,
+            "reply": "Rất tốt! Bạn đã kịp dừng vòng xoáy làm việc 24/7 một cách chuyên nghiệp mà vẫn đảm bảo tiến độ sáng thứ Hai.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Tiếp tục thức khuya làm ngay trong đêm thứ Sáu vì ngại sếp đánh giá. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "reply": "Ranh giới cá nhân gần như biến mất, nguy cơ kiệt sức (Burnout) tăng rất cao nếu duy trì thói quen này.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đọc tin nhắn rồi im lặng không trả lời cho đến sáng thứ Hai. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 3,
+            "reply": "Sự im lặng khiến sếp hoang mang về tiến độ công việc và giảm độ tin cậy trong giao tiếp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh chốt phạm vi tối ưu",
+        "situation": "Sếp đồng ý phương án 3 slide cốt lõi nhưng còn lo đối tác hỏi thêm biểu đồ so sánh quý trước. Bạn chốt bước tiếp theo thế nào để vừa giữ ranh giới, vừa làm sếp hoàn toàn yên tâm?",
+        "choices": [
+          {
+            "text": "A. Chốt phạm vi rõ ràng: \"Em sẽ bổ sung thêm đúng 1 slide biểu đồ so sánh quý trước gửi anh trước 7h30 sáng mai, tổng 4 slide đủ cho buổi họp, và hoàn thiện đầy đủ 15 trang vào 11h trưa ạ.\"",
+            "score": 10,
+            "reply": "Hoàn hảo! Sếp hoàn toàn yên tâm, cảm ơn sự chủ động của bạn. Bạn vừa bảo vệ được buổi tối cùng gia đình vừa thể hiện tư duy giải quyết vấn đề sắc bén.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Thấy sếp nói vậy nên đành bỏ dở hết việc nhà, thức làm hết cả 15 slide ngay trong đêm. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 4,
+            "reply": "Bạn đánh mất lợi thế đàm phán vừa tạo ra ở Vòng 1 và tự kéo mình về lại trạng thái quá tải.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Nhắn lại: \"Biểu đồ quý trước phức tạp lắm, em không kịp làm đâu.\" rồi tắt máy. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 3,
+            "reply": "Thiếu đề xuất giải pháp khiến sếp rơi vào thế bị động trước cuộc họp khách hàng sáng mai.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh hạ nhiệt căng thẳng",
+        "situation": "Không khí giữa bạn và sếp đang rất căng thẳng sau tin nhắn từ chối gay gắt. Bạn xử lý thế nào ngay lúc này để hạ nhiệt mà vẫn giữ được ranh giới hợp lý?",
+        "choices": [
+          {
+            "text": "A. Hạ tông và đề xuất giải pháp thực tế: \"Xin lỗi anh vừa rồi em nhắn hơi vội. Em hiểu buổi họp 8h sáng mai rất quan trọng nên em sẽ chuẩn bị trước 3 slide số liệu cốt lõi gửi anh lúc 7h30 sáng mai, phần 12 slide chi tiết em hoàn thiện lúc 11h trưa ạ.\"",
+            "score": 9,
+            "reply": "Xử lý xoay chuyển tình thế rất bản lĩnh! Bạn vừa thừa nhận lỗi giao tiếp nóng vội, vừa bảo vệ được buổi tối mà vẫn giải cứu được cuộc họp sáng mai.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Tắt điện thoại đi ngủ luôn, sáng mai tính tiếp.",
+            "score": 1,
+            "reply": "Sự im lặng giữa lúc căng thẳng tạo ra khủng hoảng niềm tin nghiêm trọng vào sáng hôm sau.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Tranh luận tiếp bằng trích dẫn Bộ luật Lao động về giờ làm việc hành chính. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "reply": "Đúng lý nhưng sai thời điểm và cách thức — mối quan hệ với quản lý rạn nứt nặng nề ngay trước buổi họp quan trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"1. Sếp giao việc gấp 19h30 tối\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"1. Sếp giao việc gấp 19h30 tối\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"1. Sếp giao việc gấp 19h30 tối\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-salary",
+    "title": "4. Đàm phán lương khi nhận Offer",
+    "tag": "Giao tiếp & Sự nghiệp",
+    "lessonId": "comm-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn vừa vượt qua vòng phỏng vấn cuối. HR gửi thư mời với mức lương 19 triệu Gross, thấp hơn mức kỳ vọng 22–24 triệu Gross bạn đã nghiên cứu theo thị trường.",
+        "choices": [
+          {
+            "text": "A. Nhắn cụt lủn: \"19 triệu thấp quá, đúng 24 triệu em mới làm.\"",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "HR phản hồi dè dặt: \"Cảm ơn em đã chia sẻ thẳng thắn, để bên anh/chị trao đổi lại với Hiring Manager và cân nhắc thêm các ứng viên khác nhé.\"",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Sợ mất cơ hội nên đồng ý ký ngay 19 triệu dù thấy chưa tương xứng.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn nhận việc nhanh nhưng HR hỏi thêm: \"Em có thắc mắc gì về gói đãi ngộ, thưởng hay mức đóng BHXH trước khi nhận hợp đồng không?\"",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Cảm ơn thiện chí của công ty, bày tỏ sự hào hứng với vị trí và đề xuất trao đổi lại mức 23 triệu Gross dựa trên 2 thành tựu S.T.A.R nổi bật và mặt bằng thị trường.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "HR phản hồi tích cực: \"Anh/chị rất đánh giá cao năng lực của em. Ngân sách vị trí này tối đa là 21 triệu Gross thôi, em thấy sao?\"",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh tối ưu quyền lợi trước khi ký",
+        "situation": "Bạn đã chốt mức lương 19 triệu nhưng vẫn còn cơ hội làm rõ các điều khoản đi kèm trước khi ký HĐLĐ chính thức. Bạn ưu tiên hỏi điều gì?",
+        "choices": [
+          {
+            "text": "A. Trả lời \"Em không có thắc mắc gì ạ\" và ký luôn cho nhanh. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 3,
+            "reply": "Bạn bỏ lỡ cơ hội kiểm tra quyền lợi BHXH và có thể bất ngờ khi nhận phiếu lương tháng đầu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Hỏi rõ 3 điểm cốt lõi: mức lương làm căn cứ đóng BHXH (đóng full hay cơ bản), lộ trình xét tăng lương sau thử việc/6 tháng theo KPI cụ thể và các khoản phụ cấp miễn thuế.",
+            "score": 9,
+            "reply": "Rất thông minh! Việc chốt rõ lộ trình xét tăng lương sau 6 tháng gắn với KPI và kiểm tra mức đóng BHXH giúp bạn tối ưu thu nhập thực tế và mở đường tăng lương sớm.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Bất ngờ đổi ý đòi tăng lên 24 triệu ngay sau khi vừa đồng ý 19 triệu. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "reply": "Thiếu nhất quán làm giảm uy tín cá nhân ngay trước ngày nhận việc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh đàm phán gói tổng đãi ngộ (Total Package)",
+        "situation": "HR đã nâng từ 19 lên 21 triệu Gross (chạm trần ngân sách vị trí). Bạn xử lý thế nào để tối ưu giá trị tổng gói mà vẫn giữ thiện cảm?",
+        "choices": [
+          {
+            "text": "A. Khăng khăng từ chối 21 triệu và ép HR phải xin ngoại lệ 23 triệu bằng mọi giá. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 4,
+            "reply": "Đẩy quá giới hạn ngân sách đã công bố có thể khiến công ty rút offer nếu họ có ứng viên dự bị sát nút.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Bảo \"21 triệu thấp hơn kỳ vọng nên em sẽ làm việc ở mức vừa phải thôi\". Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 1,
+            "reply": "Tín hiệu cực kỳ thiếu chuyên nghiệp, gần như chắc chắn khiến doanh nghiệp hủy thư mời.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Cảm ơn công ty đã thiện chí nâng lên 21 triệu Gross; đồng ý mức này kèm đề xuất ghi rõ lộ trình đánh giá tăng lương sau 6 tháng nếu đạt KPI [X] và xác nhận mức đóng BHXH/phụ cấp.",
+            "score": 10,
+            "reply": "Đàm phán bậc thầy! Bạn tăng thêm được 2 triệu/tháng (+24 triệu/năm) và khóa sẵn cơ hội lên 23–24 triệu sau 6 tháng bằng kết quả đo được.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh cứu vãn thiện cảm đàm phán",
+        "situation": "Cách trả lời cứng nhắc ở Vòng 1 khiến HR bắt đầu cân nhắc ứng viên dự bị. Bạn vẫn rất thích môi trường công ty này. Bạn nên làm gì trong vòng 2 giờ tới?",
+        "choices": [
+          {
+            "text": "A. Im lặng chờ 1 tuần xem HR có gọi lại không.",
+            "score": 3,
+            "reply": "Trong 1 tuần đó, công ty nhiều khả năng đã gửi offer cho ứng viên thứ hai.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Nhắn tiếp: \"Nếu bên anh/chị không trả được 24 triệu thì thôi vậy.\"",
+            "score": 2,
+            "reply": "Đóng sập cánh cửa cơ hội mà không cần thiết.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi email chuyên nghiệp bổ sung thiện chí: bày tỏ sự trân trọng cơ hội, gửi tóm tắt 2 kết quả S.T.A.R bạn có thể đóng góp trong 90 ngày đầu và đề xuất 1 cuộc gọi ngắn 10 phút để tìm mức phù hợp cho cả hai bên.",
+            "score": 9,
+            "reply": "Khả năng xoay chuyển tình thế rất cao! Bạn biến cuộc đối đầu giá cả thành cuộc trao đổi về giá trị đóng góp.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"4. Đàm phán lương khi nhận Offer\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"4. Đàm phán lương khi nhận Offer\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"4. Đàm phán lương khi nhận Offer\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-managingup",
+    "title": "12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)",
+    "tag": "Sự nghiệp · Managing Up",
+    "lessonId": "comm-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Thứ Tư, bạn đã làm xong 60% bản đề xuất Dự án A (hạn chiều thứ Sáu) thì sếp nhắn gấp: \"Em làm ngay cho anh báo cáo phân tích đối thủ B để sáng thứ Sáu anh họp ban giám đốc nhé!\". Cả hai việc đều tốn khoảng 12 giờ làm sâu. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Im lặng nhận luôn cả hai và tự thức đến 2h sáng hai đêm liền cho kịp. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 4,
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 2
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Bạn làm kiệt sức tới sáng thứ Sáu nhưng do thiếu ngủ, báo cáo đối thủ B bị sai một bảng số liệu lớn ngay trước giờ sếp họp."
+          },
+          {
+            "text": "B. Phàn nàn gay gắt: \"Anh cứ đổi xoành xoạch giữa tuần thế này thì em làm sao kịp được!\". Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 6
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Sếp khó chịu trả lời: \"Kế hoạch ban giám đốc thay đổi đột xuất, em không linh hoạt phối hợp được sao?\""
+          },
+          {
+            "text": "C. Đồng bộ ưu tiên ngay trong 10 phút: xác nhận yêu cầu B, nêu rõ quỹ giờ thực tế cho A và B, và đề xuất phương án đổi thứ tự (đẩy B xong trước sáng T6, dời A sang chiều T2 hoặc cắt gọn phạm vi A).",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Sếp đồng ý ngay: \"Chuẩn rồi, em dồn lực xong B trước sáng thứ Sáu giúp anh, còn A dời sang chiều thứ Hai nhé. Chiều thứ Năm 15h gửi anh xem nháp B trước được không?\""
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh xử lý sự cố số liệu trước giờ họp",
+        "situation": "7h30 sáng thứ Sáu (30 phút trước cuộc họp ban giám đốc), bạn phát hiện bảng số liệu trang 4 trong báo cáo B bị lệch công thức. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Giấu luôn hy vọng trong cuộc họp không ai để ý tới trang 4.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            },
+            "reply": "Nếu ban giám đốc phát hiện lỗi trong cuộc họp, cả bạn lẫn sếp đều mất uy tín nghiêm trọng.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Báo ngay lập tức cho sếp trong 2 phút, sửa chính xác bảng số liệu trong 10 phút gửi bản cập nhật rõ điểm thay đổi, và sau buổi họp xin trao đổi lại cách đồng bộ ưu tiên để tránh quá tải.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 8
+            },
+            "reply": "Xử lý minh bạch và kịp thời! Bạn cứu được cuộc họp cho sếp và rút ra bài học quý về việc luôn đồng bộ ưu tiên sớm.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Đổ lỗi do phần mềm Excel bị lỗi phông khi gửi file.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            },
+            "reply": "Bao biện thiếu trung thực làm giảm mạnh niềm tin của quản lý.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh tối ưu mốc Check-in 30% & Báo cáo BLUF",
+        "situation": "Đến 15h chiều thứ Năm, bạn đã xong 70% báo cáo B nhưng một nguồn số liệu đối thủ bị thiếu dữ liệu quý gần nhất. Bạn gửi bản check-in cho sếp theo cách nào?",
+        "choices": [
+          {
+            "text": "A. Gửi bản nháp chuẩn BLUF nêu rõ 3 phát hiện cốt lõi, minh bạch điểm thiếu dữ liệu kèm 2 phương án thay thế (dùng dữ liệu ước tính từ báo cáo ngành có ghi chú nguồn vs. tập trung 2 đối thủ đủ số liệu) và khuyến nghị 1 hướng.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "reply": "Đẳng cấp Managing Up! Sếp duyệt ngay phương án đề xuất trong 3 phút, buổi họp sáng thứ Sáu thành công rực rỡ và bạn không phải thức khuya.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Tự bịa đại một con số ước chừng điền vào cho đẹp bảng mà không ghi chú. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "reply": "Bịa số liệu là điều tối kỵ trong môi trường chuyên nghiệp.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi file nháp trắng phần bị thiếu và nhắn \"Phần này không có số liệu nên em bỏ trống nhé anh\". Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 4,
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            },
+            "reply": "Thiếu tư duy đề xuất giải pháp khiến sếp phải tự nghĩ cách xử lý thay bạn.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh hạ nhiệt & chuyển sang đối thoại giải pháp",
+        "situation": "Sếp đang khó chịu vì cách bạn phàn nàn. Bạn điều chỉnh thế nào để vừa hạ nhiệt vừa không phải ôm quá sức?",
+        "choices": [
+          {
+            "text": "A. Im lặng tự làm cả hai nhưng tỏ thái độ lạnh nhạt suốt tuần. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 3
+            },
+            "reply": "Vừa mệt thân vừa giữ không khí căng thẳng kéo dài.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Gửi email khiếu nại thẳng lên giám đốc nhân sự về việc đổi lịch. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 4
+            },
+            "reply": "Phản ứng vượt cấp quá mức cho một thay đổi ưu tiên vận hành thông thường.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Hạ tông và chốt giải pháp: \"Xin lỗi anh vừa rồi em hơi căng vì đang gấp deadline A. Em hiểu báo cáo B cho ban giám đốc rất ưu tiên, nên em sẽ ưu tiên xong B trước sáng T6 và xin phép dời A sang chiều T2 anh nhé?\"",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "reply": "Xoay chuyển cực tốt! Bạn chuyển cuộc tranh cãi cảm xúc sang sự thống nhất ưu tiên rõ ràng.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-comm-1",
+    "title": "24. Bạn thân than thở mệt mỏi — Khuyên hay Thấu cảm?",
+    "tag": "Lắng nghe Thấu cảm",
+    "lessonId": "comm-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Phản xạ đầu tiên khi người khác trải lòng",
+        "situation": "Buổi tối, người bạn thân (hoặc vợ/chồng bạn) đi làm về thở dài: 'Dạo này sếp mới soi từng chút một, mình thấy ngột ngạt quá, chẳng muốn đi làm nữa'. Bạn đang cầm điện thoại lướt tin.",
+        "choices": [
+          {
+            "text": "A. Úp điện thoại xuống, nhìn thẳng vào họ và gọi tên cảm xúc: 'Nghe có vẻ dạo này bạn đang rất áp lực và bí bách vì bị kiểm soát chặt quá đúng không?'.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Họ thở phào nhẹ nhõm, mắt sáng lên: 'Đúng rồi! Mình làm 4 năm rồi mà bị hỏi từng việc nhỏ như thực tập sinh vậy...'. Cuộc trò chuyện mở ra rất sâu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vừa nhìn màn hình vừa ngắt lời khuyên ngay: 'Ối giời, có gì đâu mà buồn, chỗ nào chẳng thế! Thích thì nộp CV chỗ khác đi'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Họ im bặt, thu mình lại: 'Ừ thôi, không có gì đâu'. Việc phủ nhận cảm xúc và 'sửa hộ' quá sớm khiến họ thấy không được tôn trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Kể ngay câu chuyện của mình: 'Thế đã là gì, sếp mình hồi xưa còn khó gấp đôi ấy...'.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn vô tình cướp sân khấu câu chuyện; đối phương gượng cười rồi chuyển chủ đề khác.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Kiểm chứng nhu cầu trước khi đưa lời khuyên",
+        "situation": "Sau 10 phút chia sẻ, họ đã dịu lại đáng kể. Bạn nảy ra vài ý tưởng xử lý khá hay. Bạn làm gì tiếp?",
+        "choices": [
+          {
+            "text": "A. Diễn đạt lại ý chính họ vừa nói rồi hỏi nhẹ: 'Lúc này bạn chỉ cần mình ngồi nghe cho nhẹ lòng, hay muốn hai đứa cùng bàn cách nói chuyện với sếp?'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn mực Lắng nghe Cấp 3! Họ mỉm cười: 'Nghe xong mình đỡ 80% rồi, cho mình xin thêm góc nhìn của bạn với'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lập tức giảng giải một tràng 5 bước họ phải làm ngay sáng mai.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Lời khuyên không được hỏi đôi khi lại tạo thêm cảm giác bị dạy đời dù ý bạn rất tốt.",
+            "metrics": {
+              "eff": 6,
+              "rel": 6,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Ngồi nghe nhưng đầu bắt đầu nghĩ chuyện khác và gật gù cho xong.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Đối phương nhận ra ngay sự thiếu kết nối qua ánh mắt và dừng câu chuyện.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Kéo tâm điểm về lại đối phương",
+        "situation": "Bạn chợt nhận ra mình đang nói về chuyện của mình suốt 5 phút trong khi đối phương im lặng.",
+        "choices": [
+          {
+            "text": "A. Dừng lại ngay: 'Ôi mình lại nói lan man chuyện mình rồi, xin lỗi nhé. Quay lại chuyện của bạn đi, lúc nãy điều gì làm bạn thấy ngột ngạt nhất?'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Rất tinh tế! Sự tự nhận ra và trả lại không gian giúp họ tin tưởng mở lòng trở lại.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục kể nốt chuyện của mình cho hết mạch.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đối phương thấy hoàn toàn lạc lõng và lần sau sẽ không chia sẻ khó khăn với bạn nữa.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Đổi sang chuyện ăn uống vui vẻ để xóa bầu không khí trầm lắng.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Không khí nhẹ hơn nhưng nỗi ấm ức của họ vẫn chưa được lắng nghe.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Sửa lỗi khi lỡ làm đối phương khép lòng",
+        "situation": "Thấy họ im lặng và cất điện thoại định đứng dậy, bạn nhận ra mình vừa phản ứng quá vội vàng.",
+        "choices": [
+          {
+            "text": "A. Đặt điện thoại ra xa, nói chân thành: 'Mình xin lỗi, nãy mình vừa cầm máy vừa vội khuyên mà chưa nghe kỹ. Bạn kể lại cho mình nghe chuyện hôm nay với nhé'.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Sự chân thành hóa giải ngay cảm giác bị coi nhẹ. Họ ngồi lại và bắt đầu kể rõ hơn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Bực lại: 'Mình góp ý tốt cho bạn mà bạn lại tự ái thế à?'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cuộc trò chuyện chuyển thành tranh cãi không đáng có.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Để mặc họ đi, nghĩ 'lúc nào hết giận thì tự nói'.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Khoảng cách giữa hai người dần rộng ra sau nhiều lần tương tự.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Đồng hành đúng ranh giới",
+        "situation": "Họ hỏi ý kiến bạn: 'Theo bạn mình có nên nói chuyện thẳng với sếp về cách cập nhật tiến độ không?'.",
+        "choices": [
+          {
+            "text": "A. Gợi mở bằng câu hỏi + 1 gợi ý cụ thể: 'Mình thấy rất nên, ví dụ chủ động gửi bản tóm tắt cuối ngày để sếp yên tâm hơn. Bạn thấy cách đó có hợp với tính sếp bạn không?'.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn trao lại quyền chủ động cho họ thay vì áp đặt, xây dựng niềm tin cực kỳ sâu sắc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Hùa theo chửi sếp họ thật hăng để tỏ ra 'cùng phe'.",
+            "score": 4,
+            "reply": "Đổ dầu vào lửa chỉ tăng bức xúc nhất thời mà không giúp họ giải quyết công việc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Ép họ phải làm đúng y chang cách bạn bảo.",
+            "score": 5,
+            "reply": "Áp đặt làm giảm sự tự chủ của đối phương.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Củng cố thói quen nghe sâu",
+        "situation": "Cuộc trò chuyện kết thúc khá ổn. Bạn rút ra điều gì cho những lần lắng nghe tới?",
+        "choices": [
+          {
+            "text": "A. Luôn nhớ quy tắc 3 bước: Cất điện thoại → Gọi tên cảm xúc trước → Hỏi nhu cầu rồi mới khuyên.",
+            "score": 10,
+            "reply": "Rất chuẩn xác! Chỉ riêng 3 bước này đã cải thiện vượt bậc chất lượng mọi mối quan hệ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố gắng đưa lời khuyên thật nhanh để tiết kiệm thời gian.",
+            "score": 4,
+            "reply": "Nhanh về lời nói nhưng lại chậm về kết nối.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chỉ cần im lặng không nói gì là đủ gọi là lắng nghe.",
+            "score": 5,
+            "reply": "Im lặng thụ động thiếu phản hồi kiểm chứng khiến người nói không biết bạn có thực sự hiểu không.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Chủ động kết nối lại",
+        "situation": "Hôm sau bạn thấy áy náy vì hôm qua nghe quá hời hợt. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Nhắn 1 tin ngắn ấm áp: 'Hôm qua mình nghe chưa trọn vẹn, hôm nay ở công ty bạn thế nào rồi? Tối rảnh mình nghe bạn kể kỹ hơn nhé'.",
+            "score": 9,
+            "reply": "Một hành động nhỏ nhưng đủ hàn gắn và mở lại kênh giao tiếp chân thành.",
+            "metrics": {
+              "eff": 9,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Thôi bỏ qua, coi như chưa có chuyện gì.",
+            "score": 4,
+            "reply": "Sự thờ ơ lặp lại sẽ khiến người thân ngại chia sẻ với bạn về sau.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Gửi cho họ link 5 bài viết 'cách làm việc hiệu quả' không kèm lời hỏi thăm.",
+            "score": 3,
+            "reply": "Dễ gây cảm giác bị phán xét thêm lần nữa.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-comm-2",
+    "title": "25. Góp ý đồng nghiệp liên tục gửi số liệu trễ (NVC)",
+    "tag": "Giao tiếp Phi bạo lực (NVC)",
+    "lessonId": "comm-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Mở đầu cuộc góp ý không gây phòng thủ",
+        "situation": "3 tuần liên tiếp, đồng nghiệp Nam gửi file số liệu vào 16h30 thứ Hai thay vì sáng thứ Hai như đã hẹn, khiến bạn luôn phải ở lại đến 20h để tổng hợp cho buổi họp sáng thứ Ba.",
+        "choices": [
+          {
+            "text": "A. Gặp riêng 1-1 và dùng khung NVC 4 bước: '3 tuần gần đây file số liệu được gửi lúc 16h30 thứ Hai (Quan sát). Mình thấy khá căng và bị động (Cảm xúc) vì cần 3 tiếng đối chiếu kỹ trước họp sáng thứ Ba (Nhu cầu). Tuần tới bạn gửi bản nháp trước 11h thứ Hai được không? (Đề nghị)'.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá mượt! Không có từ phán xét nào ('vô trách nhiệm', 'lề mề') nên Nam không xù lông mà thừa nhận đang bị vướng nguồn dữ liệu từ kho sáng thứ Hai.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhắn vào nhóm chat chung của phòng: 'Anh Nam làm việc thiếu trách nhiệm quá, tuần nào cũng trễ báo hại người khác thức đêm!'.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Nam cảm thấy bị sỉ nhục trước đám đông, lập tức bật chế độ phòng thủ và phản công gay gắt lại trên nhóm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Không nói gì vì ngại mất lòng, cứ âm thầm ở lại làm bù rồi đi than phiền sau lưng với người khác.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Tuần thứ 4 Nam vẫn tiếp tục gửi trễ vì nghĩ bạn hoàn toàn ổn với giờ đó, còn tin đồn sau lưng làm quan hệ cả hai xấu đi.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Cùng gỡ nút thắt thực tế",
+        "situation": "Nam chia sẻ thật: 'Sáng thứ Hai bên kho 11h mới chốt xong bảng tồn, nên mình không gửi trước 11h được'.",
+        "choices": [
+          {
+            "text": "A. Linh hoạt tìm phương án đôi bên cùng thắng: 'Vậy bạn gửi trước phần số liệu bán hàng từ chiều thứ Sáu, còn phần tồn kho gửi lúc 13h30 thứ Hai nhé? Mình sẽ ghép xong trước 17h'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! NVC giúp hai bên tập trung giải quyết nhu cầu cốt lõi thay vì thắng-thua cá nhân. Nam đồng ý ngay!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gắt lên: 'Đấy là việc của bạn, mình không cần biết, cứ đúng 11h phải có!'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Đề nghị biến thành mệnh lệnh áp đặt khiến Nam căng thẳng và chỉ làm đối phó.",
+            "metrics": {
+              "eff": 5,
+              "rel": 3,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tặc lưỡi: 'Thôi thế cũng được, cứ 16h30 gửi như cũ đi mình ráng chịu'.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn tự bỏ qua nhu cầu chính đáng của chính mình và quay lại vòng lặp tăng ca.",
+            "metrics": {
+              "eff": 3,
+              "rel": 7,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Mở lời thẳng thắn khi sự chịu đựng chạm ngưỡng",
+        "situation": "Tuần thứ 4 lại lặp lại y hệt. Bạn quyết định không im lặng nữa.",
+        "choices": [
+          {
+            "text": "A. Mời Nam uống cà phê 10 phút, dùng đúng khung NVC 4 bước (Quan sát – Cảm xúc – Nhu cầu – Đề nghị cụ thể) để chốt lại mốc giờ gửi file.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Trao đổi thẳng thắn mà tôn trọng giúp tháo gỡ ngay sự bực dọc tích tụ cả tháng qua.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bùng nổ xả hết sự dồn nén cả 4 tuần trong 1 tin nhắn dài đầy dấu chấm than.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Nam bị sốc vì trước giờ không nghe bạn nhắc gì, cuộc nói chuyện trở nên rất căng thẳng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Báo thẳng lên sếp mà chưa từng trao đổi riêng với Nam lần nào.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Sếp giải quyết được nhưng Nam mất hoàn toàn thiện cảm vì nghĩ bạn 'đâm sau lưng'.",
+            "metrics": {
+              "eff": 6,
+              "rel": 2,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Hạ nhiệt sau khi lỡ chỉ trích công khai",
+        "situation": "Nhóm chat đang rất căng thẳng, Nam nhắn lại gay gắt bảo bạn không hiểu khối lượng việc của anh ấy.",
+        "choices": [
+          {
+            "text": "A. Nhắn ngắn trên nhóm: 'Mình xin lỗi vì nãy góp ý trên nhóm chung hơi nặng lời, để mình trao đổi riêng với Nam nhé', rồi gặp riêng dùng khung NVC 4 bước.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Cách xử lý rất có văn hóa! Nam dịu xuống và sẵn sàng ngồi lại tìm lịch gửi file khả thi.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục đôi co từng câu trên nhóm chat để chứng minh mình đúng.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cả hai đều mất điểm nặng trước sếp và đồng nghiệp.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tắt thông báo nhóm và từ chối tổng hợp phần của Nam.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Báo cáo sáng thứ Ba bị thiếu số liệu, hậu quả ảnh hưởng đến cả phòng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Khóa thỏa thuận rõ ràng",
+        "situation": "Hai bạn đã thống nhất lịch gửi 2 đợt mới. Bạn chốt lại thế nào để giữ nhịp lâu dài?",
+        "choices": [
+          {
+            "text": "A. Nhắn 3 dòng xác nhận mốc giờ vào chat công việc và cảm ơn Nam khi tuần đầu anh ấy gửi đúng hẹn.",
+            "score": 10,
+            "reply": "Hoàn hảo! Ghi nhận tích cực củng cố thói quen phối hợp tốt bền vững cho cả hai bên.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Không cần ghi lại gì, tin trí nhớ miệng là đủ.",
+            "score": 6,
+            "reply": "Thỏa thuận miệng dễ bị trôi khi vào tuần cao điểm; 1 tin nhắn chốt mốc giúp cả hai nhớ rõ.",
+            "metrics": {
+              "eff": 6,
+              "rel": 8,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Nhắc đi nhắc lại mỗi ngày 3 lần để 'phòng Nam quên'.",
+            "score": 4,
+            "reply": "Giám sát quá mức tạo cảm giác không tin tưởng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 4,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chuyển từ căng thẳng sang hợp tác",
+        "situation": "Mốc giờ gửi file đã được chốt nhưng bầu không khí giữa hai bạn vẫn còn hơi gượng.",
+        "choices": [
+          {
+            "text": "A. Chủ động nhắn cảm ơn khi nhận file đúng giờ tuần tới và hỏi xem phần định dạng bảng của mình có chỗ nào giúp Nam nhập nhanh hơn không.",
+            "score": 10,
+            "reply": "Rất tinh tế! Thiện chí hỗ trợ ngược lại giúp quan hệ đồng nghiệp ấm áp và chuyên nghiệp hơn trước.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ trao đổi công việc lạnh nhạt, không nói thêm câu nào.",
+            "score": 5,
+            "reply": "Công việc chạy được nhưng thiếu sự gắn kết cần thiết khi có việc gấp.",
+            "metrics": {
+              "eff": 6,
+              "rel": 5,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Nếu tuần sau Nam trễ 10 phút là báo ngay cho sếp.",
+            "score": 4,
+            "reply": "Phản ứng cứng nhắc làm phá vỡ thiện chí hợp tác vừa xây.",
+            "metrics": {
+              "eff": 5,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây lại kênh trao đổi thẳng thắn",
+        "situation": "Xung đột vẫn chưa được giải quyết triệt để và bạn vẫn phải chịu áp lực mỗi chiều thứ Hai.",
+        "choices": [
+          {
+            "text": "A. Viết nháp lại thông điệp bằng Xưởng Ghép Khung NVC (bỏ sạch từ phán xét), hẹn gặp 10 phút trao đổi lại trên tinh thần giải quyết việc chung.",
+            "score": 9,
+            "reply": "Bắt đầu lại đúng phương pháp NVC luôn là cách văn minh và hiệu quả nhất!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Xin chuyển phòng ban khác để khỏi làm việc chung.",
+            "score": 3,
+            "reply": "Trốn tránh kỹ năng góp ý chỉ khiến bạn gặp lại bài toán tương tự ở môi trường mới.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tiếp tục chịu đựng và than phiền với bạn bè ngoài công ty.",
+            "score": 2,
+            "reply": "Không gì thay đổi nếu bạn không nói trực tiếp với đúng người liên quan.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-comm-5",
+    "title": "26. Bất đồng nuôi con & tiền bạc với gia đình hai bên",
+    "tag": "Giao tiếp Liên thế hệ & Tài chính Gia đình",
+    "lessonId": "comm-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Khác biệt quan điểm với cha mẹ lớn tuổi",
+        "situation": "Mẹ chồng/mẹ vợ muốn giữ sổ tiết kiệm 200 triệu của hai vợ chồng bạn 'cho chắc ăn' và nhắc liên tục chuyện phải cho con ăn dặm kiểu cũ dù bác sĩ nhi khuyến cáo khác. Bạn cảm thấy mất quyền tự chủ.",
+        "choices": [
+          {
+            "text": "A. Ghi nhận thiện ý trước, giữ ranh giới êm dịu sau: 'Con rất cảm ơn mẹ luôn lo lắng cho vợ chồng con và cháu. Về tiền bạc tụi con đang chia 3 quỹ theo kế hoạch mua nhà nên xin phép tự quản lý, còn ăn dặm tụi con làm theo tờ hướng dẫn bác sĩ nhi kê ạ'.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Khéo léo và vững vàng! Mẹ có hơi chạnh lòng chút nhưng vì bạn nói rất lễ phép và có căn cứ bác sĩ nên không khí không bị căng thẳng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Phản ứng gay gắt ngay trước mặt cả nhà: 'Bây giờ thời đại nào rồi mẹ đừng can thiệp vào tiền bạc và cách nuôi con của tụi con nữa!'.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Mẹ giận dỗi bỏ về phòng, vợ/chồng bạn rơi vào thế kẹt ở giữa và bầu không khí gia đình đóng băng cả tuần.",
+            "metrics": {
+              "eff": 3,
+              "rel": 1,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Cả nể đồng ý đưa hết sổ tiết kiệm cho mẹ giữ và làm theo ý mẹ dù trong lòng rất bất an.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Hai vợ chồng mất quyền chủ động tài chính và bắt đầu sinh mâu thuẫn ngầm với nhau vì ai cũng ức chế.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Thống nhất nguyên tắc tiền bạc vợ chồng",
+        "situation": "Tối đó, hai vợ chồng ngồi lại bàn chuyện tiền bạc. Một người muốn gộp 100% lương không giữ đồng nào, người kia muốn giữ riêng hoàn toàn để khỏi bị kiểm soát.",
+        "choices": [
+          {
+            "text": "A. Đề xuất Mô hình 3 Quỹ minh bạch: (1) Quỹ Chung sinh hoạt & con cái, (2) Quỹ Tích lũy Chung, (3) Quỹ Riêng tự chủ nhỏ cho mỗi người + chốt 'Ngưỡng bàn bạc' cho mọi khoản chi > 3 triệu.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Cả hai gật đầu ngay! Mô hình 3 Quỹ vừa bảo đảm minh bạch mục tiêu chung, vừa giữ sự tôn trọng tự chủ cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giấu bớt 30% thu nhập làm 'quỹ đen' để khỏi phải bàn bạc nhiều.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Bí mật tài chính là quả bom nổ chậm phá hủy niềm tin hôn nhân khi bị phát hiện.",
+            "metrics": {
+              "eff": 3,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Thống nhất chia đôi 50/50 mọi hóa đơn tiền chợ, tiền sữa từng đồng một.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Chia cứng 50/50 không xét chênh lệch thu nhập và công sức chăm con dễ gây cảm giác lạnh lẽo, tính toán.",
+            "metrics": {
+              "eff": 6,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Lấy lại quyền tự chủ một cách mềm mỏng",
+        "situation": "Vợ/chồng bạn bắt đầu khó chịu vì mỗi lần cần rút tiền mua bảo hiểm hay học phí cho con lại phải xin phép ông bà.",
+        "choices": [
+          {
+            "text": "A. Hai vợ chồng thống nhất trước, rồi cùng nói lễ phép với mẹ: 'Tụi con cần gom về 1 tài khoản để tiện trả các khoản định kỳ và đóng bảo hiểm cho cháu, mẹ cho tụi con xin lại sổ nhé. Hàng tháng tụi con vẫn biếu mẹ đều ạ'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Rất đồng lòng và tôn trọng! Mẹ thấy hai vợ chồng trưởng thành, có kế hoạch rõ ràng nên vui vẻ giao lại.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đẩy hết cho người kia đi đòi mẹ, mình đứng ngoài tránh mặt.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Đẩy bạn đời ra 'đứng mũi chịu sào' với chính cha mẹ mình làm rạn nứt cả hai mối quan hệ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Để nguyên sổ cũ ở chỗ mẹ, từ tháng sau âm thầm lập tài khoản riêng mới không báo.",
+            "score": 6,
+            "nextNodeId": "r3_mid",
+            "reply": "Giảm va chạm trước mắt nhưng ranh giới gốc vẫn chưa được làm rõ.",
+            "metrics": {
+              "eff": 6,
+              "rel": 6,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Hóa giải căng thẳng liên thế hệ",
+        "situation": "Không khí trong nhà rất nặng nề. Bạn muốn làm hòa với mẹ nhưng vẫn giữ vững ranh giới đã đặt.",
+        "choices": [
+          {
+            "text": "A. Mua món mẹ thích, sang xin lỗi về tông giọng gắt hôm trước, đồng thời nhắc lại nhẹ nhàng: 'Con biết mẹ thương cháu nên mới góp ý, tụi con xin phép áp dụng theo đơn bác sĩ và nhờ mẹ phụ giúp phần chơi với cháu nhé'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! Bạn vừa giữ trọn đạo hiếu (xin lỗi về thái độ), vừa giữ vững ranh giới và trao cho mẹ 1 vai trò tích cực phù hợp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục chiến tranh lạnh, ai đúng ai sai kệ.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Căng thẳng kéo dài ảnh hưởng trực tiếp tới hạnh phúc vợ chồng và tâm lý con nhỏ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Nhờ bạn đời sang nói giúp còn mình tránh mặt.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Đỡ căng hơn nhưng thiếu sự chủ động từ chính người vừa nặng lời.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Duy trì nhịp họp tài chính gia đình",
+        "situation": "Gia đình đã êm ấm và Mô hình 3 Quỹ đi vào hoạt động. Làm sao duy trì bền vững?",
+        "choices": [
+          {
+            "text": "A. Dành 15 phút tối cuối tháng cùng uống trà, rà lại thu chi, quỹ biếu nội ngoại công bằng hai bên và mục tiêu quý tới.",
+            "score": 10,
+            "reply": "Hoàn hảo! Buổi họp 15 phút nhẹ nhàng giúp tiền bạc trở thành công cụ gắn kết thay vì nguồn gốc cãi vã.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ khi nào hụt tiền mới ngồi lại kiểm tra.",
+            "score": 5,
+            "reply": "Chờ hụt tiền mới bàn rất dễ biến thành đổ lỗi cho nhau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Kiểm soát chi tiết từng ly cà phê trong Quỹ Riêng của đối phương.",
+            "score": 3,
+            "reply": "Vi phạm nguyên tắc tự chủ của Quỹ Riêng sẽ tạo cảm giác ngột ngạt.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Điều chỉnh quy tắc cho công bằng",
+        "situation": "Sau 2 tháng, hai vợ chồng thấy cách chia hiện tại còn hơi khập khiễng. Bạn đề xuất gì?",
+        "choices": [
+          {
+            "text": "A. Đóng góp vào Quỹ Chung theo tỷ lệ thu nhập (VD: mỗi người góp 60% lương), giữ phần còn lại làm Quỹ Riêng và minh bạch mọi khoản biếu bố mẹ.",
+            "score": 10,
+            "reply": "Rất công bằng và văn minh — tôn trọng cả thu nhập lẫn công sức chăm lo gia đình!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Im lặng chịu ấm ức vì ngại nói chuyện tiền bạc.",
+            "score": 3,
+            "reply": "Ngại nói chuyện tiền bạc là nguyên nhân hàng đầu gây rạn nứt ngầm trong gia đình.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Giao toàn bộ gánh nặng tiền bạc cho một người lo hết.",
+            "score": 4,
+            "reply": "Một người gánh hết dễ tạo áp lực lệch và thiếu minh bạch khi gặp biến cố.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Gỡ rối nền tảng gia đình",
+        "situation": "Mâu thuẫn tiền bạc và liên thế hệ đang khiến cả nhà mệt mỏi. Bước đầu tiên để xoay chuyển?",
+        "choices": [
+          {
+            "text": "A. Ngồi xuống thẳng thắn với bạn đời: thống nhất nguyên tắc 'vợ chồng đồng nhất quan điểm trước, trao đổi lễ phép với cha mẹ sau' và lập bảng 3 Quỹ minh bạch.",
+            "score": 9,
+            "reply": "Khởi đầu chuẩn xác! Khi hai vợ chồng cùng một đội, mọi bất đồng bên ngoài đều dễ hóa giải hơn nhiều.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục mang chuyện vợ chồng đi kể xấu với bố mẹ đẻ.",
+            "score": 2,
+            "reply": "Kể xấu bạn đời với cha mẹ khiến vết nứt lan rộng sang cả hai bên gia đình.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Mạnh ai nấy tiêu, không bàn chuyện tài chính nữa.",
+            "score": 3,
+            "reply": "Thiếu quỹ chung và mục tiêu chung khiến gia đình rất mong manh trước rủi ro lớn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-comm-7",
+    "title": "27. Thuyết trình đề xuất ngân sách 10 phút trước Ban Giám đốc",
+    "tag": "Data Storytelling & S-C-Q-A",
+    "lessonId": "comm-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · 60 giây mở đầu quyết định sự chú ý",
+        "situation": "Bạn có đúng 10 phút trình bày trước Ban Giám đốc để xin duyệt ngân sách 400 triệu nâng cấp hệ thống CSKH. Bạn đang cầm file báo cáo 35 trang đầy bảng số liệu.",
+        "choices": [
+          {
+            "text": "A. Dựng 7 slide theo khung S-C-Q-A + Kim tự tháp Minto: mở đầu trong 30 giây bằng kết luận ('Đề xuất duyệt 400tr để giảm 35% tỷ lệ rời bỏ, hoàn vốn sau 5 tháng'), mỗi slide chỉ 1 biểu đồ nhấn 1 màu + tiêu đề dạng kết luận.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá sắc bén! Cả Ban Giám đốc rời điện thoại, tập trung lắng nghe ngay từ phút đầu tiên.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Copy nguyên 35 bảng số liệu vào 28 slide chữ cỡ 10pt rồi đọc lần lượt từ trang 1 để 'thể hiện sự kỹ lưỡng'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Mới đến phút thứ 4 ở slide 6, Tổng Giám đốc ngắt lời: 'Em tóm lại đi, rốt cuộc em muốn anh duyệt cái gì?'.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Nói dài dòng 5 phút về lịch sử hình thành bộ phận CSKH trước khi vào con số chính.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Hết nửa thời gian mà lãnh đạo vẫn chưa thấy con số ROI, khiến phần hỏi đáp bị ép gấp.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử lý câu hỏi phản biện sắc bén",
+        "situation": "Giám đốc Tài chính hỏi xoáy: 'Nếu tỷ lệ rời bỏ chỉ giảm 15% thay vì 35% như dự kiến thì dự án này lỗ à?'.",
+        "choices": [
+          {
+            "text": "A. Bật ngay slide Phụ lục (Appendix) đã chuẩn bị sẵn 3 kịch bản (Tốt – Trung bình – Thận trọng): 'Ở kịch bản thận trọng giảm 15%, thời gian hoàn vốn kéo dài từ 5 lên 11 tháng và vẫn có lãi từ năm thứ 2; ta có thể chạy thử gói 100tr trong 60 ngày đầu để kiểm chứng'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Bùng nổ thuyết phục! Chuẩn bị trước kịch bản thận trọng + phương án thử nghiệm nhỏ xóa sạch lo ngại rủi ro của CFO.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khẳng định cảm tính: 'Em chắc chắn 100% sẽ đạt 35% ạ, anh yên tâm!'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Cam kết 100% không có dữ liệu dự phòng khiến lãnh đạo tài chính càng nghi ngờ tính khả thi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Lúng túng lật qua lật lại các slide trước mà không trả lời thẳng vào câu hỏi.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Mất nhịp thuyết trình khiến cuộc họp kết thúc bằng câu 'để xem xét sau'.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Lấy lại nhịp giữa buổi trình bày",
+        "situation": "Còn đúng 4 phút, bạn mới tới phần chi phí. Bạn điều chỉnh thế nào?",
+        "choices": [
+          {
+            "text": "A. Bỏ qua các slide mô tả phụ, nhảy thẳng sang slide So sánh Chi phí vs. Lợi ích và nêu rõ đề xuất hành động cụ thể.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Xử lý xoay sở rất nhanh! Lãnh đạo nắm được trọng tâm và đồng ý trao đổi thêm phần chi tiết.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nói nhanh gấp đôi như đọc rap để cố nhồi hết 15 slide còn lại.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Người nghe hoàn toàn quá tải và không nhớ nổi thông điệp lõi nào.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Xin kéo dài thêm 20 phút lấn sang lịch họp tiếp theo của sếp.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Lấn giờ họp làm giảm điểm chuyên nghiệp và gây sốt ruột cho cả phòng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Phản ứng khi bị sếp ngắt lời",
+        "situation": "Tổng Giám đốc vừa yêu cầu bạn đi thẳng vào kết luận vì slide quá nhiều chữ.",
+        "choices": [
+          {
+            "text": "A. Bình tĩnh tắt trình chiếu chi tiết, nhìn thẳng vào sếp và nói gọn trong 30 giây theo BLUF: Mục tiêu – 3 con số chứng minh – Đề nghị phê duyệt bước 1.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Cứu bàn thua ngoạn mục! Sếp gật đầu: 'Nói thế có phải dễ hiểu không, gửi anh bản tóm tắt 1 trang chiều nay nhé'.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Phân trần: 'Anh đợi chút, mấy trang sau mới có kết luận ạ'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Không nắm được yêu cầu đi thẳng vào trọng tâm khiến buổi trình bày bị dừng sớm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Rối trí, đọc vấp liên tục các dòng chữ nhỏ trên màn hình.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đề xuất bị hoãn vô thời hạn vì thiếu sức thuyết phục.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt quyết định ngay trước khi rời phòng",
+        "situation": "Ban Giám đốc tỏ ra rất hài lòng với đề xuất chạy thử giai đoạn 1 (100 triệu). Bạn kết thúc bài trình bày thế nào?",
+        "choices": [
+          {
+            "text": "A. Chốt rõ 3 ý: Quyết định vừa thống nhất (gói thử 100tr), KPI đánh giá sau 60 ngày, và gửi email tóm tắt 1 trang kèm phụ lục số liệu trong 2 giờ tới.",
+            "score": 10,
+            "reply": "Hoàn hảo! Một bài thuyết trình dữ liệu xuất sắc luôn kết thúc bằng hành động đo đếm được.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nói 'Cảm ơn mọi người đã lắng nghe' rồi tắt máy đi ra mà không chốt bước tiếp theo.",
+            "score": 6,
+            "reply": "Thiếu bước chốt hành động dễ làm dự án bị trôi sang tháng sau vì ai cũng quên.",
+            "metrics": {
+              "eff": 6,
+              "rel": 8,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Nhân đà được khen, mở thêm 10 slide phụ lục nói lan man thêm 15 phút.",
+            "score": 4,
+            "reply": "Bán được rồi mà vẫn nói tiếp rất dễ tự làm loãng quyết định vừa đạt được.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Củng cố bằng bản tóm tắt 1 trang",
+        "situation": "Sếp đề nghị gửi lại bản tóm tắt rõ ràng hơn vào cuối ngày để duyệt chính thức.",
+        "choices": [
+          {
+            "text": "A. Gửi 1 bản tóm tắt BLUF 1 trang gồm 1 biểu đồ so sánh rõ ràng + 3 kịch bản hoàn vốn + lịch triển khai giai đoạn 1.",
+            "score": 10,
+            "reply": "Rất sắc nét! Sếp phê duyệt ngay sáng hôm sau.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gửi nguyên file 35 trang cũ không chỉnh sửa.",
+            "score": 3,
+            "reply": "Bỏ qua phản hồi của người ra quyết định khiến đề xuất bị gác lại.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Đợi 1 tuần sau mới gửi vì ngại sửa slide.",
+            "score": 3,
+            "reply": "Đánh mất hoàn toàn đà chú ý của ban lãnh đạo.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Rút kinh nghiệm cho lần trình bày sau",
+        "situation": "Đề xuất lần này chưa được duyệt vì thiếu trọng tâm. Bạn chuẩn bị lại thế nào?",
+        "choices": [
+          {
+            "text": "A. Dựng lại toàn bộ bộ slide theo quy tắc '1 slide = 1 ý chính + tiêu đề kết luận', tập nói 60 giây mở đầu và nhờ 1 đồng nghiệp phản biện trước.",
+            "score": 9,
+            "reply": "Luyện tập có cấu trúc S-C-Q-A sẽ nâng hẳn đẳng cấp thuyết trình của bạn ở lần tới!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nghĩ do sếp 'không hiểu chuyên môn' nên không cần sửa cách trình bày.",
+            "score": 2,
+            "reply": "Trách nhiệm của người thuyết trình là dịch dữ liệu chuyên môn thành ngôn ngữ quyết định.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Thêm thật nhiều hiệu ứng bay nhảy vào slide cho đẹp mắt hơn.",
+            "score": 3,
+            "reply": "Hiệu ứng rối mắt không thay thế được cấu trúc lập luận và dữ liệu sắc bén.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  },
+  {
+    "id": "sc-comm-8",
+    "title": "28. Hiểu lầm gay gắt trong nhóm làm việc Hybrid đa thế hệ",
+    "tag": "Giao tiếp Đội nhóm Lai (Hybrid)",
+    "lessonId": "comm-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Ma sát từ tin nhắn thiếu bối cảnh",
+        "situation": "Bạn quản lý nhóm 6 người (gồm 2 anh chị 8x làm tại văn phòng và 4 bạn Gen Z làm hybrid). Một bạn Gen Z nhắn cụt ngủn 'Ok anh' rồi tắt máy sớm; anh 8x bức xúc nhắn riêng bạn: 'Mấy bạn trẻ bây giờ thái độ lồi lõm, chẳng tôn trọng ai'.",
+        "choices": [
+          {
+            "text": "A. Dịch khác biệt thế hệ từ 'thái độ' sang 'kỳ vọng': trao đổi nhẹ với cả hai bên, rồi thiết lập Quy ước Giao tiếp chung (tin nhắn đủ 3 phần: Bối cảnh – Hành động – Hạn chót; phân tầng kênh chat/gọi/họp).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá chuẩn lãnh đạo hiện đại! Hóa ra bạn Gen Z đã làm xong sớm và nhắn 'Ok' theo thói quen gọn, không hề có ý thiếu tôn trọng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mắng ngay bạn Gen Z trên nhóm chat vì 'ăn nói trống không với anh lớn'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Bạn trẻ cảm thấy bị hiểu lầm và phán xét bất công, mất hẳn động lực đóng góp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Bảo anh 8x 'anh khó tính quá, tụi trẻ giờ thế đấy' rồi bỏ qua.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Anh 8x thấy không được lắng nghe, mâu thuẫn ngầm giữa hai nhóm ngày càng lớn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử lý tin nhắn 'Alo anh ơi' & họp trực tuyến lan man",
+        "situation": "Khi làm việc từ xa, ngày nào bạn cũng nhận 15 tin 'Anh ơi em hỏi chút' không có nội dung khiến mạch tập trung bị cắt vụn, còn cuộc họp Zoom thì nhóm ở văn phòng nói nhỏ với nhau làm người online không nghe thấy.",
+        "choices": [
+          {
+            "text": "A. Ban hành quy tắc 'No Hello' (nhắn trọn câu hỏi + link + hạn cần trong 1 tin), áp dụng '1 người online = cả nhóm đều bật cam/mic cá nhân' và chốt 3 dòng Action Items (Ai – Làm gì – Khi nào) cuối mỗi buổi họp.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Hiệu suất tăng vọt! Ai cũng thấy công bằng dù ngồi ở nhà hay văn phòng, thời gian hỏi đáp vụn giảm một nửa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Yêu cầu cả nhóm bật Zalo/Teams trực tuyến 100% và trả lời trong vòng 3 phút suốt ngày để kiểm soát.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Cả nhóm căng thẳng vì phải canh chấm xanh thay vì tập trung làm việc sâu (Deep Work).",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Bắt buộc hủy chế độ Hybrid, gọi tất cả lên văn phòng 5 ngày/tuần dù công ty cho phép làm linh hoạt.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Giải quyết kiểu hành chính cứng nhắc khiến 2 nhân sự giỏi ở xa bắt đầu tìm việc mới.",
+            "metrics": {
+              "eff": 5,
+              "rel": 3,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Hàn gắn khoảng cách thế hệ",
+        "situation": "Dự án gặp trục trặc vì nhóm ở văn phòng và nhóm làm từ xa không đồng bộ phiên bản tài liệu.",
+        "choices": [
+          {
+            "text": "A. Tổ chức buổi đồng bộ 20 phút công bằng cho cả hai thế hệ, chốt 1 nguồn tài liệu duy nhất (Single Source of Truth) và quy ước phản hồi rõ ràng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Cả hai bên hiểu rõ cách làm việc của nhau và thôi suy diễn thái độ qua dòng chữ khô khan.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đứng về phe nhóm trẻ và gạt ý kiến người lớn tuổi ra ngoài.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Chia rẽ nội bộ làm mất đi kinh nghiệm quý giá của nhân sự kỳ cựu.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tự mình làm cầu nối nhắn đi nhắn lại cho từng người mỗi ngày.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Bạn biến mình thành 'nút cổ chai' và kiệt sức vì làm trung gian.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Sửa sai & khôi phục niềm tin nhóm",
+        "situation": "Bạn trẻ nhắn riêng xin chuyển nhóm vì cảm thấy bị quy chụp thái độ khi chưa ai hỏi rõ.",
+        "choices": [
+          {
+            "text": "A. Gọi video 1-1 lắng nghe, xin lỗi vì đã vội nhắc trên nhóm chung, giải thích kỳ vọng giao tiếp rõ ràng để tránh hiểu lầm về sau.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Sự cầu thị của người quản lý giữ chân được nhân sự và mở đường xây quy ước nhóm minh bạch.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Giữ cái tôi: 'Anh là quản lý anh nhắc thế để em tốt lên thôi, thích chuyển thì cứ làm đơn'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Mất nhân sự giỏi và tạo văn hóa sợ hãi trong cả đội.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Nhắn tin văn bản dài giải thích mà không gọi trao đổi trực tiếp.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Chuyện nhạy cảm về cảm xúc nên gọi thoại/video để nghe giọng điệu thay vì chat chữ dễ hiểu nhầm thêm.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chọn đúng kênh cho vấn đề nhạy cảm",
+        "situation": "Cuối tháng có 1 vấn đề nhạy cảm về đánh giá hiệu suất cần góp ý sâu cho một thành viên đang làm từ xa. Bạn chọn kênh nào?",
+        "choices": [
+          {
+            "text": "A. Đặt lịch gọi video 1-1 có bật camera (trao đổi đồng bộ giàu ngữ điệu) và chỉ dùng văn bản để tóm tắt lại cam kết hỗ trợ sau buổi nói chuyện.",
+            "score": 10,
+            "reply": "Chuẩn mực lãnh đạo Hybrid! Việc thông tin dùng bất đồng bộ (Async), còn góp ý nhạy cảm & động não luôn ưu tiên gọi trực tiếp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Gửi một bức email phê bình dài 2 trang vào tối thứ Sáu.",
+            "score": 2,
+            "reply": "Email phê bình thiếu ngữ điệu vào cuối tuần dễ gây tổn thương và lo âu suốt 2 ngày nghỉ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Góp ý luôn trong buổi họp tuần chung cho tiện.",
+            "score": 2,
+            "reply": "Khen công khai, góp ý riêng tư là nguyên tắc bất di bất dịch dù làm online hay offline.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chuẩn hóa quy ước nhóm 1 trang",
+        "situation": "Nhóm đã ổn định hơn. Làm sao để nhân sự mới vào cũng nắm được cách phối hợp Hybrid?",
+        "choices": [
+          {
+            "text": "A. Viết 'Bản Quy ước Nhóm 1 trang': Giờ phản hồi kỳ vọng, kênh nào cho việc gấp vs. việc thường, và mẫu tin nhắn 3 phần.",
+            "score": 10,
+            "reply": "Tuyệt vời! Kỳ vọng được viết rõ ra giấy sẽ xóa bỏ 90% xung đột thế hệ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để mọi người tự quan sát rồi tự hiểu dần.",
+            "score": 4,
+            "reply": "Trong môi trường từ xa, quy tắc ngầm rất khó quan sát và dễ gây hiểu lầm lặp lại.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tăng thêm 2 buổi họp điểm danh mỗi ngày để kiểm soát.",
+            "score": 3,
+            "reply": "Họp thừa đốt sạch thời gian làm việc thực chất.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây lại văn hóa tin cậy",
+        "situation": "Tinh thần nhóm đang đi xuống rõ rệt do giao tiếp đứt gãy. Bạn chọn bước khởi động lại nào?",
+        "choices": [
+          {
+            "text": "A. Tổ chức buổi lắng nghe thẳng thắn 30 phút, thừa nhận hệ thống giao tiếp cũ chưa rõ và cùng cả nhóm đồng sáng tạo Quy ước Hybrid mới.",
+            "score": 9,
+            "reply": "Khi mọi thế hệ cùng tham gia viết luật chơi, họ sẽ tự giác tôn trọng và phối hợp ăn ý hơn hẳn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Siết kỷ luật phạt tiền cho mọi lỗi nhắn tin.",
+            "score": 2,
+            "reply": "Kỷ luật cứng nhắc không tạo ra giao tiếp cởi mở mà chỉ khiến nhóm đối phó.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Mặc kệ, chỉ nhìn KPI cuối tháng.",
+            "score": 3,
+            "reply": "Giao tiếp hỏng sẽ sớm kéo sập cả KPI chung.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "comm"
+  }
+]

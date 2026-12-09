@@ -1,7 +1,7 @@
 {
   "manifest": {
     "schemaVersion": "2026.7",
-    "appVersion": "8.0.0",
+    "appVersion": "10.0.3",
     "lastBuildDate": "2026-12-07",
     "nextAnnualReviewDate": "2027-01-15",
     "editorialPolicy": {
@@ -13,12 +13,12 @@
       "pillars": 8,
       "lessons": 64,
       "quizzes": 138,
-      "scenarios": 16,
+      "scenarios": 64,
       "templates": 24,
       "situationHub": 15,
       "personaPacks": 6,
       "guidedTracks": 4,
-      "scenarioNodes": 112,
+      "scenarioNodes": 448,
       "microActions": 64,
       "srsCards": 128,
       "templateGroups": 6,

@@ -60,6 +60,17 @@
       }
     }
 
+    function shareTextSafe(title, text) {
+      if (navigator.share) {
+        navigator.share({ title: title || 'Cẩm Nang Kỹ Năng Sống', text: text || '' })
+          .catch((e) => {
+            if (!e || e.name !== 'AbortError') copyTextSafe(text, 'Đã sao chép nội dung để chia sẻ');
+          });
+      } else {
+        copyTextSafe(text, 'Đã sao chép nội dung để gửi đi');
+      }
+    }
+
     let activeSituationId = null;
     function renderSituationHub() {
       const pillsEl = document.getElementById('situation-hub-pills');
@@ -118,15 +129,50 @@
     function applyTemplateVars(body, valuesMap) { return MOD_TPL_SOS.applyTemplateVars ? MOD_TPL_SOS.applyTemplateVars(body, valuesMap) : (body || ''); }
 
     let tplVarValues = {};
+    function getAutoFillValueForKey(varKey) {
+      const af = state.userAutoFill || {};
+      const k = normalizeVi(varKey);
+      if (af.email && k.includes('email')) return af.email;
+      if (af.phone && (k.includes('sdt') || k.includes('dien thoai') || k.includes('so dien thoai'))) return af.phone;
+      if (af.role && (k.includes('chuc danh') || k.includes('vi tri') || k.includes('vai tro'))) return af.role;
+      if (af.name && (k.includes('ten cua ban') || k === 'ho ten' || k === 'ho va ten' || k === 'ten ban' || k === 'ten toi')) return af.name;
+      return '';
+    }
+    function buildMergedTemplateValues(idx, vars) {
+      const merged = {};
+      (vars || []).forEach(v => {
+        const autoVal = getAutoFillValueForKey(v);
+        if (autoVal) merged[v] = autoVal;
+      });
+      const manual = tplVarValues[idx] || {};
+      Object.entries(manual).forEach(([k, val]) => {
+        if (val !== undefined) merged[k] = val;
+      });
+      return merged;
+    }
+    function syncAutoFillUI() {
+      const af = state.userAutoFill || {};
+      const map = { 'af-name': af.name || '', 'af-phone': af.phone || '', 'af-email': af.email || '', 'af-role': af.role || '' };
+      Object.entries(map).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== v) el.value = v;
+      });
+      const filledCount = Object.values(map).filter(v => v.trim().length > 0).length;
+      const st = document.getElementById('tpl-autofill-status');
+      if (st) st.textContent = filledCount > 0 ? `Đã lưu ${filledCount}/4 mục` : 'Chưa đặt';
+    }
     function renderTemplatesTool() {
       const grid = document.getElementById('templates-grid');
       const filterBar = document.getElementById('templates-group-filters');
       const countBadge = document.getElementById('templates-count-badge');
       if (!grid) return;
+      syncAutoFillUI();
 
+      const pinnedSet = new Set(Array.isArray(state.pinnedTemplates) ? state.pinnedTemplates : []);
       const groups = TEMPLATE_GROUPS.length ? TEMPLATE_GROUPS : [...new Set(TEMPLATES_DATA.map(t => t.group || t.tag).filter(Boolean))];
       if (filterBar) {
         const allGroups = [{ key: 'all', label: `Tất cả (${TEMPLATES_DATA.length})` }].concat(
+          pinnedSet.size ? [{ key: '__pinned__', label: `★ Đã ghim (${pinnedSet.size})` }] : [],
           groups.map(g => ({
             key: g,
             label: `${g} (${TEMPLATES_DATA.filter(t => (t.group || t.tag) === g).length})`
@@ -145,27 +191,38 @@
         });
       }
 
-      const indexed = TEMPLATES_DATA.map((tpl, idx) => ({ tpl, idx }))
-        .filter(({ tpl }) => activeTemplateGroup === 'all' || (tpl.group || tpl.tag) === activeTemplateGroup);
+      const indexed = TEMPLATES_DATA.map((tpl, idx) => ({ tpl, idx, pinned: pinnedSet.has(idx) }))
+        .filter(({ tpl, pinned }) => {
+          if (activeTemplateGroup === '__pinned__') return pinned;
+          return activeTemplateGroup === 'all' || (tpl.group || tpl.tag) === activeTemplateGroup;
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || a.idx - b.idx);
 
       if (countBadge) countBadge.textContent = `${indexed.length}/${TEMPLATES_DATA.length} mẫu`;
 
-      grid.innerHTML = indexed.map(({ tpl, idx }) => {
+      grid.innerHTML = indexed.map(({ tpl, idx, pinned }) => {
         const vars = extractTemplateVars(tpl.body);
-        const vals = tplVarValues[idx] || {};
+        const vals = buildMergedTemplateValues(idx, vars);
         const renderedBody = applyTemplateVars(tpl.body, vals);
         const groupLabel = tpl.group || tpl.tag;
         return `
-        <div data-tpl-idx="${idx}" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 flex flex-col justify-between space-y-3">
+        <div data-tpl-idx="${idx}" class="bg-white rounded-2xl border ${pinned ? 'border-amber-300' : 'border-[#E8E2D5]'} p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(groupLabel)}</span>
+                ${pinned ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">★ Đã ghim</span>' : ''}
                 ${tpl.tag && tpl.tag !== groupLabel ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-sand text-slate-600">${escapeHtml(tpl.tag)}</span>` : ''}
               </div>
-              <button type="button" data-copy-tpl="${idx}" class="copy-tpl-btn shrink-0 px-3 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-pin-tpl="${idx}" class="pin-tpl-btn px-2 py-1.5 rounded-lg border ${pinned ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-500 hover:bg-sand'} text-xs font-bold transition" title="${pinned ? 'Bỏ ghim mẫu' : 'Ghim mẫu hay dùng'}" aria-label="Ghim mẫu">★</button>
+                <button type="button" data-share-tpl="${idx}" class="share-tpl-btn px-2.5 py-1.5 rounded-lg bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center gap-1" title="Chia sẻ qua iOS">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-copy-tpl="${idx}" class="copy-tpl-btn px-3 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép
+                </button>
+              </div>
             </div>
             <h3 class="font-extrabold text-tealDeep text-sm sm:text-base">${escapeHtml(tpl.title)}</h3>
             ${vars.length ? `
@@ -192,16 +249,46 @@
           tplVarValues[idx][key] = inp.value;
           const pre = grid.querySelector(`[data-tpl-preview="${idx}"]`);
           if (pre && TEMPLATES_DATA[idx]) {
-            pre.textContent = applyTemplateVars(TEMPLATES_DATA[idx].body, tplVarValues[idx]);
+            const vars = extractTemplateVars(TEMPLATES_DATA[idx].body);
+            pre.textContent = applyTemplateVars(TEMPLATES_DATA[idx].body, buildMergedTemplateValues(idx, vars));
           }
+        });
+      });
+
+      grid.querySelectorAll('.pin-tpl-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.pinTpl);
+          if (!Array.isArray(state.pinnedTemplates)) state.pinnedTemplates = [];
+          const pos = state.pinnedTemplates.indexOf(idx);
+          if (pos >= 0) {
+            state.pinnedTemplates.splice(pos, 1);
+            if (activeTemplateGroup === '__pinned__' && state.pinnedTemplates.length === 0) activeTemplateGroup = 'all';
+            showToast('Đã bỏ ghim mẫu biểu');
+          } else {
+            state.pinnedTemplates.push(idx);
+            showToast('Đã ghim mẫu biểu lên đầu danh sách');
+          }
+          saveState();
+          renderTemplatesTool();
         });
       });
 
       grid.querySelectorAll('.copy-tpl-btn').forEach(b => {
         b.addEventListener('click', () => {
           const idx = Number(b.dataset.copyTpl);
-          const textToCopy = applyTemplateVars(TEMPLATES_DATA[idx].body, tplVarValues[idx]);
+          const vars = extractTemplateVars(TEMPLATES_DATA[idx].body);
+          const textToCopy = applyTemplateVars(TEMPLATES_DATA[idx].body, buildMergedTemplateValues(idx, vars));
           copyTextSafe(textToCopy, 'Đã sao chép mẫu biểu (kèm thông tin đã điền)');
+        });
+      });
+      grid.querySelectorAll('.share-tpl-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.shareTpl);
+          const tpl = TEMPLATES_DATA[idx];
+          if (!tpl) return;
+          const vars = extractTemplateVars(tpl.body);
+          const textToShare = applyTemplateVars(tpl.body, buildMergedTemplateValues(idx, vars));
+          shareTextSafe(tpl.title, textToShare);
         });
       });
       refreshIcons();
@@ -321,6 +408,8 @@
         updateOut();
       };
       document.getElementById('builder-copy-btn').onclick = () => copyTextSafe(document.getElementById('builder-output').textContent, 'Đã sao chép đoạn văn hoàn chỉnh');
+      const builderShareBtn = document.getElementById('builder-share-btn');
+      if (builderShareBtn) builderShareBtn.onclick = () => shareTextSafe('Khung thực hành — Cẩm Nang Kỹ Năng Sống', document.getElementById('builder-output').textContent);
       updateOut();
     }
 
@@ -449,7 +538,7 @@
         </div>
         <div class="space-y-2.5">
           ${tree.questions.map((q, i) => `
-            <div class="p-3 rounded-xl bg-white border border-[#E8E2D5] flex flex-wrap items-center justify-between gap-2">
+            <div class="p-3 rounded-xl bg-white border border-[#E8E2D5] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <span class="text-xs sm:text-sm text-slate-700 font-medium flex-1 min-w-[200px]">${i + 1}. ${escapeHtml(q)}</span>
               <div class="flex gap-1.5 shrink-0">
                 <button type="button" data-dt-q="${i}" data-dt-v="1" class="dt-ans-btn px-3.5 py-2 rounded-lg text-xs font-bold ${ans[i] === true ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700'}">Có</button>
@@ -545,6 +634,128 @@
         : 'Cả hai chiến lược cho kết quả tương đương với cấu trúc nợ hiện tại — hãy duy trì đều đặn mức trả hàng tháng!';
     }
 
+    // Centralized Notes & Micro-Action Journal (v8.1)
+    function renderProfileJournal() {
+      const listEl = document.getElementById('profile-journal-list');
+      const countEl = document.getElementById('profile-journal-count');
+      if (!listEl) return;
+      const entries = [];
+      LESSONS.forEach(l => {
+        const note = (state.lessonNotes && state.lessonNotes[l.id] || '').trim();
+        const ma = state.microActions && state.microActions[l.id];
+        const maLog = (ma && ma.log || '').trim();
+        const maDone = Boolean(ma && ma.done);
+        if (note || maLog || maDone) {
+          entries.push({ lesson: l, note, maLog, maDone });
+        }
+      });
+      if (countEl) countEl.textContent = `${entries.length} mục`;
+      if (!entries.length) {
+        listEl.innerHTML = '<div class="text-xs text-slate-500 italic p-3 rounded-xl bg-cream border border-[#E8E2D5]">Chưa có ghi chú hay bài tập 2 phút nào. Hãy mở 1 chuyên đề và chuyển sang tab Thực hành để lưu đúc kết đầu tiên!</div>';
+        return;
+      }
+      listEl.innerHTML = entries.map(e => `
+        <div class="p-3.5 rounded-xl bg-cream border border-[#E8E2D5] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-tealDeep">${escapeHtml(e.lesson.title)}</div>
+            <button type="button" data-journal-open="${escapeHtml(e.lesson.id)}" class="shrink-0 text-xs font-bold text-terracotta hover:underline">Mở bài →</button>
+          </div>
+          ${e.maDone || e.maLog ? `<div class="text-xs text-emerald-800"><strong>${e.maDone ? '✓ Bài tập 2 phút:' : '• Nháp bài tập:'}</strong> ${escapeHtml(e.maLog || 'Đã hoàn thành')}</div>` : ''}
+          ${e.note ? `<div class="text-xs text-slate-700 leading-relaxed"><strong>📝 Ghi chú:</strong> ${escapeHtml(e.note)}</div>` : ''}
+        </div>
+      `).join('');
+      listEl.querySelectorAll('[data-journal-open]').forEach(btn => {
+        btn.addEventListener('click', () => openLessonModal(btn.dataset.journalOpen));
+      });
+    }
+
+    // Sub-tab switchers for Library, Assess & Budget (iPhone 13 Pro Max UX)
+    let activeLibTab = 'lessons';
+    function setLibrarySubTab(tab) {
+      activeLibTab = ['lessons', 'personas', 'glossary'].includes(tab) ? tab : 'lessons';
+      document.querySelectorAll('[data-lib-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.libPane !== activeLibTab));
+      document.querySelectorAll('.lib-subtab-btn').forEach(b => {
+        const act = b.dataset.libTab === activeLibTab;
+        b.classList.toggle('is-active', act);
+        b.classList.toggle('text-slate-600', !act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+    }
+
+    let activeAssessTab = 'flashcards';
+    function setAssessSubTab(tab) {
+      activeAssessTab = ['flashcards', 'scenarios', 'quiz', 'radar'].includes(tab) ? tab : 'flashcards';
+      document.querySelectorAll('[data-assess-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.assessPane !== activeAssessTab));
+      document.querySelectorAll('.assess-subtab-btn').forEach(b => {
+        const act = b.dataset.assessTab === activeAssessTab;
+        b.classList.toggle('is-active', act);
+        b.classList.toggle('text-slate-600', !act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      if (activeAssessTab === 'radar' && assessRadarChart) {
+        assessRadarChart.resize();
+        assessRadarChart.update();
+      }
+    }
+
+    let activeProfileTab = 'roadmap';
+    function setProfileSubTab(tab) {
+      activeProfileTab = ['roadmap', 'journal', 'badges'].includes(tab) ? tab : 'roadmap';
+      document.querySelectorAll('[data-profile-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.profilePane !== activeProfileTab));
+      document.querySelectorAll('.profile-subtab-btn').forEach(b => {
+        const act = b.dataset.profileTab === activeProfileTab;
+        b.classList.toggle('is-active', act);
+        b.classList.toggle('text-slate-600', !act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      if (activeProfileTab === 'roadmap' && state.activeView === 'profile') {
+        renderRadarChart('homeRadarChart', 'home');
+      }
+    }
+
+    let activeBudgetSub = 'alloc';
+    function setBudgetSubTab(sub) {
+      activeBudgetSub = ['alloc', 'grossnet', 'compound', 'bhtn', 'debt'].includes(sub) ? sub : 'alloc';
+      document.querySelectorAll('[data-budget-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.budgetPane !== activeBudgetSub));
+      document.querySelectorAll('.budget-sub-btn').forEach(b => {
+        const act = b.dataset.budgetSub === activeBudgetSub;
+        b.classList.toggle('is-active', act);
+        b.classList.toggle('bg-sand', !act);
+        b.classList.toggle('text-slate-700', !act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      if (activeBudgetSub === 'alloc') updateBudgetCalc();
+      if (activeBudgetSub === 'grossnet') updateGrossNet2026();
+      if (activeBudgetSub === 'compound') updateCompoundCalc();
+      if (activeBudgetSub === 'bhtn') updateBHTN2026();
+      if (activeBudgetSub === 'debt') updateDebtComparison();
+    }
+
+    function syncMoneyReadoutHints() {
+      ['budget-income-input', 'gn-gross', 'gn-ins-custom', 'gn-exempt-allowance', 'ci-principal', 'ci-monthly', 'bhtn-avg-sal', 'debt-monthly-budget'].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        let hint = document.getElementById(`${id}-hint`);
+        if (!hint) {
+          hint = document.createElement('div');
+          hint.id = `${id}-hint`;
+          hint.className = 'money-readout-hint';
+          inp.insertAdjacentElement('afterend', hint);
+        }
+        const v = Number(inp.value) || 0;
+        hint.textContent = v > 0 ? `= ${formatVND(v)}` : '';
+      });
+    }
+
+    function checkAnnualLegalFreshness() {
+      const alertEl = document.getElementById('legal-freshness-alert');
+      if (!alertEl || !APP_MANIFEST || !APP_MANIFEST.nextAnnualReviewDate) return;
+      if (getTodayISO() > APP_MANIFEST.nextAnnualReviewDate) {
+        alertEl.innerHTML = `<strong>Lưu ý đối chiếu định kỳ:</strong> Thông số Thuế TNCN, lương tối thiểu vùng &amp; BHTN hiện đang theo mốc 2026 (đến hạn rà soát từ ${escapeHtml(APP_MANIFEST.nextAnnualReviewDate)}). Hãy kiểm tra văn bản mới nhất khi áp dụng thực tế.`;
+        alertEl.classList.remove('hidden');
+      }
+    }
+
     // Weekly Review Persistence
     function renderWeeklyReviewHistory() {
       const list = state.weeklyReviews || [];
@@ -573,6 +784,8 @@
     let isSpeakingLesson = false;
     let audioSessionToken = 0;
     let activeUtterance = null;
+    let audioChunks = [];
+    let audioChunkIdx = 0;
     // getPreferredViVoice & buildAudioChunks loaded from ./assets/js/utils.js
 
     function stopAudioReader() {
@@ -586,8 +799,52 @@
       isSpeakingLesson = false;
       const lbl = document.getElementById('modal-audio-label');
       const btn = document.getElementById('modal-audio-btn');
+      const nav = document.getElementById('modal-audio-nav');
       if (lbl) lbl.textContent = 'Nghe bài';
       if (btn) { btn.classList.remove('bg-terracotta', 'text-white'); btn.classList.add('bg-sand', 'text-tealDeep'); }
+      if (nav) nav.classList.add('hidden');
+    }
+
+    function speakAudioChunkAt(idx, token) {
+      if (token !== audioSessionToken || !isSpeakingLesson) return;
+      if (idx < 0) idx = 0;
+      if (idx >= audioChunks.length) {
+        stopAudioReader();
+        return;
+      }
+      audioChunkIdx = idx;
+      const lbl = document.getElementById('modal-audio-label');
+      if (lbl) lbl.textContent = `Dừng (${idx + 1}/${audioChunks.length})`;
+      try {
+        const utter = new SpeechSynthesisUtterance(audioChunks[idx]);
+        activeUtterance = utter;
+        utter.lang = 'vi-VN';
+        const viVoice = getPreferredViVoice();
+        if (viVoice) utter.voice = viVoice;
+        utter.rate = Number(state.ttsRate) || Number(document.getElementById('modal-audio-rate')?.value) || 1;
+        utter.onend = () => {
+          if (token === audioSessionToken && isSpeakingLesson) speakAudioChunkAt(idx + 1, token);
+        };
+        utter.onerror = (ev) => {
+          if (token !== audioSessionToken) return;
+          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+          stopAudioReader();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        stopAudioReader();
+        showToast('Không thể khởi chạy trình đọc giọng nói');
+      }
+    }
+
+    function jumpAudioChunk(delta) {
+      if (!isSpeakingLesson || !audioChunks.length) return;
+      const nextIdx = Math.max(0, Math.min(audioChunks.length - 1, audioChunkIdx + delta));
+      audioSessionToken += 1;
+      const myToken = audioSessionToken;
+      if (activeUtterance) { activeUtterance.onend = null; activeUtterance.onerror = null; }
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      speakAudioChunkAt(nextIdx, myToken);
     }
 
     // v7.1: Clean up iOS Safari TTS state when app goes to background or screen locks
@@ -670,43 +927,16 @@
       const lesson = LESSONS.find(l => l.id === currentModalLessonId);
       if (!lesson) return;
       stopAudioReader();
-      const chunks = buildAudioChunks(lesson);
-      if (!chunks.length) return;
+      audioChunks = buildAudioChunks(lesson);
+      if (!audioChunks.length) return;
+      audioChunkIdx = 0;
 
       const myToken = audioSessionToken;
       isSpeakingLesson = true;
-      const lbl = document.getElementById('modal-audio-label');
       const btn = document.getElementById('modal-audio-btn');
+      const nav = document.getElementById('modal-audio-nav');
       if (btn) { btn.classList.remove('bg-sand', 'text-tealDeep'); btn.classList.add('bg-terracotta', 'text-white'); }
-
-      const speakAt = (idx) => {
-        if (myToken !== audioSessionToken || !isSpeakingLesson) return;
-        if (idx >= chunks.length) {
-          stopAudioReader();
-          return;
-        }
-        if (lbl) lbl.textContent = `Dừng (${idx + 1}/${chunks.length})`;
-        try {
-          const utter = new SpeechSynthesisUtterance(chunks[idx]);
-          activeUtterance = utter;
-          utter.lang = 'vi-VN';
-          const viVoice = getPreferredViVoice();
-          if (viVoice) utter.voice = viVoice;
-          utter.rate = Number(document.getElementById('modal-audio-rate')?.value) || 1;
-          utter.onend = () => {
-            if (myToken === audioSessionToken && isSpeakingLesson) speakAt(idx + 1);
-          };
-          utter.onerror = (ev) => {
-            if (myToken !== audioSessionToken) return;
-            if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-            stopAudioReader();
-          };
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          stopAudioReader();
-          showToast('Không thể khởi chạy trình đọc giọng nói');
-        }
-      };
+      if (nav && audioChunks.length > 1) nav.classList.remove('hidden');
 
       // Warm up voices on iOS Safari if not populated yet
       const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
@@ -715,12 +945,12 @@
         const startOnce = () => {
           if (started || myToken !== audioSessionToken) return;
           started = true;
-          speakAt(0);
+          speakAudioChunkAt(0, myToken);
         };
         window.speechSynthesis.onvoiceschanged = startOnce;
         setTimeout(startOnce, 250);
       } else {
-        speakAt(0);
+        speakAudioChunkAt(0, myToken);
       }
     }
 
@@ -764,13 +994,11 @@
         const sel = document.getElementById('quiz-pillar-filter');
         if (sel) sel.value = pid;
         switchView('assess');
+        setAssessSubTab('quiz');
         ensureAssessDataLoaded().then(() => {
           quizState.pillarFilter = pid;
           if (sel) sel.value = pid;
           resetQuiz();
-          setTimeout(() => {
-            document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 80);
         }).catch(() => {});
       }));
     }
@@ -925,8 +1153,8 @@
           ${tr.milestones.map((m, idx) => {
             const checked = ts.doneIndices.includes(idx);
             return `
-              <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 p-3 rounded-xl bg-white border ${checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
-                <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 p-3 rounded-xl bg-white border ${checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
+                <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
                   <input type="checkbox" data-tr-idx="${idx}" ${checked ? 'checked' : ''} class="track-ms-chk mt-1 w-4 h-4 accent-tealDeep rounded" />
                   <div class="text-xs sm:text-sm">
                     <div class="font-extrabold text-tealDeep ${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(m.day)} · ${escapeHtml(m.title)}</div>
@@ -983,7 +1211,7 @@
 
     async function exportContentCMS() {
       try {
-        await Promise.all([...PILLARS.map(p => ensurePillarLoaded(p.id)), ensureAssessDataLoaded()]);
+        await Promise.all([...PILLARS.map(p => ensurePillarLoaded(p.id)), ensureAssessDataLoaded(), ensureAllScenariosLoaded()]);
       } catch (e) {
         showToast('Không thể tải đủ dữ liệu để xuất CMS');
         return;
@@ -1007,6 +1235,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `cam_nang_cms_${LESSONS.length}_chuyen_de_v${cmsVer}.json`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
       showToast(`Đã xuất tệp dữ liệu ${LESSONS.length} chuyên đề chuẩn CMS (.json)`);
     }
 
@@ -1021,6 +1250,9 @@
       theme: 'auto',
       fontScale: 'md',
       soundEnabled: true,
+      ttsRate: 1,
+      lastBackupAt: '',
+      backupNudgeSnoozedUntil: '',
       completedLessons: [],
       bookmarkedLessons: [],
       lessonChecklists: {},
@@ -1039,6 +1271,9 @@
       quizQuickBest: null,
       pillarQuizBest: {},
       quizSession: null,
+      scenarioBest: {},
+      pinnedTemplates: [],
+      userAutoFill: { name: '', phone: '', email: '', role: '' },
       eisenhowerTasks: [
         { id: 't1', text: 'Hoàn thành công việc có hạn chót hôm nay', quad: 'q1', done: false },
         { id: 't2', text: 'Tập thể dục 30 phút & lập kế hoạch tuần', quad: 'q2', done: false },
@@ -1061,7 +1296,7 @@
       const validViews = new Set(['home', 'library', 'tools', 'assess', 'profile']);
       const validTools = new Set(['eisenhower', 'focus', 'budget', 'sos', 'templates', 'builder', 'decision']);
       const validFScales = new Set(['sm', 'md', 'lg']);
-      const validThemes = new Set(['light', 'dark', 'auto']);
+      const validThemes = new Set(['light', 'dark', 'oled', 'auto']);
       const validLessonIds = LESSONS.length ? new Set(LESSONS.map(l => l.id)) : null;
       const keepLessonId = (id) => typeof id === 'string' && /^[a-z0-9-]+$/i.test(id) && (!validLessonIds || validLessonIds.has(id));
 
@@ -1074,6 +1309,11 @@
       base.userPersona = typeof raw.userPersona === 'string' && /^[a-z0-9_-]{1,30}$/i.test(raw.userPersona) && (!validPersonas || validPersonas.has(raw.userPersona)) ? raw.userPersona : '';
       base.fontScale = validFScales.has(raw.fontScale) ? raw.fontScale : 'md';
       base.soundEnabled = typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true;
+      const validTtsRates = new Set([0.85, 1, 1.25, 1.5]);
+      const parsedRate = Number(raw.ttsRate);
+      base.ttsRate = validTtsRates.has(parsedRate) ? parsedRate : 1;
+      base.lastBackupAt = typeof raw.lastBackupAt === 'string' && raw.lastBackupAt.length <= 40 ? raw.lastBackupAt : '';
+      base.backupNudgeSnoozedUntil = typeof raw.backupNudgeSnoozedUntil === 'string' && raw.backupNudgeSnoozedUntil.length <= 40 ? raw.backupNudgeSnoozedUntil : '';
 
       if (Array.isArray(raw.completedLessons)) {
         base.completedLessons = Array.from(new Set(raw.completedLessons.filter(keepLessonId)));
@@ -1204,6 +1444,26 @@
           done: Boolean(t.done)
         })).filter(t => t.text.length > 0);
       }
+      if (isPlainObject(raw.scenarioBest)) {
+        for (const [sid, sv] of Object.entries(raw.scenarioBest)) {
+          if (typeof sid === 'string' && /^[a-z0-9_-]{1,40}$/i.test(sid) && isPlainObject(sv)) {
+            const maxS = clampInt(sv.maxScore, 1, 100, 30);
+            const scV = clampInt(sv.score, 0, maxS, 0);
+            base.scenarioBest[sid] = { score: scV, maxScore: maxS, pct: clampInt(sv.pct, 0, 100, Math.round((scV / maxS) * 100)) };
+          }
+        }
+      }
+      if (Array.isArray(raw.pinnedTemplates)) {
+        base.pinnedTemplates = Array.from(new Set(raw.pinnedTemplates.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < 100))).slice(0, 50);
+      }
+      if (isPlainObject(raw.userAutoFill)) {
+        base.userAutoFill = {
+          name: typeof raw.userAutoFill.name === 'string' ? raw.userAutoFill.name.slice(0, 120) : '',
+          phone: typeof raw.userAutoFill.phone === 'string' ? raw.userAutoFill.phone.slice(0, 30) : '',
+          email: typeof raw.userAutoFill.email === 'string' ? raw.userAutoFill.email.slice(0, 120) : '',
+          role: typeof raw.userAutoFill.role === 'string' ? raw.userAutoFill.role.slice(0, 120) : ''
+        };
+      }
       base.pomoSessions = clampInt(raw.pomoSessions, 0, 100000, 0);
       return base;
     }
@@ -1252,6 +1512,10 @@
 
     // Multi-step Scenario Runtime
     let activeScenarioId = "";
+    let activeScenarioPillar = "all";
+    let activeScenarioStatus = "all";
+    let activeScenarioQuery = "";
+    let scenarioRenderSeq = 0;
     let scenarioProgress = {}; // { scId: { stepIdx: 0, picks: [choiceIdx0, choiceIdx1] } }
 
     // Flashcards Runtime
@@ -1352,18 +1616,31 @@
     }
 
     function isDarkTheme() {
-      if (state.theme === 'dark') return true;
+      if (state.theme === 'dark' || state.theme === 'oled') return true;
       if (state.theme === 'light') return false;
       return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     }
     function applyTheme() {
+      const isOled = state.theme === 'oled';
       const isDark = isDarkTheme();
       document.documentElement.classList.toggle('dark', isDark);
-      document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#FAF7F0';
+      document.documentElement.classList.toggle('oled', isOled);
+      const bg = isOled ? '#000000' : (isDark ? '#0B1220' : '#FAF7F0');
+      document.documentElement.style.backgroundColor = bg;
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B1220' : '#FAF7F0');
+      if (metaTheme) metaTheme.setAttribute('content', bg);
       const btn = document.getElementById('theme-toggle-btn');
-      btn.innerHTML = isDark ? '<i data-lucide="sun" class="w-4 h-4 text-amberWarm"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      if (btn) {
+        btn.innerHTML = isOled
+          ? '<i data-lucide="sparkles" class="w-4 h-4 text-amberWarm"></i>'
+          : (isDark ? '<i data-lucide="sun" class="w-4 h-4 text-amberWarm"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>');
+        btn.title = isOled ? 'Chế độ Tối OLED (bấm để sang Sáng)' : (isDark ? 'Chế độ Tối (bấm để sang Đen sâu OLED)' : 'Chế độ Sáng (bấm để sang Tối)');
+      }
+      document.querySelectorAll('.profile-theme-btn').forEach(tb => {
+        const active = tb.dataset.themeChoice === (state.theme || 'auto');
+        tb.classList.toggle('is-active', active);
+        tb.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
       updateAllChartsTheme();
       refreshIcons();
     }
@@ -1410,19 +1687,62 @@
       return p;
     }
 
+    let scenarioIndexLoaded = false;
+    let scenarioIndexPromise = null;
+    const scenarioPillarLoaded = new Set();
+    const scenarioPillarPromises = new Map();
+
+    async function ensureScenarioIndexLoaded() {
+      if (scenarioIndexLoaded) return;
+      if (scenarioIndexPromise) return scenarioIndexPromise;
+      scenarioIndexPromise = (async () => {
+        const res = await fetch('./assets/data/scenarios/index.json');
+        if (!res.ok) throw new Error('Không thể tải danh mục kịch bản');
+        const idxData = await res.json();
+        const existingById = new Map(SCENARIOS.map(s => [s.id, s]));
+        SCENARIOS = (Array.isArray(idxData) ? idxData : []).map(item => {
+          const prev = existingById.get(item.id);
+          return prev && prev.nodes ? { ...item, nodes: prev.nodes } : item;
+        });
+        if (!activeScenarioId && SCENARIOS[0]) activeScenarioId = SCENARIOS[0].id;
+        scenarioIndexLoaded = true;
+      })().finally(() => { scenarioIndexPromise = null; });
+      return scenarioIndexPromise;
+    }
+
+    async function ensureScenarioPillarLoaded(pillarId) {
+      if (!pillarId) return;
+      if (scenarioPillarLoaded.has(pillarId)) return;
+      if (scenarioPillarPromises.has(pillarId)) return scenarioPillarPromises.get(pillarId);
+      const p = (async () => {
+        await ensureScenarioIndexLoaded();
+        const res = await fetch(`./assets/data/scenarios/${encodeURIComponent(pillarId)}.json`);
+        if (!res.ok) throw new Error(`Không thể tải kịch bản trụ cột ${pillarId}`);
+        const fullList = await res.json();
+        const fullMap = new Map((Array.isArray(fullList) ? fullList : []).map(s => [s.id, s]));
+        SCENARIOS = SCENARIOS.map(item => fullMap.has(item.id) ? fullMap.get(item.id) : item);
+        scenarioPillarLoaded.add(pillarId);
+      })().finally(() => { scenarioPillarPromises.delete(pillarId); });
+      scenarioPillarPromises.set(pillarId, p);
+      return p;
+    }
+
+    async function ensureAllScenariosLoaded() {
+      await ensureScenarioIndexLoaded();
+      await Promise.all(PILLARS.map(p => ensureScenarioPillarLoaded(p.id)));
+    }
+
     async function ensureAssessDataLoaded() {
       if (assessDataLoaded) return;
       if (assessDataPromise) return assessDataPromise;
       assessDataPromise = (async () => {
-        const [sRes, qRes] = await Promise.all([
-          fetch('./assets/data/scenarios.json'),
+        const [, qRes] = await Promise.all([
+          ensureScenarioIndexLoaded(),
           fetch('./assets/data/quizzes.json')
         ]);
-        if (!sRes.ok || !qRes.ok) throw new Error('Không thể tải dữ liệu kịch bản và trắc nghiệm');
-        const [sData, qData] = await Promise.all([sRes.json(), qRes.json()]);
-        SCENARIOS = Array.isArray(sData) ? sData : [];
+        if (!qRes.ok) throw new Error('Không thể tải dữ liệu trắc nghiệm');
+        const qData = await qRes.json();
         QUIZ_QUESTIONS = Array.isArray(qData) ? qData : [];
-        if (!activeScenarioId && SCENARIOS[0]) activeScenarioId = SCENARIOS[0].id;
         const qFilter = document.getElementById('quiz-pillar-filter');
         if (qFilter) {
           Array.from(qFilter.options).forEach(opt => {
@@ -1442,7 +1762,44 @@
       return assessDataPromise;
     }
 
+    function isBackupNudgeDue() {
+      const hasProgress = (state.completedLessons && state.completedLessons.length >= 3)
+        || (state.scenarioBest && Object.keys(state.scenarioBest).length >= 2)
+        || (state.lessonNotes && Object.keys(state.lessonNotes).length >= 3)
+        || (state.bookmarkedLessons && state.bookmarkedLessons.length >= 5);
+      if (!hasProgress) return false;
+      const now = Date.now();
+      if (state.backupNudgeSnoozedUntil) {
+        const snoozeMs = Date.parse(state.backupNudgeSnoozedUntil);
+        if (Number.isFinite(snoozeMs) && now < snoozeMs) return false;
+      }
+      if (!state.lastBackupAt) return true;
+      const lastMs = Date.parse(state.lastBackupAt);
+      if (!Number.isFinite(lastMs)) return true;
+      return (now - lastMs) >= 7 * 86400000;
+    }
+
+    function renderBackupNudge() {
+      const banner = document.getElementById('backup-nudge-banner');
+      if (!banner) return;
+      const due = isBackupNudgeDue();
+      banner.classList.toggle('hidden', !due);
+      if (!due) return;
+      const msgEl = document.getElementById('backup-nudge-msg');
+      if (msgEl) {
+        const lCnt = (state.completedLessons || []).length;
+        const sCnt = Object.keys(state.scenarioBest || {}).length;
+        if (!state.lastBackupAt) {
+          msgEl.textContent = `Bạn đã hoàn thành ${lCnt} chuyên đề và ${sCnt} kịch bản nhưng chưa sao lưu lần nào. Hãy tải tệp JSON để bảo vệ dữ liệu trên Safari.`;
+        } else {
+          const days = Math.max(7, Math.floor((Date.now() - Date.parse(state.lastBackupAt)) / 86400000));
+          msgEl.textContent = `Đã ${days} ngày kể từ lần sao lưu gần nhất (${lCnt} chuyên đề, ${sCnt} kịch bản). Hãy tải tệp sao lưu mới nhé.`;
+        }
+      }
+    }
+
     function renderProfile() {
+      renderBackupNudge();
       renderHome();
     }
 
@@ -1665,6 +2022,7 @@
       renderSevenDayPlan();
       renderGuidedTracks();
       renderWeeklyReviewHistory();
+      renderProfileJournal();
       renderMasteryBadges();
 
       const grid = document.getElementById('pillars-grid');
@@ -1791,6 +2149,16 @@
       });
       if (q) filtered.sort((a, b) => scoreLessonMatch(b, q) - scoreLessonMatch(a, q));
 
+      const activeExtraFilters = (filterState.level !== 'all' ? 1 : 0)
+        + (filterState.status !== 'all' ? 1 : 0)
+        + (filterState.stage !== 'all' ? 1 : 0)
+        + (filterState.bookmarkOnly ? 1 : 0)
+        + (filterState.notesOnly ? 1 : 0);
+      const afBadge = document.getElementById('lib-active-filter-badge');
+      if (afBadge) {
+        afBadge.textContent = String(activeExtraFilters);
+        afBadge.classList.toggle('hidden', activeExtraFilters === 0);
+      }
       document.getElementById('library-count-label').textContent = `Hiển thị ${filtered.length} / ${LESSONS.length} chuyên đề`;
       const grid = document.getElementById('lessons-grid');
       if (filtered.length === 0) {
@@ -1798,16 +2166,21 @@
         return;
       }
 
+      const personaPrioritySet = new Set((state.userPersona && PERSONA_PACKS[state.userPersona] && PERSONA_PACKS[state.userPersona].lessons) || []);
       grid.innerHTML = filtered.map(l => {
         const pillar = PILLARS.find(p => p.id === l.pillarId);
         const isDone = state.completedLessons.includes(l.id);
         const isSaved = state.bookmarkedLessons.includes(l.id);
+        const isPriority = personaPrioritySet.has(l.id);
         const hasNote = !!(state.lessonNotes[l.id] && state.lessonNotes[l.id].trim());
         return `
           <article class="bg-white rounded-2xl border ${isDone ? 'border-sage/60' : 'border-[#E8E2D5]'} p-5 card-hover flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${pillar.badgeBg}">${escapeHtml(pillar.shortName)}</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${pillar.badgeBg}">${escapeHtml(pillar.shortName)}</span>
+                  ${isPriority ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">★ Ưu tiên</span>' : ''}
+                </div>
                 <div class="flex items-center gap-1">
                   ${hasNote ? '<span class="text-[10px] font-bold text-tealDeep bg-sageLight px-2 py-0.5 rounded-full" title="Có ghi chú cá nhân">📝</span>' : ''}
                   ${isDone ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Đã học</span>' : ''}
@@ -1845,9 +2218,67 @@
 
     function toggleCompleteLesson(lessonId) {
       const idx = state.completedLessons.indexOf(lessonId);
+      let justCompleted = false;
       if (idx >= 0) { state.completedLessons.splice(idx, 1); showToast('Đã chuyển về trạng thái chưa hoàn thành'); }
-      else { state.completedLessons.push(lessonId); showToast('Chúc mừng! Bạn đã hoàn thành chuyên đề này'); }
+      else { state.completedLessons.push(lessonId); justCompleted = true; showToast('Chúc mừng! Bạn đã hoàn thành chuyên đề này'); }
       saveState(); updateHeaderProgress(); updateModalHeaderButtons(lessonId);
+      const nextStepEl = document.getElementById('modal-completed-next-step');
+      if (nextStepEl && currentModalLessonId === lessonId) {
+        nextStepEl.classList.toggle('hidden', !justCompleted);
+        if (justCompleted) {
+          const lesson = LESSONS.find(l => l.id === lessonId);
+          const fcBtn = document.getElementById('modal-next-flashcard-btn');
+          const scBtn = document.getElementById('modal-next-scenario-btn');
+          const toolBtn = document.getElementById('modal-next-tool-btn');
+          if (scBtn) {
+            scBtn.onclick = async () => {
+              closeLessonModal({ skipHashSync: true });
+              setAssessSubTab('scenarios');
+              switchView('assess');
+              try {
+                await ensureAssessDataLoaded();
+                const matched = SCENARIOS.find(s => s.lessonId === lessonId);
+                if (matched) {
+                  activeScenarioPillar = (lesson && lesson.pillarId) ? lesson.pillarId : 'all';
+                  activeScenarioStatus = 'all';
+                  activeScenarioQuery = '';
+                  const scSearch = document.getElementById('scenario-search-input');
+                  if (scSearch) scSearch.value = '';
+                  activeScenarioId = matched.id;
+                  renderScenarios();
+                }
+              } catch (e) {
+                showToast('Không thể tải dữ liệu kịch bản mô phỏng');
+              }
+            };
+          }
+          if (fcBtn) {
+            fcBtn.onclick = () => {
+              closeLessonModal({ skipHashSync: true });
+              fcState.pillar = 'all';
+              fcState.filter = 'all';
+              fcState.cardType = 'all';
+              setAssessSubTab('flashcards');
+              switchView('assess');
+              setTimeout(() => {
+                const fIdx = fcState.deck.indexOf(lessonId);
+                if (fIdx >= 0) { fcState.idx = fIdx; fcState.flipped = false; renderFlashcard(); }
+              }, 120);
+            };
+          }
+          if (toolBtn) {
+            const hasTool = Boolean(lesson && lesson.relatedTool && lesson.relatedTool !== 'none' && document.getElementById(`tool-panel-${lesson.relatedTool}`));
+            toolBtn.classList.toggle('hidden', !hasTool);
+            if (hasTool) {
+              toolBtn.onclick = () => {
+                closeLessonModal({ skipHashSync: true });
+                state.activeToolTab = lesson.relatedTool;
+                switchView('tools', { openToolOnMobile: true });
+              };
+            }
+          }
+        }
+      }
       if (state.activeView === 'library') renderLibrary();
       if (state.activeView === 'home') renderHome();
       if (state.activeView === 'profile') renderProfile();
@@ -2001,7 +2432,10 @@
               <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
                 <i data-lucide="message-square-quote" class="w-4 h-4"></i> Kịch bản / Mẫu áp dụng thực chiến
               </div>
-              <button id="modal-copy-script-btn" class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-300 text-amber-900 text-[11px] font-bold hover:opacity-90 transition no-print">Sao chép mẫu</button>
+              <div class="flex items-center gap-1.5 no-print">
+                <button id="modal-share-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-300 text-amber-900 text-[11px] font-bold hover:opacity-90 transition">Chia sẻ</button>
+                <button id="modal-copy-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-300 text-amber-900 text-[11px] font-bold hover:opacity-90 transition">Sao chép mẫu</button>
+              </div>
             </div>
             <p class="text-amber-950 leading-relaxed italic">${escapeHtml(lesson.script || '')}</p>
           </div>
@@ -2211,6 +2645,8 @@
 
       const copyScriptBtn = document.getElementById('modal-copy-script-btn');
       if (copyScriptBtn) copyScriptBtn.addEventListener('click', () => copyTextSafe(lesson.script || '', 'Đã sao chép kịch bản mẫu'));
+      const shareScriptBtn = document.getElementById('modal-share-script-btn');
+      if (shareScriptBtn) shareScriptBtn.addEventListener('click', () => shareTextSafe(lesson.title, lesson.script || ''));
       document.querySelectorAll('.modal-prereq-btn').forEach(btn => {
         btn.addEventListener('click', () => openLessonModal(btn.dataset.jumpLesson));
       });
@@ -2231,6 +2667,8 @@
       prevBtn.disabled = curIdx <= 0; prevBtn.classList.toggle('opacity-40', curIdx <= 0);
       nextBtn.disabled = curIdx >= LESSONS.length - 1; nextBtn.classList.toggle('opacity-40', curIdx >= LESSONS.length - 1);
 
+      const nextStepBox = document.getElementById('modal-completed-next-step');
+      if (nextStepBox) nextStepBox.classList.add('hidden');
       const modal = document.getElementById('lesson-modal');
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
@@ -2260,6 +2698,8 @@
       openModalRequestSeq += 1;
       const mm = document.getElementById('modal-more-menu'); if (mm) mm.classList.add('hidden');
       stopAudioReader();
+      const sheetEl = document.getElementById('lesson-modal-sheet');
+      if (sheetEl) { sheetEl.classList.remove('is-dragging'); sheetEl.style.transform = ''; }
       document.getElementById('lesson-modal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
       if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') { try { lastFocusedBeforeModal.focus(); } catch (e) {} }
@@ -2301,7 +2741,7 @@
         card.classList.toggle('is-selected', card.dataset.launchTool === tab);
       });
       if (tab === 'eisenhower') renderEisenhower();
-      if (tab === 'budget') { updateBudgetCalc(); updateGrossNet2026(); updateCompoundCalc(); updateBHTN2026(); updateDebtComparison(); }
+      if (tab === 'budget') { setBudgetSubTab(activeBudgetSub); syncMoneyReadoutHints(); checkAnnualLegalFreshness(); }
       if (tab === 'focus') updatePomodoroUI();
       if (tab === 'sos') renderSosTool();
       if (tab === 'templates') renderTemplatesTool();
@@ -2354,6 +2794,22 @@
       });
     }
 
+    // Screen Wake Lock API for Pomodoro & 4-7-8 Breathing on iPhone (v9.0)
+    let appWakeLockSentinel = null;
+    async function syncWakeLock() {
+      const needLock = Boolean(pomoState.running || breathState.running);
+      if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+      if (needLock && !appWakeLockSentinel && !document.hidden) {
+        try {
+          appWakeLockSentinel = await navigator.wakeLock.request('screen');
+          appWakeLockSentinel.addEventListener('release', () => { appWakeLockSentinel = null; });
+        } catch (e) { appWakeLockSentinel = null; }
+      } else if (!needLock && appWakeLockSentinel) {
+        try { await appWakeLockSentinel.release(); } catch (e) {}
+        appWakeLockSentinel = null;
+      }
+    }
+
     // Pomodoro & Breathing (Clock-accurate via endAt + visibilitychange + shared AudioContext)
     function updateSoundBtnUI() { document.getElementById('sound-toggle-label').textContent = state.soundEnabled ? 'Âm báo: Bật' : 'Âm báo: Tắt'; }
     function updatePomodoroUI() {
@@ -2381,6 +2837,7 @@
       }
       pomoState.running = false;
       pomoState.endAt = null;
+      syncWakeLock();
     }
     function tickPomodoro() {
       if (!pomoState.running || !pomoState.endAt) return;
@@ -2402,11 +2859,13 @@
       pomoState.endAt = Date.now() + pomoState.remaining * 1000;
       updatePomodoroUI();
       pomoState.intervalId = setInterval(tickPomodoro, 500);
+      syncWakeLock();
     }
     function stopBreathing() {
       if (breathState.intervalId) { clearInterval(breathState.intervalId); breathState.intervalId = null; }
       breathState.running = false;
       breathState.stepEndAt = null;
+      syncWakeLock();
       document.getElementById('breath-phase').textContent = 'Sẵn sàng';
       document.getElementById('breath-timer').textContent = '—';
       document.getElementById('breath-cycle-count').textContent = '0 / 4';
@@ -2453,9 +2912,10 @@
       document.getElementById('breath-toggle-btn').innerHTML = '<i data-lucide="square" class="w-4 h-4"></i> Dừng bài tập';
       refreshIcons(); applyBreathStep(true);
       breathState.intervalId = setInterval(tickBreathing, 250);
+      syncWakeLock();
     }
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) { tickPomodoro(); tickBreathing(); }
+      if (!document.hidden) { tickPomodoro(); tickBreathing(); syncWakeLock(); }
     });
 
     // Budget + Gross/Net 2026 + Compound Interest
@@ -2669,13 +3129,118 @@
       const goLowBtn = document.getElementById('go-lowest-pillar-btn'); if (goLowBtn) goLowBtn.addEventListener('click', () => { filterState.pillar = lowest[0].pillar.id; switchView('library'); });
     }
 
+    function getScenarioPillarId(sc) {
+      if (!sc) return '';
+      if (sc.pillarId) return sc.pillarId;
+      const lesson = LESSONS.find(l => l.id === sc.lessonId);
+      return lesson ? lesson.pillarId : '';
+    }
+
     function renderScenarios() {
       const selEl = document.getElementById('scenario-selector');
-      selEl.innerHTML = SCENARIOS.map(sc => `<button data-sc-id="${sc.id}" class="sc-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${sc.id === activeScenarioId ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700 hover:opacity-90'}">${escapeHtml(sc.title)}</button>`).join('');
+      const pillarFilterEl = document.getElementById('scenario-pillar-filter');
+      const statusFilterEl = document.getElementById('scenario-status-filter');
+      const searchInputEl = document.getElementById('scenario-search-input');
+      const stage = document.getElementById('scenario-stage');
+      const bestMap = state.scenarioBest || {};
+      const doneScCount = SCENARIOS.filter(s => bestMap[s.id]).length;
+      const progBadge = document.getElementById('scenario-progress-badge');
+      if (progBadge) progBadge.textContent = `Đã chinh phục: ${doneScCount}/${SCENARIOS.length}`;
+
+      if (pillarFilterEl) {
+        const optsHtml = [
+          `<option value="all">Tất cả 8 trụ cột (${SCENARIOS.length} kịch bản)</option>`
+        ].concat(PILLARS.map(p => {
+          const pScens = SCENARIOS.filter(s => getScenarioPillarId(s) === p.id);
+          const pDone = pScens.filter(s => bestMap[s.id]).length;
+          return `<option value="${p.id}">${escapeHtml(p.shortName)} (${pDone}/${pScens.length})</option>`;
+        })).join('');
+        pillarFilterEl.innerHTML = optsHtml;
+        pillarFilterEl.value = activeScenarioPillar;
+        pillarFilterEl.onchange = () => {
+          activeScenarioPillar = pillarFilterEl.value;
+          renderScenarios();
+        };
+      }
+      if (statusFilterEl) {
+        statusFilterEl.value = activeScenarioStatus;
+        statusFilterEl.onchange = () => {
+          activeScenarioStatus = statusFilterEl.value;
+          renderScenarios();
+        };
+      }
+      if (searchInputEl && !searchInputEl.dataset.boundScSearch) {
+        searchInputEl.dataset.boundScSearch = '1';
+        searchInputEl.addEventListener('input', () => {
+          activeScenarioQuery = searchInputEl.value.trim();
+          renderScenarios();
+        });
+      }
+
+      if (!SCENARIOS.length) {
+        selEl.innerHTML = '';
+        if (stage) stage.innerHTML = '<div class="text-center py-8 text-xs font-bold text-slate-500">Đang tải danh mục 64 kịch bản mô phỏng...</div>';
+        ensureScenarioIndexLoaded().then(() => { if (SCENARIOS.length) renderScenarios(); }).catch(() => {});
+        return;
+      }
+
+      const filteredScenarios = SCENARIOS.filter(sc => {
+        if (activeScenarioPillar !== 'all' && getScenarioPillarId(sc) !== activeScenarioPillar) return false;
+        const isDone = Boolean(bestMap[sc.id]);
+        if (activeScenarioStatus === 'done' && !isDone) return false;
+        if (activeScenarioStatus === 'todo' && isDone) return false;
+        if (activeScenarioQuery) {
+          const lesson = LESSONS.find(l => l.id === sc.lessonId);
+          const hay = `${sc.title} ${sc.tag} ${lesson ? lesson.title : ''}`;
+          if (!matchesViQuery(hay, activeScenarioQuery)) return false;
+        }
+        return true;
+      });
+
+      if (!filteredScenarios.length) {
+        selEl.innerHTML = '';
+        if (stage) {
+          stage.innerHTML = `
+            <div class="text-center py-8 space-y-3">
+              <p class="text-sm font-bold text-slate-600">Không có kịch bản nào khớp bộ lọc hiện tại.</p>
+              <button id="sc-clear-filters-btn" type="button" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Xóa bộ lọc &amp; Xem lại 64 kịch bản</button>
+            </div>`;
+          const clrBtn = document.getElementById('sc-clear-filters-btn');
+          if (clrBtn) clrBtn.addEventListener('click', () => {
+            activeScenarioPillar = 'all';
+            activeScenarioStatus = 'all';
+            activeScenarioQuery = '';
+            if (searchInputEl) searchInputEl.value = '';
+            renderScenarios();
+          });
+        }
+        return;
+      }
+
+      if (!filteredScenarios.some(s => s.id === activeScenarioId)) {
+        activeScenarioId = filteredScenarios[0].id;
+      }
+
+      selEl.innerHTML = filteredScenarios.map(sc => {
+        const best = bestMap[sc.id];
+        const badge = best ? ` ✓${best.pct}%` : '';
+        return `<button data-sc-id="${sc.id}" class="sc-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${sc.id === activeScenarioId ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700 hover:opacity-90'}">${escapeHtml(sc.title)}${escapeHtml(badge)}</button>`;
+      }).join('');
       selEl.querySelectorAll('.sc-tab-btn').forEach(btn => btn.addEventListener('click', () => { activeScenarioId = btn.dataset.scId; renderScenarios(); }));
 
-      const sc = SCENARIOS.find(s => s.id === activeScenarioId) || SCENARIOS[0];
+      const sc = filteredScenarios.find(s => s.id === activeScenarioId) || filteredScenarios[0];
       if (!sc) return;
+      if (!sc.nodes) {
+        const reqSeq = ++scenarioRenderSeq;
+        if (stage) stage.innerHTML = '<div class="text-center py-8 text-xs font-bold text-slate-500">Đang tải chi tiết kịch bản 3 vòng...</div>';
+        const pid = getScenarioPillarId(sc);
+        ensureScenarioPillarLoaded(pid).then(() => {
+          if (reqSeq === scenarioRenderSeq) renderScenarios();
+        }).catch(() => {
+          if (reqSeq === scenarioRenderSeq && stage) stage.innerHTML = '<div class="text-center py-8 text-xs font-bold text-terracotta">Không thể tải kịch bản này. Vui lòng thử lại.</div>';
+        });
+        return;
+      }
       if (!scenarioProgress[sc.id] || !scenarioProgress[sc.id].currentNodeId) {
         scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined };
       }
@@ -2688,7 +3253,6 @@
         ? MOD_SCEN.computeScenarioMeters(prog.history, currentChosen)
         : { eff: 50, rel: 50, safe: 50, lastDelta: null };
 
-      const stage = document.getElementById('scenario-stage');
       stage.innerHTML = `
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2749,7 +3313,24 @@
       `;
 
       stage.querySelectorAll('.sc-choice-btn').forEach(btn => {
-        btn.addEventListener('click', () => { prog.pickedChoiceIdx = Number(btn.dataset.scChoice); renderScenarios(); });
+        btn.addEventListener('click', () => {
+          const cIdx = Number(btn.dataset.scChoice);
+          prog.pickedChoiceIdx = cIdx;
+          const chosen = node.choices[cIdx];
+          if (chosen && !(chosen.nextNodeId && sc.nodes[chosen.nextNodeId])) {
+            const prevScore = prog.history.reduce((s, h) => s + h.score, 0);
+            const totalScore = prevScore + chosen.score;
+            const maxScore = sc.totalRounds * 10;
+            const pct = Math.round((totalScore / maxScore) * 100);
+            if (!state.scenarioBest) state.scenarioBest = {};
+            const prev = state.scenarioBest[sc.id];
+            if (!prev || totalScore > prev.score) {
+              state.scenarioBest[sc.id] = { score: totalScore, maxScore, pct };
+              saveState();
+            }
+          }
+          renderScenarios();
+        });
       });
       const resetAction = () => { scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined }; renderScenarios(); };
       const scResetBtn = document.getElementById('sc-reset-btn'); if (scResetBtn) scResetBtn.addEventListener('click', resetAction);
@@ -2922,10 +3503,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'cam_nang_ky_nang_song_backup.json';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
       showToast('Đã tải tệp sao lưu JSON');
     }
     function copyBackupJSON() {
       const json = JSON.stringify(state);
+      state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(() => showToast('Đã sao chép mã JSON')).catch(() => fallbackCopy(json));
       else fallbackCopy(json);
     }
@@ -2949,7 +3532,13 @@
         const parsed = JSON.parse(raw);
         if (!isPlainObject(parsed)) throw new Error('Invalid root type');
         state = sanitizeState(parsed);
-        saveState(); applyTheme(); closeBackupModal(); switchView(state.activeView || 'home');
+        saveState();
+        const rateEl = document.getElementById('modal-audio-rate');
+        if (rateEl) rateEl.value = String(state.ttsRate || 1);
+        applyTheme();
+        renderBackupNudge();
+        closeBackupModal();
+        switchView(state.activeView || 'home');
         showToast('Đã khôi phục và kiểm định dữ liệu thành công!');
       } catch (e) { showToast('Mã JSON không hợp lệ hoặc sai định dạng — vui lòng kiểm tra lại'); }
     }
@@ -2967,7 +3556,48 @@
       // Mobile navigation handled exclusively by #ios-bottom-tab-bar
 
       // Theme & Backup
-      document.getElementById('theme-toggle-btn').addEventListener('click', () => { state.theme = isDarkTheme() ? 'light' : 'dark'; saveState(); applyTheme(); });
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        if (state.theme === 'oled') {
+          state.theme = 'light';
+          showToast('Đã chuyển sang Chế độ Sáng');
+        } else if (isDarkTheme()) {
+          state.theme = 'oled';
+          showToast('Đã bật Chế độ Tối OLED (Đen sâu tiết kiệm pin)');
+        } else {
+          state.theme = 'dark';
+          showToast('Đã chuyển sang Chế độ Tối');
+        }
+        saveState();
+        applyTheme();
+      });
+      document.querySelectorAll('.profile-theme-btn').forEach(tb => {
+        tb.addEventListener('click', () => {
+          const choice = tb.dataset.themeChoice;
+          if (!choice) return;
+          state.theme = choice;
+          saveState();
+          applyTheme();
+          const labels = { auto: 'Tự động theo iOS', light: 'Sáng', dark: 'Tối', oled: 'Tối OLED (Đen sâu)' };
+          showToast(`Giao diện: ${labels[choice] || choice}`);
+        });
+      });
+      const audioRateSel = document.getElementById('modal-audio-rate');
+      if (audioRateSel) {
+        audioRateSel.value = String(state.ttsRate || 1);
+        audioRateSel.addEventListener('change', () => {
+          const nextRate = Number(audioRateSel.value) || 1;
+          state.ttsRate = nextRate;
+          saveState();
+          if (isSpeakingLesson) jumpAudioChunk(0);
+        });
+      }
+      document.getElementById('backup-nudge-now-btn')?.addEventListener('click', exportBackupFile);
+      document.getElementById('backup-nudge-snooze-btn')?.addEventListener('click', () => {
+        state.backupNudgeSnoozedUntil = new Date(Date.now() + 3 * 86400000).toISOString();
+        saveState();
+        renderBackupNudge();
+        showToast('Sẽ nhắc lại sao lưu sau 3 ngày');
+      });
       if (window.matchMedia) {
         const mq = window.matchMedia('(prefers-color-scheme: dark)');
         if (mq.addEventListener) mq.addEventListener('change', () => { if (state.theme === 'auto') applyTheme(); });
@@ -2982,7 +3612,7 @@
       // Home CTAs & Instant Search Dropdown
       document.getElementById('hero-start-btn').addEventListener('click', () => switchView('library'));
       document.getElementById('hero-assess-btn').addEventListener('click', () => switchView('assess'));
-      document.getElementById('home-edit-wheel-btn').addEventListener('click', () => switchView('assess'));
+      document.getElementById('home-edit-wheel-btn').addEventListener('click', () => { setAssessSubTab('radar'); switchView('assess'); });
 
       // v7.1: Diagram Lightbox controls & delegated trigger inside #modal-body
       const modalBodyEl = document.getElementById('modal-body');
@@ -3023,12 +3653,8 @@
         if (e.target.id === 'diagram-lightbox') closeDiagramLightbox();
       });
 
-      // v7.1: Unified Search across 64 Lessons (incl. searchText), 15 Situations, 24 Templates & 30 Glossary terms
-      const quickInput = document.getElementById('home-quick-search');
-      const quickDrop = document.getElementById('home-search-dropdown');
-      quickInput.addEventListener('input', () => {
-        const val = quickInput.value.trim();
-        if (!val) { quickDrop.classList.add('hidden'); return; }
+      // v9.0: Shared Unified Search Engine (Home Quick Search + Global Spotlight Modal)
+      function renderUnifiedSearchResults(val, containerEl, onPicked) {
         const lessonMatches = LESSONS
           .filter(l => matchesViQuery(l.title + ' ' + l.summary + ' ' + (l.flashQ || '') + ' ' + (l.mechanism || '') + ' ' + (l.searchText || ''), val))
           .sort((a, b) => scoreLessonMatch(b, val) - scoreLessonMatch(a, val))
@@ -3043,62 +3669,143 @@
         const glossMatches = GLOSSARY_TERMS
           .filter(g => matchesViQuery(g.term + ' ' + g.cat + ' ' + g.def, val))
           .slice(0, 2);
+        const scenMatches = SCENARIOS
+          .filter(sc => matchesViQuery(sc.title + ' ' + sc.tag, val))
+          .slice(0, 3);
 
         const rows = [];
         lessonMatches.forEach(m => {
           const p = PILLARS.find(x => x.id === m.pillarId);
-          rows.push(`<button type="button" data-qtype="lesson" data-qid="${m.id}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(m.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep shrink-0">${escapeHtml(p ? p.shortName : 'Chuyên đề')}</span></button>`);
+          rows.push(`<button type="button" data-qtype="lesson" data-qid="${escapeHtml(m.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(m.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep shrink-0">${escapeHtml(p ? p.shortName : 'Chuyên đề')}</span></button>`);
         });
         sitMatches.forEach(s => {
-          rows.push(`<button type="button" data-qtype="sit" data-qid="${s.id}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${s.icon} ${escapeHtml(s.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Tình huống</span></button>`);
+          rows.push(`<button type="button" data-qtype="sit" data-qid="${escapeHtml(s.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${s.icon} ${escapeHtml(s.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Tình huống</span></button>`);
         });
         tplMatches.forEach(t => {
           rows.push(`<button type="button" data-qtype="tpl" data-qid="${t.idx}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(t.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 shrink-0">Mẫu văn bản</span></button>`);
+        });
+        scenMatches.forEach(sc => {
+          rows.push(`<button type="button" data-qtype="scenario" data-qid="${escapeHtml(sc.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(sc.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 shrink-0">Mô phỏng 3 vòng</span></button>`);
         });
         glossMatches.forEach(g => {
           rows.push(`<button type="button" data-qtype="gloss" data-qid="${escapeHtml(g.term)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(g.term)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sand text-slate-700 shrink-0">Thuật ngữ</span></button>`);
         });
 
         if (rows.length === 0) {
-          quickDrop.innerHTML = '<div class="p-3 text-xs text-slate-500">Không tìm thấy chuyên đề, tình huống, mẫu biểu hay thuật ngữ khớp từ khóa.</div>';
-        } else {
-          quickDrop.innerHTML = rows.join('');
-          quickDrop.querySelectorAll('[data-qtype]').forEach(b => b.addEventListener('click', () => {
-            const qt = b.dataset.qtype;
-            const qid = b.dataset.qid;
-            quickDrop.classList.add('hidden');
-            quickInput.value = '';
-            if (qt === 'lesson') {
-              openLessonModal(qid);
-            } else if (qt === 'sit') {
-              activeSituationId = qid;
-              renderSituationHub();
-              document.getElementById('situation-hub-detail')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } else if (qt === 'tpl') {
-              activeTemplateGroup = 'all';
-              state.activeToolTab = 'templates';
-              switchView('tools', { openToolOnMobile: true });
-              setTimeout(() => {
-                const card = document.querySelector(`[data-tpl-idx="${qid}"]`);
-                if (card) {
-                  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  card.classList.add('search-jump-highlight');
-                  setTimeout(() => card.classList.remove('search-jump-highlight'), 2200);
-                }
-              }, 80);
-            } else if (qt === 'gloss') {
-              switchView('library');
-              const gs = document.getElementById('glossary-search');
-              if (gs) gs.value = qid;
-              renderGlossary(qid);
-              setTimeout(() => {
-                document.getElementById('glossary-grid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }, 80);
-            }
-          }));
+          containerEl.innerHTML = '<div class="p-3 text-xs text-slate-500">Không tìm thấy chuyên đề, tình huống, mẫu biểu hay thuật ngữ khớp từ khóa.</div>';
+          return;
         }
+        containerEl.innerHTML = rows.join('');
+        containerEl.querySelectorAll('[data-qtype]').forEach(b => b.addEventListener('click', () => {
+          const qt = b.dataset.qtype;
+          const qid = b.dataset.qid;
+          if (onPicked) onPicked();
+          if (qt === 'lesson') {
+            openLessonModal(qid);
+          } else if (qt === 'sit') {
+            activeSituationId = qid;
+            switchView('home');
+            renderSituationHub();
+            setTimeout(() => document.getElementById('situation-hub-detail')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+          } else if (qt === 'tpl') {
+            activeTemplateGroup = 'all';
+            state.activeToolTab = 'templates';
+            switchView('tools', { openToolOnMobile: true });
+            setTimeout(() => {
+              const card = document.querySelector(`[data-tpl-idx="${qid}"]`);
+              if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('search-jump-highlight');
+                setTimeout(() => card.classList.remove('search-jump-highlight'), 2200);
+              }
+            }, 80);
+          } else if (qt === 'scenario') {
+            setAssessSubTab('scenarios');
+            switchView('assess');
+            ensureAssessDataLoaded().then(() => {
+              const matched = SCENARIOS.find(s => s.id === qid);
+              if (matched) {
+                activeScenarioPillar = getScenarioPillarId(matched) || 'all';
+                activeScenarioStatus = 'all';
+                activeScenarioQuery = '';
+                const scSearch = document.getElementById('scenario-search-input');
+                if (scSearch) scSearch.value = '';
+                activeScenarioId = matched.id;
+                renderScenarios();
+              }
+            }).catch(() => {});
+          } else if (qt === 'gloss') {
+            setLibrarySubTab('glossary');
+            switchView('library');
+            const gs = document.getElementById('glossary-search');
+            if (gs) gs.value = qid;
+            renderGlossary(qid);
+            setTimeout(() => document.getElementById('glossary-grid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+          }
+        }));
+      }
+
+      const quickInput = document.getElementById('home-quick-search');
+      const quickDrop = document.getElementById('home-search-dropdown');
+      const preloadScenariosForQuickSearch = () => {
+        if (scenarioIndexLoaded) return;
+        ensureScenarioIndexLoaded().then(() => {
+          const curVal = quickInput.value.trim();
+          if (curVal && !quickDrop.classList.contains('hidden')) {
+            renderUnifiedSearchResults(curVal, quickDrop, () => { quickDrop.classList.add('hidden'); quickInput.value = ''; });
+          }
+        }).catch(() => {});
+      };
+      quickInput.addEventListener('focus', preloadScenariosForQuickSearch);
+      quickInput.addEventListener('input', () => {
+        const val = quickInput.value.trim();
+        if (!val) { quickDrop.classList.add('hidden'); return; }
+        preloadScenariosForQuickSearch();
+        renderUnifiedSearchResults(val, quickDrop, () => { quickDrop.classList.add('hidden'); quickInput.value = ''; });
         quickDrop.classList.remove('hidden');
       });
+
+      const gsModal = document.getElementById('global-search-modal');
+      const gsInput = document.getElementById('global-search-input');
+      const gsResults = document.getElementById('global-search-results');
+      const openGlobalSearch = () => {
+        if (!gsModal) return;
+        ensureScenarioIndexLoaded().then(() => {
+          if (gsModal && !gsModal.classList.contains('hidden') && gsInput && gsResults && gsInput.value.trim()) {
+            renderUnifiedSearchResults(gsInput.value.trim(), gsResults, closeGlobalSearch);
+          }
+        }).catch(() => {});
+        gsModal.classList.remove('hidden');
+        if (gsInput) { gsInput.value = ''; setTimeout(() => gsInput.focus(), 40); }
+        if (gsResults) gsResults.innerHTML = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...)</div>';
+        refreshIcons();
+      };
+      const closeGlobalSearch = () => {
+        if (gsModal) gsModal.classList.add('hidden');
+      };
+      document.getElementById('header-search-btn')?.addEventListener('click', openGlobalSearch);
+      document.getElementById('global-search-close')?.addEventListener('click', closeGlobalSearch);
+      if (gsModal) gsModal.addEventListener('click', (e) => { if (e.target === gsModal) closeGlobalSearch(); });
+      if (gsInput && gsResults) {
+        gsInput.addEventListener('input', () => {
+          const val = gsInput.value.trim();
+          if (!val) {
+            gsResults.innerHTML = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...)</div>';
+            return;
+          }
+          renderUnifiedSearchResults(val, gsResults, closeGlobalSearch);
+        });
+        gsInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && gsInput.value.trim()) {
+            const q = gsInput.value.trim();
+            closeGlobalSearch();
+            setLibrarySubTab('lessons');
+            filterState.query = q; filterState.pillar = 'all';
+            document.getElementById('library-search').value = q;
+            switchView('library');
+          }
+        });
+      }
       quickInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           quickDrop.classList.add('hidden');
@@ -3160,6 +3867,8 @@
       document.getElementById('modal-bookmark-btn').addEventListener('click', () => { if (currentModalLessonId) toggleBookmark(currentModalLessonId); });
       document.getElementById('modal-complete-btn').addEventListener('click', () => { if (currentModalLessonId) toggleCompleteLesson(currentModalLessonId); });
       document.getElementById('modal-audio-btn').addEventListener('click', toggleAudioReader);
+      document.getElementById('modal-audio-prev')?.addEventListener('click', () => jumpAudioChunk(-1));
+      document.getElementById('modal-audio-next')?.addEventListener('click', () => jumpAudioChunk(1));
       document.getElementById('modal-audio-rate').addEventListener('change', () => { if (isSpeakingLesson) { stopAudioReader(); toggleAudioReader(); } });
       document.querySelectorAll('.persona-btn').forEach(btn => btn.addEventListener('click', () => {
         activePersona = btn.dataset.persona;
@@ -3234,7 +3943,8 @@
       document.getElementById('gn-apply-budget-btn').addEventListener('click', () => {
         if (lastComputedNet > 0) {
           document.getElementById('budget-income-input').value = lastComputedNet;
-          updateBudgetCalc();
+          setBudgetSubTab('alloc');
+          syncMoneyReadoutHints();
           showToast('Đã đưa lương Net thực nhận lên Máy tính Ngân sách');
         }
       });
@@ -3252,8 +3962,68 @@
       });
       ['ci-principal', 'ci-monthly', 'ci-rate', 'ci-years'].forEach(id => document.getElementById(id).addEventListener('input', updateCompoundCalc));
 
-      // Flashcards controls
-      document.getElementById('fc-click-area').addEventListener('click', () => { fcState.flipped = !fcState.flipped; renderFlashcard(); });
+      // iOS Segmented Controls & Mobile Filter Toggle (v8.1)
+      document.querySelectorAll('.lib-subtab-btn').forEach(btn => btn.addEventListener('click', () => setLibrarySubTab(btn.dataset.libTab)));
+      document.querySelectorAll('.assess-subtab-btn').forEach(btn => btn.addEventListener('click', () => setAssessSubTab(btn.dataset.assessTab)));
+      document.querySelectorAll('.budget-sub-btn').forEach(btn => btn.addEventListener('click', () => setBudgetSubTab(btn.dataset.budgetSub)));
+      document.querySelectorAll('.profile-subtab-btn').forEach(btn => btn.addEventListener('click', () => setProfileSubTab(btn.dataset.profileTab)));
+      [['af-name', 'name'], ['af-phone', 'phone'], ['af-email', 'email'], ['af-role', 'role']].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => {
+          if (!state.userAutoFill) state.userAutoFill = { name: '', phone: '', email: '', role: '' };
+          state.userAutoFill[key] = el.value.slice(0, 120);
+          saveState();
+          renderTemplatesTool();
+        });
+      });
+      const libFilterToggle = document.getElementById('lib-filter-toggle-btn');
+      const libAdvFilters = document.getElementById('lib-advanced-filters');
+      if (libFilterToggle && libAdvFilters) {
+        libFilterToggle.addEventListener('click', () => {
+          const isHidden = libAdvFilters.classList.toggle('hidden');
+          libFilterToggle.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        });
+      }
+      ['budget-income-input', 'gn-gross', 'gn-ins-custom', 'gn-exempt-allowance', 'ci-principal', 'ci-monthly', 'bhtn-avg-sal', 'debt-monthly-budget'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', syncMoneyReadoutHints);
+      });
+      syncMoneyReadoutHints();
+
+      // Flashcards controls + iOS Swipe Gestures (Right = Known, Left = Review)
+      const fcArea = document.getElementById('fc-click-area');
+      let fcTouchX = 0, fcTouchY = 0, fcSwiped = false;
+      fcArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        fcTouchX = e.touches[0].clientX;
+        fcTouchY = e.touches[0].clientY;
+        fcSwiped = false;
+      }, { passive: true });
+      fcArea.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - fcTouchX;
+        const dy = e.touches[0].clientY - fcTouchY;
+        if (Math.abs(dx) > 25 && Math.abs(dx) > Math.abs(dy)) {
+          fcArea.classList.toggle('swiping-right', dx > 45);
+          fcArea.classList.toggle('swiping-left', dx < -45);
+        }
+      }, { passive: true });
+      fcArea.addEventListener('touchend', (e) => {
+        fcArea.classList.remove('swiping-right', 'swiping-left');
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - fcTouchX;
+        const dy = e.changedTouches[0].clientY - fcTouchY;
+        if (Math.abs(dx) >= 65 && Math.abs(dy) < 55) {
+          fcSwiped = true;
+          if (dx > 0) document.getElementById('fc-mark-known').click();
+          else document.getElementById('fc-mark-review').click();
+        }
+      }, { passive: true });
+      fcArea.addEventListener('click', () => {
+        if (fcSwiped) { fcSwiped = false; return; }
+        fcState.flipped = !fcState.flipped;
+        renderFlashcard();
+      });
       document.getElementById('fc-prev-btn').addEventListener('click', () => { if (!fcState.deck.length) return; fcState.idx = (fcState.idx - 1 + fcState.deck.length) % fcState.deck.length; fcState.flipped = false; renderFlashcard(); });
       document.getElementById('fc-next-btn').addEventListener('click', () => { if (!fcState.deck.length) return; fcState.idx = (fcState.idx + 1) % fcState.deck.length; fcState.flipped = false; renderFlashcard(); });
       document.getElementById('fc-mark-known').addEventListener('click', () => {
@@ -3393,6 +4163,7 @@
       // Home Mode Switcher (persisted in state.homeMode)
       const todayAllBtn = document.getElementById('home-today-all-btn');
       if (todayAllBtn) todayAllBtn.addEventListener('click', () => {
+        setProfileSubTab('roadmap');
         switchView('profile');
         setTimeout(() => {
           const g = document.getElementById('seven-day-plan-grid');
@@ -3423,11 +4194,8 @@
       const srsJumpBtn = document.getElementById('home-srs-jump-btn');
       if (srsJumpBtn) {
         srsJumpBtn.addEventListener('click', () => {
+          setAssessSubTab('flashcards');
           switchView('assess');
-          setTimeout(() => {
-            const fc = document.getElementById('fc-click-area');
-            if (fc) fc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 120);
         });
       }
 
@@ -3459,6 +4227,46 @@
           setTimeout(() => URL.revokeObjectURL(url), 10000);
           showToast('Đã tải tệp sao lưu JSON về thiết bị!');
         });
+      }
+
+      // iOS Sheet Pull-to-Dismiss on Lesson Modal Drag Handle (v8.2)
+      const dragHandle = document.getElementById('lesson-modal-drag-handle');
+      const modalSheet = document.getElementById('lesson-modal-sheet');
+      const lModalForPull = document.getElementById('lesson-modal');
+      if (dragHandle && modalSheet && lModalForPull) {
+        let pullStartY = 0, pullStartX = 0, pullDy = 0, isPulling = false;
+        const resetPull = () => {
+          isPulling = false;
+          pullDy = 0;
+          modalSheet.classList.remove('is-dragging');
+          modalSheet.style.transform = '';
+        };
+        dragHandle.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1 || lModalForPull.scrollTop > 2) return;
+          if (e.target && e.target.closest && e.target.closest('button, select, input, #modal-more-menu')) return;
+          pullStartY = e.touches[0].clientY;
+          pullStartX = e.touches[0].clientX;
+          pullDy = 0;
+          isPulling = true;
+          modalSheet.classList.add('is-dragging');
+        }, { passive: true });
+        dragHandle.addEventListener('touchmove', (e) => {
+          if (!isPulling || e.touches.length !== 1) return;
+          const dy = e.touches[0].clientY - pullStartY;
+          const dx = Math.abs(e.touches[0].clientX - pullStartX);
+          if (dy > 8 && dy > dx) {
+            if (e.cancelable) e.preventDefault();
+            pullDy = Math.min(260, dy);
+            modalSheet.style.transform = `translateY(${pullDy}px)`;
+          }
+        }, { passive: false });
+        dragHandle.addEventListener('touchend', () => {
+          if (!isPulling) return;
+          const shouldClose = pullDy >= 95;
+          resetPull();
+          if (shouldClose) closeLessonModal();
+        }, { passive: true });
+        dragHandle.addEventListener('touchcancel', resetPull, { passive: true });
       }
 
       // Safe Swipe Gestures inside Lesson Modal (ignores horizontal scrollers, text selection & Safari left edge)
@@ -3494,9 +4302,16 @@
         }, { passive: true });
       }
 
-      // Modal focus trap & Escape handling
+      // Modal focus trap, Cmd/Ctrl+K Spotlight & Escape handling
       document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openGlobalSearch();
+          return;
+        }
         if (e.key === 'Escape') {
+          const gsm = document.getElementById('global-search-modal');
+          if (gsm && !gsm.classList.contains('hidden')) { closeGlobalSearch(); return; }
           const dl = document.getElementById('diagram-lightbox');
           if (dl && !dl.classList.contains('hidden')) { closeDiagramLightbox(); return; }
           const om = document.getElementById('onboarding-modal');
@@ -3513,14 +4328,16 @@
           if (currentModalLessonId) { closeLessonModal(); return; }
         }
         if (e.key === 'Tab') {
+          const gsm = document.getElementById('global-search-modal');
           const dl = document.getElementById('diagram-lightbox');
           const om = document.getElementById('onboarding-modal');
           const bm = document.getElementById('backup-modal');
           const lm = document.getElementById('lesson-modal');
-          const activeModal = (dl && !dl.classList.contains('hidden')) ? dl
-            : ((om && !om.classList.contains('hidden')) ? om
-              : ((bm && !bm.classList.contains('hidden')) ? bm
-                : ((lm && !lm.classList.contains('hidden')) ? lm : null)));
+          const activeModal = (gsm && !gsm.classList.contains('hidden')) ? gsm
+            : ((dl && !dl.classList.contains('hidden')) ? dl
+              : ((om && !om.classList.contains('hidden')) ? om
+                : ((bm && !bm.classList.contains('hidden')) ? bm
+                  : ((lm && !lm.classList.contains('hidden')) ? lm : null))));
           if (activeModal) {
             const focusables = Array.from(activeModal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
               .filter(el => el.offsetParent !== null);
@@ -3612,6 +4429,7 @@
       const profPChange = document.getElementById('profile-change-persona-btn');
       if (homePOpen) homePOpen.addEventListener('click', () => {
         if (state.userPersona && typeof activePersona !== 'undefined') { activePersona = state.userPersona; syncPersonaButtons(); }
+        setLibrarySubTab('personas');
         switchView('library');
         setTimeout(() => {
           const ps = document.getElementById('persona-stage');
@@ -3720,6 +4538,8 @@
         LESSONS = Array.isArray(data.lessonIndex) ? data.lessonIndex : [];
         LESSON_DEPTH = {};
         SCENARIOS = [];
+        scenarioIndexLoaded = false;
+        scenarioPillarLoaded.clear();
         QUIZ_QUESTIONS = [];
         SITUATION_HUB = Array.isArray(data.situationHub) ? data.situationHub : [];
         TEMPLATES_DATA = Array.isArray(data.templates) ? data.templates : [];
@@ -3733,6 +4553,9 @@
 
         activeTrackId = GUIDED_TRACKS[0] ? GUIDED_TRACKS[0].id : '';
         activeScenarioId = '';
+        activeScenarioPillar = 'all';
+        activeScenarioStatus = 'all';
+        activeScenarioQuery = '';
         fcState.deck = getAllSRSCardIds(LESSONS, 'all');
         // Re-sanitize state now that valid LESSONS IDs are known
         state = sanitizeState(state);

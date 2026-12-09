@@ -1,0 +1,2194 @@
+[
+  {
+    "id": "sc-rent",
+    "title": "2. Tranh chấp tiền cọc thuê nhà",
+    "tag": "Pháp lý Đời sống",
+    "lessonId": "legal-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Hết hạn hợp đồng thuê nhà 1 năm, bạn đã báo trước 30 ngày đúng hẹn. Khi trả phòng, chủ nhà chỉ vết xước sơn mờ trên tường và đòi trừ 3 triệu tiền cọc để sơn lại cả phòng.",
+        "choices": [
+          {
+            "text": "A. Bức xúc cãi nhau to tại chỗ và dọa đăng lên mạng xã hội. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Chủ nhà nổi nóng đóng cửa không tiếp tục đối thoại và tuyên bố giữ toàn bộ tiền cọc.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Bình tĩnh mở ảnh/video bàn giao lúc mới nhận phòng (có mốc ngày) và đối chiếu điều khoản \"hao mòn tự nhiên\" trong hợp đồng.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Chủ nhà xem ảnh xong dịu giọng hơn, nhưng vẫn nói: \"Thôi vết kia có sẵn nhưng bóng đèn bếp bị cháy và phòng hơi bụi, tôi giữ lại 1 triệu tiền dọn dẹp.\"",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Ngại va chạm nên chấp nhận mất luôn 3 triệu cho xong chuyện. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 4,
+            "nextNodeId": "r2_c",
+            "reply": "Chủ nhà đồng ý ngay nhưng bạn chịu thiệt hại tài chính 3 triệu không đáng có và chưa lập biên bản thanh lý hợp đồng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh gỡ bế tắc sau tranh cãi",
+        "situation": "Chủ nhà đã đóng cửa không muốn nói chuyện trực tiếp. Bạn cần làm gì để lấy lại quyền lợi hợp pháp mà không tự đẩy mình vào rủi ro pháp lý?",
+        "choices": [
+          {
+            "text": "A. Tự ý giữ lại chìa khóa phòng không trả để gây áp lực. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 3,
+            "reply": "Giữ chìa khóa kéo dài có thể bị chủ nhà tính thêm tiền thuê nhà những ngày chậm bàn giao.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Đăng ngay ảnh CCCD và địa chỉ chủ nhà lên nhóm Facebook để \"bóc phốt\". Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "reply": "Cực kỳ rủi ro! Tự ý đăng thông tin cá nhân/CCCD người khác lên mạng có thể khiến chính bạn bị xử phạt vi phạm hành chính.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi tin nhắn/văn bản bình tĩnh đính kèm hợp đồng, video hiện trạng lúc nhận phòng và đề nghị gặp bàn giao có biên bản minh bạch; thông báo sẽ nhờ tổ dân phố/hòa giải cơ sở nếu không thỏa thuận được.",
+            "score": 9,
+            "reply": "Rất chuẩn mực! Việc dùng văn bản kèm chứng cứ rõ ràng và kênh hòa giải hợp pháp khiến chủ nhà buộc phải quay lại bàn đàm phán nghiêm túc.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh thương lượng chi phí thực tế",
+        "situation": "Chủ nhà đã bỏ khoản sơn tường 3 triệu nhưng vẫn muốn trừ 1 triệu vì bóng đèn bếp cháy và phòng hơi bụi. Bạn xử lý thế nào cho công bằng và dứt điểm?",
+        "choices": [
+          {
+            "text": "A. Nhất quyết không trả đồng nào kể cả tiền bóng đèn cháy do mình dùng hỏng.",
+            "score": 4,
+            "reply": "Thiếu thiện chí với phần hư hỏng thực tế có thể làm cuộc thương lượng đổ vỡ trở lại.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Đồng ý luôn mức trừ 1 triệu cho nhanh khỏi lằng nhằng. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 5,
+            "reply": "Bạn lấy lại được phần lớn tiền cọc nhưng vẫn chịu thiệt 750.000đ không hợp lý.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Đề xuất minh bạch theo giá thực tế: tự mua bóng đèn mới thay ngay (~50.000đ) và thuê dọn phòng 2 tiếng (~200.000đ) hoặc trừ đúng 250.000đ, sau đó ký biên bản bàn giao và nhận đủ phần cọc còn lại.",
+            "score": 10,
+            "reply": "Xuất sắc! Đề xuất dựa trên chi phí thị trường rõ ràng khiến chủ nhà khó từ chối. Bạn bảo vệ được 2,75 triệu và kết thúc hợp đồng êm đẹp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh giảm thiểu rủi ro phát sinh",
+        "situation": "Bạn đã chấp nhận trừ 3 triệu nhưng chủ nhà nói \"hôm nay chưa có tiền mặt, tuần sau chuyển trả phần còn lại nhé\" và chưa ký giấy tờ gì. Bạn làm gì ngay lúc này?",
+        "choices": [
+          {
+            "text": "A. Yêu cầu lập ngay Biên bản bàn giao & Thanh lý hợp đồng ghi rõ số tiền cọc còn lại phải hoàn, hạn chuyển khoản cụ thể (VD: trong 48 giờ), chụp ảnh chỉ số điện nước cuối và hai bên ký tên.",
+            "score": 9,
+            "reply": "Rất kịp thời! Dù đã thiệt 3 triệu ở Vòng 1, biên bản thanh lý giúp bạn khóa chặt nghĩa vụ hoàn phần cọc còn lại và tránh bị đòi thêm tiền điện nước về sau.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Chuyển sang đòi lại toàn bộ 3 triệu vừa đồng ý trừ bằng thái độ gay gắt. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 4,
+            "reply": "Thay đổi thái độ đột ngột mà không đưa chứng cứ hiện trạng chỉ khiến đối thoại thêm bế tắc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Tin lời chủ nhà, giao chìa khóa rồi ra về tay không. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "reply": "Không có biên bản thanh lý, bạn rất dễ bị trì hoãn vô thời hạn hoặc bị viện thêm cớ trừ nốt phần cọc còn lại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"2. Tranh chấp tiền cọc thuê nhà\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"2. Tranh chấp tiền cọc thuê nhà\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"2. Tranh chấp tiền cọc thuê nhà\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-loan",
+    "title": "10. Bạn thân hỏi vay 50 triệu không giấy tờ",
+    "tag": "Pháp lý Dân sự",
+    "lessonId": "legal-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Người bạn thân đại học gọi điện gấp hỏi vay 50 triệu (gần bằng 70% Quỹ khẩn cấp của bạn) để xoay hàng kinh doanh trong 2 tháng, hứa miệng \"tuần sau hàng về trả đủ, bạn bè viết giấy ngại lắm\". Bạn xử lý ra sao?",
+        "choices": [
+          {
+            "text": "A. Tách bạch tình cảm và tài chính: chỉ hỗ trợ tối đa 15 triệu (phần tiền nhàn rỗi nằm ngoài Quỹ khẩn cấp) kèm Giấy vay tiền ngắn ghi rõ CCCD, ngày trả và chuyển khoản ghi rõ \"Cho [Tên] vay\".",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Người bạn hơi chững lại rồi nói: \"Cậu cho vay 15 triệu mà cũng bắt ký giấy tờ lằng nhằng thế à, không tin nhau sao?\""
+          },
+          {
+            "text": "B. Mắng bạn làm ăn liều lĩnh rồi chặn số luôn để khỏi bị hỏi vay nữa.",
+            "score": 3,
+            "metrics": {
+              "eff": 4,
+              "rel": 1,
+              "safe": 8
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Bạn giữ nguyên được tiền nhưng đánh mất hoàn toàn một mối quan hệ 10 năm theo cách khá nặng nề."
+          },
+          {
+            "text": "C. Cả nể chuyển khoản ngay 50 triệu từ Quỹ khẩn cấp với nội dung mặc định \"Chuyen tien\" và không viết giấy.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 7,
+              "safe": 1
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Quá hạn 2 tháng không thấy bạn nhắc trả; khi bạn nhắn hỏi, người bạn bảo \"đợt này kẹt quá cho khất thêm nửa năm\" trong khi bạn đang cần tiền gấp."
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh thiết lập lại chứng cứ hợp pháp",
+        "situation": "Bạn đã lỡ chuyển 50 triệu không giấy tờ và người bạn đang xin khất thêm 6 tháng. Bạn làm gì ngay lúc này để tự bảo vệ quyền lợi hợp pháp?",
+        "choices": [
+          {
+            "text": "A. Nhắn tin/gặp trực tiếp bình tĩnh nhưng rõ ràng: đề nghị lập ngay Giấy xác nhận công nợ (hoặc tin nhắn xác nhận đầy đủ số tiền 50tr, lý do vay và lịch trả góp cụ thể từng tháng) để lưu bằng chứng hợp pháp.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 7,
+              "safe": 9
+            },
+            "reply": "Rất kịp thời! Việc xác lập văn bản nhận nợ và lộ trình trả góp giúp bạn có đầy đủ căn cứ pháp lý theo BLDS 2015 mà vẫn giữ được kênh đối thoại.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Ngại hỏi thêm nên im lặng chờ đến khi nào bạn nhớ thì trả. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "reply": "Im lặng kéo dài dễ khiến khoản vay rơi vào quên lãng và hết thời hiệu khởi kiện đòi nợ.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đăng ảnh bạn thân lên Facebook bóc phốt quỵt nợ để gây sức ép. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 2
+            },
+            "reply": "Nguy cơ bị kiện ngược tội vu khống/xúc phạm danh dự và làm bên vay bất hợp tác hoàn toàn.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh giữ vững ranh giới giấy tờ mà vẫn tinh tế",
+        "situation": "Bạn thân tỏ vẻ tự ái khi nghe nói viết giấy vay 15 triệu. Bạn trả lời thế nào để vừa giữ nguyên tắc vừa không làm tổn thương tình bạn?",
+        "choices": [
+          {
+            "text": "A. Thấy bạn tự ái nên thôi bỏ qua giấy tờ, chuyển luôn 50 triệu cho bạn vui. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 7,
+              "safe": 1
+            },
+            "reply": "Bạn đánh mất toàn bộ ranh giới tài chính và tự đẩy Quỹ khẩn cấp của gia đình vào nguy hiểm.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Nói gắt: \"Không ký thì thôi, đi chỗ khác mà vay!\". Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 4,
+            "metrics": {
+              "eff": 5,
+              "rel": 2,
+              "safe": 8
+            },
+            "reply": "Giữ được tiền nhưng làm rạn nứt tình bạn không cần thiết.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Nói chân thành: \"Chính vì rất quý tình bạn 10 năm nên mình mới làm rõ ràng ngay từ đầu để cả hai không bao giờ hiểu nhầm hay khó xử về sau. Đây là nguyên tắc tài chính gia đình mình áp dụng với tất cả mọi người.\"",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Khéo léo và vững vàng! Người bạn hiểu đó là nguyên tắc chung chứ không phải nghi ngờ cá nhân, đồng ý ký giấy và hoàn trả đúng hẹn.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh xử lý giao tiếp sau phản ứng nóng vội",
+        "situation": "Hôm sau bình tĩnh lại, bạn thấy cách từ chối và chặn số hôm qua hơi quá gay gắt. Bạn muốn giữ ranh giới tài chính nhưng không muốn cắt đứt theo cách nặng nề. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Cảm thấy áy náy nên chuyển luôn 50 triệu cho vay để chuộc lỗi. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 7,
+              "safe": 1
+            },
+            "reply": "Ra quyết định tài chính vì cảm giác tội lỗi là sai lầm rất đắt giá.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Kệ luôn và nói xấu người bạn đó với cả nhóm bạn chung.",
+            "score": 1,
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 5
+            },
+            "reply": "Làm xấu hình ảnh của chính bạn trong mắt tập thể.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Mở chặn, nhắn một tin bình tĩnh theo Positive No: xin lỗi vì hôm qua phản ứng hơi vội, giải thích rõ nguồn tiền hiện đang khóa cho kế hoạch gia đình nên không thể cho vay, nhưng sẵn sàng hỗ trợ kết nối/góp ý phương án xoay dòng tiền.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Rất trưởng thành! Bạn giữ trọn ranh giới tài chính 100% mà vẫn ứng xử văn minh, tôn trọng mối quan hệ cũ.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"10. Bạn thân hỏi vay 50 triệu không giấy tờ\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"10. Bạn thân hỏi vay 50 triệu không giấy tờ\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"10. Bạn thân hỏi vay 50 triệu không giấy tờ\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-aidata",
+    "title": "16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng",
+    "tag": "Công dân số · Luật BVDLCN 2025 (91/2025/QH15)",
+    "lessonId": "legal-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bạn thấy đồng nghiệp cùng nhóm đang chuẩn bị tải nguyên bảng Excel chứa họ tên, số điện thoại, số CCCD và lịch sử mua hàng của 1.200 khách hàng lên một tài khoản AI miễn phí công cộng để nhờ phân loại nhanh. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Chụp ảnh màn hình đồng nghiệp rồi gửi ngay lên nhóm chung công ty báo cáo vi phạm.",
+            "score": 3,
+            "metrics": {
+              "eff": 4,
+              "rel": 1,
+              "safe": 6
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Đồng nghiệp rất sốc và mất hoàn toàn tinh thần hợp tác trong nhóm vì chưa kịp tải file đã bị công khai bêu tên."
+          },
+          {
+            "text": "B. Kệ vì thấy việc đó không thuộc trách nhiệm của mình và công cụ AI chắc cũng bảo mật. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            },
+            "nextNodeId": "r2_a",
+            "reply": "1 tháng sau, bộ phận IT kiểm toán phát hiện vi phạm rò rỉ dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) và cả nhóm bị kỷ luật kiểm điểm."
+          },
+          {
+            "text": "C. Nhắc riêng kịp thời trước khi họ bấm tải lên: giải thích rủi ro lộ dữ liệu cá nhân (Luật BVDLCN 2025 (91/2025/QH15)) và hướng dẫn họ ẩn danh toàn bộ cột Tên/SĐT/CCCD (chỉ giữ Mã KH + Nhóm hành vi) hoặc dùng AI viết công thức Excel chạy cục bộ.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Đồng nghiệp cảm ơn rối rít vì suýt vi phạm quy định! Họ hỏi thêm: \"Nhưng AI vừa trả về một bảng phân tích kèm trích dẫn 2 điều luật bảo vệ người tiêu dùng mới, mình dán thẳng vào báo cáo gửi sếp được không?\""
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh khắc phục sự cố rò rỉ dữ liệu",
+        "situation": "Nhóm vừa bị bộ phận IT nhắc nhở về việc tải dữ liệu khách hàng lên AI công cộng. Bạn chủ động đề xuất giải pháp hệ thống nào cho nhóm?",
+        "choices": [
+          {
+            "text": "A. Đề xuất cấm toàn bộ nhân viên không được dùng bất kỳ công cụ AI nào nữa. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 4,
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 7
+            },
+            "reply": "Cấm tuyệt đối làm mất lợi thế năng suất thay vì dạy cách ẩn danh và dùng an toàn.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Đề xuất lập ngay Checklist 3 bước dùng AI an toàn cho cả phòng (Ẩn danh cột định danh → Tắt chế độ huấn luyện mô hình → Kiểm chứng chéo đầu ra) và xin IT cấp hướng dẫn danh sách công cụ AI doanh nghiệp được phép dùng.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Biến sự cố thành nâng cấp quy trình! Ban lãnh đạo đánh giá rất cao tinh thần chủ động quản trị rủi ro của bạn.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Chỉ đổi sang tài khoản AI miễn phí khác không dùng email công ty cho IT khỏi phát hiện. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            },
+            "reply": "Cố tình lách quy định bảo mật (Shadow AI) tiềm ẩn rủi ro kỷ luật sa thải và pháp lý nghiêm trọng.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh kiểm chứng chống Ảo giác AI (Hallucination)",
+        "situation": "Đồng nghiệp hỏi có nên dán thẳng 2 điều luật do AI trích dẫn vào báo cáo gửi sếp và khách hàng không. Bạn khuyên thế nào?",
+        "choices": [
+          {
+            "text": "A. Bảo \"AI trả lời nghe trôi chảy có số hiệu cụ thể thế chắc đúng 99% rồi, cứ dán vào đi\". Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            },
+            "reply": "AI luôn viết sai rất tự tin — sao chép không kiểm chứng là cái bẫy phổ biến nhất khi dùng AI.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Nhắc nguyên tắc Human-in-the-loop: AI rất dễ bịa số hiệu điều luật (Ảo giác AI), bắt buộc tự tra cứu đối chiếu lại chính xác văn bản gốc trên Cổng thông tin pháp luật (vbpl.vn) trước khi đưa vào báo cáo.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "reply": "Chuẩn xác tuyệt đối! Khi tra lại, đồng nghiệp phát hiện 1 trong 2 điều luật AI trích dẫn thực tế không tồn tại — bạn vừa cứu cả nhóm khỏi một lỗi rất mất mặt.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Yêu cầu xóa hết phần AI viết và ngồi làm tay lại từ đầu mất 3 tiếng. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 5,
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 8
+            },
+            "reply": "An toàn nhưng lãng phí thời gian — chỉ cần kiểm chứng lại các mốc luật/số liệu là tận dụng được 80% tốc độ của AI.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh sửa cách góp ý & xây văn hóa an toàn số",
+        "situation": "Bầu không khí trong nhóm rất căng sau khi bạn đăng ảnh đồng nghiệp lên nhóm chung. Bạn xử lý thế nào để vừa giữ kỷ luật bảo mật vừa hàn gắn đội nhóm?",
+        "choices": [
+          {
+            "text": "A. Giữ thái độ cứng rắn: \"Mình làm đúng quy định bảo mật, ai sai người đó tự chịu\".",
+            "score": 4,
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 7
+            },
+            "reply": "Đúng quy định nhưng đánh mất sự tin tưởng và phối hợp đồng đội.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Gặp riêng đồng nghiệp xin lỗi về cách góp ý công khai hơi vội, đồng thời cùng họ hoàn thiện 1 bản hướng dẫn ẩn danh dữ liệu 1 trang chia sẻ tích cực cho cả nhóm áp dụng.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "reply": "Ứng xử rất đẹp! Góp ý riêng tư – xây quy trình chung giúp cả nhóm vừa gắn kết vừa tuân thủ chặt Luật BVDLCN 2025 (91/2025/QH15).",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Xóa bài đăng rồi từ sau thấy ai vi phạm cũng im lặng bỏ qua.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            },
+            "reply": "Chuyển từ cực đoan này sang cực đoan bỏ mặc rủi ro.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-legal-2",
+    "title": "60. Đàm phán lương Gross–Net & Kiểm tra Thuế TNCN, BHXH chuẩn 2026",
+    "tag": "Pháp lý • Lương & Thuế 2026",
+    "lessonId": "legal-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Tháng 3/2026, bạn nhận thư mời làm việc tại TP.HCM (Vùng I) với hai lựa chọn: (1) Lương Gross 30 triệu/tháng, đóng BHXH trên toàn bộ 30 triệu; hoặc (2) Công ty đề xuất ký HĐLĐ ghi lương đóng BHXH 6 triệu, phần 24 triệu còn lại trả 'tiền mặt/phụ cấp ngoài sổ' để bạn đỡ mất tiền bảo hiểm và thuế. Bạn có 1 người phụ thuộc hợp lệ (con nhỏ). Bạn phân tích và chọn thế nào?",
+        "choices": [
+          {
+            "text": "A. Chọn phương án minh bạch Gross 30 triệu đóng BHXH đầy đủ: tự tính rõ theo chuẩn 2026 (NLĐ đóng 10,5% BH = 3,15 triệu; giảm trừ bản thân 15,5 triệu + 1 người phụ thuộc 6,2 triệu = 21,7 triệu → thu nhập tính thuế chỉ còn 5,15 triệu, bậc 1 thuế 5% ≈ 257.500đ/tháng, lương Net thực nhận ≈ 26,59 triệu!).",
+            "score": 10,
+            "reply": "Tính toán quá chuẩn xác theo Luật Thuế TNCN 2025 (109/2025/QH15)! Khi nắm đúng mức giảm trừ 2026 (15,5tr & 6,2tr), bạn thấy ngay thuế TNCN thực tế rất nhỏ trong khi quyền lợi BHXH, thai sản, ốm đau và BHTN được bảo vệ tối đa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Chọn phương án đóng BHXH 6 triệu và nhận 24 triệu ngoài sổ để mỗi tháng cầm tay thêm gần 2,8 triệu tiền mặt cho sướng.",
+            "score": 2,
+            "reply": "Rất rủi ro! Lách đóng BHXH và thuế vi phạm pháp luật; khi nghỉ ốm, thai sản, mất việc (BHTN) hay về hưu, quyền lợi của bạn bị cắt giảm thê thảm và có nguy cơ bị truy thu thuế.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Đồng ý ký đại lương Net 25 triệu mà không cần hỏi công ty đóng BHXH trên mức lương nào.",
+            "score": 4,
+            "reply": "Ký lương Net nhưng không ghi rõ mức lương làm căn cứ đóng BHXH trong HĐLĐ dễ khiến công ty chỉ đóng BHXH ở mức tối thiểu vùng mà bạn không hay biết.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Sau 3 tháng đi làm với mức Gross 30 triệu (đã đăng ký 1 người phụ thuộc), bạn muốn tự kiểm chứng xem công ty có thực sự đóng đủ BHXH/BHYT/BHTN (10,5% phần NLĐ) và nộp thuế TNCN đúng quy định không. Bạn kiểm tra bằng kênh chính thống nào?",
+        "choices": [
+          {
+            "text": "A. Đăng nhập ứng dụng VssID để xem lịch sử quá trình đóng BHXH/BHYT/BHTN theo từng tháng (đối chiếu đúng mức lương 30 triệu), và kiểm tra ứng dụng eTax Mobile để theo dõi nghĩa vụ thuế và hồ sơ người phụ thuộc.",
+            "score": 10,
+            "reply": "Quá chủ động và chính xác! VssID và eTax Mobile là 2 công cụ chính thống giúp bạn phát hiện sớm tình trạng nợ đọng BHXH hoặc sai sót mã số thuế/người phụ thuộc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Chỉ nhìn dòng khấu trừ trên phiếu lương (payslip) công ty gửi qua email, thấy có trừ tiền thì mặc định công ty đã nộp đủ lên cơ quan nhà nước.",
+            "score": 4,
+            "reply": "Nhiều doanh nghiệp gặp khó khăn vẫn trừ tiền trên phiếu lương nhưng chậm đóng hoặc nợ BHXH nhiều tháng — chỉ xem payslip sẽ không phát hiện kịp.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Không cần kiểm tra, đợi 5 năm nữa lúc nào nghỉ việc thì chốt sổ BHXH xem một thể.",
+            "score": 2,
+            "reply": "Để kéo dài nhiều năm mới phát hiện công ty nợ BHXH hoặc chưa đăng ký người phụ thuộc sẽ rất khó đòi quyền lợi và mất thời gian truy lĩnh.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "8 tháng sau, công ty tái cơ cấu cho bạn nghỉ việc. Lúc làm hồ sơ trợ cấp thất nghiệp, bạn bàng hoàng nhận ra mức trợ cấp chỉ tính trên lương đóng BHXH 6 triệu (60% = 3,6 triệu/tháng) thay vì 30 triệu, và phần 'tiền ngoài sổ' không có chứng từ đòi bồi thường. Bạn rút ra điều gì và xử lý bước tiếp theo ra sao?",
+        "choices": [
+          {
+            "text": "A. Làm thủ tục nhận quyền lợi theo mức đã đóng để giảm thiệt hại, đồng thời từ công việc tiếp theo kiên quyết đàm phán lương Gross minh bạch, đóng BHXH đúng thực lĩnh và theo dõi hằng tháng qua VssID & eTax Mobile.",
+            "score": 9,
+            "reply": "Bài học đắt giá nhưng dứt khoát! Sự minh bạch trên HĐLĐ là tấm khiên pháp lý quan trọng nhất của người lao động.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Lần xin việc tới tiếp tục tìm công ty cho nhận tiền mặt ngoài sổ để bù lại phần đã mất.",
+            "score": 1,
+            "reply": "Tiếp tục lách luật sẽ lặp lại đúng rủi ro cũ và tiềm ẩn nguy cơ bị truy thu thuế TNCN kèm tiền chậm nộp.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Nghĩ rằng thuế TNCN quá cao nên dù làm ở đâu cũng phải tìm cách né đóng bảo hiểm.",
+            "score": 2,
+            "reply": "Với mức giảm trừ 2026 mới (15,5 triệu bản thân + 6,2 triệu/người phụ thuộc) và biểu thuế 5 bậc mới, gánh nặng thuế TNCN đã giảm rất đáng kể.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Vào làm được 2 tháng, bạn mở VssID thấy công ty chỉ đóng BHXH cho bạn trên mức lương tối thiểu Vùng I (5,31 triệu theo NĐ 293/2025/NĐ-CP) thay vì mức thực nhận 25 triệu Net. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Rà soát lại điều khoản lương và căn cứ đóng BHXH trong HĐLĐ, trao đổi thẳng thắn với HR bằng văn bản để làm rõ và đề nghị điều chỉnh đúng quy định (hoặc cân nhắc chuyển môi trường minh bạch hơn khi hết thử việc/hợp đồng).",
+            "score": 9,
+            "reply": "Rất tỉnh táo và chuyên nghiệp! Bạn nắm rõ số liệu thực tế từ VssID và đối thoại dựa trên chứng từ hợp đồng.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Im lặng cho qua vì thấy lương Net hàng tháng vẫn về đủ tài khoản.",
+            "score": 3,
+            "reply": "Chấp nhận mức đóng BHXH thấp hơn thực tế làm bạn mất phần lớn quyền lợi dài hạn về ốm đau, thai sản, thất nghiệp và lương hưu.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đăng bài bóc phốt công ty lên mạng xã hội ngay lập tức khi chưa đối chiếu lại HĐLĐ và chưa trao đổi với HR.",
+            "score": 2,
+            "reply": "Phát ngôn cảm tính công khai trước khi đối chiếu hồ sơ dễ gây rủi ro pháp lý về bảo mật/uy tín và đóng sập cơ hội giải quyết êm đẹp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Cuối năm 2026 bạn được thăng chức lên mức lương Gross 55 triệu/tháng (vẫn ở TP.HCM — Vùng I). Khi tính mức khấu trừ bảo hiểm bắt buộc 10,5% cho mức lương 55 triệu này, điểm kỹ thuật nào cực kỳ quan trọng cần nhớ để không tính nhầm?",
+        "choices": [
+          {
+            "text": "A. Nhớ mức TRẦN đóng bảo hiểm: BHXH (8%) và BHYT (1,5%) bị giới hạn ở trần 20 × lương tham chiếu/cơ sở (20 × 2,34 triệu = 46,8 triệu); còn BHTN (1%) bị giới hạn ở trần 20 × lương tối thiểu vùng (Vùng I: 20 × 5,31 triệu = 106,2 triệu) — nên với lương 55 triệu, BHXH & BHYT chỉ tính trên 46,8 triệu còn BHTN tính trên 55 triệu!",
+            "score": 10,
+            "reply": "Đỉnh cao am hiểu pháp lý lao động 2026! Nắm chắc hai mức trần khác nhau này giúp bạn tự kiểm tra phiếu lương chính xác tới từng nghìn đồng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lấy thẳng 55 triệu nhân 10,5% = 5,775 triệu vì cứ lương bao nhiêu thì đóng hết bấy nhiêu không có trần.",
+            "score": 4,
+            "reply": "Bạn đã tính dư phần BHXH/BHYT vượt trần 46,8 triệu! Việc biết mức trần giúp bạn kiểm tra đúng số thực nhận và quyết toán thuế cuối năm.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Cả BHXH, BHYT và BHTN đều bị chặn ở chung một mức trần 46,8 triệu.",
+            "score": 5,
+            "reply": "Gần đúng nhưng chưa chính xác ở BHTN: trần BHTN tính theo 20 lần lương tối thiểu vùng (Vùng I là 106,2 triệu theo NĐ 293/2025/NĐ-CP), cao hơn trần BHXH/BHYT.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Cuối năm tài chính, bạn có thêm thu nhập từ 1 dự án freelance bên ngoài đã bị khấu trừ tại nguồn 10%. Bạn cần làm gì trên eTax Mobile vào mùa quyết toán thuế?",
+        "choices": [
+          {
+            "text": "A. Kiểm tra tổng hợp thu nhập và chứng từ khấu trừ thuế trên eTax Mobile, thực hiện tự quyết toán thuế TNCN đúng hạn (nếu có nhiều nguồn thu nhập thuộc diện tự quyết toán) để hoàn thuế nếu nộp thừa hoặc nộp đủ nếu còn thiếu.",
+            "score": 9,
+            "reply": "Chuẩn xác! Chủ động quyết toán qua eTax Mobile giúp bạn nhận lại tiền thuế nộp thừa hợp pháp và tránh bị phạt chậm nộp.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bỏ qua khoản freelance vì bên thuê đã trừ 10% rồi nên chắc chắn không cần quyết toán gì nữa.",
+            "score": 3,
+            "reply": "Khi có từ 2 nguồn thu nhập trở lên không đủ điều kiện ủy quyền quyết toán, bạn cần tổng hợp lại — bỏ qua có thể bị truy thu nếu thiếu hoặc mất tiền hoàn thuế nếu thừa.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Nhờ một người lạ trên mạng đăng nhập hộ tài khoản eTax Mobile để làm hoàn thuế nhanh.",
+            "score": 1,
+            "reply": "Tuyệt đối không giao tài khoản eTax/VNeID hay OTP cho người lạ vì cực kỳ dễ bị đánh cắp danh tính và chiếm đoạt tiền.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sau những lúng túng về lương, thuế và bảo hiểm, bạn lập danh mục kiểm tra (checklist) chuẩn cho mọi hợp đồng lao động tương lai thế nào?",
+        "choices": [
+          {
+            "text": "A. Luôn quy đổi Gross–Net theo đúng biểu thuế 5 bậc & giảm trừ 2026 (15,5tr / 6,2tr), ghi rõ mức lương đóng BHXH trong HĐLĐ, đăng ký người phụ thuộc kịp thời và kiểm tra định kỳ qua VssID + eTax Mobile.",
+            "score": 8,
+            "reply": "Checklist cực kỳ vững chắc giúp bạn bảo vệ trọn vẹn thu nhập và quyền lợi an sinh lâu dài.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Chỉ cần nhìn số tiền thực nhận cuối tháng, các khoản thuế và bảo hiểm cứ để kế toán công ty tự lo hết.",
+            "score": 3,
+            "reply": "Phó mặc hoàn toàn khiến bạn không phát hiện kịp các sai sót ảnh hưởng trực tiếp tới ví tiền và sổ bảo hiểm của mình.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tránh ký hợp đồng lao động chính thức để khỏi phải đóng bảo hiểm hay thuế.",
+            "score": 1,
+            "reply": "Né hợp đồng chính thức làm bạn mất toàn bộ quyền lợi bảo vệ của Luật Lao động và vẫn có thể bị xử lý về nghĩa vụ thuế.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-legal-3",
+    "title": "61. Dùng AI soạn báo cáo khách hàng & Bảo mật dữ liệu công ty (Privacy First + R.C.T.F)",
+    "tag": "Pháp lý • AI An toàn & Đạo đức",
+    "lessonId": "legal-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn cần phân tích nhanh file Excel chứa danh sách 500 khách hàng (gồm họ tên, số điện thoại, số CCCD, doanh số hợp đồng mật) và soạn email đề xuất gia hạn trong 2 giờ. Bạn định dùng một công cụ AI công cộng (bản miễn phí) để xử lý cho nhanh. Bạn hành động thế nào?",
+        "choices": [
+          {
+            "text": "A. Tuân thủ nguyên tắc 'Privacy First': TUYỆT ĐỐI không tải file chứa PII (họ tên, SĐT, CCCD) và dữ liệu mật lên AI công cộng; ẩn danh hóa hoàn toàn thành mã (KH_01, Nhóm A, tỷ lệ %) hoặc dùng công cụ nội bộ được công ty cấp phép, rồi mới viết prompt theo khung R.C.T.F.",
+            "score": 10,
+            "reply": "Quá chuẩn mực! Bạn vừa bảo vệ tuyệt đối dữ liệu khách hàng khỏi nguy cơ rò rỉ/dùng để huấn luyện mô hình, vừa vẫn tận dụng được sức mạnh phân tích cấu trúc của AI.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Tải thẳng nguyên file Excel 500 khách hàng lên AI bản miễn phí và gõ 'Tóm tắt và viết email cho từng khách hàng', nghĩ rằng trò chuyện riêng tư thì không ai thấy.",
+            "score": 1,
+            "reply": "Vi phạm nghiêm trọng bảo mật dữ liệu công ty và pháp luật bảo vệ dữ liệu cá nhân! Dữ liệu nhập vào AI công cộng bản miễn phí có thể được lưu trữ và dùng để huấn luyện mô hình.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Xóa cột số CCCD đi nhưng vẫn giữ nguyên họ tên, số điện thoại và giá trị hợp đồng mật rồi dán lên AI công cộng.",
+            "score": 3,
+            "reply": "Họ tên, SĐT và giá trị hợp đồng vẫn là dữ liệu cá nhân và bí mật kinh doanh cần bảo vệ — ẩn danh nửa vời vẫn gây rủi ro rò rỉ nghiêm trọng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Sau khi ẩn danh hóa dữ liệu (chỉ còn nhóm khách hàng, tỷ lệ sử dụng, mục tiêu gia hạn), bạn muốn AI giúp soạn khung email đề xuất gia hạn thật sắc nét. Bạn viết câu lệnh (prompt) theo khung R.C.T.F như thế nào?",
+        "choices": [
+          {
+            "text": "A. Viết đủ 4 yếu tố R.C.T.F: Role (Chuyên viên quản lý khách hàng B2B), Context (nhóm khách hàng đã dùng 11 tháng, tỷ lệ hài lòng 92%, sắp hết hạn gói), Task (soạn khung email đề xuất gia hạn nhấn mạnh 3 giá trị đo được + ưu đãi tái ký), Format (ngắn dưới 180 từ, giọng chuyên nghiệp, dùng biến [Tên_KH] để mình tự điền ngoại tuyến).",
+            "score": 10,
+            "reply": "Tuyệt hảo! Prompt R.C.T.F rõ ràng giúp AI trả về ngay bản khung sắc bén, đúng tông giọng mà không cần lộ bất kỳ dữ liệu mật nào.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Gõ một câu thật ngắn: 'Viết email kêu khách hàng gia hạn hợp đồng cho hay vào'.",
+            "score": 4,
+            "reply": "Prompt mơ hồ khiến AI tạo ra bản mẫu sáo rỗng, chung chung kiểu quảng cáo rác, bạn phải tốn công sửa lại từ đầu.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Yêu cầu AI tự bịa thêm một số thống kê thị trường nghe thật ấn tượng để thuyết phục khách hàng.",
+            "score": 1,
+            "reply": "Dùng AI tạo số liệu giả là hành vi thiếu trung thực, có thể gây tranh chấp hợp đồng và hủy hoại uy tín doanh nghiệp.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Bạn vừa lỡ dán danh sách khách hàng thật lên AI công cộng và giật mình nhớ ra quy định bảo mật thông tin của công ty. Bạn xử lý sự cố thế nào?",
+        "choices": [
+          {
+            "text": "A. Ngừng nhập thêm dữ liệu ngay lập tức, tắt tùy chọn chia sẻ dữ liệu huấn luyện & xóa đoạn chat trên công cụ AI, đồng thời báo cáo trung thực cho quản lý / bộ phận An ninh thông tin (IT/DPO) để đánh giá rủi ro và khắc phục theo quy trình.",
+            "score": 9,
+            "reply": "Xử lý sự cố rất có trách nhiệm! Báo cáo sớm giúp công ty kịp thời kiểm soát rủi ro pháp lý thay vì để hậu quả âm ỉ.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Im lặng giấu nhẹm đi vì nghĩ chắc chẳng ai biết, lần sau rút kinh nghiệm là được.",
+            "score": 1,
+            "reply": "Giấu sự cố rò rỉ dữ liệu cá nhân vi phạm quy trình ứng phó sự cố và có thể khiến bạn chịu trách nhiệm kỷ luật nặng hơn nếu bị phát hiện sau này.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gõ lệnh bảo con AI đó 'hãy quên hết dữ liệu tôi vừa gửi đi' rồi yên tâm đi làm tiếp.",
+            "score": 2,
+            "reply": "Nhắn 'hãy quên đi' trong khung chat không xóa dữ liệu khỏi máy chủ hay nhật ký hệ thống của nhà cung cấp AI.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "AI trả về bản dự thảo báo cáo nhìn rất mượt mà, có trích dẫn 2 điều luật thương mại và 3 phép tính phần trăm tăng trưởng. Trước khi ghép dữ liệu thật ngoại tuyến và gửi khách hàng, bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Thực hiện bắt buộc bước 'Human-in-the-loop': tự kiểm tra lại từng phép tính bằng Excel, đối chiếu 2 điều luật trích dẫn với văn bản pháp luật gốc, chỉnh sửa lại giọng văn cho đúng văn hóa công ty rồi mới gửi.",
+            "score": 10,
+            "reply": "Quá chuẩn! Kiểm duyệt của con người giúp bạn phát hiện ra 1 phép tính phần trăm bị lệch và 1 điều luật đã hết hiệu lực trước khi gửi ra ngoài.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Copy nguyên bản AI viết, chỉ điền tên khách hàng rồi bấm gửi luôn cho kịp deadline.",
+            "score": 2,
+            "reply": "Bỏ qua khâu kiểm chứng khiến bạn gửi thẳng số liệu sai hoặc điều luật ảo tới khách hàng, gây tổn hại uy tín nặng nề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Đọc lướt chính tả xem có lỗi gõ chữ không là đủ, còn số liệu và điều luật chắc AI giỏi hơn người.",
+            "score": 3,
+            "reply": "AI rất giỏi viết đúng chính tả nhưng lại hay sai logic tính toán và ảo giác trích dẫn pháp lý.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Bạn đã có bản đề xuất gia hạn rất chất lượng và an toàn dữ liệu. Sếp khen tiến độ nhanh và hỏi bạn cách nâng tầm việc dùng AI cho cả nhóm. Bạn đề xuất vai trò nào của AI mang lại giá trị cao nhất mà vẫn giữ đạo đức nghề nghiệp?",
+        "choices": [
+          {
+            "text": "A. Xây quy ước nhóm 3 lớp: (1) Privacy First (chỉ dùng AI được duyệt hoặc ẩn danh hóa tuyệt đối), (2) Dùng AI làm 'đối tác phản biện tư duy' (đóng vai khách hàng khó tính bắt bẻ đề xuất trước khi gửi), và (3) Human-in-the-loop chịu trách nhiệm cuối cùng về mọi số liệu và trích dẫn.",
+            "score": 10,
+            "reply": "Tầm nhìn xuất sắc! Bạn biến AI thành lợi thế cạnh tranh an toàn, có đạo đức và nâng cao chất lượng tư duy cho toàn đội.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khuyến khích mọi người dùng AI viết 100% email và báo cáo rồi gửi thẳng cho khách để tiết kiệm thời gian đọc lại.",
+            "score": 2,
+            "reply": "Tự động hóa thiếu kiểm duyệt của con người sớm muộn cũng gây ra sự cố truyền thông hoặc sai sót pháp lý nghiêm trọng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đề xuất cấm tuyệt đối nhân viên dùng AI để tránh mọi rủi ro.",
+            "score": 4,
+            "reply": "Cấm đoán cực đoan dễ dẫn tới hiện tượng nhân viên lén dùng AI cá nhân (Shadow AI) còn nguy hiểm hơn là cấp công cụ an toàn kèm quy chuẩn rõ ràng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Bản nháp từ AI đã có, bạn muốn kiểm tra xem đề xuất gia hạn của mình còn điểm yếu nào khách hàng có thể từ chối không. Bạn tận dụng AI thế nào?",
+        "choices": [
+          {
+            "text": "A. Yêu cầu AI đóng vai Giám đốc mua hàng khó tính đọc bản nháp đã ẩn danh để chỉ ra 3 điểm dễ bị từ chối nhất, từ đó bạn tự bổ sung luận cứ xác thực và kiểm chứng lại số liệu thực tế trước khi gửi.",
+            "score": 9,
+            "reply": "Rất thông minh! Dùng AI để 'đánh phản biện trước' giúp đề xuất của bạn kín kẽ hơn hẳn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Hỏi AI 'bản này đã hay chưa?' để yên tâm hơn trước khi gửi.",
+            "score": 4,
+            "reply": "AI thường có xu hướng chiều lòng người dùng và khen ngợi chung chung nếu bạn không yêu cầu nó phản biện cụ thể.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Gửi thẳng bản nháp cho khách hàng rồi chờ họ phản hồi mới sửa.",
+            "score": 4,
+            "reply": "Để khách hàng tự chỉ ra lỗ hổng làm giảm tính chuyên nghiệp và tỷ lệ chốt gia hạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sự cố sai sót/rò rỉ vừa rồi là lời cảnh tỉnh lớn. Bạn thiết lập lại thói quen làm việc với AI của bản thân thế nào?",
+        "choices": [
+          {
+            "text": "A. Ghi nhớ 3 nguyên tắc vàng: Không bao giờ đưa PII/dữ liệu mật lên AI công cộng; viết prompt rõ ràng theo R.C.T.F; và luôn tự kiểm chứng 100% số liệu, trích dẫn trước khi sử dụng.",
+            "score": 8,
+            "reply": "Rất vững vàng! Nắm chắc 3 nguyên tắc này giúp bạn dùng AI an toàn và chuyên nghiệp trong mọi môi trường.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tạo một tài khoản AI phụ bằng email cá nhân để tải file công ty lên cho khỏi bị phát hiện.",
+            "score": 1,
+            "reply": "Dùng tài khoản cá nhân để đưa dữ liệu công ty ra ngoài (Shadow AI) là vi phạm bảo mật cực kỳ nghiêm trọng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Nhờ đồng nghiệp gửi dữ liệu lên AI hộ mình.",
+            "score": 1,
+            "reply": "Đẩy rủi ro sang đồng nghiệp không làm dữ liệu an toàn hơn và kéo cả hai vào sai phạm.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-legal-4",
+    "title": "62. Thủ tục hành chính số (VNeID), Bẫy giả mạo & Khiếu nại mua hàng online",
+    "tag": "Pháp lý • VNeID & Người tiêu dùng",
+    "lessonId": "legal-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Cuối tuần bạn bay nội địa và vừa đặt mua một chiếc máy lọc không khí 6,5 triệu trên sàn thương mại điện tử. Sáng nay có số lạ gọi tự xưng 'Cán bộ Công an phường' báo tài khoản VNeID mức 2 của bạn bị lỗi đồng bộ BHYT/GPLX, yêu cầu kết bạn Zalo để gửi file `.apk` cài đặt cập nhật và đọc mã OTP. Bạn phản ứng thế nào?",
+        "choices": [
+          {
+            "text": "A. Cúp máy ngay lập tức, KHÔNG kết bạn, KHÔNG cài bất kỳ file `.apk` nào và KHÔNG cung cấp mã OTP; tự mở ứng dụng VNeID chính thức (hoặc kiểm tra qua Cổng Dịch vụ công Quốc gia có đuôi `.gov.vn` là `dichvucong.gov.vn`) để xác minh.",
+            "score": 10,
+            "reply": "Tuyệt đối tỉnh táo! Cơ quan công an không bao giờ gọi điện yêu cầu cài file `.apk` qua Zalo hay đọc OTP. Bạn vừa chặn đứng một vụ chiếm đoạt quyền điều khiển điện thoại và tài khoản ngân hàng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Nghe có vẻ gấp nên kết bạn Zalo xem trước file họ gửi có logo cơ quan nhà nước không rồi mới quyết định.",
+            "score": 2,
+            "reply": "Các đường link và file `.apk` giả mạo được thiết kế giao diện y hệt ứng dụng thật; chỉ cần tải và cấp quyền là kẻ gian có thể đọc toàn bộ tin nhắn OTP ngân hàng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Đọc mã OTP cho họ kiểm tra giúp vì nghĩ chỉ có mã OTP thì không sao, mình không đưa mật khẩu ngân hàng.",
+            "score": 1,
+            "reply": "Cực kỳ nguy hiểm! Mã OTP là chìa khóa xác thực tối thượng — giao OTP đồng nghĩa với việc trao quyền truy cập tài khoản cho kẻ lừa đảo.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Chiều ra sân bay làm thủ tục bay nội địa, mạng 4G chỗ quầy hơi chập chờn nên bạn định mở ảnh chụp màn hình thẻ CCCD điện tử trong VNeID lưu sẵn trong thư viện ảnh ra đưa nhân viên an ninh. Điều này có hợp lệ không?",
+        "choices": [
+          {
+            "text": "A. KHÔNG dùng ảnh chụp màn hình: mở trực tiếp ứng dụng VNeID mức 2 đang hoạt động (đã đăng nhập) để xuất trình tài khoản định danh điện tử theo đúng quy định tại sân bay/ngân hàng, và mang theo CCCD gắn chip dự phòng khi cần.",
+            "score": 10,
+            "reply": "Chuẩn xác 100%! Ảnh chụp màn hình VNeID không có giá trị pháp lý thay thế ứng dụng trực tiếp tại sân bay hay ngân hàng vì dễ bị chỉnh sửa giả mạo.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Cứ đưa ảnh chụp màn hình ra và tranh cãi với nhân viên an ninh rằng 'trên ảnh có đủ số CCCD và ảnh mặt rồi còn đòi gì nữa'.",
+            "score": 2,
+            "reply": "Tranh cãi làm mất thời gian qua cửa an ninh và bạn vẫn sẽ bị từ chối vì quy định bắt buộc xuất trình trên ứng dụng VNeID trực tiếp hoặc giấy tờ gốc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi ảnh chụp VNeID cho người thân giữ hộ phòng khi cần thì nhờ họ gửi lại.",
+            "score": 4,
+            "reply": "Ảnh chụp màn hình vẫn không dùng được để qua cửa an ninh, lại tăng nguy cơ lộ thông tin CCCD nếu gửi qua nhiều kênh.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Bạn vừa bấm vào link lạ trên Zalo và điện thoại bắt đầu tải xuống một file `.apk` lạ. Bạn xử lý khẩn cấp thế nào?",
+        "choices": [
+          {
+            "text": "A. Hủy tải và xóa ngay file `.apk` (tuyệt đối không bấm Cài đặt / không cấp quyền Trợ năng), chặn số lừa đảo, và chỉ thực hiện thủ tục hành chính trực tiếp trên `dichvucong.gov.vn` hoặc tại Công an phường.",
+            "score": 9,
+            "reply": "Phản xạ kịp thời! Chưa cài đặt và chưa cấp quyền thì thiết bị vẫn an toàn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 10
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Cài thử xem giao diện bên trong có giống VNeID không, nếu thấy lạ thì gỡ ra sau.",
+            "score": 1,
+            "reply": "Chỉ cần cài và cấp quyền trong 30 giây, mã độc đã có thể ẩn biểu tượng, khóa màn hình và chuyển sạch tiền trong tài khoản ngân hàng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi file `.apk` đó cho người thân nhờ cài thử xem có phải thật không.",
+            "score": 1,
+            "reply": "Đẩy mã độc sang thiết bị của người thân gây nguy hiểm kép cho cả gia đình.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Bạn lỡ đọc mã OTP cho kẻ giả mạo và lập tức thấy tin nhắn báo đăng nhập lạ trên ứng dụng. Bạn xử lý khẩn cấp thế nào?",
+        "choices": [
+          {
+            "text": "A. Gọi ngay tổng đài khẩn cấp của ngân hàng để khóa thẻ/tài khoản, đổi mật khẩu VNeID và các tài khoản quan trọng trên thiết bị sạch, đồng thời trình báo cơ quan Công an gần nhất kèm sao kê và số điện thoại lừa đảo.",
+            "score": 9,
+            "reply": "Xử lý khủng hoảng đúng quy trình! Khóa kênh tài chính trong những phút vàng đầu tiên là yếu tố sống còn để bảo vệ tài sản.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Gọi lại số điện thoại vừa rồi năn nỉ họ trả lại tài khoản.",
+            "score": 1,
+            "reply": "Kẻ lừa đảo sẽ tiếp tục giăng bẫy thứ hai (đòi đóng 'phí xác minh') để chiếm đoạt thêm tiền.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Chờ đến mai xem có bị mất tiền không rồi mới tính.",
+            "score": 1,
+            "reply": "Chỉ chậm vài phút là tiền trong tài khoản đã có thể bị tẩu tán qua nhiều lớp tài khoản trung gian.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Chuyến bay suôn sẻ. Về nhà, kiện hàng máy lọc không khí 6,5 triệu vừa được giao tới. Bạn nhận hàng và xử lý thế nào nếu mở ra thấy máy bị nứt vỏ, sai mã hàng và người bán trên sàn chối bỏ trách nhiệm?",
+        "choices": [
+          {
+            "text": "A. Quay video mở hộp liền mạch (rõ mã vận đơn 6 mặt thùng, không cắt ghép), lưu toàn bộ hóa đơn điện tử & tin nhắn trao đổi; yêu cầu trả hàng/hoàn tiền chính thức trong thời hạn trên sàn — nếu bên bán chối bỏ quyền lợi chính đáng, gọi Tổng đài bảo vệ người tiêu dùng `1800 6838` (Ủy ban Cạnh tranh Quốc gia) hoặc gửi đơn khiếu nại kèm chứng cứ.",
+            "score": 10,
+            "reply": "Hoàn hảo! Video mở hộp liền mạch + hóa đơn + kênh khiếu nại chính thống (`1800 6838`) là bộ 3 công cụ bảo vệ quyền người tiêu dùng cực kỳ sắc bén.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Xé vội thùng hàng không quay video, thấy nứt thì nhắn tin cãi nhau tay đôi với shop qua Zalo bên ngoài sàn rồi bấm 'Đã nhận được hàng' trước cho xong.",
+            "score": 2,
+            "reply": "Không có video mở hộp, lại giao dịch ngoài sàn và bấm xác nhận nhận hàng khiến bạn mất gần như toàn bộ lợi thế chứng minh để được hoàn tiền.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Ngậm ngùi chịu thiệt 6,5 triệu vì nghĩ mua online bị lỗi thì không ai giải quyết đâu.",
+            "score": 3,
+            "reply": "Pháp luật bảo vệ quyền lợi người tiêu dùng và quy trình sàn TMĐT hoàn toàn bảo vệ bạn khi có chứng cứ đầy đủ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Khi nhận chiếc máy lọc không khí 6,5 triệu và kiểm tra bằng chứng để bảo vệ mình khi mua sắm online cũng như làm dịch vụ công, bạn chốt bộ nguyên tắc an toàn nào?",
+        "choices": [
+          {
+            "text": "A. Luôn quay video mở hộp liền mạch, giữ hóa đơn/lịch sử chat trên sàn, nhớ tổng đài bảo vệ người tiêu dùng `1800 6838`; với dịch vụ công chỉ truy cập tên miền `.gov.vn` (`dichvucong.gov.vn`) và dùng VNeID trực tiếp, không cài `.apk` lạ.",
+            "score": 9,
+            "reply": "Bộ quy tắc số cực kỳ thiết thực và đầy đủ cho đời sống hiện đại!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ cần chọn shop có nhiều sao là không cần quay video mở hộp hay giữ hóa đơn.",
+            "score": 4,
+            "reply": "Ngay cả shop uy tín vẫn có thể xảy ra hư hỏng trong quá trình vận chuyển — video mở hộp bảo vệ quyền lợi cho cả người mua lẫn người bán.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Bỏ hẳn mua sắm online và dịch vụ công trực tuyến vì sợ lừa đảo.",
+            "score": 4,
+            "reply": "Hiểu đúng quy tắc an toàn giúp bạn tận hưởng sự tiện lợi của dịch vụ số mà vẫn phòng ngừa rủi ro hiệu quả.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sau hàng loạt tình huống suýt mất quyền lợi vì chủ quan với VNeID và mua hàng online, bạn rút ra 3 ranh giới đỏ nào không bao giờ vượt qua?",
+        "choices": [
+          {
+            "text": "A. (1) Không chia sẻ OTP / không cài `.apk` ngoài kho chính thức / chỉ dùng web `.gov.vn`, (2) Xuất trình VNeID trực tiếp thay vì ảnh chụp màn hình, (3) Mua online luôn quay video mở hộp liền mạch và biết gọi `1800 6838` khi bị xâm phạm quyền lợi.",
+            "score": 8,
+            "reply": "3 ranh giới đỏ cực kỳ rõ ràng, giúp bạn tự tin làm chủ cả dịch vụ công số lẫn thương mại điện tử.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Lưu sẵn mọi mật khẩu và mã PIN ra ghi chú điện thoại cho đỡ quên khi cần làm thủ tục.",
+            "score": 1,
+            "reply": "Lưu mật khẩu trần trong ghi chú thông thường tạo lỗ hổng bảo mật rất lớn nếu mất máy hoặc bị mã độc xâm nhập.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Nhờ người quen đứng tên mua hàng và làm dịch vụ công hộ cho an toàn.",
+            "score": 2,
+            "reply": "Không thể nhờ người khác đứng tên các thủ tục định danh cá nhân (VNeID), và càng không nên phụ thuộc vào người khác cho quyền công dân của chính mình.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-legal-5",
+    "title": "63. Mất việc đột ngột & Tối ưu quyền lợi Trợ cấp Thất nghiệp (BHTN 2026)",
+    "tag": "Pháp lý • BHTN 2026 & Chuyển nghề",
+    "lessonId": "legal-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Tháng 4/2026, công ty bạn (tại Hà Nội — Vùng I) cắt giảm nhân sự và đề nghị thỏa thuận chấm dứt HĐLĐ đúng pháp luật. Bạn đã đóng BHTN liên tục 48 tháng (4 năm) với mức lương đóng BHTN bình quân 6 tháng liền kề là 22 triệu/tháng. Một đồng nghiệp khuyên bạn 'nghỉ ngang luôn khỏi cần ký quyết định chấm dứt HĐLĐ cho đỡ rườm rà'. Bạn xử lý bước đầu thế nào theo Luật Việc làm 2025 (74/2025/QH15)?",
+        "choices": [
+          {
+            "text": "A. TUYỆT ĐỐI không nghỉ ngang trái luật (vì đơn phương chấm dứt HĐLĐ trái luật sẽ MẤT quyền hưởng BHTN!): hoàn tất thủ tục chấm dứt HĐLĐ hợp pháp, nhận đầy đủ Quyết định chấm dứt HĐLĐ & chốt sổ BHXH, đồng thời nhớ mốc nộp hồ sơ hưởng BHTN trong vòng 3 tháng kể từ ngày chấm dứt HĐLĐ.",
+            "score": 10,
+            "reply": "Chuẩn pháp lý 100%! Điều kiện tiên quyết để hưởng BHTN 2026 là đóng đủ ≥ 12 tháng trong 24 tháng trước khi nghỉ (hoặc 36 tháng với HĐLĐ 1–dưới 12 tháng), chấm dứt HĐLĐ hợp pháp và nộp hồ sơ đúng hạn 3 tháng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Bức xúc vì bị cắt giảm nên tự ý bỏ việc luôn từ ngày mai không bàn giao, không cần lấy quyết định chấm dứt HĐLĐ.",
+            "score": 1,
+            "reply": "Sai lầm nghiêm trọng! Tự ý bỏ việc bị coi là đơn phương chấm dứt HĐLĐ trái pháp luật — bạn sẽ bị loại hoàn toàn khỏi diện hưởng trợ cấp thất nghiệp và mất nhiều tháng thu nhập hỗ trợ.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Lấy quyết định chấm dứt HĐLĐ xong rồi đi du lịch chữa lành 4 tháng, về rồi mới đi nộp hồ sơ BHTN cho thong thả.",
+            "score": 2,
+            "reply": "Quá hạn 3 tháng kể từ ngày chấm dứt HĐLĐ sẽ mất quyền hưởng trợ cấp thất nghiệp của đợt nghỉ việc đó (thời gian đóng BHTN chỉ được bảo lưu cho lần sau nếu đủ điều kiện).",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "Bạn nộp hồ sơ hưởng BHTN hợp lệ (online qua Cổng DVC Quốc gia hoặc trực tiếp tại Trung tâm Dịch vụ việc làm). Với 48 tháng đóng BHTN và bình quân lương đóng BHTN 6 tháng liền kề là 22 triệu/tháng tại Vùng I (lương tối thiểu vùng 5,31 triệu theo NĐ 293/2025/NĐ-CP), bạn tính nhẩm quyền lợi của mình thế nào để lập ngân sách chuyển nghề?",
+        "choices": [
+          {
+            "text": "A. Mức hưởng = 60% × 22 triệu = 13,2 triệu/tháng (nằm dưới mức trần 5 × 5,31 triệu = 26,55 triệu/tháng); thời gian hưởng với 48 tháng đóng = 4 tháng (36 tháng đầu được 3 tháng + thêm đủ 12 tháng được +1 tháng, tối đa 12 tháng); được tính hưởng từ ngày làm việc thứ 11 sau khi nộp đủ hồ sơ.",
+            "score": 10,
+            "reply": "Tính toán chính xác tuyệt đối theo Luật Việc làm 2025! Có con số rõ ràng (13,2 triệu × 4 tháng = 52,8 triệu) giúp bạn lập kế hoạch tài chính chuyển nghề cực kỳ chủ động.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Nghĩ rằng đóng 48 tháng sẽ được hưởng 100% lương (22 triệu/tháng) trong vòng 12 tháng nên chi tiêu thoải mái không cần thắt lưng buộc bụng.",
+            "score": 2,
+            "reply": "Tính sai nặng! Mức hưởng tối đa chỉ là 60% bình quân 6 tháng (và bị chặn trần 5 lần lương tối thiểu vùng), số tháng hưởng với 48 tháng đóng là 4 tháng chứ không phải 12 tháng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Nghĩ rằng tiền trợ cấp sẽ về tài khoản ngay ngày hôm sau khi nộp hồ sơ và không cần đi thông báo tìm kiếm việc làm hàng tháng.",
+            "score": 3,
+            "reply": "Thời điểm hưởng tính từ ngày làm việc thứ 11 sau khi nộp đủ hồ sơ, và bạn bắt buộc phải thực hiện thông báo tìm kiếm việc làm hàng tháng đúng lịch kẻo bị tạm dừng hưởng!",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Bạn vừa định nhắn tin nghỉ ngang nhưng kịp dừng lại khi kiểm tra Luật Việc làm 2025. Hiện công ty vẫn đang chờ bạn ký biên bản thỏa thuận chấm dứt HĐLĐ và bàn giao trong 10 ngày. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Giữ bình tĩnh, thương lượng rõ các khoản thanh toán (lương, phép năm chưa nghỉ, trợ cấp mất việc/thôi việc nếu có), bàn giao chỉn chu để nhận Quyết định chấm dứt HĐLĐ hợp pháp và sổ BHXH đã chốt đúng hạn.",
+            "score": 9,
+            "reply": "Quyết định cực kỳ tỉnh táo! Bạn vừa giữ trọn 52,8 triệu quyền lợi BHTN vừa giữ mối quan hệ tham chiếu (reference) tốt cho công việc mới.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Vẫn cố tình nghỉ ngang rồi sau đó nhờ dịch vụ làm giả giấy chấm dứt hợp đồng để nộp BHTN.",
+            "score": 1,
+            "reply": "Làm giả giấy tờ hưởng bảo hiểm là hành vi gian lận có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm hình sự!",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Ký chấm dứt hợp đồng nhưng không kiểm tra xem công ty đã chốt sổ BHXH và đóng đủ tháng cuối chưa.",
+            "score": 4,
+            "reply": "Nếu công ty chưa đóng đủ hoặc chưa chốt sổ BHXH, hồ sơ hưởng BHTN của bạn sẽ bị treo không thể giải quyết kịp thời hạn 3 tháng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Bạn đã nghỉ việc được 2 tháng 10 ngày rồi mới sực nhớ ra mốc 3 tháng nộp hồ sơ BHTN. Bạn xử lý khẩn trương ra sao?",
+        "choices": [
+          {
+            "text": "A. Kiểm tra ngay tình trạng chốt sổ BHXH trên VssID và nộp hồ sơ hưởng BHTN ngay trong tuần này (trực tuyến qua Cổng DVC Quốc gia hoặc trực tiếp tại Trung tâm DVVL) trước khi hết hạn 3 tháng.",
+            "score": 9,
+            "reply": "Kịp giờ vàng! Bạn cứu trọn vẹn quyền lợi trợ cấp thất nghiệp 4 tháng cho giai đoạn chuyển nghề.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Nghĩ còn tận 20 ngày nên để tuần cuối cùng của tháng thứ 3 mới đi nộp cho thư thả.",
+            "score": 3,
+            "reply": "Nếu hồ sơ thiếu giấy tờ hoặc sổ BHXH có sai sót cần điều chỉnh, để sát ngày chót rất dễ bị lỡ hẳn thời hạn 3 tháng.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Nghe lời môi giới mạng đóng 'phí dịch vụ 3 triệu' để họ làm nhanh thay vì tự nộp miễn phí.",
+            "score": 2,
+            "reply": "Thủ tục nộp hồ sơ BHTN tại Trung tâm DVVL và Cổng DVC Quốc gia hoàn toàn miễn phí — đưa giấy tờ cá nhân cho môi giới rất dễ bị lừa đảo.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Bạn đã nhận quyết định hưởng 4 tháng trợ cấp thất nghiệp (13,2 triệu/tháng) và muốn nhân dịp này học thêm kỹ năng chuyển sang mảng Phân tích dữ liệu. Theo điểm mới của Luật Việc làm 2025 (hiệu lực 01/01/2026), bạn có thể tận dụng thêm quyền lợi gì ngoài tiền trợ cấp hàng tháng?",
+        "choices": [
+          {
+            "text": "A. Đăng ký gói hỗ trợ đào tạo, nâng cao trình độ kỹ năng nghề của Quỹ BHTN (được hỗ trợ học phí theo mức quy định VÀ có thêm khoản hỗ trợ tiền ăn trong thời gian học nghề — điểm mới nhân văn từ 2026), đồng thời thực hiện thông báo tìm kiếm việc làm hàng tháng đúng lịch.",
+            "score": 10,
+            "reply": "Tuyệt vời! Bạn khai thác trọn vẹn mạng lưới an sinh BHTN 2026: vừa có thu nhập đệm, vừa có BHYT miễn phí trong thời gian hưởng, vừa được hỗ trợ học nghề và tiền ăn để chuyển nghề an toàn.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đi làm toàn thời gian có ký HĐLĐ mới ngay tháng thứ 2 nhưng vẫn lén đi khai báo 'chưa có việc làm' để ăn trọn 4 tháng trợ cấp.",
+            "score": 1,
+            "reply": "Vi phạm pháp luật nghiêm trọng! Hệ thống BHXH liên thông sẽ phát hiện ngay việc bạn có việc làm mới — bạn sẽ bị thu hồi tiền trợ cấp, bị xử phạt và mất quyền bảo lưu các tháng BHTN chưa hưởng!",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chỉ nhận tiền trợ cấp hàng tháng rồi ở nhà nghỉ ngơi hết 4 tháng mới bắt đầu cập nhật CV và học kỹ năng mới.",
+            "score": 4,
+            "reply": "Lãng phí 4 tháng vàng có sự hỗ trợ tài chính; đến tháng thứ 4 mới bắt đầu tìm việc dễ tạo áp lực tài chính rất lớn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Trong tháng thứ 2 hưởng BHTN, bạn nhận được thư mời làm việc rất tốt và ký HĐLĐ chính thức. Bạn cần làm thủ tục gì với Trung tâm Dịch vụ việc làm?",
+        "choices": [
+          {
+            "text": "A. Thông báo có việc làm đúng hạn (trong vòng 3 ngày làm việc kể từ ngày có việc làm) kèm bản sao HĐLĐ để chấm dứt hưởng BHTN hợp pháp và được BẢO LƯU số tháng đóng BHTN chưa hưởng cho tương lai.",
+            "score": 10,
+            "reply": "Quá chuẩn xác! Thông báo đúng hạn giúp bạn vừa tuân thủ pháp luật vừa bảo lưu trọn vẹn phần thời gian đóng BHTN chưa dùng tới.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cứ im lặng không thông báo gì, tự động không đi điểm danh nữa cho hệ thống tự cắt.",
+            "score": 4,
+            "reply": "Không thông báo có việc làm mà bỏ thông báo tìm kiếm việc làm có thể bị chấm dứt hưởng theo diện vi phạm và KHÔNG được bảo lưu thời gian đóng còn lại.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Đề nghị công ty mới đừng đóng BHXH cho mình trong 2 tháng đầu để mình lĩnh nốt tiền trợ cấp thất nghiệp.",
+            "score": 1,
+            "reply": "Cố tình gian lận trục lợi Quỹ BHTN là hành vi vi phạm pháp luật và ảnh hưởng uy tín ngay khi mới vào công ty mới.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sau những vấp váp suýt mất quyền lợi BHTN, bạn đúc kết cẩm nang chuyển nghề an toàn năm 2026 gồm những nguyên tắc nào?",
+        "choices": [
+          {
+            "text": "A. Chấm dứt HĐLĐ hợp pháp & kiểm tra chốt sổ BHXH; nộp hồ sơ BHTN trong 3 tháng; nắm rõ mức hưởng 60% (trần 5× lương tối thiểu vùng); tận dụng hỗ trợ học nghề + tiền ăn 2026; và luôn khai báo trung thực khi có việc làm mới để bảo lưu thời gian đóng.",
+            "score": 8,
+            "reply": "Cẩm nang pháp lý cực kỳ chuẩn xác và thực tế giúp bạn luôn vững vàng trước mọi biến động thị trường lao động.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Coi tiền BHTN là khoản khó lấy nên lần sau nghỉ việc bỏ luôn cho đỡ mất công làm thủ tục.",
+            "score": 3,
+            "reply": "BHTN là quyền lợi chính đáng từ chính tiền đóng hàng tháng của bạn và doanh nghiệp — hoàn toàn không nên từ bỏ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Luôn nhờ môi giới ngoài làm trọn gói hồ sơ BHTN để khỏi phải tìm hiểu luật.",
+            "score": 2,
+            "reply": "Thủ tục BHTN đã rất thuận tiện và miễn phí qua Cổng DVC Quốc gia; tự nắm luật là cách bảo vệ mình an toàn nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  },
+  {
+    "id": "sc-legal-8",
+    "title": "64. Bảo vệ Dữ liệu Cá nhân theo Luật BVDLCN 2025 (91/2025/QH15) & Kiểm soát quyền iPhone",
+    "tag": "Pháp lý • Dữ liệu cá nhân 2025",
+    "lessonId": "legal-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "situation": "Bạn đi thuê căn hộ và đồng thời đăng ký thẻ thành viên tại một phòng tập gym. Nhân viên môi giới yêu cầu bạn gửi ảnh chụp 2 mặt CCCD qua Zalo để 'làm tạm hợp đồng nháp', còn ứng dụng phòng gym đòi quyền truy cập Danh bạ, Vị trí 'Luôn luôn' (Always) và Thư viện ảnh toàn bộ trên iPhone mới cho đăng ký. Bạn xử lý thế nào theo tinh thần Luật Bảo vệ Dữ liệu Cá nhân 2025 (91/2025/QH15)?",
+        "choices": [
+          {
+            "text": "A. Phân biệt rõ CCCD, vị trí và thông tin sinh trắc/sức khỏe là DỮ LIỆU CÁ NHÂN NHẠY CẢM: chỉ gửi ảnh CCCD khi thực sự cần ký hợp đồng chính thức và luôn đóng dấu chìm (watermark) ghi rõ mục đích + ngày tháng (ví dụ: 'Chỉ dùng ký HĐ thuê nhà ngày ../../2026'); còn ứng dụng gym thì chỉ cấp quyền tối thiểu cần thiết (từ chối Danh bạ, Vị trí Always và Ảnh toàn bộ).",
+            "score": 10,
+            "reply": "Quá bản lĩnh và chuẩn luật 2025! Watermark mục đích–ngày tháng ngăn ảnh CCCD bị tái sử dụng đi vay nóng/mở tài khoản ảo, còn nguyên tắc cấp quyền tối thiểu khóa chặt rò rỉ dữ liệu trên iPhone.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_a"
+          },
+          {
+            "text": "B. Gửi luôn ảnh CCCD gốc rõ nét qua Zalo cho nhanh, và bấm 'Cho phép tất cả' trên ứng dụng gym vì thấy ai cũng bấm thế.",
+            "score": 1,
+            "reply": "Cực kỳ nguy hiểm! Ảnh CCCD gốc không watermark rất dễ bị kẻ xấu lợi dụng định danh trái phép, còn cấp full quyền trên điện thoại biến dữ liệu vị trí và danh bạ của bạn thành món hàng bị thu thập vô tội vạ.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "nextNodeId": "r2_b"
+          },
+          {
+            "text": "C. Không gửi CCCD nhưng gửi ảnh hộ chiếu gốc không che thông tin thay thế, và tắt định vị của cả chiếc iPhone luôn.",
+            "score": 4,
+            "reply": "Hộ chiếu cũng là giấy tờ định danh nhạy cảm cần watermark khi gửi; còn tắt định vị toàn máy gây bất tiện khi dùng bản đồ/gọi xe trong khi chỉ cần giới hạn quyền cho từng ứng dụng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r2_c"
+          }
+        ]
+      },
+      "r2_a": {
+        "situation": "3 tháng sau, bạn không tập ở phòng gym đó nữa nhưng liên tục bị các bên thứ ba (bảo hiểm, bất động sản, spa lạ) gọi điện chào mời và đọc đúng tên, số điện thoại lẫn lịch sử tập luyện của bạn. Bạn thực thi quyền chủ thể dữ liệu theo Luật BVDLCN 2025 (91/2025/QH15) thế nào?",
+        "choices": [
+          {
+            "text": "A. Gửi yêu cầu chính thức bằng văn bản/email tới phòng gym thực hiện quyền RÚT LẠI SỰ ĐỒNG Ý cho mục đích tiếp thị/chia sẻ bên thứ ba và yêu cầu XÓA dữ liệu cá nhân không còn cần thiết (đồng thời hiểu rằng các chứng từ hóa đơn thuế/kế toán mà pháp luật bắt buộc lưu trữ sẽ được giữ theo thời hạn luật định).",
+            "score": 10,
+            "reply": "Chuẩn mực pháp lý 2025! Bạn thực thi chính xác quyền rút lại sự đồng ý và quyền yêu cầu xóa dữ liệu, đồng thời nắm rõ ngoại lệ lưu trữ bắt buộc theo luật thuế/kế toán nên lập luận cực kỳ thuyết phục.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Gọi điện chửi mắng nhân viên lễ tân phòng gym và đòi họ xóa sạch cả hóa đơn tài chính đã xuất cho bạn hồi trước.",
+            "score": 4,
+            "reply": "Nóng giận qua điện thoại không tạo bằng chứng văn bản; ngoài ra doanh nghiệp có nghĩa vụ pháp lý phải lưu hóa đơn kế toán/thuế nên yêu cầu xóa hóa đơn sẽ bị từ chối hợp lệ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 5
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Chấp nhận bị làm phiền mãi mãi vì nghĩ đã lỡ đăng ký hội viên rồi thì họ muốn dùng thông tin mình thế nào cũng được.",
+            "score": 2,
+            "reply": "Theo Luật BVDLCN 2025, sự đồng ý của bạn không phải là vĩnh viễn — bạn hoàn toàn có quyền rút lại sự đồng ý và yêu cầu chấm dứt xử lý dữ liệu cho mục đích quảng cáo.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "situation": "Sau khi gửi ảnh CCCD trần và bấm 'Cho phép tất cả' cho hàng loạt app, bạn thấy điện thoại nhận rất nhiều tin nhắn rác có đích danh tên mình và quảng cáo hiện đúng chỗ bạn vừa đi qua. Bạn xử lý khắc phục thế nào?",
+        "choices": [
+          {
+            "text": "A. Thực hiện ngay đợt rà soát quyền riêng tư trên iPhone (Cài đặt → Quyền riêng tư & Bảo mật): thu hồi quyền Vị trí 'Luôn luôn', tắt Theo dõi (App Tracking Transparency), rút quyền Danh bạ/Ảnh của các app không cần thiết, gỡ app rác; và từ nay mọi ảnh CCCD gửi đi đều gắn watermark mục đích + ngày tháng.",
+            "score": 9,
+            "reply": "Khắc phục cực kỳ bài bản! Rà soát quyền riêng tư định kỳ trên iPhone giúp chặn ngay 80% luồng thu thập dữ liệu ngầm.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Xóa tin nhắn rác và tiếp tục giữ nguyên quyền truy cập của tất cả các app vì sợ thu hồi thì app không chạy được.",
+            "score": 2,
+            "reply": "Xóa tin nhắn rác chỉ xử lý phần ngọn trong khi ứng dụng vẫn âm thầm thu thập vị trí và danh bạ mỗi ngày.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Mua một chiếc điện thoại mới nhưng vẫn đăng nhập lại và bấm 'Cho phép tất cả' cho các app cũ.",
+            "score": 2,
+            "reply": "Đổi máy mà không đổi thói quen phân quyền thì dữ liệu cá nhân vẫn tiếp tục bị khai thác như cũ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "situation": "Chủ nhà yêu cầu bạn gửi bản chụp CCCD để làm thủ tục đăng ký tạm trú. Bạn vừa muốn hợp tác đúng luật vừa muốn bảo vệ dữ liệu nhạy cảm của mình. Bạn làm thế nào?",
+        "choices": [
+          {
+            "text": "A. Gửi ảnh CCCD có đóng dấu chìm (watermark) chữ bán trong suốt chéo qua nền (không che khuất số định danh và khuôn mặt cần đối chiếu) ghi rõ 'Chỉ dùng đăng ký tạm trú tại [Địa chỉ] - Ngày ../../2026', hoặc xuất trình trực tiếp VNeID khi làm thủ tục.",
+            "score": 10,
+            "reply": "Rất khéo léo và chuẩn xác! Watermark đúng cách vừa đủ rõ để cơ quan chức năng/chủ nhà đối chiếu hợp lệ, vừa vô hiệu hóa nguy cơ bị đem đi dùng sai mục đích.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Bôi đen xóa hết toàn bộ số CCCD và ảnh mặt rồi mới gửi cho chủ nhà.",
+            "score": 3,
+            "reply": "Che mất thông tin bắt buộc khiến không thể làm thủ tục đăng ký tạm trú hợp pháp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Gửi ảnh gốc không watermark vào nhóm chat chung cư có 300 người cho tiện.",
+            "score": 1,
+            "reply": "Phát tán ảnh CCCD gốc vào nhóm công khai là rủi ro lộ lọt dữ liệu nhạy cảm ở mức cao nhất.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "situation": "Phòng gym đã xác nhận ngừng dùng thông tin của bạn cho tiếp thị và xóa dữ liệu không bắt buộc lưu trữ. Để duy trì 'vệ sinh dữ liệu cá nhân' lâu dài trên iPhone và ngoài đời thực, bạn thiết lập lịch kiểm tra định kỳ thế nào?",
+        "choices": [
+          {
+            "text": "A. Đặt lịch nhắc mỗi quý (3 tháng/lần) rà soát Quyền riêng tư & Bảo mật trên iPhone (Vị trí, Micro, Camera, Ảnh, Danh bạ, Theo dõi), đọc kỹ ô tích chọn đồng ý chia sẻ dữ liệu cho bên thứ ba trước khi ký bất kỳ biểu mẫu nào, và luôn dùng watermark cho mọi bản chụp giấy tờ tùy thân.",
+            "score": 10,
+            "reply": "Hoàn mỹ! Bạn đã biến Luật Bảo vệ Dữ liệu Cá nhân 2025 thành thói quen bảo vệ chủ động, nhẹ nhàng nhưng cực kỳ kiên cố trong cuộc sống số hằng ngày.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Làm một lần cho xong, 5 năm sau đổi điện thoại mới tính tiếp.",
+            "score": 4,
+            "reply": "Bạn liên tục cài thêm ứng dụng mới và đăng ký dịch vụ mới trong năm — không rà soát định kỳ thì các quyền thừa sẽ nhanh chóng tích tụ trở lại.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Cài thêm một ứng dụng 'dọn rác & bảo vệ quyền riêng tư' không rõ nguồn gốc đòi quyền truy cập toàn bộ máy để nó canh hộ.",
+            "score": 1,
+            "reply": "Tránh bẫy 'rước sói vào nhà'! Chính các app tiện ích không rõ nguồn gốc lại là nguồn thu thập dữ liệu trái phép nguy hiểm nhất.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "situation": "Sau khi gửi văn bản yêu cầu rút lại sự đồng ý, doanh nghiệp trả lời rằng họ vẫn phải giữ bản hóa đơn dịch vụ bạn đã thanh toán trong 10 năm theo Luật Kế toán, nhưng sẽ xóa số điện thoại của bạn khỏi danh sách tiếp thị. Bạn đánh giá phản hồi này thế nào?",
+        "choices": [
+          {
+            "text": "A. Xác nhận phản hồi này là ĐÚNG QUY ĐỊNH pháp luật (quyền yêu cầu xóa dữ liệu có ngoại lệ đối với dữ liệu phải lưu trữ bắt buộc theo luật chuyên ngành như kế toán/thuế), lưu lại email xác nhận ngừng tiếp thị của họ và tiếp tục rà soát quyền ứng dụng trên iPhone.",
+            "score": 10,
+            "reply": "Quá am hiểu và khách quan! Hiểu đúng cả quyền lợi lẫn ngoại lệ pháp luật giúp bạn làm việc với doanh nghiệp rất văn minh và hiệu quả.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khiếu nại gay gắt rằng họ đang lừa dối vì Luật BVDLCN buộc phải xóa sạch 100% không chừa bất kỳ hóa đơn nào.",
+            "score": 3,
+            "reply": "Hiểu nhầm ngoại lệ luật định khiến khiếu nại thiếu căn cứ pháp lý và làm mất thời gian của chính bạn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Xóa luôn email xác nhận của họ cho gọn hộp thư.",
+            "score": 5,
+            "reply": "Nên lưu lại email xác nhận rút quyền tiếp thị để làm bằng chứng nếu sau này vẫn bị làm phiền trái phép.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "situation": "Sau những phiền toái vì lộ dữ liệu cá nhân, bạn áp dụng ngay 3 hành động nền tảng nào trong tuần này?",
+        "choices": [
+          {
+            "text": "A. (1) Kiểm tra và thu hồi các quyền dư thừa trên iPhone (Vị trí, Ảnh, Danh bạ, Theo dõi), (2) Dùng watermark mục đích–ngày tháng trước khi gửi bất kỳ ảnh CCCD nào, (3) Chủ động gửi văn bản rút lại sự đồng ý tiếp thị tới các đơn vị không còn sử dụng dịch vụ.",
+            "score": 8,
+            "reply": "3 hành động cực kỳ gọn, dễ làm ngay hôm nay và giảm mạnh rủi ro rò rỉ dữ liệu cá nhân.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đổi sang một số điện thoại mới nhưng vẫn tiếp tục bấm 'Đồng ý tất cả' khi đăng ký dịch vụ.",
+            "score": 2,
+            "reply": "Đổi số điện thoại mà không đổi thói quen bảo vệ dữ liệu thì chỉ vài tháng sau số mới lại bị spam tương tự.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chia sẻ ảnh CCCD lên mạng xã hội hỏi mọi người xem có bị lộ thông tin gì không.",
+            "score": 1,
+            "reply": "Tuyệt đối không bao giờ đăng ảnh giấy tờ định danh lên không gian công cộng!",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "legal"
+  }
+]

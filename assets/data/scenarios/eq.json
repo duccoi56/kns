@@ -1,0 +1,2211 @@
+[
+  {
+    "id": "sc-burnout",
+    "title": "6. Dấu hiệu Kiệt sức (Burnout) kéo dài",
+    "tag": "Sức khỏe Tinh thần",
+    "lessonId": "eq-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Suốt 3 tuần nay, dù ngủ 7 tiếng bạn vẫn mệt rũ khi thức dậy, không còn hứng thú với công việc từng yêu thích và dễ cáu gắt với đồng nghiệp. Công việc vẫn đang dồn 4 đầu việc lớn cùng lúc.",
+        "choices": [
+          {
+            "text": "A. Nhận diện đây là tín hiệu Burnout; lập bảng Ma trận Eisenhower phân loại 4 dự án để xác định 2 việc trọng tâm nhất và chủ động đặt lịch trao đổi giảm tải với quản lý.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quản lý lắng nghe và đồng ý giãn tiến độ 1 dự án, nhưng vẫn hỏi bạn có thể hỗ trợ thêm 1 buổi họp tối thứ Sáu với đối tác không.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Uống thêm 2 ly cà phê đậm mỗi ngày và tự ép mình thức khuya làm nhanh cho hết việc. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 2,
+            "nextNodeId": "r2_a",
+            "reply": "Sang tuần thứ 4, bạn mất ngủ trầm trọng, đau đầu kéo dài và làm sai sót lớn trong báo cáo khách hàng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Xin nghỉ việc đột ngột ngay trong cơn mệt mỏi khi chưa có kế hoạch tài chính dự phòng. Phương án này ưu tiên sự thuận tiện tức thời trong ngắn hạn nhưng có nguy cơ khiến vấn đề lặp lại với mức độ căng thẳng cao hơn về sau.",
+            "score": 4,
+            "nextNodeId": "r2_c",
+            "reply": "Bạn tạm thoát khỏi áp lực công việc trước mắt nhưng lập tức lo âu vì Quỹ khẩn cấp chỉ đủ sống 1,5 tháng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh phanh khẩn cấp khi cơ thể báo động",
+        "situation": "Bạn vừa mắc sai sót nghiêm trọng trong báo cáo vì mất ngủ và đau đầu kéo dài. Nếu cố chịu thêm bạn sẽ sụp đổ hoàn toàn. Bạn xử lý thế nào?",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi cho đồng nghiệp vì giao số liệu chậm để tự bảo vệ mình.",
+            "score": 2,
+            "reply": "Vừa không giải quyết được tình trạng Burnout vừa đánh mất hoàn toàn niềm tin của cả đội nhóm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Giấu nhẹm tình trạng mệt mỏi và tiếp tục thức trắng 2 đêm nữa để \"chuộc lỗi\".",
+            "score": 1,
+            "reply": "Tình trạng kiệt sức chuyển sang suy nhược nặng và chuỗi sai sót sẽ càng nghiêm trọng hơn.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Thẳng thắn nhận lỗi và sửa báo cáo, đồng thời xin nghỉ phép 2–3 ngày hồi phục kết hợp trao đổi trung thực với quản lý để cắt bớt đầu việc quá tải; đi khám nếu mất ngủ kéo dài trên 4 tuần.",
+            "score": 10,
+            "reply": "Bước phanh an toàn cần thiết! Chữa sai sót bằng sự minh bạch và dừng cạn kiệt năng lượng giúp bạn phục hồi cả sức khỏe lẫn uy tín.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh bảo vệ khoảng nghỉ phục hồi",
+        "situation": "Quản lý đã đồng ý giãn 1 dự án nhưng hỏi thêm bạn có thể họp tối thứ Sáu với đối tác không. Bạn phản hồi thế nào để bảo vệ kế hoạch phục hồi?",
+        "choices": [
+          {
+            "text": "A. Đề xuất giải pháp không hy sinh buổi tối: gửi trước bản tóm tắt BLUF đầy đủ dữ liệu cho người đại diện dự họp (hoặc đề xuất dời sang sáng thứ Hai) để đảm bảo cuối tuần phục hồi năng lượng cho 2 dự án trọng tâm.",
+            "score": 10,
+            "reply": "Xuất sắc! Bạn vừa giữ trọn trách nhiệm với đối tác vừa bảo vệ được không gian nghỉ ngơi tinh thần cuối tuần.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Ngại từ chối vì quản lý vừa giúp mình nên nhận luôn buổi họp tối thứ Sáu. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 5,
+            "reply": "Bạn vẫn hoàn thành việc nhưng quá trình hồi phục bị kéo chậm lại vì ranh giới buổi tối tiếp tục bị phá vỡ.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 4
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Từ chối thẳng mà không gửi thông tin hỗ trợ nào cho buổi họp. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "reply": "Thiếu tinh thần phối hợp khiến quản lý khó tin tưởng giao quyền chủ động cho bạn ở những lần sau.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh ổn định tài chính & phục hồi có kế hoạch",
+        "situation": "Bạn đã nộp đơn nghỉ việc trong cơn mệt mỏi và chỉ còn 1,5 tháng tiền dự phòng. Bạn làm gì trong 2 tuần đầu để không rơi vào khủng hoảng kép (kiệt sức + hết tiền)?",
+        "choices": [
+          {
+            "text": "A. Kích hoạt ngay Ngân sách thời chiến, hoàn tất thủ tục chốt sổ BHXH & nộp hồ sơ BHTN đúng luật (nếu đủ điều kiện), dành 7 ngày đầu phục hồi giấc ngủ rồi lập kế hoạch 60 ngày tìm việc mới phù hợp ranh giới.",
+            "score": 9,
+            "reply": "Rất tỉnh táo! Bạn vừa tận dụng được lưới an toàn BHTN 2026, vừa phục hồi sức khỏe có cấu trúc thay vì hoảng loạn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Vội vàng nhận ngay một công việc mới cũng có áp lực tương tự chỉ vì sợ hết tiền. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "reply": "Bạn chỉ đổi chỗ làm chứ chưa đổi cách quản trị năng lượng — nguy cơ tái Burnout sau 3 tháng rất cao.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Dùng thẻ tín dụng đi du lịch dài ngày để \"chữa lành\" rồi về tính tiếp. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 1,
+            "reply": "Áp lực nợ thẻ khi chưa có thu nhập mới sẽ tạo ra cơn stress còn nặng hơn lúc trước khi nghỉ việc.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"6. Dấu hiệu Kiệt sức (Burnout) kéo dài\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"6. Dấu hiệu Kiệt sức (Burnout) kéo dài\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"6. Dấu hiệu Kiệt sức (Burnout) kéo dài\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-1",
+    "title": "17. Mất phương hướng nghề nghiệp & Điểm mù năng lực",
+    "tag": "Tự nhận thức (Johari & Ikigai)",
+    "lessonId": "eq-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Đánh giá bản thân giữa năm",
+        "situation": "Sau 3 năm làm chuyên viên vận hành, bạn thấy chán nản dù lương ổn (22 triệu/tháng). Bạn định nghỉ ngang sang làm thiết kế tự do vì thấy trên mạng nhiều người khoe thu nhập cao, dù chưa từng làm dự án thực tế nào.",
+        "choices": [
+          {
+            "text": "A. Nộp đơn nghỉ ngay cuối tháng để 'ép bản thân phải thành công', không cần hỏi ý kiến ai.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Bạn nghỉ việc theo cảm xúc nhất thời mà chưa kiểm chứng năng lực hay giá trị cốt lõi. Sau 2 tuần ở nhà, bạn rơi vào hoang mang vì chưa có khách hàng nào.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Ghi Nhật ký Năng lượng 3 ngày (việc nào nạp pin/hút pin), liệt kê 3 giá trị không thỏa hiệp và xin phản hồi thẳng từ 2 đồng nghiệp thân về điểm mạnh/điểm mù (Johari).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Rất bài bản! Bạn nhận ra mình kiệt sức không phải vì ngành vận hành mà vì làm báo cáo lặp lại; bạn rất hào hứng khi tối ưu quy trình và hướng dẫn người mới.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Im lặng chịu đựng tiếp 1 năm nữa, không thay đổi gì vì sợ rủi ro.",
+            "score": 5,
+            "nextNodeId": "r2_a",
+            "reply": "Bạn giữ được thu nhập an toàn nhưng năng lượng tiếp tục tụt dốc. Cuối quý, sếp nhận xét bạn làm việc thiếu chủ động hơn trước.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 7
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Đối diện vùng mù (Johari Window)",
+        "situation": "Một đồng nghiệp tin cậy phản hồi thẳng: 'Bạn giải quyết vấn đề rất nhanh nhưng hay ôm việc tự làm và ít chia sẻ tiến độ, nên sếp không thấy đóng góp của bạn'. Bạn nghe hơi chạnh lòng.",
+        "choices": [
+          {
+            "text": "A. Cảm ơn họ đã nói thật, hỏi thêm 1 ví dụ cụ thể gần đây và ghi lại vào sổ tự nhận thức để đối chiếu.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Xuất sắc! Bạn đã mở rộng Vùng Mở (Open Area) theo Cửa sổ Johari mà không bật cơ chế phòng vệ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Giải thích ngay: 'Tại mọi người bận quá nên mình tự làm cho nhanh chứ có muốn giấu đâu!'.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Đồng nghiệp ngại va chạm nên cười trừ và không góp ý sâu nữa. Bạn bỏ lỡ cơ hội thấy rõ điểm mù lớn nhất của mình.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Nghĩ họ ghen tị với mình nên bỏ qua hoàn toàn lời góp ý đó.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Điểm mù vẫn giữ nguyên. Trong đợt xét thăng chức 3 tháng sau, bạn tiếp tục bị đánh giá thiếu khả năng phối hợp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Phục hồi chủ động sau lời nhắc của sếp",
+        "situation": "Sếp hẹn nói chuyện 1-1: 'Dạo này anh thấy em có vẻ đuối, em muốn định hướng vai trò của mình thế nào trong 6 tháng tới?'.",
+        "choices": [
+          {
+            "text": "A. Thành thật chia sẻ kết quả rà soát điểm mạnh (tối ưu quy trình & đào tạo), đề xuất nhận thêm mảng cải tiến vận hành thay vì chỉ nhập liệu.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sếp rất ủng hộ và giao bạn dẫn dắt 1 dự án chuẩn hóa quy trình cho nhân sự mới — đúng vùng giao thoa Ikigai của bạn!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Trả lời qua loa: 'Em vẫn ổn ạ, anh giao gì em làm nấy'.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn tiếp tục bị xếp vào các đầu việc lặp lại không phù hợp với giá trị cốt lõi của mình.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Xin sếp cho 1 tuần để tự rà soát điểm mạnh và gửi lại đề xuất cụ thể.",
+            "score": 8,
+            "nextNodeId": "r3_mid",
+            "reply": "Cách xử lý điềm tĩnh và có trách nhiệm! Bạn có thêm thời gian làm Nhật ký Năng lượng trước khi chốt hướng đi.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 8
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Xử lý khủng hoảng sau khi nghỉ vội",
+        "situation": "Sau 3 tuần nghỉ việc, bạn mới nhận ra nghề thiết kế đòi hỏi 6–12 tháng rèn tay nghề, trong khi tiền dự phòng chỉ đủ sống 2 tháng. Bạn làm gì bây giờ?",
+        "choices": [
+          {
+            "text": "A. Dừng tự trách, rà soát lại 4 vòng tròn Ikigai: tìm ngay việc vận hành/tối ưu quy trình để ổn định dòng tiền, đồng thời học thử thiết kế vào buổi tối.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định tỉnh táo! Bạn nhanh chóng lấy lại nhịp an toàn tài chính và thử nghiệm đam mê mà không đánh cược sinh kế.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Vay thẻ tín dụng để đóng khóa học thiết kế 30 triệu với hy vọng 'đổi đời nhanh'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Áp lực nợ lãi cao khiến bạn càng mất bình tĩnh, không thể tập trung học sâu.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Gọi nhờ 2 người anh/chị trong ngành góp ý thẳng về điểm mạnh thực sự của mình trước khi nộp CV mới.",
+            "score": 8,
+            "nextNodeId": "r3_mid",
+            "reply": "Phản hồi từ bên ngoài giúp bạn định vị lại hồ sơ sắc nét hơn hẳn.",
+            "metrics": {
+              "eff": 8,
+              "rel": 9,
+              "safe": 8
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm định bằng thử nghiệm nhỏ",
+        "situation": "Bạn đã xác định rõ 3 giá trị cốt lõi (Tự chủ, Học hỏi, Tạo tác động thực) và nhận dự án thử nghiệm mới. Làm sao duy trì tự nhận thức lâu dài?",
+        "choices": [
+          {
+            "text": "A. Đặt lịch 15 phút cuối mỗi tháng đối chiếu công việc thực tế với 3 giá trị cốt lõi và xin phản hồi 1 lần/quý.",
+            "score": 10,
+            "reply": "Hoàn hảo! Tự nhận thức không phải bài trắc nghiệm làm 1 lần mà là thói quen hiệu chỉnh la bàn định kỳ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nghĩ mình đã hiểu bản thân đủ rồi nên không cần ghi chép hay hỏi phản hồi nữa.",
+            "score": 5,
+            "reply": "Giá trị sống thay đổi theo từng giai đoạn; bỏ qua việc rà soát dễ khiến bạn trượt lại vào lối mòn cũ sau 1–2 năm.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Dành 3 tiếng mỗi tối phân tích đi phân tích lại xem mình có chọn sai không.",
+            "score": 4,
+            "reply": "Cẩn thận bẫy 'tự phân tích quá mức' (over-introspection)! Hành động và kiểm chứng thực tế quan trọng hơn suy diễn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chốt lộ trình thực tế 90 ngày",
+        "situation": "Bạn đã có cái nhìn rõ hơn về điểm mạnh và điểm mù. Bước đi tiếp theo nào vừa an toàn vừa giúp mở rộng Ikigai?",
+        "choices": [
+          {
+            "text": "A. Chọn 1 kỹ năng bổ trợ gần nhất với thế mạnh hiện tại, thử nghiệm trong 90 ngày và đo mức độ hào hứng + phản hồi thị trường.",
+            "score": 10,
+            "reply": "Rất chuẩn xác! Đây là cách dịch chuyển nghề nghiệp có kiểm soát rủi ro và dựa trên dữ liệu thực tế.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đăng ký cùng lúc 4 khóa học khác ngành để xem cái nào hợp.",
+            "score": 5,
+            "reply": "Ôm đồm dễ gây loãng năng lượng và bỏ dở giữa chừng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Chờ đến khi tìm thấy 'đam mê 100% hoàn hảo' mới bắt đầu hành động.",
+            "score": 3,
+            "reply": "Đam mê bền vững thường hình thành SAU khi bạn làm giỏi và thấy giá trị tạo ra, không phải chờ trên giấy.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Thiết lập lại nền tảng",
+        "situation": "Bạn đang thấy mệt mỏi và mất phương hướng rõ rệt. Bạn chọn cách nào để khởi động lại?",
+        "choices": [
+          {
+            "text": "A. Quay về bước cơ bản nhất: nghỉ ngủ đủ 2 ngày, ghi Nhật ký Năng lượng 3 ngày và trò chuyện với 1 người mentor tin cậy.",
+            "score": 9,
+            "reply": "Không bao giờ là quá muộn để dừng lại và đo lại la bàn cá nhân một cách tỉnh táo!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục so sánh bản thân với các bài khoe thành công trên mạng xã hội mỗi tối.",
+            "score": 2,
+            "reply": "So sánh mặt sau của mình với mặt tiền của người khác chỉ làm tăng lo âu và mù mờ giá trị thật.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đổ lỗi cho môi trường và giữ nguyên thói quen cũ.",
+            "score": 3,
+            "reply": "Bạn đánh mất quyền chủ động định hình cuộc sống của chính mình.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-2",
+    "title": "18. Bị chỉ trích gay gắt trước phòng họp (S.T.O.P)",
+    "tag": "Quản trị cảm xúc (S.T.O.P & 4-7-8)",
+    "lessonId": "eq-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cơn sóng cảm xúc 90 giây",
+        "situation": "Trong cuộc họp giao ban 12 người, trưởng phòng bộ phận khác bất ngờ đập bàn nói to: 'Bên bạn làm ăn kiểu gì mà để khách phàn nàn, thiếu chuyên nghiệp quá!'. Thực tế lỗi xuất phát từ bộ phận của họ gửi sai thông số. Tim bạn đập thình thịch, mặt nóng bừng.",
+        "choices": [
+          {
+            "text": "A. Quát lại ngay: 'Anh xem lại bên anh đi, gửi sai số liệu còn đổ thừa cho người khác!'",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Cuộc họp biến thành trận cãi vã tay đôi. Dù bạn đúng về số liệu, lãnh đạo cấp trên lại ấn tượng xấu vì cả hai mất bình tĩnh.",
+            "metrics": {
+              "eff": 4,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "B. Áp dụng S.T.O.P: Dừng lại 3 giây, hít chậm thở sâu qua mũi, thầm gọi tên 'mình đang rất giận vì bị đổ oan', rồi nói điềm tĩnh: 'Em ghi nhận sự cố khách hàng đang gấp, cho em 2 phút mở lại log gửi số liệu để cả hai bên cùng đối chiếu chính xác.'",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá bản lĩnh! Nhờ vượt qua cơn sóng hóa chất 90 giây, giọng bạn giữ được sự vững vàng và kéo cả phòng họp quay về dữ kiện khách quan.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Im bặt, cúi mặt nhận hết lỗi về mình dù biết mình không sai để cuộc họp chóng qua.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Cuộc họp kết thúc nhanh nhưng bạn ấm ức suốt cả tuần và bị ghi biên bản lỗi không phải của đội mình.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Khi đối phương vẫn cố lấp liếm",
+        "situation": "Khi bạn chiếu email log chứng minh bên họ gửi sai thông số, vị trưởng phòng kia vẫn gắt: 'Thế bên bạn nhận về không biết tự kiểm tra lại à?'.",
+        "choices": [
+          {
+            "text": "A. Giữ tông giọng trung tính: 'Ưu tiên số 1 lúc này là gửi bản sửa cho khách trước 15h hôm nay. Sau đó hai bên chốt checklist đối chiếu 2 bước để không lặp lại nữa nhé.'",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Đỉnh cao EQ! Bạn không sa vào bẫy hơn thua mà giữ trọn vị thế người giải quyết vấn đề chuyên nghiệp trước toàn phòng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cười khẩy: 'Nếu việc nào bên em cũng làm thay bên anh thì cần gì hai bộ phận nữa'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Câu châm chọc khiến bầu không khí đông cứng trở lại và tạo thù hằn ngầm cho các dự án sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 2,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Nổi nóng đập sổ xuống bàn bỏ ra khỏi phòng họp.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Mọi lợi thế bạn vừa xây dựng ở Vòng 1 tan biến hoàn toàn vì hành động mất kiểm soát.",
+            "metrics": {
+              "eff": 1,
+              "rel": 1,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Xử lý sau cuộc họp khi ấm ức dâng cao",
+        "situation": "Rời phòng họp, bạn tức đến run tay và muốn nhắn 1 tin thật dài vào nhóm chat chung của công ty để 'bóc phốt' bộ phận kia.",
+        "choices": [
+          {
+            "text": "A. Ra ngoài hít thở 4-7-8 đủ 4 chu kỳ cho hạ nhịp tim, rồi gửi email ngắn gọn, khách quan đính kèm log số liệu và đề xuất phương án khắc phục chung cho các bên liên quan.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! Bạn đã kịp dừng cơn bốc đồng, vừa bảo vệ uy tín đội mình bằng dữ kiện minh bạch, vừa giữ được sự chuyên nghiệp.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhắn ngay vào nhóm chat 50 người để xả giận.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Tin nhắn nóng giận để lại dấu vết lâu dài và khiến sếp đánh giá bạn thiếu kỹ năng kiểm soát cảm xúc.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tiếp tục im lặng chịu trận và tối về trút giận lên người nhà.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Cảm xúc bị dồn nén không biến mất mà chuyển hướng sang làm tổn thương người thân.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Hạ nhiệt sau khi lỡ cãi nhau gay gắt",
+        "situation": "Sếp tổng phải đứng ra cắt ngang cuộc tranh cãi và cho nghỉ giải lao 10 phút. Bạn vẫn còn rất căng thẳng.",
+        "choices": [
+          {
+            "text": "A. Vào góc yên tĩnh thực hiện 4 nhịp thở 4-7-8, uống ngụm nước mát; quay lại xin lỗi vì lúc nãy hơi mất bình tĩnh rồi trình bày ngắn gọn log dữ liệu và giải pháp cho khách.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Khả năng tự điều chỉnh và nhận trách nhiệm về thái độ giúp bạn lấy lại đáng kể sự tôn trọng từ sếp tổng.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Quay lại phòng họp tiếp tục tranh luận tay đôi cho đến khi bên kia phải xin lỗi.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Cuộc họp vỡ trận, khách hàng bị chậm tiến độ và cả hai bị khiển trách.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Nhắn xin nghỉ nửa ngày vì 'đau đầu' để tránh mặt.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Trốn tránh khiến vấn đề bị treo lơ lửng và để lại ấn tượng thiếu bản lĩnh.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Xả stress sinh lý cuối ngày",
+        "situation": "Sự cố đã giải quyết êm đẹp nhưng cuối ngày vai gáy bạn vẫn căng cứng vì dư âm căng thẳng. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Đi bộ nhanh 20 phút, ghi lại 2 dòng điều mình làm tốt hôm nay để kết thúc vòng stress sinh học.",
+            "score": 10,
+            "reply": "Hoàn hảo! Vận động nhẹ giúp cơ thể xả nốt adrenaline/cortisol còn sót lại, không mang áp lực về nhà.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Uống 3 lon bia để quên đi sự bực bội.",
+            "score": 4,
+            "reply": "Rượu bia chỉ làm tê liệt tạm thời và phá giấc ngủ sâu, hôm sau cơ thể càng mệt hơn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Tiếp tục kể xấu vị trưởng phòng kia suốt 2 tiếng với bạn bè.",
+            "score": 5,
+            "reply": "Nhai đi nhai lại cơn giận (rumination) khiến não liên tục tiết lại hormone căng thẳng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chốt bài học kiểm soát kích hoạt",
+        "situation": "Sự việc tạm lắng, nhưng bạn nhận ra mình rất dễ bị kích hoạt khi bị nói nặng lời trước đám đông.",
+        "choices": [
+          {
+            "text": "A. Tạo câu neo sẵn cho lần sau ('Cho em xin 15 phút rà lại số liệu để trao đổi chính xác') và luyện thở 4-7-8 mỗi tối 2 phút.",
+            "score": 9,
+            "reply": "Rất thực tế! Khi đã luyện phản xạ lúc bình thường, não sẽ gọi ra được ngay khi vào tình huống áp lực.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Quyết định từ nay tránh phát biểu trong mọi cuộc họp lớn.",
+            "score": 4,
+            "reply": "Né tránh không giúp tăng nội lực mà còn làm giảm cơ hội phát triển của bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Ghi thù và chờ cơ hội bắt lỗi ngược lại bên kia.",
+            "score": 2,
+            "reply": "Tâm lý trả đũa bào mòn năng lượng của chính bạn trước tiên.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi sau sự cố cảm xúc",
+        "situation": "Hôm sau bình tĩnh lại, bạn thấy hối hận vì đã phản ứng kém hiệu quả. Bạn chọn bước tiếp theo nào?",
+        "choices": [
+          {
+            "text": "A. Chủ động gặp riêng 5 phút: xin lỗi về cách phản ứng nóng nảy, tập trung thống nhất quy trình phối hợp mới rõ ràng.",
+            "score": 9,
+            "reply": "Rất trưởng thành! Sửa sai kịp thời giúp hóa giải căng thẳng và chứng minh bạn kiểm soát được bản thân.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Giả vờ như không có chuyện gì xảy ra và tránh mặt hoàn toàn.",
+            "score": 4,
+            "reply": "Bức tường lạnh giữa hai bộ phận kéo dài sẽ làm hỏng tiến độ nhiều việc sau này.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Nghĩ mình 'tính nóng trời sinh không sửa được' nên bỏ mặc.",
+            "score": 2,
+            "reply": "Kiểm soát cảm xúc là kỹ năng luyện được bằng S.T.O.P, không phải bản tính bất biến.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-3",
+    "title": "19. Bỏ cuộc sau 4 ngày tập thể dục (Atomic Habits)",
+    "tag": "Xây dựng thói quen (1% mỗi ngày)",
+    "lessonId": "eq-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Thiết kế thói quen khởi đầu",
+        "situation": "Bạn quyết tâm rèn thể lực và đọc sách. Sau 3 lần trước đều bỏ cuộc sau 1 tuần vì đặt mục tiêu 'chạy 10km + đọc 50 trang mỗi ngày', lần này bạn bắt đầu lại từ thứ Hai.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Quy tắc 2 phút & Thiết kế môi trường: đặt sẵn giày chạy ngay cửa, sách trên gối; cam kết mỗi ngày chỉ cần xỏ giày đi bộ 5 phút và đọc 2 trang sách sau khi đánh răng tối.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá chuẩn Atomic Habits! Ma sát khởi động gần như bằng 0 nên bạn duy trì trọn vẹn tuần đầu rất nhẹ nhàng, thậm chí nhiều hôm tự chạy thêm 20 phút.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mua luôn gói gym 1 năm 15 triệu cách nhà 7km để 'xót tiền mà phải đi tập 90 phút mỗi ngày'.",
+            "score": 4,
+            "nextNodeId": "r2_c",
+            "reply": "Ma sát di chuyển 7km giờ tan tầm quá lớn. Đến ngày thứ 5 trời mưa, bạn bỏ tập và bắt đầu thấy chán nản.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chờ khi nào 'có hứng và rảnh việc' trong ngày thì mới tập.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Không có tín hiệu (Cue) cố định nên hết ngày bạn luôn bị công việc cuốn đi và quên mất việc tập.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Ngày thứ 11 bận đột xuất",
+        "situation": "Đến thứ Năm tuần thứ 2, bạn phải tăng ca đến 21h30, người rã rời nên lỡ không tập hôm nay. Sáng thứ Sáu trời lại mưa phùn, bạn có nguy cơ bỏ ngày thứ 2 liên tiếp.",
+        "choices": [
+          {
+            "text": "A. Áp dụng nguyên tắc 'Không bỏ lỡ 2 ngày liên tiếp': bật video giãn cơ/plank đúng 3 phút ngay trong phòng khách để giữ mạch chuỗi không đứt.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tuyệt vời! Bạn bảo vệ được danh tính 'người tập luyện đều đặn' thay vì rơi vào tâm lý 'lỡ hỏng rồi bỏ luôn'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nghĩ 'đã đứt chuỗi rồi, đợi sang thứ Hai tuần sau bắt đầu lại từ đầu cho đẹp'.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Hiệu ứng 'tất cả hoặc không gì cả' khiến bạn nghỉ liền 4 ngày và mất hoàn toàn đà tâm lý.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tự phạt bản thân phải chạy bù 2 tiếng vào tối thứ Sáu dù đang thiếu ngủ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Tập bù quá sức khi kiệt lực khiến não gắn 'tập thể dục = đau đớn', làm bạn ghét thói quen này.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Sửa lỗi thiếu tín hiệu",
+        "situation": "Hết tuần đầu bạn mới tập được đúng 1 buổi vì cứ quên. Bạn điều chỉnh hệ thống thế nào?",
+        "choices": [
+          {
+            "text": "A. Chồng thói quen (Habit Stacking): gắn lịch cố định 'Ngay sau khi thay đồ đi làm về → xỏ giày đi bộ 10 phút' và đặt nhắc lịch trên điện thoại.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn xác! Khi có tín hiệu rõ ràng gắn vào thói quen cũ, bạn không cần tốn ý chí để quyết định nữa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tự trách mình 'lười biếng, thiếu kỷ luật' rồi viết quyết tâm dán đầy tường.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Đổ lỗi cho ý chí thay vì sửa thiết kế môi trường không giải quyết được gốc rễ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Rủ 1 người bạn ở cùng khu đi bộ chung 15 phút mỗi tối thứ 2-4-6.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Rất thông minh! Tận dụng quy luật 'Làm cho hấp dẫn' và trách nhiệm xã hội giúp bạn đi đều hơn hẳn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 10,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Gỡ ma sát môi trường",
+        "situation": "Bạn thấy mình mất 40 phút kẹt xe mới tới phòng gym nên 10 ngày rồi chưa quay lại. Bạn xử lý sao?",
+        "choices": [
+          {
+            "text": "A. Chuyển sang tập 15 phút tại nhà/công viên gần nhà các ngày thường, chỉ đi phòng gym xa vào sáng cuối tuần cho đỡ ma sát.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Linh hoạt và thực tế! Giảm ma sát là chìa khóa số 1 để duy trì hành vi dài hạn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Bỏ luôn việc tập vì nghĩ 'đã mua gym mà không đi được thì tập ở nhà chẳng ăn thua'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Tư duy cầu toàn khiến bạn mất cả tiền lẫn sức khỏe.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Mang sẵn đồ tập lên công ty và đi thẳng sang phòng gym gần nơi làm việc trước khi về nhà.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Thiết kế môi trường cực hay — loại bỏ bước về nhà rồi lại phải thay đồ đi ra!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Nâng cấp bền vững sau 30 ngày",
+        "situation": "Sau 30 ngày, bạn đã duy trì đều đặn 5 buổi/tuần và đọc xong 1 cuốn sách. Bạn làm gì để giữ nhịp suốt cả năm?",
+        "choices": [
+          {
+            "text": "A. Tăng cường độ từ từ 5–10% mỗi 2 tuần và tiếp tục đánh dấu lịch theo dõi (Habit Tracker) tạo cảm giác hài lòng tức thì.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn đã khép kín đủ 4 quy luật của vòng lặp thói quen: Rõ ràng – Hấp dẫn – Dễ dàng – Hài lòng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy dễ quá nên nhảy vọt lên tập 2 tiếng/ngày và đọc 50 trang/ngày ngay lập tức.",
+            "score": 4,
+            "reply": "Tăng tải quá nhanh dễ gây chấn thương và phá vỡ cân bằng công việc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Thưởng cho mình bằng cách nghỉ tập trọn 2 tuần.",
+            "score": 4,
+            "reply": "Nghỉ quá dài làm phai tín hiệu tự động, rất khó quay lại nhịp cũ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Tái khởi động không mặc cảm",
+        "situation": "Bạn vừa bị gián đoạn 4 ngày và thấy hơi ngại bắt đầu lại.",
+        "choices": [
+          {
+            "text": "A. Quay về phiên bản 2 phút ngay tối nay (đi bộ 5 phút / đọc 2 trang) để não khởi động lại mạch tự động.",
+            "score": 10,
+            "reply": "Chính xác! Thu nhỏ lại về ngưỡng 2 phút là cách nhanh nhất để vượt qua lực cản tái khởi động.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đợi sang đầu tháng sau lập kế hoạch mới thật hoành tráng.",
+            "score": 3,
+            "reply": "Trì hoãn theo mốc lịch đẹp chỉ kéo dài thêm thói quen cũ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Bỏ mục tiêu thể dục, chỉ tập trung làm việc.",
+            "score": 3,
+            "reply": "Sức khỏe giảm sút sẽ kéo hiệu suất làm việc xuống theo.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phá vỡ vòng lặp bỏ cuộc",
+        "situation": "Bạn đang muốn bỏ cuộc vì nghĩ 'mình không có tố chất kỷ luật'. Bạn chọn cách nào?",
+        "choices": [
+          {
+            "text": "A. Đổi góc nhìn: kỷ luật đến từ hệ thống dễ làm. Chọn duy nhất 1 thói quen nhỏ 2 phút và dọn sẵn dụng cụ ngay tầm mắt.",
+            "score": 9,
+            "reply": "Bắt đầu lại đúng phương pháp sẽ cho kết quả khác hẳn các lần trước!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Xem thêm 10 video truyền động lực trên mạng mà không tập phút nào.",
+            "score": 2,
+            "reply": "Cảm giác phấn khích ảo từ video động lực không tạo ra thói quen thực.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Chấp nhận bỏ cuộc hoàn toàn.",
+            "score": 2,
+            "reply": "Bạn bỏ qua lợi ích kép rất lớn của thay đổi nhỏ 1% mỗi ngày.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-5",
+    "title": "20. Được thăng chức nhưng sợ bị phát hiện 'kém cỏi'",
+    "tag": "Vượt Hội chứng Kẻ mạo danh",
+    "lessonId": "eq-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cạm bẫy tự nghi ngờ",
+        "situation": "Bạn vừa được đề bạt lên làm Trưởng nhóm dự án sau 2 năm đạt KPI vượt chỉ tiêu. Thay vì vui, bạn lo lắng: 'Chắc do mấy anh chị giỏi nghỉ hết nên sếp mới chọn mình, thế nào họp tới mọi người cũng phát hiện mình không đủ tầm'.",
+        "choices": [
+          {
+            "text": "A. Xin từ chối vị trí luôn vì nghĩ mình phải giỏi 100% mọi mảng trước mới dám nhận.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Bẫy cầu toàn khiến bạn tự đóng cánh cửa phát triển lớn dù thực tế bạn hoàn toàn đủ nền tảng để học và làm tốt.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "B. Nhận diện đây là Hội chứng Kẻ mạo danh, mở Sổ Bằng chứng Năng lực (Brag Document) liệt kê 5 kết quả cụ thể bằng số bạn đã tạo ra, và vạch rõ 2 kỹ năng quản lý cần học thêm trong 60 ngày đầu.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Tuyệt vời! Bạn vừa neo tự tin vào dữ kiện khách quan, vừa phân biệt rạch ròi giữa 'tự ti vô căn cứ' và 'khoảng trống kỹ năng cần học'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Nhận chức nhưng cố tỏ ra mình biết tuốt, thức đêm cày 14 tiếng/ngày để không ai thấy mình phải hỏi.",
+            "score": 4,
+            "nextNodeId": "r2_a",
+            "reply": "Áp lực 'phải hoàn hảo' khiến bạn kiệt sức nhanh chóng và dễ mắc sai sót do thiếu ngủ.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Gặp câu hỏi khó trong cuộc họp đầu tiên",
+        "situation": "Trong buổi họp đầu với ban giám đốc, Giám đốc Tài chính hỏi 1 chỉ số chuyên sâu ngoài phạm vi bạn từng phụ trách. Mọi ánh mắt đổ dồn vào bạn.",
+        "choices": [
+          {
+            "text": "A. Chuyển sang tâm thế 'Người học nhanh': 'Chỉ số chi tiết phần này em chưa nắm chính xác tại chỗ. Em xin phép đối chiếu với kế toán và gửi số chuẩn cho anh trước 15h chiều nay.'",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quá bản lĩnh! Lãnh đạo đánh giá rất cao sự trung thực, điềm tĩnh và cam kết thời hạn rõ ràng hơn là đoán mò.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Đoán đại một con số cho có vẻ tự tin để khỏi mất mặt.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Số liệu bị phát hiện sai ngay cuối buổi, làm sụt giảm nghiêm trọng uy tín của bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Lúng túng xin lỗi rối rít: 'Em xin lỗi em mới lên nên còn kém lắm, chưa biết gì phần này ạ'.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Tự hạ thấp bản thân quá mức khiến đối tác và cấp trên bắt đầu nghi ngờ năng lực thật của bạn.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Thoát bẫy làm việc quá sức để chứng minh",
+        "situation": "Sau 3 tuần làm 14 tiếng/ngày vì sợ bị chê, bạn bắt đầu mất ngủ và ngại giao việc cho thành viên trong nhóm.",
+        "choices": [
+          {
+            "text": "A. Dừng ôm đồm: họp 1-1 với sếp chốt lại kỳ vọng thực tế cho 90 ngày đầu, và giao rõ đầu việc cho nhóm thay vì tự gánh hết.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sếp bất ngờ nói: 'Anh không cần em làm thay cả nhóm, anh cần em điều phối tốt'. Bạn trút được gánh nặng khổng lồ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Cố gồng thêm 2 tháng nữa cho đến khi hoàn hảo 100%.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Cơ thể quá tải khiến bạn kiệt sức ngay trước đợt đánh giá thử thách quản lý.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chia sẻ cảm giác áp lực với 1 anh quản lý đi trước để học kinh nghiệm vượt giai đoạn chuyển giao.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Bạn nhận ra gần như quản lý mới nào cũng từng có cảm giác này — tâm lý nhẹ nhõm hơn rất nhiều.",
+            "metrics": {
+              "eff": 8,
+              "rel": 9,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Sếp hỏi lại lý do từ chối",
+        "situation": "Sếp gọi riêng: 'Anh thấy em làm rất chắc tay 2 năm nay, tại sao em lại ngại nhận vị trí Trưởng nhóm?'.",
+        "choices": [
+          {
+            "text": "A. Nói thẳng: 'Em rất trân trọng cơ hội. Em hơi lo phần quản lý ngân sách mới, nếu có 1 tháng anh kèm cặp mảng đó thì em rất sẵn sàng nhận và cam kết làm tốt.'",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Sếp đồng ý ngay! Bạn vừa giữ được cơ hội thăng tiến, vừa có lộ trình học bù đúng khoảng trống kỹ năng thật.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khăng khăng từ chối: 'Em chắc chắn mình không đủ giỏi đâu anh chọn người khác đi'.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Cơ hội được giao cho người khác có năng lực tương đương nhưng dám bước ra vùng phát triển.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Xin sếp 2 ngày suy nghĩ, về viết Sổ Thành tựu kiểm chứng lại năng lực thật của mình.",
+            "score": 8,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định sáng suốt giúp bạn nhìn bằng chứng khách quan thay vì nghe theo nỗi sợ.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Nhận lời khen một cách lành mạnh",
+        "situation": "Cuối quý, dự án do bạn dẫn dắt vượt 15% mục tiêu. Sếp khen bạn trước toàn công ty.",
+        "choices": [
+          {
+            "text": "A. Mỉm cười đón nhận: 'Cảm ơn anh và cảm ơn cả nhóm đã phối hợp rất nhịp nhàng', sau đó cập nhật kết quả vào Sổ Bằng chứng Năng lực.",
+            "score": 10,
+            "reply": "Xuất sắc! Bạn vừa ghi nhận đúng công sức của bản thân, vừa tôn vinh đồng đội một cách tự nhiên.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Xua tay phủ nhận: 'Ôi có gì đâu anh, chẳng qua tháng này gặp khách dễ tính thôi ạ'.",
+            "score": 4,
+            "reply": "Phủ nhận công sức của chính mình củng cố lại niềm tin 'mình chỉ ăn may' của Hội chứng Kẻ mạo danh.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Nhận hết công lao về mình mà không nhắc tới nhóm.",
+            "score": 3,
+            "reply": "Tự tin lành mạnh khác hoàn toàn với tự cao — bỏ quên đồng đội sẽ làm mất lòng tin của nhóm.",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Củng cố sự tự tin bằng dữ liệu",
+        "situation": "Bạn đã vượt qua giai đoạn lúng túng ban đầu nhưng thỉnh thoảng vẫn tự nghi ngờ trước việc khó.",
+        "choices": [
+          {
+            "text": "A. Duy trì thói quen chiều thứ Sáu ghi lại 3 việc làm tốt + 1 điều học được mỗi tuần vào Sổ Bằng chứng.",
+            "score": 10,
+            "reply": "Quá chuẩn! Dữ liệu tích lũy hàng tuần là liều thuốc giải mạnh nhất cho sự tự ti vô căn cứ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ tập trung soi các lỗi nhỏ mình mắc phải trong tuần.",
+            "score": 4,
+            "reply": "Thiên kiến tiêu cực khiến bạn phóng đại khuyết điểm và quên sạch thành quả.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Tránh nhận các dự án mới để khỏi bị lộ điểm yếu.",
+            "score": 3,
+            "reply": "Đứng yên trong vùng an toàn khiến năng lực thực sự bị chững lại.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây lại nền tảng thực chất",
+        "situation": "Sau vấp váp, bạn thấy tự ti nặng hơn. Bạn chọn bước phục hồi nào?",
+        "choices": [
+          {
+            "text": "A. Tách rõ đâu là kỹ năng thật sự cần học bù (lập kế hoạch học 20 giờ), đâu là nỗi sợ tâm lý (dùng Sổ Bằng chứng), rồi làm lại từng bước.",
+            "score": 9,
+            "reply": "Tư duy rất tỉnh táo! Khi biết rõ mình thiếu gì để học, nỗi sợ mơ hồ sẽ tan biến.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Kết luận mình 'vốn không hợp làm quản lý' và tự thu mình lại.",
+            "score": 3,
+            "reply": "Một vấp váp ban đầu là dữ liệu học tập, không phải bản án năng lực.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Giấu kín mọi khó khăn không chia sẻ với ai.",
+            "score": 3,
+            "reply": "Sự cô lập khiến Hội chứng Kẻ mạo danh ngày càng lớn mạnh.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-6",
+    "title": "21. Mất ngủ, trống rỗng 3 tuần — Tự chăm sóc hay gặp bác sĩ?",
+    "tag": "Sức khỏe Tâm thần Nền tảng",
+    "lessonId": "eq-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Nhận diện tín hiệu cảnh báo đỏ",
+        "situation": "Đã hơn 3 tuần liên tiếp, dù công việc không còn quá tải nữa nhưng bạn vẫn thức trắng đến 3h sáng, chán ăn, không còn thấy vui với bất kỳ sở thích nào và thường xuyên thấy trống rỗng, mệt mỏi rã rời.",
+        "choices": [
+          {
+            "text": "A. Tự mắng mình 'yếu đuối, vẽ chuyện' và uống thêm cà phê để ép bản thân làm việc bình thường.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Cà phê làm giấc ngủ tệ hơn và sự tự chỉ trích đẩy tâm trạng xuống sâu hơn. Đây không còn là stress thông thường nữa.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "B. Đối chiếu ngưỡng chuyên môn (>2 tuần kéo dài, mất hứng thú, rối loạn giấc ngủ/ăn uống dù tác nhân stress đã giảm), nhận diện đây là tín hiệu cần đi khám chuyên khoa và chia sẻ với 1 người thân tin cậy.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Rất sáng suốt và dũng cảm! Bạn đã phân biệt chính xác giữa stress đời thường với dấu hiệu cảnh báo cần đánh giá y khoa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Lên mạng tự mua thuốc an thần / thực phẩm chức năng trôi nổi về uống cho dễ ngủ.",
+            "score": 2,
+            "nextNodeId": "r2_a",
+            "reply": "Rất nguy hiểm! Tự ý dùng thuốc không qua bác sĩ có thể gây lệ thuộc, tác dụng phụ hoặc che lấp bệnh lý nền (như tuyến giáp, thiếu máu).",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Chuẩn bị thăm khám đúng nơi",
+        "situation": "Bạn quyết định đi khám nhưng hơi ngại vì sợ bị dị nghị khi đến phòng khám tâm thần/tâm lý.",
+        "choices": [
+          {
+            "text": "A. Ghi sẵn 3 gạch đầu dòng triệu chứng (thời gian 3 tuần, giấc ngủ, mức năng lượng), đặt lịch khám tổng quát (loại trừ tuyến giáp/thiếu máu) kết hợp Khoa Tâm thần hoặc chuyên gia tâm lý lâm sàng uy tín.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn y khoa 100%! Chăm sóc sức khỏe tâm thần cũng bình thường và cần thiết như đi khám tim mạch hay dạ dày.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Ngại quá nên hủy lịch, chuyển sang xem các bài 'chữa lành tâm linh' chưa kiểm chứng trên mạng.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Trì hoãn thăm khám đúng chuyên môn làm kéo dài thời gian phục hồi và dễ tốn kém tiền bạc vô ích.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Gọi trước đường dây nóng hỗ trợ tâm lý uy tín (như 096 306 1414 — Ngày Mai hoặc 1900 1267) để được lắng nghe và hướng dẫn địa chỉ khám phù hợp.",
+            "score": 9,
+            "nextNodeId": "r3_high",
+            "reply": "Một bước đệm cực kỳ an toàn và thông minh giúp bạn bớt lo lắng trước khi đi khám trực tiếp!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Dừng tự dùng thuốc & chuyển hướng an toàn",
+        "situation": "Uống thuốc mua trên mạng 3 ngày khiến bạn lơ mơ ban ngày, tim đập nhanh mà tinh thần vẫn trống rỗng.",
+        "choices": [
+          {
+            "text": "A. Dừng ngay sản phẩm trôi nổi, mang vỏ hộp đi khám bác sĩ chuyên khoa để được đánh giá và kê phác đồ an toàn.",
+            "score": 10,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định kịp thời bảo vệ an toàn tính mạng và sức khỏe của bạn!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tăng liều gấp đôi vì nghĩ 'chưa đủ đô'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cực kỳ nguy hiểm — nguy cơ ngộ độc thuốc và rối loạn nhịp tim! Cần cấp cứu 115 ngay nếu có dấu hiệu bất thường.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Dừng thuốc nhưng vẫn cố giấu gia đình, tự chịu đựng một mình.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Sự cô lập kéo dài khiến các triệu chứng trầm cảm/lo âu nặng thêm nhanh chóng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Khi xuất hiện suy nghĩ tiêu cực",
+        "situation": "Sang tuần thứ 5, áp lực dồn nén khiến bạn có lúc thoáng nghĩ 'biến mất đi cho nhẹ nợ'. Bạn phản ứng thế nào?",
+        "choices": [
+          {
+            "text": "A. Nhận diện ngay đây là CẢNH BÁO ĐỎ khẩn cấp: gọi ngay người thân ở cạnh, liên hệ 115 / 096 306 1414 (Ngày Mai) / 1900 1267 hoặc đến ngay khoa cấp cứu/tâm thần gần nhất.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quyết định cứu sinh chính xác tuyệt đối! Không bao giờ chịu đựng khủng hoảng tâm lý một mình.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Khóa cửa phòng, tắt điện thoại nằm một mình cho qua cơn.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Rất nguy hiểm! Ở một mình trong lúc khủng hoảng làm tăng rủi ro mất an toàn nghiêm trọng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Nhắn ngay cho bạn thân sang ngồi cùng và đặt lịch đi khám bác sĩ sáng mai.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Rất tốt! Kết nối ngay với người tin cậy giúp bạn an toàn qua đêm và tiếp cận hỗ trợ chuyên môn kịp thời.",
+            "metrics": {
+              "eff": 9,
+              "rel": 10,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Phục hồi bền vững song song chuyên môn",
+        "situation": "Sau khi thăm khám, bác sĩ chẩn đoán rối loạn lo âu/trầm cảm mức nhẹ–trung bình và đưa phác đồ theo dõi. Bạn kết hợp sinh hoạt thế nào?",
+        "choices": [
+          {
+            "text": "A. Tuân thủ đúng hẹn tái khám, kết hợp Hộp công cụ tự hỗ trợ: phơi nắng sáng 15 phút, đi bộ nhẹ, ngủ đúng giờ và cắt bớt việc Góc 3.",
+            "score": 10,
+            "reply": "Hoàn hảo! Kết hợp điều trị chuyên môn với nền tảng sinh học giúp tốc độ phục hồi vững chắc nhất.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy đỡ hơn sau 1 tuần nên tự ý bỏ tái khám / ngưng thuốc đột ngột.",
+            "score": 3,
+            "reply": "Ngưng phác đồ đột ngột rất dễ gây hội chứng cai thuốc và tái phát nặng hơn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Lao vào làm việc bù gấp đôi để 'chuộc lỗi' những tuần mệt mỏi.",
+            "score": 4,
+            "reply": "Tăng tải đột ngột sẽ kéo bạn quay lại vòng xoáy kiệt sức ngay lập tức.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Xây mạng lưới an toàn",
+        "situation": "Bạn đã vượt qua giai đoạn nguy cấp và bắt đầu thăm khám. Làm sao phòng tái phát?",
+        "choices": [
+          {
+            "text": "A. Lưu sẵn số bác sĩ + đường dây nóng hỗ trợ vào danh bạ, duy trì kiểm tra nhịp ngủ – ăn – năng lượng mỗi Chủ nhật.",
+            "score": 10,
+            "reply": "Rất chủ động và khoa học! Theo dõi sớm giúp bạn điều chỉnh trước khi chạm ngưỡng quá tải.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nghĩ qua cơn rồi thì không cần thay đổi nhịp sống thức khuya cũ.",
+            "score": 4,
+            "reply": "Giữ nguyên lối sống gây bào mòn sẽ khiến triệu chứng dễ quay trở lại.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Cắt đứt liên lạc với mọi người để tránh phiền hà.",
+            "score": 3,
+            "reply": "Kết nối xã hội lành mạnh là một trong những yếu tố bảo vệ sức khỏe tâm thần mạnh nhất.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Quay lại quỹ đạo an toàn",
+        "situation": "Tình trạng vẫn không cải thiện sau nhiều tuần tự xoay xở. Bạn chọn hành động nào ngay hôm nay?",
+        "choices": [
+          {
+            "text": "A. Nhờ 1 người thân đi cùng đến bệnh viện có chuyên khoa Tâm thần hoặc gọi đường dây nóng 096 306 1414 / 1900 1267 ngay hôm nay.",
+            "score": 9,
+            "reply": "Bước ngoặt đúng đắn nhất bạn có thể chọn lúc này — tìm sự giúp đỡ là dấu hiệu của bản lĩnh, không phải yếu đuối.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tiếp tục chịu đựng chờ 'thời gian tự chữa lành'.",
+            "score": 2,
+            "reply": "Với triệu chứng kéo dài trên 2–4 tuần, chờ đợi thụ động thường làm bệnh diễn tiến nặng hơn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tìm đến rượu bia hoặc thức trắng chơi game để quên đi cảm giác trống rỗng.",
+            "score": 1,
+            "reply": "Cơ chế né tránh gây nghiện chỉ làm trầm trọng thêm rối loạn giấc ngủ và trầm cảm.",
+            "metrics": {
+              "eff": 1,
+              "rel": 3,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-7",
+    "title": "22. Mắc lỗi nghiêm trọng làm mất khách hàng lớn",
+    "tag": "Tự trắc ẩn & Phục hồi",
+    "lessonId": "eq-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cú sốc sau sai lầm",
+        "situation": "Do sơ suất gửi nhầm bảng báo giá nội bộ, bạn làm công ty mất hợp đồng 300 triệu. Sếp đã nhắc nhở gay gắt. Tối về, đầu bạn vang lên liên tục: 'Mình đúng là kẻ vô dụng, ngu ngốc, sự nghiệp chấm hết rồi'.",
+        "choices": [
+          {
+            "text": "A. Thực hành Tự trắc ẩn (3 bước): Thừa nhận nỗi đau ('Lỗi này rất tệ và mình đang rất buồn'), nhớ rằng con người ai cũng có lúc sai sót, và tự hỏi 'Nếu bạn thân mình gặp chuyện này, mình sẽ nói gì để giúp họ sửa sai?'.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Rất vững vàng! Tách 'hành vi sai' khỏi 'giá trị con người' giúp não thoát trạng thái tê liệt để bắt đầu lập phương án khắc phục.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thức trắng cả đêm tự dày vò bản thân, sáng hôm sau viết đơn xin nghỉ việc vì quá xấu hổ.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Tự công kích cay nghiệt không sửa được lỗi mà còn đẩy bạn vào quyết định bỏ chạy đầy cảm tính.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tự trấn an kiểu né tránh: 'Chẳng qua do công ty quy trình lởm thôi, có phải mỗi lỗi mình đâu' rồi không rút kinh nghiệm gì.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Tự trắc ẩn KHÔNG phải là nuông chiều hay chối bỏ trách nhiệm. Đổ lỗi ra ngoài khiến bạn mất lòng tin từ sếp và đồng nghiệp.",
+            "metrics": {
+              "eff": 3,
+              "rel": 2,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Chuyển hóa thành hành động có trách nhiệm",
+        "situation": "Sáng hôm sau đến công ty, bạn cảm thấy ánh mắt đồng nghiệp nhìn mình hơi ngại. Bạn đối diện với sếp thế nào?",
+        "choices": [
+          {
+            "text": "A. Gửi báo cáo ngắn gọn: nhận trách nhiệm trực tiếp không vòng vo, đề xuất checklist kiểm tra 2 bước trước khi gửi báo giá cho cả phòng để không ai vấp lại lỗi này.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Đỉnh cao chuyên nghiệp! Sếp ghi nhận thái độ cầu thị và áp dụng luôn checklist của bạn cho toàn đội.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Xin lỗi đi xin lỗi lại 10 lần với giọng run rẩy và đề nghị tự cắt nửa tháng lương dù công ty không yêu cầu.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Thái độ quá tự ti khiến sếp khó xử; điều lãnh đạo cần là giải pháp chống lặp lỗi chứ không phải bạn tự hành hạ mình.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Tránh mặt sếp cả tuần, chỉ gửi tin nhắn qua loa.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Né tránh làm khoảng cách niềm tin kéo dài hơn mức cần thiết.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Đối diện hậu quả của việc đổ lỗi",
+        "situation": "Sếp nghe tin bạn than phiền lỗi do quy trình công ty và gọi bạn vào trao đổi nghiêm túc.",
+        "choices": [
+          {
+            "text": "A. Bình tĩnh nhận phần lỗi trực tiếp của mình, xin lỗi vì cách nói thiếu trách nhiệm và đề xuất cùng hoàn thiện quy trình kiểm duyệt.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời quay xe nhận trách nhiệm giúp bạn cứu vãn được uy tín nghề nghiệp.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục cãi lại để bảo vệ cái tôi.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Cái tôi bảo vệ nhất thời khiến bạn mất hoàn toàn cơ hội được giao việc quan trọng sau này.",
+            "metrics": {
+              "eff": 2,
+              "rel": 1,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Im lặng chịu trận rồi tối về lại rơi vào tự ghét bản thân.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Dao động giữa hai thái cực đổ lỗi và tự dằn vặt khiến bạn kiệt sức.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Dừng quyết định bỏ chạy trong lúc hoảng loạn",
+        "situation": "Bạn đang cầm tờ đơn xin nghỉ việc trên tay trước cửa phòng sếp, tim đập mạnh.",
+        "choices": [
+          {
+            "text": "A. Cất đơn vào cặp, hít thở sâu và áp dụng Tự trắc ẩn: xin gặp sếp trình bày phương án khắc phục và xin cơ hội sửa sai ngay trong tuần này.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Quyết định bản lĩnh! Sếp nói: 'Ai làm nhiều cũng từng có lần sơ suất, quan trọng là em đứng dậy sửa quy trình thế nào'.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nộp đơn nghỉ ngay lập tức để khỏi phải nhìn mặt ai.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn rời đi với vết sẹo tự ti rất lớn và mang nguyên nỗi sợ đó sang công ty mới.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Xin nghỉ phép 1 ngày để bình tĩnh lại rồi mới quyết định.",
+            "score": 8,
+            "nextNodeId": "r3_mid",
+            "reply": "Khoảng dừng 24 giờ giúp bạn tránh quyết định bốc đồng trong lúc cảm xúc ở đáy.",
+            "metrics": {
+              "eff": 8,
+              "rel": 7,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Khôi phục nhịp sống & tự tin",
+        "situation": "Một tuần sau, quy trình mới chạy ổn định nhưng thỉnh thoảng ký ức về lỗi cũ vẫn làm bạn nhói lòng trước khi bấm 'Gửi' email.",
+        "choices": [
+          {
+            "text": "A. Biến ký ức đó thành 10 giây kiểm tra bình tĩnh theo checklist rồi bấm gửi dứt khoát; giữ nhịp ngủ và ăn uống đều đặn.",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn đã biến thất bại thành kinh nghiệm hệ thống mà không để nó làm tê liệt hành động.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Kiểm tra đi kiểm tra lại 1 email nhỏ suốt 45 phút vì ám ảnh sợ sai.",
+            "score": 5,
+            "reply": "Cẩn trọng quá mức gây tắc nghẽn năng suất — hãy tin vào checklist 2 bước bạn đã lập.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Nhắc lại lỗi cũ mỗi ngày để 'tự răn đe'.",
+            "score": 3,
+            "reply": "Tự trừng phạt kéo dài không làm bạn giỏi hơn mà chỉ bào mòn động lực.",
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Đóng lại chương lỗi cũ",
+        "situation": "Mọi việc đã ổn định trở lại. Bạn rút ra nguyên tắc gì cho các biến cố tương lai?",
+        "choices": [
+          {
+            "text": "A. Ghi 3 dòng: Sự việc sai là gì → Bài học hệ thống là gì → Lời tử tế với bản thân, rồi khép lại để tập trung mục tiêu mới.",
+            "score": 10,
+            "reply": "Chuẩn mực phục hồi khoa học! Vừa có trách nhiệm cao, vừa bảo vệ trọn vẹn nội tâm.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Hứa từ nay không bao giờ nhận khách hàng lớn nữa cho an toàn.",
+            "score": 4,
+            "reply": "Thu nhỏ bản thân vì sợ sai sẽ chặn đứng đà phát triển nghề nghiệp.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Quên luôn không cần viết checklist phòng ngừa.",
+            "score": 4,
+            "reply": "Không rút bài học hệ thống dễ khiến lỗi tương tự lặp lại khi áp lực tăng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Đứng dậy sau vấp ngã",
+        "situation": "Bạn cảm thấy nặng nề sau cách xử lý chưa tốt vừa qua. Bước đi lành mạnh nhất bây giờ là gì?",
+        "choices": [
+          {
+            "text": "A. Áp dụng phép thử 'Người bạn thân': viết cho mình 1 đoạn ngắn khách quan, tha thứ cho sai lầm cũ và bắt đầu từ 1 việc nhỏ làm thật tốt hôm nay.",
+            "score": 9,
+            "reply": "Tự trắc ẩn đúng lúc là bệ phóng giúp bạn phục hồi nhanh hơn gấp nhiều lần so với sự tự trách.",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục dằn vặt 'giá như hôm đó...' suốt nhiều tháng.",
+            "score": 2,
+            "reply": "Sống trong quá khứ không thay đổi được kết quả mà chỉ lấy mất năng lượng của hiện tại.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Khép lòng không chia sẻ khó khăn với bất kỳ ai.",
+            "score": 3,
+            "reply": "Trò chuyện với người tin cậy giúp bạn nhận ra thất bại là phần bình thường của quá trình trưởng thành.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  },
+  {
+    "id": "sc-eq-8",
+    "title": "23. Kẹp giữa cha mẹ ốm, con nhỏ & dự án cao điểm",
+    "tag": "Thế hệ Kẹp giữa (Sandwich Gen)",
+    "lessonId": "eq-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Áp lực 3 đầu cùng ập tới",
+        "situation": "Tuần này công ty chạy nước rút chốt quý, con 5 tuổi sốt nhẹ ở nhà, thì mẹ gọi báo bố cần đi tái khám tim mạch sáng thứ Năm. Bạn là con trưởng và thường tự gánh hết vì sợ bị chê bất hiếu.",
+        "choices": [
+          {
+            "text": "A. Chuyển từ 'Tự làm tất cả' sang 'Điều phối nguồn lực': gọi bàn ngay với vợ/chồng và anh/em ruột chia rõ đầu việc (mình lo đặt lịch + chi phí, em trai đưa bố đi khám, vợ/chồng xoay ca trông con).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá tỉnh táo! Em trai bạn bất ngờ nói: 'Anh cứ nói sớm chứ em tưởng anh muốn tự đưa bố đi'. Gánh nặng giảm ngay một nửa.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự ôm hết: sáng chở bố đi viện, trưa chạy về chăm con, tối thức đến 2h sáng làm dự án để 'tròn chữ hiếu và tròn việc'.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Đến tối thứ Năm bạn kiệt sức, cáu gắt vô cớ với cả con lẫn bố mẹ rồi lại thấy áy náy nặng nề.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Gắt lên với mẹ qua điện thoại: 'Con đang bận muốn chết, mẹ gọi chú út đi chứ sao việc gì cũng gọi con!'.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Mẹ buồn tủi cúp máy, còn bạn thì dằn vặt suốt cả buổi chiều không làm nổi việc.",
+            "metrics": {
+              "eff": 4,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Đối diện 'Mặc cảm tội lỗi giả'",
+        "situation": "Dù đã chia tải ổn thỏa, tối đó bạn vẫn thấy bứt rứt: 'Mình không tự tay đưa bố đi khám, cũng không chơi với con đủ 2 tiếng hôm nay, mình tệ quá'.",
+        "choices": [
+          {
+            "text": "A. Gọi tên 'Mặc cảm tội lỗi giả', áp dụng Quy tắc Mặt nạ Oxy: dành 15 phút chơi trọn vẹn không điện thoại với con, gọi video 5 phút hỏi thăm kết quả khám của bố, rồi ngủ đủ 7 tiếng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Xuất sắc! Chất lượng hiện diện 15 phút trọn vẹn giá trị hơn 2 tiếng ngồi cạnh con mà đầu óc căng thẳng, lướt việc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vì áy náy nên thức thêm 2 tiếng dọn nhà và mua đồ đắt tiền bù cho cả bố mẹ lẫn con.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Bù đắp bằng tiền và giấc ngủ chỉ làm cạn thêm sức lực lẫn tài chính gia đình.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Hủy chia tải, nhắn em trai để sáng mai mình tự xin nghỉ làm đưa bố đi cho đỡ áy náy.",
+            "score": 4,
+            "nextNodeId": "r3_low",
+            "reply": "Bạn tự phá vỡ hệ thống hỗ trợ vừa xây và đẩy dự án vào nguy cơ trễ hạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Hàn gắn với mẹ & thiết lập cách phối hợp",
+        "situation": "Chiều bình tĩnh lại, bạn biết mình vừa làm mẹ tổn thương dù nguyên nhân là quá tải.",
+        "choices": [
+          {
+            "text": "A. Gọi lại xin lỗi mẹ chân thành: 'Lúc trưa con đang chạy gấp nên lỡ nặng lời, con xin lỗi mẹ. Con đã bàn với em út đưa bố đi sáng thứ Năm, con đặt lịch sẵn và tối con gọi hỏi thăm bố mẹ nhé'.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Mẹ dịu giọng ngay và hiểu cho áp lực của bạn. Lần đầu tiên gia đình có cơ chế phối hợp rõ ràng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Ngại xin lỗi nên chuyển khoản 2 triệu cho mẹ rồi im lặng.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Tiền không thay thế được một lời hỏi thăm ấm áp; nỗi buồn của mẹ vẫn còn đó.",
+            "metrics": {
+              "eff": 5,
+              "rel": 5,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Không gọi lại vì nghĩ 'mẹ phải tự hiểu mình bận'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Khoảng cách tình cảm kéo dài và sự dằn vặt tiếp tục ăn mòn năng lượng của bạn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Dừng đà kiệt sức",
+        "situation": "Tối thứ Năm bạn mệt lả, vừa quát con vì làm đổ cốc nước. Nhìn con khóc, bạn thấy mình sắp sụp đổ.",
+        "choices": [
+          {
+            "text": "A. Ôm con xin lỗi ngắn gọn, rồi tối đó nói thật với vợ/chồng và anh em để thiết lập lịch chia ca chăm sóc cha mẹ và con cái từ tuần sau.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Bước dừng kịp thời! Gia đình hiểu rằng bạn cũng cần được nâng đỡ chứ không phải 'siêu nhân'.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục im lặng tự gồng sang tuần sau vì ngại nhờ vả.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Không đeo mặt nạ oxy cho mình trước, bạn đang tiến rất nhanh tới kiệt sức nặng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Xin sếp nghỉ phép 1 ngày thứ Sáu để ngủ bù và sắp xếp lại lịch gia đình.",
+            "score": 8,
+            "nextNodeId": "r3_mid",
+            "reply": "Biết dừng 1 ngày để nạp pin giúp bạn lấy lại sự tỉnh táo trước khi mọi thứ đổ vỡ.",
+            "metrics": {
+              "eff": 8,
+              "rel": 8,
+              "safe": 9
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Bảo vệ nhịp bền vững dài hạn",
+        "situation": "Tuần cao điểm đã qua êm đẹp. Làm sao để bạn không kiệt sức trong 5–10 năm tới ở vai trò Thế hệ Kẹp giữa?",
+        "choices": [
+          {
+            "text": "A. Lập nhóm chat gia đình chia lịch khám/thuốc của bố mẹ minh bạch, giữ cố định 2 tiếng/tuần nghỉ tái tạo cho riêng mình (Quy tắc Mặt nạ Oxy).",
+            "score": 10,
+            "reply": "Hoàn hảo! Bạn chăm sóc được cả hai thế hệ bền vững nhất khi chính người trụ cột luôn khỏe mạnh và tỉnh táo.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cắt bỏ hoàn toàn thời gian nghỉ ngơi cá nhân để dành hết cho gia đình.",
+            "score": 4,
+            "reply": "Pin cạn sẽ biến sự hy sinh thành cáu gắt và bệnh tật cho chính bạn.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chỉ khi nào có sự cố cấp cứu mới bàn lại với anh em.",
+            "score": 5,
+            "reply": "Thiếu kế hoạch chủ động khiến mỗi lần phát sinh lại rơi vào hoảng loạn.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Xây nghi thức kết nối ngắn",
+        "situation": "Lịch trình đã đỡ căng nhưng bạn vẫn hay lo mình không dành đủ thời gian cho con và bố mẹ.",
+        "choices": [
+          {
+            "text": "A. Duy trì nghi thức kết nối chất lượng ngắn: 15 phút đọc truyện cùng con mỗi tối và cuộc gọi cố định 10 phút với bố mẹ tối thứ Tư/Chủ nhật.",
+            "score": 10,
+            "reply": "Tuyệt vời! Sự đều đặn và hiện diện trọn vẹn nuôi dưỡng tình cảm bền hơn những lời hứa xa vời.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Vừa ngồi ăn với gia đình vừa mở điện thoại trả lời tin nhắn công việc.",
+            "score": 4,
+            "reply": "Hiện diện nửa vời khiến cả nhà thấy xa cách còn bạn thì không thực sự được nghỉ.",
+            "metrics": {
+              "eff": 4,
+              "rel": 4,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Luôn dằn vặt mỗi khi dành 30 phút tập thể dục cho bản thân.",
+            "score": 4,
+            "reply": "Chăm mình 30 phút không phải ích kỷ mà là bảo vệ sức bền cho cả gia đình.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Kích hoạt hỗ trợ kịp thời",
+        "situation": "Bạn thấy mình mất ngủ triền miên, hay cáu gắt và cạn kiệt cảm xúc nhiều tuần liền.",
+        "choices": [
+          {
+            "text": "A. Chủ động nói thật với người thân để chia tải ngay lập tức, đồng thời cân nhắc thăm khám sức khỏe/tâm lý nếu dấu hiệu mệt mỏi kéo dài >2 tuần.",
+            "score": 9,
+            "reply": "Bước đi cần thiết và trưởng thành để bảo vệ cả bạn lẫn những người bạn đang gánh vác.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố chịu đựng thêm vì sợ làm mọi người lo.",
+            "score": 2,
+            "reply": "Nếu người trụ cột gục ngã, cả gia đình sẽ còn bị ảnh hưởng nặng hơn nhiều.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Thu mình lại và tránh nói chuyện với cả bố mẹ lẫn vợ/chồng.",
+            "score": 2,
+            "reply": "Im lặng làm hiểu lầm chồng chất trong khi nguồn lực hỗ trợ ở ngay bên cạnh.",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 3
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "eq"
+  }
+]

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "sc-work",
+    "title": "1. Sếp giao việc gấp 19h30 tối",
+    "tag": "Giao tiếp & Ranh giới",
+    "lessonId": "comm-3",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-rent",
+    "title": "2. Tranh chấp tiền cọc thuê nhà",
+    "tag": "Pháp lý Đời sống",
+    "lessonId": "legal-1",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-finance",
+    "title": "3. Giảm 40% thu nhập bất ngờ",
+    "tag": "Tài chính cá nhân",
+    "lessonId": "fin-2",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-salary",
+    "title": "4. Đàm phán lương khi nhận Offer",
+    "tag": "Giao tiếp & Sự nghiệp",
+    "lessonId": "comm-4",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-deepfake",
+    "title": "5. Cuộc gọi Video nghi Deepfake vay tiền",
+    "tag": "An toàn số",
+    "lessonId": "health-3",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-burnout",
+    "title": "6. Dấu hiệu Kiệt sức (Burnout) kéo dài",
+    "tag": "Sức khỏe Tinh thần",
+    "lessonId": "eq-4",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-career",
+    "title": "7. Quyết định nhảy việc trong bất định",
+    "tag": "Tư duy & Ra quyết định",
+    "lessonId": "think-5",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-info",
+    "title": "8. Quá tải thông tin & Mất dấu tài liệu",
+    "tag": "Học tập & P.A.R.A",
+    "lessonId": "learn-5",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-insurance",
+    "title": "9. Tư vấn Bảo hiểm Liên kết Đầu tư tại ngân hàng",
+    "tag": "Tài chính · Bảo hiểm",
+    "lessonId": "fin-6",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-loan",
+    "title": "10. Bạn thân hỏi vay 50 triệu không giấy tờ",
+    "tag": "Pháp lý Dân sự",
+    "lessonId": "legal-6",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fire",
+    "title": "11. Báo cháy chung cư lúc 2h sáng",
+    "tag": "Sinh tồn · PCCC",
+    "lessonId": "health-6",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-managingup",
+    "title": "12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)",
+    "tag": "Sự nghiệp · Managing Up",
+    "lessonId": "comm-6",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-freelance",
+    "title": "13. Khách hàng Freelance chậm trả tiền & đòi sửa ngoài phạm vi",
+    "tag": "Tài chính · Freelancer",
+    "lessonId": "fin-7",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-infant",
+    "title": "14. Trẻ 9 tháng tuổi hóc thức ăn tại nhà",
+    "tag": "Sơ cứu Trẻ nhỏ",
+    "lessonId": "health-7",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-cofounder",
+    "title": "15. Mâu thuẫn góp vốn mở quán với người quen",
+    "tag": "Tư duy · Đàm phán Win-Win",
+    "lessonId": "think-7",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-aidata",
+    "title": "16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng",
+    "tag": "Công dân số · Luật BVDLCN 2025 (91/2025/QH15)",
+    "lessonId": "legal-7",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-1",
+    "title": "17. Mất phương hướng nghề nghiệp & Điểm mù năng lực",
+    "tag": "Tự nhận thức (Johari & Ikigai)",
+    "lessonId": "eq-1",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-2",
+    "title": "18. Bị chỉ trích gay gắt trước phòng họp (S.T.O.P)",
+    "tag": "Quản trị cảm xúc (S.T.O.P & 4-7-8)",
+    "lessonId": "eq-2",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-3",
+    "title": "19. Bỏ cuộc sau 4 ngày tập thể dục (Atomic Habits)",
+    "tag": "Xây dựng thói quen (1% mỗi ngày)",
+    "lessonId": "eq-3",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-5",
+    "title": "20. Được thăng chức nhưng sợ bị phát hiện 'kém cỏi'",
+    "tag": "Vượt Hội chứng Kẻ mạo danh",
+    "lessonId": "eq-5",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-6",
+    "title": "21. Mất ngủ, trống rỗng 3 tuần — Tự chăm sóc hay gặp bác sĩ?",
+    "tag": "Sức khỏe Tâm thần Nền tảng",
+    "lessonId": "eq-6",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-7",
+    "title": "22. Mắc lỗi nghiêm trọng làm mất khách hàng lớn",
+    "tag": "Tự trắc ẩn & Phục hồi",
+    "lessonId": "eq-7",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-eq-8",
+    "title": "23. Kẹp giữa cha mẹ ốm, con nhỏ & dự án cao điểm",
+    "tag": "Thế hệ Kẹp giữa (Sandwich Gen)",
+    "lessonId": "eq-8",
+    "pillarId": "eq",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-comm-1",
+    "title": "24. Bạn thân than thở mệt mỏi — Khuyên hay Thấu cảm?",
+    "tag": "Lắng nghe Thấu cảm",
+    "lessonId": "comm-1",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-comm-2",
+    "title": "25. Góp ý đồng nghiệp liên tục gửi số liệu trễ (NVC)",
+    "tag": "Giao tiếp Phi bạo lực (NVC)",
+    "lessonId": "comm-2",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-comm-5",
+    "title": "26. Bất đồng nuôi con & tiền bạc với gia đình hai bên",
+    "tag": "Giao tiếp Liên thế hệ & Tài chính Gia đình",
+    "lessonId": "comm-5",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-comm-7",
+    "title": "27. Thuyết trình đề xuất ngân sách 10 phút trước Ban Giám đốc",
+    "tag": "Data Storytelling & S-C-Q-A",
+    "lessonId": "comm-7",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-comm-8",
+    "title": "28. Hiểu lầm gay gắt trong nhóm làm việc Hybrid đa thế hệ",
+    "tag": "Giao tiếp Đội nhóm Lai (Hybrid)",
+    "lessonId": "comm-8",
+    "pillarId": "comm",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-1",
+    "title": "29. Tin đồn 'sắp đổi chính sách' gây hoang mang trên mạng",
+    "tag": "Tư duy Phản biện & Thiên kiến",
+    "lessonId": "think-1",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-2",
+    "title": "30. Lỗi giao nhầm đơn hàng lặp lại 3 tháng liên tiếp (5 Whys)",
+    "tag": "Nguyên nhân Gốc rễ (5 Whys)",
+    "lessonId": "think-2",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-3",
+    "title": "31. Quyết định rút 300 triệu mở quán cà phê (10-10-10 & Pre-mortem)",
+    "tag": "Ra quyết định (10-10-10 & Pre-mortem)",
+    "lessonId": "think-3",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-4",
+    "title": "32. Chữa cháy tăng ca liên miên khiến lỗi càng nhiều (Systems Thinking)",
+    "tag": "Tư duy Hệ thống & Điểm đòn bẩy",
+    "lessonId": "think-4",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-6",
+    "title": "33. Chọn nhận thưởng ngắn hạn hay đầu tư kỹ năng dài hạn?",
+    "tag": "Tư duy Bậc hai & Chi phí Cơ hội",
+    "lessonId": "think-6",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-think-8",
+    "title": "34. AI viết báo cáo pháp lý cực mượt nhưng trích sai điều luật",
+    "tag": "AI Literacy & Chống Lệ thuộc",
+    "lessonId": "think-8",
+    "pillarId": "think",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-1",
+    "title": "35. Ngày làm việc 10 tiếng bận tối mặt nhưng việc lớn đứng yên",
+    "tag": "Ma trận Eisenhower (Góc 2)",
+    "lessonId": "time-1",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-2",
+    "title": "36. Cứ 5 phút lại cầm điện thoại khi cần viết báo cáo sâu",
+    "tag": "Deep Work & Pomodoro",
+    "lessonId": "time-2",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-3",
+    "title": "37. Biến ước mơ 'giỏi tiếng Anh năm nay' thành kế hoạch S.M.A.R.T",
+    "tag": "Mục tiêu S.M.A.R.T & Kế hoạch tuần",
+    "lessonId": "time-3",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-4",
+    "title": "38. Gửi email xin duyệt đề xuất nhưng 3 ngày sếp chưa trả lời (BLUF)",
+    "tag": "Email & Báo cáo BLUF",
+    "lessonId": "time-4",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-5",
+    "title": "39. Trì hoãn cả tuần trước dự án khó vì sợ làm không hoàn hảo",
+    "tag": "Quản lý Năng lượng & Chống Trì hoãn",
+    "lessonId": "time-5",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-6",
+    "title": "40. Lịch kín 6 cuộc họp/ngày & Bẫy ôm đồm không dám giao việc",
+    "tag": "Quản trị Cuộc họp & Giao việc 5 Rõ",
+    "lessonId": "time-6",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-7",
+    "title": "41. Tốn 5 tiếng mỗi tuần cho hóa đơn, email & gõ lặp lại",
+    "tag": "Tự động hóa Việc lặp lại",
+    "lessonId": "time-7",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-time-8",
+    "title": "42. Mất 4,5 tiếng/ngày lướt điện thoại & Mất ngủ vì thông báo",
+    "tag": "Digital Minimalism & Focus Mode",
+    "lessonId": "time-8",
+    "pillarId": "time",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fin-1",
+    "title": "43. Lương 18 triệu nhưng ngày 22 hàng tháng đã sạch ví (50/30/20)",
+    "tag": "Quản lý Dòng tiền 50/30/20",
+    "lessonId": "fin-1",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fin-3",
+    "title": "44. Đầu tư dài hạn khi thị trường đỏ lửa giảm 25% (Lãi kép & DCA)",
+    "tag": "Lãi suất kép & Đầu tư An toàn",
+    "lessonId": "fin-3",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fin-4",
+    "title": "45. Nợ 3 khoản (thẻ tín dụng 28%) & Cám dỗ trả tối thiểu 5%",
+    "tag": "Thoát nợ & Thẻ tín dụng An toàn",
+    "lessonId": "fin-4",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fin-5",
+    "title": "46. Chốt vay mua căn hộ 2,5 tỷ khi lãi thả nổi sắp tăng (28/36)",
+    "tag": "Vay mua nhà & Quy tắc 28/36",
+    "lessonId": "fin-5",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-fin-8",
+    "title": "47. Vừa lo học phí con, vừa lo viện phí cha mẹ & Quỹ hưu trí",
+    "tag": "Tài chính Thế hệ Kẹp giữa",
+    "lessonId": "fin-8",
+    "pillarId": "finance",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-health-1",
+    "title": "48. Uể oải 14h chiều, ngủ 5 tiếng & Bữa trưa toàn tinh bột trắng",
+    "tag": "Giấc ngủ, Dinh dưỡng & Vận động",
+    "lessonId": "health-1",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-health-2",
+    "title": "49. Người thân đột ngột méo miệng, yếu tay trong bữa cơm (F.A.S.T)",
+    "tag": "Sơ cứu D.R.S.A.B.C & Đột quỵ F.A.S.T",
+    "lessonId": "health-2",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-health-4",
+    "title": "50. Tai nạn điện giật & Chảy máu nặng tại nhà — Làm gì trước?",
+    "tag": "Sơ cứu Chảy máu, Điện giật & Đuối nước",
+    "lessonId": "health-4",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-health-5",
+    "title": "51. Bão lớn đổ bộ & Ngập sâu trên đường đi làm về",
+    "tag": "Ứng phó Thiên tai & An toàn Giao thông",
+    "lessonId": "health-5",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-health-8",
+    "title": "52. Mẹ nhận cuộc gọi giả giọng AI báo 'con bị tai nạn cần 30 triệu'",
+    "tag": "Phòng vệ Deepfake & Lừa đảo AI",
+    "lessonId": "health-8",
+    "pillarId": "health",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-1",
+    "title": "53. Đọc tài liệu chuyên môn 280 trang trong 5 ngày để chuẩn bị hội thảo (SQ3R)",
+    "tag": "Tự học • SQ3R",
+    "lessonId": "learn-1",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-2",
+    "title": "54. Ghi chép khóa tập huấn chuyên sâu & họp dự án dày đặc (Cornell)",
+    "tag": "Tự học • Ghi chép Cornell",
+    "lessonId": "learn-2",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-3",
+    "title": "55. Ôn thi chứng chỉ nghề nghiệp trong 30 ngày & Chống quên (SRS + Active Recall)",
+    "tag": "Tự học • Lặp lại ngắt quãng",
+    "lessonId": "learn-3",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-4",
+    "title": "56. Học kỹ năng thuyết trình dữ liệu thực chiến trong 20 giờ (Quy tắc 20 giờ)",
+    "tag": "Tự học • Quy tắc 20 giờ",
+    "lessonId": "learn-4",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-6",
+    "title": "57. Đánh giá xu hướng công nghệ mới từ 5 báo cáo trái chiều (Đọc tổng hợp đa nguồn)",
+    "tag": "Tự học • Đọc tổng hợp đa nguồn",
+    "lessonId": "learn-6",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-7",
+    "title": "58. Nắm vững kiến thức chuyên sâu & Truyền đạt lại cho đội ngũ (Kỹ thuật Feynman)",
+    "tag": "Tự học • Kỹ thuật Feynman",
+    "lessonId": "learn-7",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-learn-8",
+    "title": "59. Học phân tích tài chính cùng AI mà không bị 'lệ thuộc máy' (AI Socratic Tutor)",
+    "tag": "Tự học • Học sâu cùng AI",
+    "lessonId": "learn-8",
+    "pillarId": "learn",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-legal-2",
+    "title": "60. Đàm phán lương Gross–Net & Kiểm tra Thuế TNCN, BHXH chuẩn 2026",
+    "tag": "Pháp lý • Lương & Thuế 2026",
+    "lessonId": "legal-2",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-legal-3",
+    "title": "61. Dùng AI soạn báo cáo khách hàng & Bảo mật dữ liệu công ty (Privacy First + R.C.T.F)",
+    "tag": "Pháp lý • AI An toàn & Đạo đức",
+    "lessonId": "legal-3",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-legal-4",
+    "title": "62. Thủ tục hành chính số (VNeID), Bẫy giả mạo & Khiếu nại mua hàng online",
+    "tag": "Pháp lý • VNeID & Người tiêu dùng",
+    "lessonId": "legal-4",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-legal-5",
+    "title": "63. Mất việc đột ngột & Tối ưu quyền lợi Trợ cấp Thất nghiệp (BHTN 2026)",
+    "tag": "Pháp lý • BHTN 2026 & Chuyển nghề",
+    "lessonId": "legal-5",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  },
+  {
+    "id": "sc-legal-8",
+    "title": "64. Bảo vệ Dữ liệu Cá nhân theo Luật BVDLCN 2025 (91/2025/QH15) & Kiểm soát quyền iPhone",
+    "tag": "Pháp lý • Dữ liệu cá nhân 2025",
+    "lessonId": "legal-8",
+    "pillarId": "legal",
+    "startNodeId": "r1",
+    "totalRounds": 3
+  }
+]

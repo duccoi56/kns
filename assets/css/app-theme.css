@@ -488,3 +488,194 @@ html.dark .text-rose-800\/80 { color: var(--tint-rose-text); }
 @media (min-width: 768px) {
   .md\:inline { display: inline; }
 }
+
+/* v8.1.0 — iPhone 13 Pro Max UX: Segmented Controls, Thumb-Zone Footer, Swipe Flashcards */
+.ios-segmented-bar .is-active,
+.budget-sub-btn.is-active {
+  background-color: #114B5F;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 75, 95, 0.2);
+}
+html.dark .ios-segmented-bar .is-active,
+html.dark .budget-sub-btn.is-active {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+#modal-footer-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.bg-cream\/95 { background-color: rgba(250, 247, 240, 0.95); }
+html.dark .bg-cream\/95 { background-color: rgba(15, 23, 42, 0.96); }
+.p-0 { padding: 0; }
+.mt-auto { margin-top: auto; }
+.mx-4 { margin-left: 1rem; margin-right: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.w-10 { width: 2.5rem; }
+.bg-slate-300 { background-color: #CBD5E1; }
+html.dark .bg-slate-300 { background-color: #475569; }
+.gap-1 { gap: 0.25rem; }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+@media (min-width: 640px) {
+  .sm\:inline { display: inline; }
+  .sm\:flex-none { flex: none; }
+  .sm\:min-h-0 { min-height: 0; }
+  .sm\:rounded-3xl { border-radius: 1.5rem; }
+  .sm\:mx-7 { margin-left: 1.75rem; margin-right: 1.75rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:flex { display: flex; }
+  .lg\:p-10 { padding: 2.5rem; }
+  .lg\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .lg\:rounded-r-3xl { border-top-right-radius: 1.5rem; border-bottom-right-radius: 1.5rem; }
+}
+#fc-click-area {
+  touch-action: pan-y;
+}
+#fc-click-area.swiping-right .fc-face {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.28);
+}
+#fc-click-area.swiping-left .fc-face {
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
+}
+.money-readout-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-top: 0.25rem;
+}
+
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+.rounded-r-3xl { border-top-right-radius: 1.5rem; border-bottom-right-radius: 1.5rem; }
+@media (min-width: 640px) {
+  .sm\:gap-5 { gap: 1.25rem; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .sm\:space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+}
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+}
+
+/* v8.2.0 — P3: True Black OLED Dark Mode (iPhone 13 Pro Max XDR), Sheet Pull-to-Dismiss & Scroll Cue */
+html.dark.oled {
+  --bg-page: #000000;
+  --bg-surface: #0B0F17;
+  --bg-surface-alpha: rgba(0, 0, 0, 0.94);
+  --bg-subtle: #141A24;
+  --bg-elevated: #10151F;
+  --border-default: #1F293A;
+  --svg-bg: #000000;
+  --svg-card: #0E1420;
+  --svg-border: #243044;
+}
+html.dark.oled #ios-bottom-tab-bar,
+html.dark.oled .bg-cream\/95,
+html.dark.oled .bg-white\/95 {
+  background-color: rgba(0, 0, 0, 0.94);
+}
+#lesson-modal-sheet {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+#lesson-modal-sheet.is-dragging {
+  transition: none;
+}
+@media (max-width: 639px) {
+  .situation-strip,
+  #scenario-selector {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    padding-right: 1.5rem;
+  }
+}
+
+/* v9.0.0 — Reading Typography Polish, Soft Grouped Borders & Spotlight Utilities */
+.reader-scale-sm { font-size: 0.94rem; line-height: 1.65; }
+.reader-scale-md { font-size: 1.02rem; line-height: 1.7; }
+.reader-scale-lg { font-size: 1.14rem; line-height: 1.72; }
+#modal-body .bg-cream,
+#view-profile .bg-cream,
+#view-home .bg-cream {
+  border-color: rgba(232, 226, 213, 0.72);
+}
+html.dark #modal-body .bg-cream,
+html.dark #view-profile .bg-cream,
+html.dark #view-home .bg-cream {
+  border-color: var(--border-default);
+}
+#global-search-modal {
+  overscroll-behavior: contain;
+  padding-top: max(3rem, env(safe-area-inset-top));
+}
+.items-start { align-items: flex-start; }
+.pt-12 { padding-top: 3rem; }
+.border-0 { border-width: 0; }
+.bg-transparent { background-color: transparent; }
+@media (min-width: 640px) {
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+}
+
+/* ==================== v10.0 TRUE OLED & CONTROLS POLISH ==================== */
+html.oled, html.oled body {
+  background-color: #000000 !important;
+}
+html.oled header,
+html.oled #ios-bottom-tab-bar {
+  background-color: rgba(0, 0, 0, 0.94) !important;
+  border-color: #1F2937 !important;
+}
+html.oled .bg-white,
+html.oled .bg-cream,
+html.oled .bg-cream\/60,
+html.oled .bg-cream\/70,
+html.oled .bg-cream\/95 {
+  background-color: #0A0D10 !important;
+  border-color: #1F2937 !important;
+}
+html.oled #global-search-modal > div,
+html.oled #lesson-modal > div,
+html.oled #backup-modal > div {
+  background-color: #050709 !important;
+  border-color: #1F2937 !important;
+}
+html.dark #backup-nudge-banner {
+  background-color: rgba(120, 53, 15, 0.25) !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+html.dark #backup-nudge-banner .text-amber-800 {
+  color: #FCD34D !important;
+}
+html.dark #backup-nudge-banner .text-slate-700 {
+  color: #E2E8F0 !important;
+}
+html.dark #profile-theme-selector {
+  background-color: #1E293B !important;
+}
+html.dark .profile-theme-btn.is-active {
+  background-color: #0F172A !important;
+  color: #5EEAD4 !important;
+}
+html.oled .profile-theme-btn.is-active {
+  background-color: #000000 !important;
+  color: #FCD34D !important;
+}
+.profile-theme-btn.is-active {
+  background-color: #FFFFFF;
+  color: #1B4D4B;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+@media (min-width: 640px) {
+  .sm\:w-44 { width: 11rem; }
+  .sm\:w-auto { width: auto; }
+}
+
+@media (min-width: 640px) { .sm\:items-start { align-items: flex-start; } }

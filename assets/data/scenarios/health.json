@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "sc-deepfake",
+    "title": "5. Cuộc gọi Video nghi Deepfake vay tiền",
+    "tag": "An toàn số",
+    "lessonId": "health-3",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "20h tối, tài khoản Zalo của anh họ bạn gọi video chớp nhoáng 5 giây (hình hơi mờ, tiếng giật), nói đang bị tai nạn nhẹ cần chuyển gấp 15 triệu vào một số tài khoản lạ để đóng viện phí, rồi tắt máy và nhắn hối thúc liên tục.",
+        "choices": [
+          {
+            "text": "A. Giữ bình tĩnh, KHÔNG chuyển tiền vội; gọi lại trực tiếp qua số điện thoại di động thông thường (không qua Zalo) hoặc gọi cho người nhà đi cùng để xác minh chéo.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Bạn gọi số di động thấy anh họ bắt máy bình tĩnh bảo đang ngồi ăn cơm ở nhà và vừa bị mất quyền đăng nhập Zalo!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhắn hỏi trên chính khung chat Zalo đó: \"Có phải anh thật không?\". Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 3,
+            "nextNodeId": "r2_c",
+            "reply": "Kẻ gian đang cầm tài khoản Zalo lập tức trả lời: \"Anh đây, gấp lắm rồi chuyển nhanh đi, đừng gọi nữa bác sĩ đang giục!\"",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Hoảng hốt chuyển ngay 15 triệu vì thấy đúng khuôn mặt và giọng nói trên video. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "nextNodeId": "r2_a",
+            "reply": "Tiền vừa đi là tài khoản Zalo kia chặn bạn ngay lập tức — đó là bẫy lừa đảo chiếm tài khoản kết hợp Deepfake!",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh ứng phó khẩn cấp sau khi lỡ chuyển tiền",
+        "situation": "Bạn vừa phát hiện bị lừa 15 triệu và kẻ gian đã chặn Zalo. Bạn hành động thế nào trong 15 phút vàng tiếp theo?",
+        "choices": [
+          {
+            "text": "A. Xấu hổ nên im lặng xóa hết lịch sử chat và không báo cho ai biết. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 2,
+            "reply": "Vừa mất cơ hội trình báo vừa khiến người thân khác trong gia đình tiếp tục bị tài khoản Zalo kia lừa.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "B. Liên hệ một fanpage quảng cáo \"Hỗ trợ thu hồi tiền bị lừa đảo nhanh trong 24h\" và đóng phí 2 triệu. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "reply": "Sập bẫy lừa đảo vòng 2! Không có dịch vụ cá nhân nào có quyền thu hồi tiền ngân hàng ngoài cơ quan công an.",
+            "metrics": {
+              "eff": 1,
+              "rel": 2,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Chụp lưu toàn bộ bằng chứng (biên lai chuyển khoản, số tài khoản nhận, tin nhắn), gọi tổng đài ngân hàng báo giao dịch lừa đảo và đi trình báo ngay tại Công an xã/phường gần nhất; tuyệt đối KHÔNG thuê dịch vụ \"lấy lại tiền\" trên mạng.",
+            "score": 9,
+            "reply": "Xử lý khủng hoảng đúng quy trình! Bạn tối đa hóa cơ hội truy vết tài khoản nhận tiền và tránh bị lừa lần 2 bởi các dịch vụ thu hồi tiền giả mạo.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh chặn thiệt hại dây chuyền cho người thân",
+        "situation": "Bạn đã tránh được cú lừa 15 triệu và phát hiện Zalo anh họ bị chiếm quyền. Bước quan trọng tiếp theo bạn nên làm ngay trong 5 phút là gì?",
+        "choices": [
+          {
+            "text": "A. Gọi video ngược lại cho kẻ gian để chửi mắng cho bõ tức.",
+            "score": 2,
+            "reply": "Nguy hiểm! Kẻ gian có thể ghi lại thêm hình ảnh và giọng nói của chính bạn để tạo mẫu Deepfake mới.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Hướng dẫn anh họ thu hồi/đổi mật khẩu Zalo và bật 2FA ngay; đồng thời nhắn cảnh báo tức thì lên nhóm gia đình và bạn bè chung để không ai bị lừa chuyển tiền.",
+            "score": 10,
+            "reply": "Tuyệt vời! Phản ứng nhanh của bạn không chỉ bảo vệ 15 triệu của chính mình mà còn cứu hàng chục người thân khác khỏi sập bẫy.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Thấy mình an toàn rồi nên cúp máy đi ngủ, để anh họ tự xử lý.",
+            "score": 4,
+            "reply": "Kẻ gian sẽ tiếp tục gọi video Deepfake lừa bố mẹ hoặc cô chú lớn tuổi khác ngay trong đêm đó.",
+            "metrics": {
+              "eff": 4,
+              "rel": 5,
+              "safe": 3
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh thoát bẫy thúc ép tâm lý",
+        "situation": "Kẻ gian trên Zalo liên tục gửi tin nhắn hối thúc, thậm chí gửi ảnh chụp màn hình số tài khoản lạ tên người khác và bảo \"nhờ chuyển vào tài khoản y tá trực\". Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Nhận diện rõ dấu hiệu lừa đảo (chuyển vào tài khoản tên lạ + hối thúc cấm gọi), dừng nhắn tin trên Zalo và gọi ngay số di động gốc của anh họ hoặc vợ/bố mẹ anh ấy để xác minh độc lập.",
+            "score": 10,
+            "reply": "Kịp thời tỉnh táo! Xác minh qua kênh độc lập thứ hai là chiếc chìa khóa duy nhất phá vỡ mọi kịch bản chiếm đoạt tài khoản.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Chuyển trước 5 triệu cho yên tâm rồi lát nữa gọi lại hỏi sau. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "reply": "Bạn vẫn mất oan 5 triệu vì đã bỏ qua bước xác minh chéo đơn giản nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 1
+            },
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Hỏi thêm trên Zalo: \"Tên y tá là gì, bệnh viện nào?\" rồi tin nếu họ trả lời trôi chảy. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 3,
+            "reply": "Kẻ gian luôn chuẩn bị sẵn kịch bản trả lời rất mượt trên chat — không bao giờ xác minh trên chính kênh đang nghi bị chiếm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 2
+            },
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"5. Cuộc gọi Video nghi Deepfake vay tiền\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"5. Cuộc gọi Video nghi Deepfake vay tiền\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"5. Cuộc gọi Video nghi Deepfake vay tiền\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-fire",
+    "title": "11. Báo cháy chung cư lúc 2h sáng",
+    "tag": "Sinh tồn · PCCC",
+    "lessonId": "health-6",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "2h sáng, chuông báo cháy tại chung cư tầng 14 nơi gia đình bạn ở vang dội liên hồi và có mùi khét nhẹ. Bạn đánh thức cả nhà dậy trong 15 giây. Hành động ĐẦU TIÊN trước khi mở cửa căn hộ ra hành lang là gì?",
+        "choices": [
+          {
+            "text": "A. Áp mu bàn tay kiểm tra nhiệt độ tay nắm và cánh cửa, nhìn khe cửa xem có khói không, đồng thời gọi 114 báo vị trí và chuẩn bị khăn ẩm/mặt nạ lọc khói.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Bạn thấy tay nắm cửa NÓNG RÁT và khói đen đang luồn mạnh qua khe cửa phía dưới — hành lang bên ngoài đã đầy khói độc!"
+          },
+          {
+            "text": "B. Dành 5 phút thu gom laptop, sổ đỏ và vali quần áo rồi mới kiểm tra cửa. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Mất 5 phút vàng khiến khói đã bắt đầu tràn kín cầu thang bộ, lối thoát xuống dưới trở nên cực kỳ nguy hiểm."
+          },
+          {
+            "text": "C. Mở tung ngay cửa căn hộ rồi cả nhà chạy nhanh ra bấm thang máy xuống tầng hầm. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "nextNodeId": "r2_a",
+            "reply": "Khói đen đặc từ hành lang lập tức tràn ùa vào nhà khiến cả nhà ho sặc sụa và mất tầm nhìn!"
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh sửa sai khẩn cấp khi khói đã tràn vào",
+        "situation": "Khói đen vừa ùa vào cửa phòng khách! Bạn xử lý thế nào trong 10 giây tiếp theo để cứu cả gia đình?",
+        "choices": [
+          {
+            "text": "A. Đóng sập ngay cửa căn hộ lại, hô cả nhà cúi thấp sát mặt sàn (cách sàn 30–50 cm), lấy khăn thấm nước bịt kín khe cửa, tắt điều hòa rồi di chuyển ra ban công thoáng khí gọi 114 & vẫy đèn pin.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            },
+            "reply": "Phản xạ sinh tồn tuyệt vời! Ngăn khói ngay lập tức và giữ tầng không khí sạch sát sàn giúp cả nhà an toàn chờ lực lượng 114 tiếp cận.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Cả nhà chạy vào nhà vệ sinh kín không có cửa sổ rồi đóng chặt cửa. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "reply": "Nhà vệ sinh kín dễ tích tụ khí độc và lực lượng cứu hộ rất khó phát hiện vị trí của bạn.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Cố chạy lao ra hành lang đứng thẳng hướng về phía thang máy. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Ngạt khói độc ở tư thế đứng thẳng và kẹt thang máy là nguyên nhân tử vong hàng đầu trong cháy chung cư.",
+            "nextNodeId": "r3_low"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh cố thủ an toàn khi cửa nóng rát",
+        "situation": "Cánh cửa chính đã nóng rát và khói đen luồn qua khe dưới. Hành lang ngoài đã bị cô lập hoàn toàn. Bạn chỉ huy gia đình làm gì tiếp theo?",
+        "choices": [
+          {
+            "text": "A. Vẫn mở cửa chính rồi nín thở chạy liều xuống cầu thang bộ 14 tầng.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Không ai có thể nín thở chạy 14 tầng trong khói độc nóng hàng trăm độ — rủi ro tử vong cực cao.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Buộc ga giường lại để tự đu dây từ ban công tầng 14 xuống.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Tự đu dây bằng vải từ tầng cao cực kỳ nguy hiểm và dễ đứt rơi.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Tuyệt đối KHÔNG mở cửa chính; dùng chăn/khăn thấm đẫm nước chèn kín toàn bộ khe cửa, tắt điều hòa/quạt hút, cả nhà ra ban công thoáng khí bật đèn pin/vẫy khăn sáng báo hiệu và giữ liên lạc với 114.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "reply": "Hoàn hảo 100% chuẩn PCCC! Ngăn khói vào phòng và báo hiệu rõ vị trí ở ban công giúp lính cứu hỏa 114 giải cứu cả nhà an toàn.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh quyết định dứt khoát bỏ lại tài sản",
+        "situation": "Khói đã bắt đầu có mùi nồng ở hành lang nhưng cửa vẫn chưa nóng và lối thang bộ thoát hiểm phía cuối hành lang còn thấy đèn EXIT mờ. Bạn quyết định thế nào?",
+        "choices": [
+          {
+            "text": "A. Thấy thang máy vẫn còn đèn nên cả nhà chui vào thang máy xuống cho nhanh. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Thang máy có thể mất điện kẹt giữa tầng và trục thang hút khói độc cực nhanh.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Cố kéo theo vali nặng đi thang bộ cho đỡ mất đồ. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            },
+            "reply": "Vali cồng kềnh làm chậm tốc độ thoát nạn và cản trở đường chạy của hàng chục cư dân khác.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Bỏ lại toàn bộ vali/laptop ngay lập tức, đeo mặt nạ lọc khói hoặc khăn ẩm che kín mũi miệng, cúi thật thấp sát sàn đi dọc tường xuống cầu thang bộ thoát hiểm (tuyệt đối không bấm thang máy).",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "reply": "Quyết đoán đúng lúc! Tính mạng là trên hết — cúi sát sàn theo lối thang bộ giúp cả nhà thoát ra vùng an toàn.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"11. Báo cháy chung cư lúc 2h sáng\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"11. Báo cháy chung cư lúc 2h sáng\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "C. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"11. Báo cháy chung cư lúc 2h sáng\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-infant",
+    "title": "14. Trẻ 9 tháng tuổi hóc thức ăn tại nhà",
+    "tag": "Sơ cứu Trẻ nhỏ",
+    "lessonId": "health-7",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Tình huống mở đầu",
+        "situation": "Bé 9 tháng tuổi đang ăn miếng chuối bỗng im bặt, không khóc không ho ra tiếng, mặt bắt đầu đỏ rồi chuyển tím tái. Bạn ở ngay bên cạnh bé. Bạn làm gì NGAY LẬP TỨC?",
+        "choices": [
+          {
+            "text": "A. Đứng sau ôm bụng bé ép mạnh kiểu Heimlich giống người lớn để đẩy thức ăn ra. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "nextNodeId": "r2_a",
+            "reply": "CỰC KỲ NGUY HIỂM! Trẻ dưới 1 tuổi tuyệt đối KHÔNG được làm Heimlich vì dễ gây chấn thương vỡ gan/lách!"
+          },
+          {
+            "text": "B. Hô người nhà gọi 115, lập tức đặt bé nằm sấp dọc cẳng tay đầu thấp hơn thân (đỡ chắc hàm không bóp cổ), vỗ dứt khoát 5 cái giữa hai xương bả vai rồi lật ngửa ấn ngực 5 cái bằng 2 ngón tay.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "nextNodeId": "r2_b",
+            "reply": "Đúng chuẩn AHA/Hội Chữ thập đỏ! Sau 2 chu kỳ 5 vỗ lưng – 5 ấn ngực, miếng thức ăn bật văng ra khỏi miệng và bé bắt đầu khóc to, da hồng trở lại!"
+          },
+          {
+            "text": "C. Đưa ngón tay trỏ móc sâu vào cổ họng bé để cố lôi miếng chuối ra. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            },
+            "nextNodeId": "r2_c",
+            "reply": "Móc tay mù làm đẩy miếng chuối tụt sâu hơn gây tắc nghẽn đường thở hoàn toàn!"
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Nhánh chuyển ngay về đúng kỹ thuật Trẻ < 1 tuổi",
+        "situation": "Bạn kịp nhớ ra trẻ < 1 tuổi cấm làm Heimlich và bé vẫn đang tím tái. Bạn chuyển thao tác ngay trong 2 giây thế nào?",
+        "choices": [
+          {
+            "text": "A. Cho bé uống nước để trôi miếng thức ăn xuống. Lựa chọn này đi theo phản xạ quen thuộc để tránh đối thoại khó xử ngay lúc này, dù chưa tháo gỡ được nguyên nhân gốc của tình huống. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Đổ nước khi đường thở đang tắc làm sặc nước vào phổi cực kỳ nguy hiểm.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Cầm hai chân bé dốc ngược lên trời lắc mạnh. Cách phản ứng này giúp bạn đỡ tốn công trao đổi ngay lập tức, nhưng lại đánh đổi tính chủ động và mức độ an toàn của bản thân ở các bước tiếp theo.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Dốc ngược lắc mạnh có thể gây chấn thương đốt sống cổ và xuất huyết não ở trẻ sơ sinh.",
+            "nextNodeId": "r3_mid"
+          },
+          {
+            "text": "C. Dừng ngay ép bụng; đặt bé nằm sấp trên cẳng tay đầu thấp hơn thân thực hiện chu kỳ 5 vỗ lưng giữa hai bả vai – 5 ấn ngực bằng 2 ngón tay (gọi 115 song song), nếu bé bất tỉnh chuyển ngay sang CPR trẻ sơ sinh.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "reply": "Chỉnh sửa kịp thời cứu sống bé! Sau đó bắt buộc đưa bé đi bệnh viện kiểm tra để đảm bảo không có tổn thương vùng bụng.",
+            "nextNodeId": "r3_high"
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Nhánh xử trí sau khi dị vật đã bật ra",
+        "situation": "Miếng chuối đã bật ra, bé khóc to và thở đều trở lại. Bước tiếp theo đúng chuẩn y khoa là gì?",
+        "choices": [
+          {
+            "text": "A. Trấn an bé, quan sát sát nhịp thở và vẫn đưa bé đi bác sĩ nhi kiểm tra lại (đảm bảo không còn mảnh vụn trong phế quản và không tổn thương ngực sau ấn ngực), đồng thời rà soát lại cách cắt nhỏ đồ ăn an toàn.",
+            "score": 10,
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            },
+            "reply": "Hoàn hảo! Thăm khám kiểm tra lại sau khi sơ cứu hóc dị vật giúp loại trừ biến chứng hít sặc mảnh nhỏ ẩn.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "B. Cho bé đi ngủ ngay trong phòng riêng đóng kín cửa mà không theo dõi nhịp thở.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "reply": "Cần theo dõi sát nhịp thở và đưa đi kiểm tra y tế sau mọi cơn hóc nặng.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "C. Thấy bé khóc được rồi nên tiếp tục đút nốt phần thức ăn còn lại ngay lập tức.",
+            "score": 3,
+            "metrics": {
+              "eff": 3,
+              "rel": 5,
+              "safe": 3
+            },
+            "reply": "Bé vừa trải qua cơn thiếu oxy và hoảng sợ, không nên cho ăn tiếp ngay lúc đó.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Nhánh cứu hộ khi dị vật tụt sâu",
+        "situation": "Bé không thở được và bắt đầu mềm nhũn bất tỉnh. Bạn làm gì ngay lập tức?",
+        "choices": [
+          {
+            "text": "A. Tiếp tục dùng tay móc sâu hơn nữa vào cổ họng bé. Cách xử lý này giúp giải quyết nhanh cảm giác áp lực trước mắt nhưng dễ bỏ qua hệ quả dài hạn đối với ranh giới và độ tin cậy của bạn.",
+            "score": 1,
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            },
+            "reply": "Làm rách phù nề thanh quản và bít kín hoàn toàn đường thở.",
+            "nextNodeId": "r3_low"
+          },
+          {
+            "text": "B. Hô gọi 115 khẩn cấp (bật loa ngoài), đặt bé nằm ngửa trên mặt phẳng cứng, bắt đầu ngay CPR trẻ sơ sinh (30 lần ấn ngực bằng 2 ngón tay sâu ~4 cm : 2 lần thổi ngạt nhẹ che cả mũi và miệng bé), chỉ gắp dị vật nếu nhìn thấy rõ trong miệng.",
+            "score": 9,
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            },
+            "reply": "Quy trình hồi sức cấp cứu chuẩn AHA giúp duy trì oxy lên não và có thể đẩy bật dị vật ra trong lúc chờ 115.",
+            "nextNodeId": "r3_high"
+          },
+          {
+            "text": "C. Bế bé chạy bộ tìm xe taxi mà không ép tim hay gọi 115. Hướng đi này phản ánh tâm lý muốn khép lại sự việc thật nhanh thay vì dừng lại xác nhận dữ kiện và thương lượng một nguyên tắc rõ ràng. Lựa chọn này dựa trên cảm tính nhất thời và chưa cân bằng đồng thời ba yếu tố: hiệu quả công việc, mối quan hệ và an toàn cá nhân.",
+            "score": 2,
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            },
+            "reply": "Não trẻ sẽ tổn thương nặng chỉ sau 4–6 phút ngừng thở nếu không được CPR ngay.",
+            "nextNodeId": "r3_mid"
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Chốt hệ thống & Khóa kết quả dài hạn · Trạng thái ẩn: Tín nhiệm cao · Dư địa chủ động tốt",
+        "situation": "Từ quyết định vững vàng ở 2 vòng trước trong tình huống \"14. Trẻ 9 tháng tuổi hóc thức ăn tại nhà\", phía liên quan đã tôn trọng nguyên tắc của bạn. Tuy nhiên, 2 tuần sau tình huống tương tự có dấu hiệu lặp lại ở quy mô lớn hơn — đây là lúc bạn chuyển từ xử lý đơn lẻ sang khóa thành quy trình bền vững.",
+        "choices": [
+          {
+            "text": "A. Thiết lập quy ước bằng văn bản/lịch cố định, chia sẻ rõ kỳ vọng 2 chiều và đặt mốc rà soát định kỳ để tránh lặp lại sự cố, đồng thời lưu lại bài học vào checklist cá nhân để duy trì nhất quán.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Xuất sắc! Bạn không chỉ xử lý đẹp 1 sự vụ mà đã biến kinh nghiệm thành nguyên tắc hệ thống giúp bảo vệ lâu dài hiệu quả, quan hệ và an toàn cá nhân.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Giữ nguyên cách trao đổi miệng như lần trước vì mọi người đã hiểu ý nhau.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Cách làm này tạm ổn trong ngắn hạn nhờ uy tín bạn đã xây, nhưng khi thay đổi nhân sự hoặc áp lực tăng cao, thỏa thuận miệng rất dễ bị quên lãng.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ quan cho rằng vấn đề đã giải quyết xong hoàn toàn nên bỏ qua bước rà soát lại.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bạn vô tình đánh mất lợi thế vừa xây ở Vòng 1–2; thiếu bước chốt hệ thống khiến rủi ro cũ quay lại bất ngờ khi bạn ít phòng bị nhất.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Hiệu chỉnh thỏa hiệp & Cân bằng lại ranh giới · Trạng thái ẩn: Cân bằng mong manh · Cần làm rõ kỳ vọng",
+        "situation": "Sau lựa chọn mang tính thỏa hiệp ở Vòng 2 của \"14. Trẻ 9 tháng tuổi hóc thức ăn tại nhà\", tình hình tạm lắng nhưng bạn vẫn cảm thấy áp lực ngầm chưa được giải tỏa dứt điểm. Một tuần sau, vấn đề cũ nhen nhóm trở lại với kỳ vọng mơ hồ hơn.",
+        "choices": [
+          {
+            "text": "A. Phản ứng dồn nén và cắt ngang trao đổi ngay lập tức vì cảm thấy sự kiên nhẫn của mình đã bị lợi dụng suốt 2 vòng vừa qua, bất chấp bầu không khí chung trở nên căng thẳng.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Bùng nổ muộn sau khi im lặng nhượng bộ khiến đối phương bất ngờ và phòng thủ, làm giảm đáng kể uy tín giao tiếp lẫn hiệu quả giải quyết vấn đề.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "B. Tiếp tục nhượng bộ thêm một lần nữa để giữ bầu không khí êm đẹp trước mắt, đồng thời tự ghi chú riêng trong đầu rằng lần sau sẽ nói thẳng hơn nếu tình trạng này vẫn còn kéo dài.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Nhượng bộ lặp lại vô tình huấn luyện người khác (hoặc chính thói quen của bạn) coi ngoại lệ là mặc định — áp lực ngầm sẽ càng khó gỡ về sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Chủ động mở buổi trao đổi ngắn 10 phút, tóm tắt dữ kiện khách quan từ 2 lần trước và chốt rõ 1 tiêu chí minh bạch hai bên cùng tuân thủ.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bước hiệu chỉnh rất kịp thời! Bạn đã chuyển một thỏa hiệp mong manh thành thỏa thuận rõ ràng trước khi mâu thuẫn tích tụ thành khủng hoảng.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Phục hồi khẩn cấp & Cắt lỗ rủi ro · Trạng thái ẩn: Áp lực cao · Cần tái lập lá chắn ngay",
+        "situation": "Hai quyết định thiếu tối ưu liên tiếp trong \"14. Trẻ 9 tháng tuổi hóc thức ăn tại nhà\" đã khiến rủi ro thực sự xảy ra (mất thời gian, hao hụt nguồn lực hoặc căng thẳng quan hệ). Bây giờ bạn cần bước cắt lỗ dứt khoát để ngăn hiệu ứng domino.",
+        "choices": [
+          {
+            "text": "A. Cố gắng tự gồng gánh xử lý âm thầm một mình trong vài ngày tới với hy vọng kịp vá lại hậu quả mà không cần phải thông báo hay nhờ thêm nguồn lực hỗ trợ từ bất kỳ ai xung quanh.",
+            "score": 5,
+            "nextNodeId": null,
+            "reply": "Tự gồng trong trạng thái đã quá tải dễ dẫn đến sai sót thứ cấp nghiêm trọng hơn và làm chậm thời điểm cứu vãn tối ưu.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          },
+          {
+            "text": "B. Đổ lỗi hoàn toàn cho hoàn cảnh khách quan hoặc người liên quan rồi né tránh giải quyết dứt điểm, để mặc sự việc trôi tự do với suy nghĩ thời gian sẽ tự làm mọi thứ lắng xuống dần.",
+            "score": 2,
+            "nextNodeId": null,
+            "reply": "Né tránh khi sự cố đã bùng phát khiến tổn thất nhân lên theo cấp số nhân cả về uy tín, tài chính lẫn sức khỏe tinh thần.",
+            "metrics": {
+              "eff": 2,
+              "rel": 3,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Thừa nhận thẳng thắn phần thiếu sót, kích hoạt ngay phương án dự phòng an toàn tối thiểu và chốt lại ranh giới rõ ràng từ thời điểm này.",
+            "score": 10,
+            "nextNodeId": null,
+            "reply": "Bản lĩnh phục hồi rất tốt! Dù đã trả giá ở 2 vòng đầu, việc dừng sai lầm đúng lúc và thiết lập lại nguyên tắc giúp bạn chặn đứng tổn thất dây chuyền.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-health-1",
+    "title": "48. Uể oải 14h chiều, ngủ 5 tiếng & Bữa trưa toàn tinh bột trắng",
+    "tag": "Giấc ngủ, Dinh dưỡng & Vận động",
+    "lessonId": "health-1",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Sửa 3 trụ cột sinh học đang lệch nhịp",
+        "situation": "3 tháng nay ngày nào bạn cũng thức đến 1h30 sáng, ngủ 5 tiếng, sáng uống 2 ly cà phê sữa đá, trưa ăn cơm rang/bún phở nhiều tinh bột hầu như không có rau, chiều 14h buồn ngủ rũ rượi và tối về ngồi lì xem điện thoại.",
+        "choices": [
+          {
+            "text": "A. Điều chỉnh từ gốc theo khoa học: khóa mỏ neo giờ ngủ 23h00 (đủ 7–8h, không cà phê sau 14h), áp dụng Đĩa ăn 50-25-25 (50% rau xanh, 25% đạm tốt, 25% tinh bột tốt) và đi bộ nhanh 25–30 phút/ngày (đạt 150p/tuần).",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Thay đổi rõ rệt chỉ sau 10 ngày! Cơn buồn ngủ 14h biến mất vì đường huyết không còn tăng vọt rồi tụt dốc, đầu óc tỉnh táo bền bỉ đến chiều tối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Uống thêm 1 lon nước tăng lực lúc 14h30 và 1 ly trà sữa lúc 16h để chống buồn ngủ.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Đường và caffeine nạp muộn tạo cơn tỉnh giả 1 tiếng rồi khiến đêm đó bạn lại mất ngủ đến 2h sáng — vòng xoáy kiệt sức sinh học!",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Cắt hoàn toàn tinh bột (nhịn ăn cực đoan) và lao đi tập cường độ nặng 2 tiếng ngay buổi tối dù đang thiếu ngủ.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Tụt đường huyết, chóng mặt và tập nặng sát giờ ngủ làm cortisol tăng cao khiến bạn càng khó ngủ.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Ứng xử khi có tiệc tối / lịch làm việc lệch nhịp",
+        "situation": "Tối thứ Sáu bạn có tiệc liên hoan công ty về lúc 22h30 và ăn khá nhiều đồ dầu mỡ. Sáng thứ Bảy bạn làm gì để không phá nhịp sinh học?",
+        "choices": [
+          {
+            "text": "A. Uống đủ nước lọc, sáng thứ Bảy vẫn thức dậy trong khung chênh lệch ≤ 1 tiếng so với ngày thường, đón ánh nắng sáng 15 phút và ăn bữa sáng nhẹ giàu rau + đạm.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn mực vệ sinh giấc ngủ! Giữ mỏ neo giờ thức dậy giúp đồng hồ sinh học không bị lệch sang thứ Hai.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Ngủ nướng đến 12h30 trưa thứ Bảy rồi tối Chủ nhật lại mất ngủ trắng đêm.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Lệch múi giờ cuối tuần (social jetlag) phá vỡ công sức cả tuần trước đó.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 5
+            }
+          },
+          {
+            "text": "C. Nghĩ 'lỡ ăn tiệc rồi' nên bỏ luôn chế độ ăn cân bằng cả tuần sau.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "1 bữa tiệc không làm hỏng sức khỏe — chỉ cần quay lại Đĩa ăn 50-25-25 ở bữa kế tiếp là đủ!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Chuyển sang chế độ bền vững không cực đoan",
+        "situation": "Sau 3 ngày ăn kiêng quá khắc nghiệt, bạn hoa mắt chóng mặt giữa giờ làm và thèm đồ ngọt dữ dội.",
+        "choices": [
+          {
+            "text": "A. Dừng ăn kiêng cực đoan, quay về Đĩa ăn cân bằng 50% rau – 25% đạm – 25% tinh bột tốt (gạo lứt/khoai/yến mạch/cơm vừa đủ) và tập vừa sức 30 phút cách giờ ngủ ít nhất 3 tiếng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Cơ thể lập tức hồi phục năng lượng ổn định và bền bỉ!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mua thuốc giảm cân cấp tốc trên mạng uống thay bữa ăn.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Rất nguy hiểm cho gan, thận và tim mạch — tuyệt đối tránh sản phẩm giảm cân không rõ nguồn gốc!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Quay lại ăn uống thả phanh đồ chiên rán và thức khuya như cũ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Dao động giữa hai thái cực cực đoan làm rối loạn chuyển hóa mạnh hơn.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Cắt vòng xoáy caffeine – mất ngủ",
+        "situation": "Tim bạn hay đập nhanh buổi chiều, đêm trằn trọc đến 2h30 sáng mới chợp mắt được.",
+        "choices": [
+          {
+            "text": "A. Thiết lập mốc 'Không caffeine sau 14h', thay bằng nước lọc (1,5–2L/ngày), ngủ trưa ngắn tối đa 20 phút và tắt màn hình xanh 45 phút trước giờ ngủ.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chỉ sau 4–5 ngày, nhịp tim chiều dịu hẳn và bạn dễ vào giấc sâu trước 23h30!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự mua thuốc ngủ uống buổi tối, ban ngày vẫn uống 3 ly cà phê + nước tăng lực.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Vừa đạp ga vừa đạp phanh cực kỳ hại hệ thần kinh và tim mạch!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chỉ bỏ nước tăng lực nhưng vẫn thức khuya lướt điện thoại đến 1h30 sáng.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Có cải thiện nhưng thiếu ngủ 5 tiếng vẫn sẽ khiến bạn mệt mỏi vào hôm sau.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm tra sức khỏe định kỳ & Vận động kháng lực",
+        "situation": "Giấc ngủ và ăn uống của bạn đã rất tốt. Bạn bổ sung mảnh ghép nào để nền tảng sức khỏe trọn vẹn cho 10–20 năm tới?",
+        "choices": [
+          {
+            "text": "A. Kết hợp thêm 2 buổi tập kháng lực nhẹ/tuần (chống đẩy, squat, tạ nhẹ giữ khối cơ) và duy trì khám sức khỏe tổng quát định kỳ 1 lần/năm.",
+            "score": 10,
+            "reply": "Hoàn hảo chuẩn WHO! Khối cơ vững + tim mạch khỏe + tầm soát sớm là bảo hiểm sinh học tốt nhất đời người.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy người đang khỏe nên 5 năm không cần đi khám tổng quát.",
+            "score": 4,
+            "reply": "Nhiều bệnh mạn tính (tăng huyết áp, mỡ máu, tiểu đường giai đoạn đầu) diễn tiến âm thầm không triệu chứng.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 3
+            }
+          },
+          {
+            "text": "C. Uống cùng lúc 8 loại thực phẩm chức năng đắt tiền mà không xét nghiệm xem cơ thể có thiếu không.",
+            "score": 4,
+            "reply": "Tốn tiền và có thể tạo gánh nặng cho gan thận nếu thừa liều.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Tối ưu 1 thói quen nhỏ mỗi tuần",
+        "situation": "Bạn đã bớt buồn ngủ buổi chiều nhưng vẫn hay quên uống nước và ít vận động vì ngồi bàn giấy 8 tiếng.",
+        "choices": [
+          {
+            "text": "A. Đặt bình nước 500ml ngay trên bàn (uống đủ 3–4 bình/ngày) và đứng dậy đi lại 3 phút mỗi 60 phút ngồi làm việc.",
+            "score": 10,
+            "reply": "Thói quen vi mô siêu dễ làm nhưng cải thiện rõ rệt cột sống và sự tỉnh táo!",
+            "metrics": {
+              "eff": 10,
+              "rel": 8,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Ngồi liền 4 tiếng không đứng dậy, khát khô cổ mới uống 1 ngụm.",
+            "score": 4,
+            "reply": "Mất nước nhẹ chỉ 1–2% cũng làm giảm rõ rệt khả năng tập trung và gây đau đầu.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 4
+            }
+          },
+          {
+            "text": "C. Thay toàn bộ nước lọc bằng nước ngọt có ga không đường.",
+            "score": 5,
+            "reply": "Nước lọc vẫn là lựa chọn tốt nhất cho thận và vị giác.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 6
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Quay về 1 điểm tựa sinh học đầu tiên",
+        "situation": "Năng lượng của bạn vẫn ở mức thấp. Bạn chọn sửa 1 điểm tựa nào trước trong 7 ngày tới?",
+        "choices": [
+          {
+            "text": "A. Khóa duy nhất mỏ neo Giấc ngủ (lên giường trước 23h30 đủ 7 tiếng) và thêm 1 đĩa rau vào bữa trưa mỗi ngày; nếu mất ngủ kéo dài >4 tuần sẽ đi khám bác sĩ.",
+            "score": 9,
+            "reply": "Giấc ngủ là nền móng của mọi thói quen khác — ngủ đủ tự động giảm thèm đường và tăng ý chí vận động!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục dùng cà phê và nước tăng lực gồng qua ngày.",
+            "score": 2,
+            "reply": "Vay mượn năng lượng tương lai sẽ phải trả bằng sức khỏe.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Bỏ qua mọi dấu hiệu mệt mỏi vì nghĩ 'còn trẻ còn chịu được'.",
+            "score": 2,
+            "reply": "Sức khỏe tích lũy theo quy luật lãi kép — chăm sớm luôn dễ và rẻ hơn chữa muộn rất nhiều.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-health-2",
+    "title": "49. Người thân đột ngột méo miệng, yếu tay trong bữa cơm (F.A.S.T)",
+    "tag": "Sơ cứu D.R.S.A.B.C & Đột quỵ F.A.S.T",
+    "lessonId": "health-2",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Nhận diện F.A.S.T trong phút vàng đầu tiên",
+        "situation": "Trong bữa cơm tối, bác bạn (62 tuổi, có tiền sử tăng huyết áp) đột nhiên đánh rơi đũa, miệng hơi méo sang một bên và nói ngọng khó hiểu. Người nhà bên cạnh hốt hoảng bảo: 'Trúng gió rồi, lấy kim chích 10 đầu ngón tay và cho uống ngay viên thuốc hạ áp/An cung đi!'.",
+        "choices": [
+          {
+            "text": "A. Ngăn ngay việc chích máu và KHÔNG cho uống bất kỳ thuốc/nước gì (nguy cơ sặc & nguy hiểm nếu là xuất huyết não); kiểm tra nhanh F.A.S.T (Face – Arm – Speech – Time), ghi nhớ chính xác giờ khởi phát và GỌI 115 NGAY LẬP TỨC.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Xử trí chuẩn y khoa cứu sinh! Thời gian vàng tiêu sợi huyết là 3–4,5 giờ; việc không chích máu và không cho uống thuốc bừa bãi đã giữ trọn cơ hội hồi phục cho bác.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Làm theo mẹo truyền miệng: cạo gió, chích máu 10 đầu ngón tay và đổ nước chanh vào miệng cho bác tỉnh.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Cực kỳ nguy hiểm! Chích máu làm đau gây tăng vọt huyết áp, đổ nước khi bệnh nhân rối loạn nuốt gây sặc phổi ngạt thở, và làm mất giờ vàng cấp cứu não!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Dìu bác vào giường nằm nghỉ 'đợi 1–2 tiếng xem có tự hết không rồi mới đi viện'.",
+            "score": 1,
+            "nextNodeId": "r2_a",
+            "reply": "Mỗi phút trôi qua trong cơn đột quỵ có hàng triệu tế bào thần kinh bị tổn thương không hồi phục — chờ đợi là đánh mất cơ hội sống!",
+            "metrics": {
+              "eff": 1,
+              "rel": 6,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Xử trí trong lúc chờ xe cấp cứu 115",
+        "situation": "Bạn đã gọi 115 (xe đang tới trong 10 phút). Đột nhiên bác buồn nôn và lơ mơ dần nhưng vẫn còn thở đều.",
+        "choices": [
+          {
+            "text": "A. Đặt bác ở Tư thế nằm nghiêng an toàn (Recovery Position), nới lỏng cổ áo, giữ đường thở thông thoáng để dịch nôn không tràn vào phổi, theo dõi sát nhịp thở và chuẩn bị sẵn thẻ BHYT + danh sách thuốc bác đang uống.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Chuẩn mực sơ cứu quốc tế! Tư thế nằm nghiêng an toàn bảo vệ đường thở tuyệt đối và thông tin thuốc nền giúp bác sĩ cấp cứu xử lý nhanh hơn nhiều.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Để bác nằm ngửa kê gối thật cao và cho uống ngụm nước ấm cho đỡ nôn.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Nằm ngửa khi nôn và cho uống nước lúc lơ mơ cực kỳ dễ gây hít sặc vào phổi!",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Xốc mạnh người bác lên lắc cho tỉnh lại.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Rung lắc mạnh làm tăng áp lực nội sọ, cực kỳ nguy hiểm nếu là đột quỵ xuất huyết não.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Sửa sai ngay khi thấy bác nặng hơn",
+        "situation": "Sau 15 phút nằm giường, tay trái bác hoàn toàn không nhấc lên được và nói không rõ chữ. Bạn hành động ngay thế nào?",
+        "choices": [
+          {
+            "text": "A. Gọi 115 ngay lập tức (hoặc đưa bằng ô tô nằm nghiêng an toàn tới thẳng bệnh viện có đơn vị Đột quỵ gần nhất), báo chính xác giờ khởi phát triệu chứng đầu tiên.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Vẫn còn kịp trong khung giờ vàng 3–4,5 giờ nhờ bạn chuyển hướng dứt khoát!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục đợi đến sáng mai đi khám cho đỡ đông.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Quá giờ vàng dẫn tới di chứng liệt nặng hoặc tử vong.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Cho bác uống 1 viên Aspirin trước khi đi viện 'cho loãng máu'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Tuyệt đối KHÔNG dùng Aspirin trước khi chụp CT não — nếu là đột quỵ xuất huyết, thuốc làm chảy máu não nặng thêm tử vong!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Dừng ngay mẹo sai & gọi cấp cứu",
+        "situation": "Bác bị sặc ho dữ dội sau khi uống nước và người nhà bắt đầu hoảng loạn.",
+        "choices": [
+          {
+            "text": "A. Dừng ngay mọi mẹo truyền miệng, đặt bác nằm nghiêng an toàn cho thoát dịch khỏi miệng, gọi 115 ngay lập tức và báo rõ tình trạng vừa bị sặc + giờ khởi phát méo miệng.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời ngăn chặn thảm họa lớn hơn và đưa bác vào hệ thống cấp cứu đúng chuẩn!",
+            "metrics": {
+              "eff": 9,
+              "rel": 8,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Tiếp tục bóp chanh và đánh gió mạnh hơn.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Gây ngạt thở và bỏ lỡ hoàn toàn cơ hội cấp cứu.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chở bác bằng xe máy ngồi sau không có người giữ.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Người yếu nửa người/lơ mơ rất dễ ngã khỏi xe máy gây chấn thương sọ não chồng lên đột quỵ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Xử trí tình huống sơ cứu sinh hoạt khác (Bỏng nước sôi)",
+        "situation": "Nhờ đưa viện đúng giờ vàng, bác bạn hồi phục rất tốt! Tuần sau ở bếp, một người nhà bị đổ nước sôi vào cẳng tay (bỏng nhiệt độ 2, vùng bằng lòng bàn tay).",
+        "choices": [
+          {
+            "text": "A. Xả ngay dưới vòi nước mát sạch chảy nhẹ liên tục 15–20 phút, nhẹ nhàng tháo nhẫn/đồng hồ trước khi sưng, che phủ bằng gạc sạch không dính (KHÔNG bôi kem đánh răng, nước mắm hay chườm đá) rồi đi khám nếu phồng rộp lớn.",
+            "score": 10,
+            "reply": "Chuẩn y khoa 100%! Làm mát bằng nước sạch 15–20 phút giúp giảm sâu độ bỏng và tránh nhiễm trùng tuyệt đối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Bôi ngay kem đánh răng, nước mắm hoặc lòng trắng trứng lên vết bỏng cho mát.",
+            "score": 1,
+            "reply": "Sai lầm nghiêm trọng! Các chất này giữ nhiệt làm bỏng sâu hơn và gây nhiễm trùng nặng.",
+            "metrics": {
+              "eff": 1,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chườm trực tiếp đá lạnh và chọc vỡ hết các nốt phồng rộp.",
+            "score": 2,
+            "reply": "Đá lạnh gây bỏng lạnh làm chết mô thêm, còn chọc vỡ bóng nước mở đường cho vi khuẩn xâm nhập.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Chuẩn bị sẵn thông tin cấp cứu gia đình",
+        "situation": "Sau sự cố hú vía vừa rồi, bạn muốn cả nhà ai cũng xử lý đúng nếu có tình huống khẩn cấp.",
+        "choices": [
+          {
+            "text": "A. In Thẻ SOS bỏ túi trong app dán lên tủ lạnh (số 115, dấu hiệu F.A.S.T, địa chỉ bệnh viện gần nhất có đơn vị Đột quỵ, danh sách thuốc nền của người lớn tuổi).",
+            "score": 10,
+            "reply": "Cực kỳ thiết thực! Khi hoảng loạn không ai nhớ hết chi tiết — 1 tờ thẻ dán tủ lạnh có thể cứu cả mạng người.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mua sẵn vài viên thuốc truyền miệng đắt tiền để trong tủ 'phòng đột quỵ'.",
+            "score": 2,
+            "reply": "Tự uống thuốc khi chưa chụp CT phân biệt nhồi máu hay xuất huyết não cực kỳ nguy hiểm.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Thôi qua rồi thì không cần nhắc lại kẻo xui.",
+            "score": 3,
+            "reply": "Chuẩn bị trước là cách tốt nhất để bình tĩnh bảo vệ người thân.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Khắc ghi quy tắc D.R.S.A.B.C & F.A.S.T",
+        "situation": "Bạn nhận ra các mẹo truyền miệng sai lầm nguy hiểm đến mức nào. Bạn cần ghi nhớ 3 nguyên tắc nào đầu tiên?",
+        "choices": [
+          {
+            "text": "A. An toàn hiện trường trước (D) → Gọi 115 ngay khi thấy dấu hiệu F.A.S.T hoặc bất tỉnh (S) → Tuyệt đối không cho ăn uống/chích máu/bôi chất lạ lên vết thương.",
+            "score": 9,
+            "reply": "Ghi nhớ vững 3 nguyên tắc cốt lõi này giúp bạn trở thành điểm tựa an toàn cho gia đình!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lên mạng tìm bài viết đọc trong lúc nạn nhân đang nguy kịch.",
+            "score": 2,
+            "reply": "Không kịp — cần gọi 115 ngay lập tức để được tổng đài viên hướng dẫn trực tiếp!",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tự xử lý hoàn toàn ở nhà để đỡ tốn tiền viện.",
+            "score": 1,
+            "reply": "Đánh đổi tính mạng trước tình huống cấp cứu là điều tuyệt đối không bao giờ làm.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-health-4",
+    "title": "50. Tai nạn điện giật & Chảy máu nặng tại nhà — Làm gì trước?",
+    "tag": "Sơ cứu Chảy máu, Điện giật & Đuối nước",
+    "lessonId": "health-4",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Điện giật trong nhà tắm / bếp",
+        "situation": "Bạn nghe tiếng kêu lớn trong bếp và chạy vào thấy người thân đang bị dính tay vào ấm siêu tốc rò điện trên sàn ướt, người co cứng không buông ra được.",
+        "choices": [
+          {
+            "text": "A. Tuyệt đối KHÔNG chạm tay trần vào nạn nhân: lập tức chạy ngắt cầu dao/aptomat tổng trước (nếu không với tới cầu dao thì đứng trên vật khô cách điện và dùng cán chổi gỗ khô/nhựa khô đẩy tách nguồn điện ra), sau đó mới kiểm tra hô hấp & gọi 115.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Chuẩn mực cứu sinh số 1 (D — Danger)! Bạn tránh được thảm họa có thêm nạn nhân thứ hai bị điện giật cùng lúc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lao ngay vào dùng hai tay trần ôm kéo người thân ra khỏi ấm điện.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Cực kỳ nguy hiểm! Dòng điện truyền qua cơ thể nạn nhân sang chính bạn trên sàn ướt khiến cả hai cùng bị điện giật!",
+            "metrics": {
+              "eff": 1,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Tạt xô nước vào ấm điện để 'dập điện'.",
+            "score": 1,
+            "nextNodeId": "r2_a",
+            "reply": "Nước dẫn điện cực mạnh làm dòng điện lan khắp sàn nhà, gây nguy hiểm chết người cho cả hai!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Sơ cứu chảy máu nặng có mảnh kính cắm sâu",
+        "situation": "Trong lúc ngã do điện giật, tay nạn nhân đập vào chai thủy tinh vỡ, máu đỏ chảy rất nhiều và có 1 mảnh kính lớn đang cắm sâu vào cẳng tay. Cầu dao đã ngắt an toàn và 115 đang trên đường tới.",
+        "choices": [
+          {
+            "text": "A. KHÔNG rút mảnh kính cắm sâu ra (tránh làm máu phun ồ ạt); dùng gạc/vải sạch chèn cố định xung quanh dị vật và ấn ép cầm máu trực tiếp quanh mép vết thương (nếu thấm máu thì chồng thêm gạc mới lên trên, không gỡ lớp cũ).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Xử trí tuyệt đối chính xác! Không rút dị vật sâu và chồng thêm gạc mới giúp duy trì cục máu đông bảo vệ mạch máu.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Rút phăng mảnh kính ra rồi rắc thuốc lào / bột nghệ vào vết thương cho cầm máu.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Rất nguy hiểm! Rút dị vật sâu có thể làm vỡ mảng nút cầm máu gây mất máu ồ ạt, còn rắc bột lạ gây nhiễm trùng uốn ván nặng!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Dùng dây thun buộc garô thật chặt sát vai ngay lập tức dù chưa thử băng ép.",
+            "score": 3,
+            "nextNodeId": "r3_mid",
+            "reply": "Không dùng garô tùy tiện khi băng ép trực tiếp vẫn kiểm soát được máu vì buộc sai dễ gây hoại tử chi.",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Ngắt nguồn điện tổng ngay lập tức",
+        "situation": "Sàn nhà ướt dẫn điện rất nguy hiểm. Bạn lập tức lùi ra khỏi vùng nước và thấy hộp cầu dao tổng ngay hành lang khô.",
+        "choices": [
+          {
+            "text": "A. Ngắt dứt khoát cầu dao tổng, kiểm tra nạn nhân còn thở/phản ứng không và gọi 115 ngay (nếu ngưng thở/không mạch thì ép tim CPR 30:2 ngay).",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Kịp thời đưa hiện trường về trạng thái an toàn và chuyển sang cấp cứu đúng chuẩn!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Đứng im chờ nguồn điện tự nhảy.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Mỗi giây dòng điện chạy qua tim làm tăng vọt nguy cơ rung thất tử vong.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Lấy thanh sắt dài gạt ấm điện ra.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Kim loại dẫn điện — chỉ được dùng vật khô cách điện như gỗ khô, nhựa khô.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Phản xạ sống còn khi bị điện giật nhẹ hất văng",
+        "situation": "May mắn aptomat chống giật kịp nhảy sau 1 giây hất bạn ra. Nạn nhân đang nằm bất tỉnh trên sàn khô.",
+        "choices": [
+          {
+            "text": "A. Kiểm tra chắc chắn điện đã ngắt hoàn toàn, gọi 115 ngay; kiểm tra phản ứng & nhịp thở (nếu không thở bình thường, bắt đầu ép tim ngoài lồng ngực CPR 100–120 lần/phút ngay lập tức).",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Xử lý chuẩn D.R.S.A.B.C! Dù nạn nhân tỉnh lại sau điện giật vẫn BẮT BUỘC đi viện đo điện tâm đồ vì nguy cơ rối loạn nhịp tim muộn.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Thấy nạn nhân mở mắt tỉnh lại nên để nằm nghỉ ở nhà, không cần đi viện kiểm tra.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Điện giật có thể gây bỏng nội tạng và rối loạn nhịp tim âm thầm sau vài giờ — luôn cần bác sĩ kiểm tra!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Đổ nước đường vào miệng người đang bất tỉnh.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Tuyệt đối không cho bất kỳ thứ gì vào miệng người bất tỉnh — nguy cơ sặc tử vong!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Kiểm tra kiến thức sơ cứu Đuối nước",
+        "situation": "Một tuần sau đi dã ngoại hồ bơi, bạn thấy 1 em nhỏ vừa được vớt lên bờ trong tình trạng bất tỉnh, tím tái, ngưng thở. Xung quanh có người hô to: 'Dốc ngược chân vác lên vai chạy quanh hồ cho ra nước!'.",
+        "choices": [
+          {
+            "text": "A. Ngăn ngay việc dốc ngược chạy (vừa mất thời gian vàng thiếu oxy não, vừa dễ sặc dịch dạ dày); đặt trẻ nằm ngửa trên mặt phẳng cứng, gọi 115 và thực hiện ngay hà hơi thổi ngạt + ép tim CPR đúng kỹ thuật cho đến khi trẻ thở lại hoặc có y tế.",
+            "score": 10,
+            "reply": "Xuất sắc 10/10! Nguyên nhân tử vong do đuối nước là thiếu oxy não — hồi sinh tim phổi sớm ngay tại chỗ quyết định sự sống!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Làm theo đám đông: vác ngược em nhỏ lên vai chạy 5 phút cho nước chảy ra.",
+            "score": 1,
+            "reply": "Quan niệm sai lầm cực kỳ nguy hiểm! Nước vào phổi không nhiều như ta tưởng, việc dốc ngược làm mất 4–5 phút vàng cứu não!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Đứng chờ xe cứu thương 15 phút mà không thổi ngạt hay ép tim.",
+            "score": 2,
+            "reply": "Não chỉ chịu được thiếu oxy 4–6 phút — bắt buộc phải CPR ngay lập tức trong lúc chờ 115.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Phòng ngừa tai nạn điện & chảy máu tại nhà",
+        "situation": "Sau sự cố hú vía, bạn nâng cấp an toàn cho ngôi nhà thế nào?",
+        "choices": [
+          {
+            "text": "A. Kiểm tra/lắp aptomat chống giật (RCBO/ELCB) cho khu bếp & nhà tắm, dán nhãn rõ vị trí cầu dao tổng và chuẩn bị tủ sơ cứu có gạc vô trùng + băng cuộn.",
+            "score": 10,
+            "reply": "Phòng ngừa chủ động luôn là lớp bảo vệ rẻ nhất và hiệu quả nhất cho cả gia đình!",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Mua thêm băng dính đen quấn tạm chỗ dây điện hở rồi dùng tiếp.",
+            "score": 3,
+            "reply": "Khu vực ẩm ướt tuyệt đối cần thay dây/thiết bị đạt chuẩn thay vì vá tạm.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chỉ dặn miệng mọi người 'cẩn thận hơn' mà không sửa thiết bị lỗi.",
+            "score": 3,
+            "reply": "Lỗi thiết bị điện rò rỉ phải được khắc phục vật lý triệt để.",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Nắm chắc 3 nguyên tắc vàng chống sai lầm sơ cứu",
+        "situation": "Bạn rút ra 3 điều TUYỆT ĐỐI KHÔNG LÀM trong tai nạn điện giật, chảy máu nặng và đuối nước?",
+        "choices": [
+          {
+            "text": "A. Không chạm tay trần khi chưa ngắt điện · Không rút dị vật cắm sâu / không rắc bột lạ · Không dốc ngược nạn nhân đuối nước chạy (phải CPR sớm).",
+            "score": 9,
+            "reply": "Chính xác 100%! Nắm chắc 3 nguyên tắc này là bạn đã tránh được những sai lầm gây chết người phổ biến nhất.",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chỉ cần nhớ số 115, còn lại ai bảo mẹo gì làm theo nấy.",
+            "score": 2,
+            "reply": "Mẹo dân gian sai cách có thể gây hại nặng trước khi 115 kịp tới.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Tránh xa hiện trường hoàn toàn không hỗ trợ gì cả.",
+            "score": 3,
+            "reply": "Dù không trực tiếp chạm, bạn vẫn luôn có thể gọi 115, ngắt cầu dao an toàn và ngăn người khác làm sai.",
+            "metrics": {
+              "eff": 3,
+              "rel": 4,
+              "safe": 4
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-health-5",
+    "title": "51. Bão lớn đổ bộ & Ngập sâu trên đường đi làm về",
+    "tag": "Ứng phó Thiên tai & An toàn Giao thông",
+    "lessonId": "health-5",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Chuẩn bị 24 giờ trước khi bão đổ bộ",
+        "situation": "Trung tâm Dự báo Khí tượng cảnh báo bão mạnh đổ bộ vào khu vực bạn sống vào đêm mai, có nguy cơ mất điện, cắt nước và ngập cục bộ 2–3 ngày.",
+        "choices": [
+          {
+            "text": "A. Chuẩn bị ngay Túi khẩn cấp 72 giờ: nước sạch (2L/người/ngày), đồ ăn khô, sạc dự phòng đầy pin, đèn pin, thuốc thiết yếu, giấy tờ quan trọng bọc túi chống nước + sạc đầy điện thoại và gia cố cửa kính.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Quá chủ động! Khi điện nước bị cắt 36 giờ sau bão, cả gia đình bạn vẫn hoàn toàn bình tĩnh, đủ nước sạch và liên lạc thông suốt.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Chủ quan nghĩ 'chắc bão lại tan thôi' nên không chuẩn bị gì, chờ lúc gió giật mới chạy ra siêu thị.",
+            "score": 2,
+            "nextNodeId": "r2_c",
+            "reply": "Ra đường lúc gió giật mạnh cực kỳ nguy hiểm vì mái tôn bay và cây gãy đổ, còn kệ nước uống siêu thị thì đã trống trơn.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chỉ mua thật nhiều mì gói nhưng quên nước uống sạch, đèn pin và sạc dự phòng.",
+            "score": 5,
+            "nextNodeId": "r2_a",
+            "reply": "Mất điện mất nước khiến bạn không nấu được mì và điện thoại sập nguồn không cập nhật được cảnh báo an toàn.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Gặp đoạn đường ngập sâu & gió giật khi di chuyển",
+        "situation": "Hôm sau trời mưa lớn làm tuyến đường về nhà ngập tới nửa bánh xe, nước chảy khá xiết gần miệng cống và có nhiều cây lớn hai bên đường.",
+        "choices": [
+          {
+            "text": "A. Tuyệt đối KHÔNG cố lội/lái xe qua dòng nước chảy xiết (nước sâu 15–30cm chảy xiết đã đủ cuốn ngã người và xe, chưa kể hố ga mất nắp & dây điện rò); tấp vào tòa nhà kiên cố cao ráo tránh mưa, báo người nhà biết vị trí và chờ nước rút mới về.",
+            "score": 10,
+            "nextNodeId": "r3_mid",
+            "reply": "Quyết định sống còn chuẩn xác! Nhiều tai nạn thương tâm xảy ra chỉ vì cố đi thêm 500m qua đoạn ngập xiết.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Rồ ga phóng thật nhanh qua đoạn ngập để 'cho xe khỏi chết máy' và về nhà cho sớm.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Rất nguy hiểm! Sóng nước tràn vào ống hút gây thủy kích hỏng nặng động cơ, đồng thời dễ sụp hố ga hoặc bị dòng nước cuốn ngã.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Đứng trú mưa ngay dưới gốc cây cổ thụ lớn và sát cột điện cho đỡ ướt.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Cực kỳ nguy hiểm — nguy cơ cây bật gốc đè trúng, sét đánh và rò điện cột đèn!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Xử lý khi nước bắt đầu tràn vào tầng trệt",
+        "situation": "Đêm bão mưa lớn, nước bắt đầu mấp mé tràn vào sân và gần ổ cắm điện tầng 1.",
+        "choices": [
+          {
+            "text": "A. Lập tức ngắt cầu dao điện tầng trệt (hoặc cầu dao tổng) khi tay còn khô, kê đồ đạc + giấy tờ lên cao và tuyệt đối không lội xuống vùng nước có ổ cắm chưa ngắt điện.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Xử trí cực chuẩn! Ngăn chặn hoàn toàn nguy cơ điện giật do ngập nước trong nhà.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Lội chân trần xuống nước rút từng phích cắm tủ lạnh khi cầu dao vẫn đang bật.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Nguy cơ điện giật chết người cực cao! Phải ngắt cầu dao tổng trước tiên.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Mở cửa sổ lớn ra quay clip livestream bão cho bạn bè xem.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Gió lốc có thể cuốn mảnh tôn/kính vỡ bay thẳng vào nhà gây thương tích nặng.",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Khi chính quyền có lệnh sơ tán vùng ngập/sạt lở",
+        "situation": "Nước sông lên rất nhanh, tổ dân phố phát loa yêu cầu các hộ vùng trũng sơ tán ngay lên nhà văn hóa cao ráo.",
+        "choices": [
+          {
+            "text": "A. Tuân thủ ngay lệnh sơ tán: ngắt cầu dao điện, khóa van gas, mang theo giấy tờ chống nước + thuốc + nước uống và di chuyển theo đúng hướng dẫn lực lượng chức năng.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Tính mạng luôn là số 1! Sơ tán sớm khi trời còn sáng/nước chưa xiết giúp cả gia đình an toàn tuyệt đối.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cố ở lại nhà một mình để 'trông tivi và đồ đạc'.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Tài sản có thể làm lại, tính mạng thì không — ở lại khi nước dâng đêm tối khiến cứu hộ cực kỳ khó tiếp cận.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Chờ nước ngập lên tới bụng rồi mới gọi cứu hộ.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Đẩy cả gia đình lẫn lực lượng cứu hộ vào tình thế nguy hiểm không đáng có.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Lái xe phòng thủ trên đường đông sau mưa",
+        "situation": "Hôm sau trời tạnh nhưng đường còn trơn ướt, bạn chạy xe phía sau 1 xe tải container lớn gần ngã tư.",
+        "choices": [
+          {
+            "text": "A. Áp dụng Lái xe phòng thủ: giữ khoảng cách an toàn ≥ 3–4 giây (trời ướt tăng khoảng cách), tuyệt đối không chạy song song trong điểm mù bên hông hoặc cắt sát đầu xe container khi xe chuẩn bị rẽ phải.",
+            "score": 10,
+            "reply": "Xuất sắc! Tránh điểm mù xe lớn và giữ quy tắc 3 giây giúp phòng tránh phần lớn tai nạn giao thông nghiêm trọng tại Việt Nam.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Luồn lách sát bên hông phải xe container để vượt lên đứng đầu đèn đỏ.",
+            "score": 1,
+            "reply": "Rất nguy hiểm! Tài xế container hoàn toàn không nhìn thấy xe máy ở vùng điểm mù bên hông phải khi đánh lái rẽ.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Vừa chạy xe vừa cầm điện thoại xem tin nhắn đường nào hết ngập.",
+            "score": 1,
+            "reply": "Mất tập trung 3 giây ở tốc độ 40km/h tương đương đi mù hơn 33 mét!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Nguyên tắc không thỏa hiệp khi tham gia giao thông",
+        "situation": "Tối cuối tuần bạn đi liên hoan có uống 2 lon bia, nhà chỉ cách quán 2km. Bạn chọn cách nào về nhà?",
+        "choices": [
+          {
+            "text": "A. Tuyệt đối 'Đã uống rượu bia — KHÔNG lái xe': gửi xe lại quán hoặc gọi xe công nghệ / dịch vụ lái xe hộ về an toàn.",
+            "score": 10,
+            "reply": "Chuẩn mực tuyệt đối! Vừa bảo vệ tính mạng bản thân & người đi đường, vừa tuân thủ nghiêm luật giao thông.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Tự lái vì nghĩ '2 lon mình vẫn tỉnh táo, nhà gần xịt'.",
+            "score": 1,
+            "reply": "Cồn làm chậm phản xạ ngay từ ly đầu tiên, chưa kể mức phạt nồng độ cồn rất nặng và rủi ro tai nạn khôn lường.",
+            "metrics": {
+              "eff": 1,
+              "rel": 4,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Uống 1 ly nước chanh rồi lái xe về ngay.",
+            "score": 1,
+            "reply": "Nước chanh KHÔNG làm giảm nồng độ cồn trong máu hay hơi thở!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây danh sách kiểm tra an toàn cho mùa mưa bão",
+        "situation": "Sau trải nghiệm nguy hiểm vừa qua, bạn chuẩn bị sẵn điều gì cho gia đình?",
+        "choices": [
+          {
+            "text": "A. Chuẩn bị sẵn 1 balo khẩn cấp 72h cơ bản, lưu số cứu hộ 114/115 và thống nhất nguyên tắc không lội nước xiết, không trú dưới cây to/cột điện, luôn giữ khoảng cách 3 giây khi lái xe.",
+            "score": 9,
+            "reply": "Trang bị tư duy phòng thủ giúp bạn bình tĩnh bảo vệ cả nhà trong mọi điều kiện thời tiết!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thôi chắc năm sau không có bão lớn nữa đâu.",
+            "score": 2,
+            "reply": "Thời tiết cực đoan ngày càng khó lường — chủ động phòng bị không bao giờ thừa.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Chỉ mua thêm áo mưa dày để cố chạy qua vùng ngập.",
+            "score": 2,
+            "reply": "Áo mưa không chống được dòng nước xiết, hố ga hay rò điện.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  },
+  {
+    "id": "sc-health-8",
+    "title": "52. Mẹ nhận cuộc gọi giả giọng AI báo 'con bị tai nạn cần 30 triệu'",
+    "tag": "Phòng vệ Deepfake & Lừa đảo AI",
+    "lessonId": "health-8",
+    "startNodeId": "r1",
+    "totalRounds": 3,
+    "nodes": {
+      "r1": {
+        "roundLabel": "Vòng 1 · Cuộc gọi giả giọng AI nhắm vào người lớn tuổi",
+        "situation": "Mẹ bạn (63 tuổi) gọi cho bạn trong nước mắt: 'Con ơi vừa có số lạ gọi bằng giọng giống hệt em trai con khóc nức nở bảo bị tai nạn gãy chân, bác sĩ yêu cầu chuyển gấp 30 triệu vào số tài khoản cá nhân để mổ ngay! Mẹ đang ra cây ATM rồi!'.",
+        "choices": [
+          {
+            "text": "A. Giữ mẹ dừng lại ngay lập tức (KHÔNG chuyển 1 đồng nào): giải thích đây là kịch bản lừa đảo giả giọng AI (Voice Cloning) đánh vào hoảng loạn; lập tức áp dụng Xác thực Kênh Độc lập — gọi thẳng số di động thật của em trai và gọi bạn cùng cơ quan em để kiểm chứng.",
+            "score": 10,
+            "nextNodeId": "r2_b",
+            "reply": "Cứu trọn 30 triệu trong gang tấc! Em trai bạn bắt máy ngay, đang ngồi họp bình thường tại văn phòng không hề có tai nạn nào.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Hoảng loạn theo mẹ: bảo mẹ chuyển trước 10 triệu cho kịp mổ rồi gọi em trai sau.",
+            "score": 1,
+            "nextNodeId": "r2_c",
+            "reply": "Vừa chuyển xong là kẻ lừa đảo chặn số biến mất! 10 triệu mất trắng trong 30 giây chỉ vì không dừng 1 phút xác minh chéo.",
+            "metrics": {
+              "eff": 1,
+              "rel": 6,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Bảo mẹ gọi lại vào chính số lạ vừa gọi để hỏi thêm tên bệnh viện.",
+            "score": 3,
+            "nextNodeId": "r2_a",
+            "reply": "Gọi lại vào chính kênh của kẻ lừa đảo chỉ giúp chúng dựng thêm kịch bản ép tâm lý mẹ bạn mạnh hơn!",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 2
+            }
+          }
+        ]
+      },
+      "r2_b": {
+        "roundLabel": "Vòng 2 · Thiết lập Mật khẩu Gia đình (Family Safe Word)",
+        "situation": "Mẹ bạn vẫn còn run: 'Trời ơi giọng nó giống hệt thằng út luôn, lỡ lần sau nó còn gọi video có mặt con thì mẹ biết phân biệt sao?'.",
+        "choices": [
+          {
+            "text": "A. Thiết lập ngay 'Mật khẩu Gia đình' (1 câu hỏi riêng chỉ người nhà biết, KHÔNG dùng trùng mật khẩu ngân hàng và KHÔNG nhắn lên mạng) + dạy mẹ 4 dấu hiệu Deepfake (chất lượng mờ, ngắt sớm trong 5–10 giây, ánh sáng viền mặt lệch, thúc ép chuyển tiền vào TK lạ).",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Lá chắn tuyệt vời! Chỉ cần hỏi câu mật khẩu gia đình hoặc bảo người gọi vẫy tay ngang qua mặt, mọi cuộc gọi Deepfake sẽ lộ mặt ngay tức khắc.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Dặn mẹ 'từ nay không bao giờ nghe bất kỳ số lạ nào kể cả shipper hay bệnh viện thật'.",
+            "score": 5,
+            "nextNodeId": "r3_mid",
+            "reply": "Hơi bất tiện trong sinh hoạt; quy tắc đúng là nghe bình thường nhưng TUYỆT ĐỐI không chuyển tiền/đọc OTP/cài app khi chưa xác minh kênh độc lập.",
+            "metrics": {
+              "eff": 5,
+              "rel": 7,
+              "safe": 7
+            }
+          },
+          {
+            "text": "C. Mắng mẹ 'mẹ dễ bị lừa quá, lần sau phải khôn lên chứ'.",
+            "score": 2,
+            "nextNodeId": "r3_low",
+            "reply": "Trách móc khiến cha mẹ tự ti và lần sau lỡ gặp chuyện sẽ giấu con cái, càng dễ bị lừa nặng hơn!",
+            "metrics": {
+              "eff": 2,
+              "rel": 2,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_a": {
+        "roundLabel": "Vòng 2 · Chuyển sang Xác thực Kênh Độc lập",
+        "situation": "Đầu dây số lạ tiếp tục thúc giục gắt: 'Không chuyển trong 3 phút nữa là không cứu kịp đâu, đừng gọi ai cả!'.",
+        "choices": [
+          {
+            "text": "A. Nhận diện ngay dấu hiệu kinh điển của lừa đảo (thúc ép thời gian + cấm gọi người khác): cúp máy ngay, gọi số thật của em trai và xác nhận em hoàn toàn bình an.",
+            "score": 10,
+            "nextNodeId": "r3_high",
+            "reply": "Kịp thời bẻ gãy chiêu thao túng tâm lý! Bệnh viện thật không bao giờ bắt chuyển tiền gấp vào tài khoản cá nhân lạ qua điện thoại.",
+            "metrics": {
+              "eff": 10,
+              "rel": 9,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thấy họ dọa gắt quá nên chuyển tạm 5 triệu trước.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Mất tiền ngay lập tức và kẻ gian sẽ tiếp tục gọi đòi thêm.",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Cãi tay đôi với kẻ lừa đảo trên điện thoại 10 phút.",
+            "score": 4,
+            "nextNodeId": "r3_mid",
+            "reply": "Càng nói chuyện lâu kẻ gian càng thu thập thêm mẫu giọng nói của chính bạn để nhân bản AI!",
+            "metrics": {
+              "eff": 4,
+              "rel": 6,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r2_c": {
+        "roundLabel": "Vòng 2 · Xử lý khẩn cấp khi lỡ chuyển tiền cho kẻ lừa đảo",
+        "situation": "1 phút sau gọi được em trai mới biết bị lừa mất 10 triệu. Bạn hướng dẫn mẹ làm gì ngay?",
+        "choices": [
+          {
+            "text": "A. Gọi ngay tổng đài chính thức của ngân hàng báo giao dịch lừa đảo xin hỗ trợ tra soát, lưu toàn bộ sao kê + số điện thoại + lịch sử gọi để trình báo Công an xã/phường gần nhất, và tuyệt đối KHÔNG tin các trang 'dịch vụ lấy lại tiền lừa đảo' trên Facebook.",
+            "score": 9,
+            "nextNodeId": "r3_mid",
+            "reply": "Xử lý chuẩn xác và chặn đứng nguy cơ bị lừa lần 2 từ các đường dây giả danh luật sư/công an thu hồi tiền!",
+            "metrics": {
+              "eff": 9,
+              "rel": 9,
+              "safe": 9
+            }
+          },
+          {
+            "text": "B. Nhắn tin cho trang quảng cáo 'Hỗ trợ thu hồi tiền bị lừa 100% trong 2 giờ' trên mạng xã hội và đóng phí 2 triệu.",
+            "score": 1,
+            "nextNodeId": "r3_low",
+            "reply": "Bẫy lừa đảo tầng 2 cực kỳ phổ biến — mất thêm tiền oan!",
+            "metrics": {
+              "eff": 1,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Tự bỏ qua không trình báo và cũng không cài lớp bảo vệ điện thoại cho mẹ.",
+            "score": 3,
+            "nextNodeId": "r3_low",
+            "reply": "Kẻ lừa đảo đã có số điện thoại dễ tổn thương và sẽ tiếp tục gọi các kịch bản khác (giả công an, giả điện lực).",
+            "metrics": {
+              "eff": 3,
+              "rel": 6,
+              "safe": 3
+            }
+          }
+        ]
+      },
+      "r3_high": {
+        "roundLabel": "Vòng 3 · Khóa 3 lớp bảo vệ điện thoại cho cha mẹ lớn tuổi",
+        "situation": "Cuối tuần về thăm nhà, bạn giúp bố mẹ gia cố điện thoại chống lừa đảo công nghệ cao. Bạn làm gì?",
+        "choices": [
+          {
+            "text": "A. Cài đủ 3 lớp: (1) Hạn mức chuyển khoản ngày thấp cho TK chi tiêu của bố mẹ + bật xác thực sinh trắc học, (2) Chặn cài ứng dụng ngoài App Store/CH Play (tuyệt đối không tải file .apk lạ), (3) Dán 3 quy tắc vàng cạnh bàn (Không OTP · Không link lạ · Gọi kiểm chứng bằng Mật khẩu Gia đình).",
+            "score": 10,
+            "reply": "Hoàn hảo! Thiết lập kỹ thuật kết hợp quy ước gia đình tạo thành lá chắn vững chắc bảo vệ tài sản dưỡng già của cha mẹ.",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Thu luôn điện thoại thông minh của bố mẹ không cho dùng nữa.",
+            "score": 3,
+            "reply": "Làm bố mẹ thấy bị cô lập và mất kết nối với con cháu, bạn bè.",
+            "metrics": {
+              "eff": 3,
+              "rel": 3,
+              "safe": 6
+            }
+          },
+          {
+            "text": "C. Chỉ dặn miệng 1 lần 'nhớ cẩn thận nhé' rồi về.",
+            "score": 4,
+            "reply": "Thủ đoạn AI ngày càng tinh vi — cần khóa kỹ thuật hạn mức và thực hành thử 1 lần với Mật khẩu Gia đình.",
+            "metrics": {
+              "eff": 4,
+              "rel": 7,
+              "safe": 4
+            }
+          }
+        ]
+      },
+      "r3_mid": {
+        "roundLabel": "Vòng 3 · Thực tập phản xạ với cả nhà",
+        "situation": "Gia đình đã bình tĩnh lại. Làm sao để bố mẹ nhớ lâu khi tình huống thật xảy ra?",
+        "choices": [
+          {
+            "text": "A. Thống nhất Mật khẩu Gia đình đơn giản dễ nhớ và đóng vai thử 2 phút với bố mẹ tình huống 'gọi giả công an / giả con tai nạn' để tạo phản xạ cúp máy + gọi kiểm chứng.",
+            "score": 10,
+            "reply": "Thực tập nhẹ nhàng 2 phút hiệu quả gấp 10 lần dặn dò lý thuyết!",
+            "metrics": {
+              "eff": 10,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Nhắn Mật khẩu Gia đình lên nhóm Facebook gia đình cho đỡ quên.",
+            "score": 2,
+            "reply": "Mật khẩu gia đình chỉ nên thống nhất trực tiếp, tuyệt đối không đăng lên mạng xã hội hay nhóm dễ bị lộ.",
+            "metrics": {
+              "eff": 2,
+              "rel": 6,
+              "safe": 2
+            }
+          },
+          {
+            "text": "C. Để bố mẹ tự đọc báo cập nhật.",
+            "score": 5,
+            "reply": "Bố mẹ vẫn cần con cái đồng hành cài đặt kỹ thuật bảo vệ trên máy.",
+            "metrics": {
+              "eff": 5,
+              "rel": 6,
+              "safe": 5
+            }
+          }
+        ]
+      },
+      "r3_low": {
+        "roundLabel": "Vòng 3 · Xây lại lá chắn 3 lớp ngay cuối tuần này",
+        "situation": "Bạn thấy cha mẹ rất dễ tổn thương trước lừa đảo AI. Bước hành động ngay cuối tuần này là gì?",
+        "choices": [
+          {
+            "text": "A. Ngồi trò chuyện nhẹ nhàng không trách móc, cài hạn mức chuyển tiền thấp, tắt quyền cài app lạ và thống nhất Mật khẩu Gia đình + Quy tắc Xác thực Kênh Độc lập.",
+            "score": 9,
+            "reply": "Chủ động bảo vệ cha mẹ bằng sự kiên nhẫn và giải pháp kỹ thuật rõ ràng là điều tuyệt vời nhất!",
+            "metrics": {
+              "eff": 9,
+              "rel": 10,
+              "safe": 10
+            }
+          },
+          {
+            "text": "B. Cài 5 app diệt virus lạ quảng cáo trên mạng vào máy bố mẹ.",
+            "score": 2,
+            "reply": "Nhiều app diệt virus giả mạo lại chính là phần mềm gián điệp đánh cắp OTP!",
+            "metrics": {
+              "eff": 2,
+              "rel": 5,
+              "safe": 1
+            }
+          },
+          {
+            "text": "C. Mặc kệ vì nghĩ 'của đi thay người'.",
+            "score": 2,
+            "reply": "Không khóa lỗ hổng sẽ khiến gia đình tiếp tục là mục tiêu của các đợt lừa đảo kế tiếp.",
+            "metrics": {
+              "eff": 2,
+              "rel": 4,
+              "safe": 2
+            }
+          }
+        ]
+      }
+    },
+    "pillarId": "health"
+  }
+]
