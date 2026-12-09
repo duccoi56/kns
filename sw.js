@@ -1,5 +1,5 @@
 // Service Worker — Offline-First PWA Bundle (Auto-versioned by cms/build_from_cms.js)
-const CACHE_NAME = 'cam-nang-kns-v10.0.3-20261209';
+const CACHE_NAME = 'cam-nang-kns-v10.1.1-20261209';
 const CORE_ASSETS = [
   './',
   './index.html',

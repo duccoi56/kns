@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Cẩm Nang Kỹ Năng Sống Toàn Diện",
   "short_name": "Kỹ Năng Sống",
-  "description": "Cẩm nang kỹ năng sống thực hành v10.0.3 gồm 64 chuyên đề, 138 câu trắc nghiệm, 64 mô phỏng có thanh chỉ số hệ quả, 24 mẫu biểu điền nhanh và bộ công cụ tính toán 2026 dùng ngoại tuyến.",
+  "description": "Cẩm nang kỹ năng sống thực hành v10.1.1 gồm 64 chuyên đề, 138 câu trắc nghiệm, 64 mô phỏng có thanh chỉ số hệ quả, 24 mẫu biểu điền nhanh và bộ công cụ tính toán 2026 dùng ngoại tuyến.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

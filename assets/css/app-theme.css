@@ -679,3 +679,39 @@ html.oled .profile-theme-btn.is-active {
 }
 
 @media (min-width: 640px) { .sm\:items-start { align-items: flex-start; } }
+
+/* ==================== v10.1 iOS SWIPE TAB & EDGE-BACK GESTURES ==================== */
+@keyframes tabSlideFromRight {
+  from { opacity: 0.72; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes tabSlideFromLeft {
+  from { opacity: 0.72; transform: translateX(-26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.tab-slide-from-right { animation: tabSlideFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tab-slide-from-left { animation: tabSlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+#edge-back-indicator {
+  position: fixed;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-12px);
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: rgba(27, 77, 75, 0.92);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+#lesson-modal-sheet.is-edge-sliding {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-slide-from-right, .tab-slide-from-left { animation: none !important; }
+}

@@ -4269,22 +4269,120 @@
         dragHandle.addEventListener('touchcancel', resetPull, { passive: true });
       }
 
-      // Safe Swipe Gestures inside Lesson Modal (ignores horizontal scrollers, text selection & Safari left edge)
+      // v10.1: Lesson Modal Gestures — Left-Edge Swipe-Back to List + In-Body Reader Sub-tab Swipe
       const lModal = document.getElementById('lesson-modal');
       if (lModal) {
-        let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
+        let edgeIndicator = document.getElementById('edge-back-indicator');
+        if (!edgeIndicator && document.body) {
+          edgeIndicator = document.createElement('div');
+          edgeIndicator.id = 'edge-back-indicator';
+          edgeIndicator.setAttribute('aria-hidden', 'true');
+          edgeIndicator.textContent = '← Danh sách';
+          document.body.appendChild(edgeIndicator);
+        }
+        let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
+        let ignoreSwipe = false, isEdgeZone = false, isEdgeDragging = false, edgeDx = 0;
+
+        const resetEdgeDrag = (animateBack = false) => {
+          isEdgeZone = false;
+          isEdgeDragging = false;
+          edgeDx = 0;
+          if (edgeIndicator) {
+            edgeIndicator.style.opacity = '0';
+            edgeIndicator.style.transform = 'translateY(-50%) translateX(-12px)';
+          }
+          if (modalSheet) {
+            modalSheet.classList.remove('is-dragging');
+            if (animateBack) {
+              modalSheet.classList.add('is-edge-sliding');
+              modalSheet.style.transform = 'translateX(0)';
+              setTimeout(() => {
+                modalSheet.classList.remove('is-edge-sliding');
+                modalSheet.style.transform = '';
+              }, 190);
+            } else {
+              modalSheet.classList.remove('is-edge-sliding');
+              modalSheet.style.transform = '';
+            }
+          }
+        };
+
         lModal.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1) { ignoreSwipe = true; return; }
+          if (e.touches.length !== 1) { ignoreSwipe = true; isEdgeZone = false; return; }
+          const lb = document.getElementById('diagram-lightbox');
+          if (lb && !lb.classList.contains('hidden')) { ignoreSwipe = true; isEdgeZone = false; return; }
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
+          touchStartTime = Date.now();
+          edgeDx = 0;
+          isEdgeDragging = false;
           const target = e.target;
-          ignoreSwipe = Boolean(
-            touchStartX < 36 ||
-            (target && target.closest && target.closest('.overflow-x-auto, input, textarea, select, pre, table')) ||
+          const blockedTarget = Boolean(
+            (target && target.closest && target.closest('.overflow-x-auto, input, textarea, select, pre, table, #modal-more-menu')) ||
             (window.getSelection && window.getSelection().toString().length > 0)
           );
+          if (touchStartX <= 44 && !blockedTarget) {
+            isEdgeZone = true;
+            ignoreSwipe = true;
+          } else {
+            isEdgeZone = false;
+            ignoreSwipe = blockedTarget;
+          }
         }, { passive: true });
+
+        lModal.addEventListener('touchmove', (e) => {
+          if (!isEdgeZone || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (!isEdgeDragging) {
+            if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx)) {
+              isEdgeZone = false;
+              return;
+            }
+            if (dx > 10 && dx > Math.abs(dy) * 1.3) {
+              isEdgeDragging = true;
+              if (modalSheet) {
+                modalSheet.classList.remove('is-edge-sliding');
+                modalSheet.classList.add('is-dragging');
+              }
+            } else {
+              return;
+            }
+          }
+          if (isEdgeDragging) {
+            if (e.cancelable) e.preventDefault();
+            edgeDx = Math.max(0, Math.min(window.innerWidth || 430, dx));
+            if (modalSheet) modalSheet.style.transform = `translateX(${edgeDx}px)`;
+            if (edgeIndicator) {
+              const ratio = Math.min(1, edgeDx / 90);
+              edgeIndicator.style.opacity = String(ratio);
+              edgeIndicator.style.transform = `translateY(-50%) translateX(${Math.round(-12 + ratio * 16)}px)`;
+              edgeIndicator.textContent = edgeDx >= 85 ? '← Thả để quay lại' : '← Danh sách';
+            }
+          }
+        }, { passive: false });
+
         lModal.addEventListener('touchend', (e) => {
+          if (isEdgeDragging) {
+            const dt = Date.now() - touchStartTime;
+            const shouldClose = edgeDx >= 85 || (edgeDx >= 48 && dt < 220);
+            if (shouldClose && modalSheet) {
+              isEdgeZone = false;
+              isEdgeDragging = false;
+              if (edgeIndicator) edgeIndicator.style.opacity = '0';
+              modalSheet.classList.remove('is-dragging');
+              modalSheet.classList.add('is-edge-sliding');
+              modalSheet.style.transform = 'translateX(100%)';
+              setTimeout(() => {
+                resetEdgeDrag(false);
+                closeLessonModal();
+              }, 170);
+            } else {
+              resetEdgeDrag(true);
+            }
+            return;
+          }
+          isEdgeZone = false;
           if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
           if (window.getSelection && window.getSelection().toString().length > 0) return;
           const dx = e.changedTouches[0].clientX - touchStartX;
@@ -4298,6 +4396,76 @@
           if (nextIdx !== idx) {
             const targetBtn = lModal.querySelector(`.reader-tab-btn[data-reader-tab="${tabOrder[nextIdx]}"]`);
             if (targetBtn) targetBtn.click();
+          }
+        }, { passive: true });
+        lModal.addEventListener('touchcancel', () => resetEdgeDrag(false), { passive: true });
+      }
+
+      // v10.1: Main 5-Tab Horizontal Swipe Navigation (Hôm nay <-> Thư viện <-> Công cụ <-> Ôn tập <-> Hồ sơ)
+      const mainContentEl = document.getElementById('main-content');
+      if (mainContentEl) {
+        const MAIN_TAB_ORDER = ['home', 'library', 'tools', 'assess', 'profile'];
+        let tabSwipeX = 0, tabSwipeY = 0, tabSwipeTime = 0, ignoreTabSwipe = false;
+
+        const hasOpenOverlay = () => {
+          if (currentModalLessonId) return true;
+          const overlayIds = ['lesson-modal', 'global-search-modal', 'diagram-lightbox', 'backup-modal', 'onboarding-modal'];
+          return overlayIds.some(oid => {
+            const el = document.getElementById(oid);
+            return el && !el.classList.contains('hidden');
+          });
+        };
+
+        const isInsideHorizontalScroller = (node) => {
+          let cur = node;
+          while (cur && cur !== mainContentEl && cur !== document.body) {
+            if (cur.scrollWidth && cur.clientWidth && cur.scrollWidth > cur.clientWidth + 6) {
+              const style = window.getComputedStyle ? window.getComputedStyle(cur) : null;
+              const ox = style ? style.overflowX : '';
+              if (ox === 'auto' || ox === 'scroll') return true;
+            }
+            cur = cur.parentElement;
+          }
+          return false;
+        };
+
+        mainContentEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1 || hasOpenOverlay()) { ignoreTabSwipe = true; return; }
+          tabSwipeX = e.touches[0].clientX;
+          tabSwipeY = e.touches[0].clientY;
+          tabSwipeTime = Date.now();
+          const target = e.target;
+          ignoreTabSwipe = Boolean(
+            tabSwipeX < 20 ||
+            (window.innerWidth && tabSwipeX > window.innerWidth - 20) ||
+            (target && target.closest && target.closest('input, textarea, select, canvas, [draggable="true"], .overflow-x-auto, #fc-card-area, #scenario-selector, #guided-tracks-tabs')) ||
+            isInsideHorizontalScroller(target) ||
+            (window.getSelection && window.getSelection().toString().length > 0)
+          );
+        }, { passive: true });
+
+        mainContentEl.addEventListener('touchend', (e) => {
+          if (ignoreTabSwipe || hasOpenOverlay() || !e.changedTouches || e.changedTouches.length !== 1) return;
+          if (window.getSelection && window.getSelection().toString().length > 0) return;
+          const dx = e.changedTouches[0].clientX - tabSwipeX;
+          const dy = e.changedTouches[0].clientY - tabSwipeY;
+          const dt = Date.now() - tabSwipeTime;
+          if (dt > 650 || Math.abs(dx) < 65 || Math.abs(dy) > 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+
+          const curIdx = MAIN_TAB_ORDER.indexOf(state.activeView || 'home');
+          if (curIdx < 0) return;
+          const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+          if (nextIdx < 0 || nextIdx >= MAIN_TAB_ORDER.length) return;
+
+          const nextView = MAIN_TAB_ORDER[nextIdx];
+          switchView(nextView);
+          const nextEl = document.getElementById(`view-${nextView}`);
+          if (nextEl) {
+            const animCls = dx < 0 ? 'tab-slide-from-right' : 'tab-slide-from-left';
+            nextEl.classList.remove('tab-slide-from-right', 'tab-slide-from-left');
+            void nextEl.offsetWidth;
+            nextEl.classList.add(animCls);
+            setTimeout(() => nextEl.classList.remove(animCls), 260);
           }
         }, { passive: true });
       }
