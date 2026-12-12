@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "schemaVersion": "2026.7",
-    "appVersion": "10.1.1",
-    "lastBuildDate": "2026-12-07",
+    "schemaVersion": "2026.11",
+    "appVersion": "12.0.0",
+    "lastBuildDate": "2026-12-12",
     "nextAnnualReviewDate": "2027-01-15",
     "editorialPolicy": {
       "highMedical": "Rà soát nội bộ đối chiếu khuyến cáo phổ biến của AHA, WHO & Hội Chữ thập đỏ; chưa kiểm định y khoa độc lập — không thay thế tư vấn bác sĩ.",
@@ -12,17 +12,17 @@
     "stats": {
       "pillars": 8,
       "lessons": 64,
-      "quizzes": 138,
+      "quizzes": 192,
       "scenarios": 64,
-      "templates": 24,
+      "templates": 32,
       "situationHub": 15,
       "personaPacks": 6,
       "guidedTracks": 4,
       "scenarioNodes": 448,
       "microActions": 64,
-      "srsCards": 128,
+      "srsCards": 192,
       "templateGroups": 6,
-      "decisionTrees": 8,
+      "decisionTrees": 12,
       "sosCards": 6
     },
     "pillarFiles": [
@@ -57,18 +57,22 @@
       "prerequisites": [],
       "relatedTool": "decision",
       "related": [
-        "eq-2"
+        "time-3",
+        "eq-3",
+        "think-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn nhận lời mời thăng chức lương cao hơn 25% nhưng phải trực cuối tuần thường xuyên, trái với giá trị 'Gia đình' bạn đặt hàng đầu. Bước kiểm tra đầu tiên là gì?",
+      "applyA": "Đối chiếu quyết định với bảng 3 giá trị cốt lõi và kịch bản 1 ngày thường sau 6 tháng: nếu đánh đổi vượt ngưỡng chấp nhận, đàm phán cơ chế làm linh hoạt trước khi gật đầu."
     },
     {
       "id": "eq-2",
@@ -91,17 +95,23 @@
         "eq-1"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "eq-4",
+        "comm-2",
+        "health-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi nhận một tin nhắn công việc gay gắt lúc 21h tối khiến bạn bực bội và muốn gõ phản hồi ngay lập tức, bạn nên xử lý thế nào?",
+      "applyA": "Ngừng gõ ít nhất 90 giây (hoặc để sáng hôm sau), hít thở chậm hạ nhịp tim, tách biệt 'sự kiện thực tế' khỏi 'suy diễn cá nhân' rồi mới soạn phản hồi ngắn gọn, khách quan."
     },
     {
       "id": "eq-3",
@@ -125,18 +135,22 @@
       ],
       "relatedTool": "focus",
       "related": [
-        "time-5"
+        "time-5",
+        "health-1",
+        "eq-1"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn muốn duy trì thói quen đọc sách chuyên môn mỗi tối nhưng cứ cầm điện thoại lướt mạng đến 23h mới nhớ ra. Cách thiết kế lại môi trường hiệu quả nhất là gì?",
+      "applyA": "Tăng ma sát cho thói quen xấu (sạc điện thoại ngoài phòng ngủ từ 21h30) và giảm ma sát cho thói quen tốt (đặt sẵn sách mở đúng trang trên gối, cam kết đọc tối thiểu 2 trang)."
     },
     {
       "id": "eq-4",
@@ -159,18 +173,22 @@
       ],
       "relatedTool": "focus",
       "related": [
-        "time-1"
+        "eq-2",
+        "comm-3",
+        "time-8"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Tâm lý · Đã kiểm định 3 vòng theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Đồng nghiệp khuyên bạn 'chỉ cần đi du lịch 2 ngày cuối tuần là hết kiệt sức' sau nửa năm tăng ca liên tục. Vì sao giải pháp này thường không đủ?",
+      "applyA": "Nghỉ ngắn hạn chỉ giảm mệt mỏi bề mặt; muốn phục hồi Burnout thật sự phải xử lý nguyên nhân gốc (quá tải khối lượng, thiếu ranh giới hoặc mất quyền kiểm soát công việc) khi quay lại."
     },
     {
       "id": "eq-5",
@@ -193,18 +211,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "comm-4"
+        "eq-7",
+        "comm-4",
+        "learn-7"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trước buổi thuyết trình trước ban giám đốc, giọng nói trong đầu liên tục bảo bạn 'mình chỉ ăn may mới vào được đây'. Phản xạ đúng để cắt vòng xoáy này là gì?",
+      "applyA": "Gọi tên đó là 'Hội chứng Kẻ mạo danh' (cảm giác, không phải sự thật), mở lại 3 kết quả đo lường được bạn đã tạo ra và tập trung vào giá trị mang lại cho người nghe thay vì hình ảnh bản thân."
     },
     {
       "id": "eq-6",
@@ -228,17 +250,23 @@
         "eq-4"
       ],
       "relatedTool": "decision",
-      "related": [],
+      "related": [
+        "eq-4",
+        "eq-7",
+        "health-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Tâm lý · Đã kiểm định 3 vòng theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Người thân bạn có dấu hiệu mất ngủ nặng, thu mình và nói 'sống chẳng còn ý nghĩa gì' suốt 3 tuần qua. Điều quan trọng nhất bạn cần làm ngay là gì?",
+      "applyA": "Lắng nghe không phán xét, không khuyên sáo rỗng kiểu 'cố lên đừng nghĩ nữa', và chủ động cùng họ kết nối bác sĩ chuyên khoa tâm thần hoặc đường dây nóng hỗ trợ khẩn cấp."
     },
     {
       "id": "eq-7",
@@ -261,17 +289,23 @@
         "eq-5"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "eq-5",
+        "eq-6",
+        "eq-2"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Tâm lý · Đã kiểm định 3 vòng theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn vừa phạm một lỗi nghiệp vụ khiến nhóm phải sửa lại báo cáo suốt 2 tiếng và đang tự mắng mình 'sao mình ngu thế'. Áp dụng Tự trắc ẩn đúng cách là gì?",
+      "applyA": "Thừa nhận thẳng cảm giác xấu hổ, nhận trách nhiệm sửa lỗi cụ thể ngay lập tức, nhưng thay câu công kích bản thân bằng câu học hỏi: 'Đây là lỗi đau, mình sửa xong và thêm checklist để không lặp lại'."
     },
     {
       "id": "eq-8",
@@ -293,18 +327,22 @@
       ],
       "relatedTool": "focus",
       "related": [
-        "comm-5"
+        "comm-5",
+        "fin-8",
+        "eq-4"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm sức khỏe tinh thần · Đã kiểm định ranh giới tự hỗ trợ vs. chuyên khoa theo khuyến cáo APA/WHO 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm sức khỏe tinh thần · Biên tập & đối chiếu ranh giới tự hỗ trợ vs. chuyên khoa theo khuyến cáo APA/WHO 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn thuộc thế hệ kẹp giữa (lo cha mẹ già và con nhỏ) và đang cảm thấy tội lỗi mỗi khi dành 1 tiếng cuối tuần cho bản thân. Cần điều chỉnh tư duy thế nào?",
+      "applyA": "Xem việc chăm sóc sức khỏe thể chất và tinh thần của bản thân là điều kiện bảo toàn nguồn lực cho cả gia đình, đồng thời phân bổ trách nhiệm công bằng thay vì ôm hết một mình."
     },
     {
       "id": "comm-1",
@@ -327,17 +365,23 @@
         "eq-2"
       ],
       "relatedTool": "builder",
-      "related": [],
+      "related": [
+        "comm-2",
+        "eq-2",
+        "comm-5"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một người bạn đang kể chuyện buồn vì vừa trượt phỏng vấn. Câu phản hồi nào thể hiện đúng tinh thần Lắng nghe thấu cảm?",
+      "applyA": "Tránh so sánh hay khuyên vội ('có gì đâu, nộp chỗ khác đi'); hãy phản chiếu cảm xúc trước: 'Mình hiểu bạn đã chuẩn bị rất kỹ nên lúc nhận kết quả chắc hụt hẫng lắm'."
     },
     {
       "id": "comm-2",
@@ -360,17 +404,23 @@
         "comm-1"
       ],
       "relatedTool": "builder",
-      "related": [],
+      "related": [
+        "comm-1",
+        "comm-3",
+        "think-7"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn muốn góp ý đồng nghiệp hay đi họp trễ 15 phút mà không gây phòng thủ. Cách mở đầu chuẩn NVC là gì?",
+      "applyA": "Nêu sự kiện đo được không gán nhãn ('3 buổi họp tuần này cuộc họp bắt đầu muộn 15 phút'), chia sẻ ảnh hưởng đến tiến độ chung và đề xuất giải pháp cụ thể (nhắc lịch trước 10 phút hoặc đổi giờ họp)."
     },
     {
       "id": "comm-3",
@@ -393,18 +443,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "time-1"
+        "eq-4",
+        "time-1",
+        "comm-6"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Sếp giao thêm một đầu việc gấp khi lịch của bạn đã kín 100% với 2 dự án quan trọng khác. Cách phản hồi giữ ranh giới chuyên nghiệp nhất là gì?",
+      "applyA": "Trình bày minh bạch khối lượng hiện tại và đẩy quyền chọn ưu tiên về sếp: 'Em sẵn sàng làm việc C trước, vậy việc A hay B em sẽ lùi hạn sang thứ Năm được không anh/chị?'."
     },
     {
       "id": "comm-4",
@@ -427,18 +481,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "legal-2"
+        "legal-1",
+        "legal-2",
+        "think-7"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Nhà tuyển dụng hỏi 'Mức lương mong muốn của bạn là bao nhiêu?' ngay vòng đầu tiên khi chưa rõ phạm vi công việc. Cách trả lời khéo léo nhất là gì?",
+      "applyA": "Xin làm rõ phạm vi trách nhiệm và ngân sách vị trí trước; nếu cần nêu số, đưa ra một dải lương dựa trên dữ liệu thị trường (ví dụ 24–28 triệu Gross) gắn với tổng đãi ngộ."
     },
     {
       "id": "comm-5",
@@ -460,18 +518,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "fin-1"
+        "eq-8",
+        "fin-8",
+        "comm-2"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bố mẹ hai bên có quan điểm khác hẳn vợ chồng bạn về việc mua nhà hay gửi tiết kiệm, dễ dẫn tới cãi vã mỗi dịp sum họp. Nguyên tắc xử lý hiệu quả là gì?",
+      "applyA": "Hai vợ chồng thống nhất quan điểm chung trước khi nói chuyện với phụ huynh, lắng nghe thiện chí lời khuyên của cha mẹ nhưng giữ ranh giới quyết định cuối thuộc về người trực tiếp gánh trách nhiệm tài chính."
     },
     {
       "id": "comm-6",
@@ -493,18 +555,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "time-4"
+        "time-4",
+        "time-6",
+        "comm-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn phát hiện dự án chắc chắn trễ hạn 3 ngày so với cam kết ban đầu. Nên báo sếp vào thời điểm nào và theo cấu trúc gì?",
+      "applyA": "Báo ngay khi phát hiện (không giấu tới sát hạn), nêu ngắn gọn nguyên nhân khách quan, tác động cụ thể và trình bày 2 phương án khắc phục (cắt bớt phạm vi phụ hoặc bổ sung nhân lực) để sếp chốt."
     },
     {
       "id": "comm-7",
@@ -526,18 +592,21 @@
       "relatedTool": "templates",
       "related": [
         "time-4",
-        "think-1"
+        "think-1",
+        "learn-7"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi thuyết trình trước lãnh đạo bận rộn chỉ có 10 phút, bạn nên trình bày dữ liệu theo thứ tự nào để giữ sự chú ý ngay lập tức?",
+      "applyA": "Đi thẳng vào kết luận và đề xuất hành động ở slide đầu tiên (mô hình Kim tự tháp/BLUF), sau đó mới trình bày 2–3 bằng chứng dữ liệu sắc nét nhất để bảo vệ đề xuất."
     },
     {
       "id": "comm-8",
@@ -559,18 +628,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "time-4"
+        "time-6",
+        "comm-6",
+        "time-8"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm kỹ năng giao tiếp tổ chức · Đã kiểm định 3 vòng theo chuẩn quản trị làm việc lai 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm kỹ năng giao tiếp tổ chức · Biên tập & đối chiếu nội bộ theo chuẩn quản trị làm việc lai 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trong đội nhóm làm việc kết hợp (Hybrid), điều gì dễ gây bất công và chia rẽ ngầm nhất giữa người lên văn phòng và người làm từ xa?",
+      "applyA": "Thiên kiến hiện diện (đánh giá cao người ngồi cạnh mình hơn) và các quyết định 'bên lề hành lang' không được ghi chép lại; cách khắc phục là chấm theo đầu ra và cập nhật mọi quyết định lên kênh chung."
     },
     {
       "id": "think-1",
@@ -591,18 +664,22 @@
       "prerequisites": [],
       "relatedTool": "builder",
       "related": [
-        "think-2"
+        "think-2",
+        "think-8",
+        "learn-6"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn đã bỏ 15 triệu đồng và 3 tháng học một khóa kỹ năng nhưng nhận ra nó hoàn toàn không phù hợp mục tiêu nghề nghiệp. Thiên kiến nào dễ khiến bạn tiếp tục cố đấm ăn xôi?",
+      "applyA": "Ngụy biện Chi phí chìm (Sunk Cost Fallacy) — quyết định tương lai dựa trên tiền/công đã mất không thể lấy lại thay vì giá trị thu về từ hôm nay trở đi."
     },
     {
       "id": "think-2",
@@ -624,18 +701,22 @@
       ],
       "relatedTool": "builder",
       "related": [
-        "think-4"
+        "think-1",
+        "think-4",
+        "time-6"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi truy tìm nguyên nhân sự cố chậm giao hàng, vì sao không nên dừng lại ở câu trả lời 'Do nhân viên A làm ẩu'?",
+      "applyA": "Đổ lỗi cá nhân không sửa được lỗ hổng hệ thống (thiếu checklist, quá tải hay quy trình mờ); nếu thay người khác vào đúng quy trình cũ, lỗi tương tự vẫn sẽ tái diễn."
     },
     {
       "id": "think-3",
@@ -658,18 +739,22 @@
       ],
       "relatedTool": "decision",
       "related": [
-        "think-5"
+        "think-5",
+        "think-6",
+        "fin-5"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn đang phân vân có nên ký hợp đồng mua trả góp một món đồ công nghệ đắt tiền đang giảm giá sốc trong 2 giờ nữa không. Quy tắc 10-10-10 giúp gì ngay lúc này?",
+      "applyA": "Đặt cảm xúc phấn khích trong 10 phút tới cạnh gánh nặng trả góp 10 tháng tới và giá trị thực sau 10 năm — giúp cắt ngay cơn mua sắm bốc đồng do khan hiếm giả tạo."
     },
     {
       "id": "think-4",
@@ -691,17 +776,23 @@
         "think-2"
       ],
       "relatedTool": "decision",
-      "related": [],
+      "related": [
+        "think-2",
+        "think-6",
+        "time-7"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một nhóm liên tục tăng ca để chạy kịp tiến độ, nhưng càng tăng ca thì lỗi kỹ thuật càng nhiều và tiến độ càng chậm. Đây là biểu hiện của cơ chế hệ thống nào?",
+      "applyA": "Vòng phản hồi khuếch đại tiêu cực (và bẫy 'Chữa cháy ngắn hạn làm yếu năng lực dài hạn'): mệt mỏi làm tăng lỗi sửa lại (rework), hút ngược thêm thời gian vào vòng xoáy tăng ca."
     },
     {
       "id": "think-5",
@@ -723,17 +814,23 @@
         "think-3"
       ],
       "relatedTool": "decision",
-      "related": [],
+      "related": [
+        "think-3",
+        "fin-2",
+        "fin-3"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao một quyết định đúng vẫn có thể cho kết quả xấu, và một quyết định liều lĩnh đôi khi vẫn gặp kết quả tốt?",
+      "applyA": "Vì thế giới vận hành theo xác suất chứ không chắc chắn 100%; cần đánh giá chất lượng 'quy trình ra quyết định tại thời điểm chọn' thay vì chỉ nhìn kết quả sau cùng (tránh Resulting Bias)."
     },
     {
       "id": "think-6",
@@ -755,17 +852,23 @@
         "think-4"
       ],
       "relatedTool": "decision",
-      "related": [],
+      "related": [
+        "think-3",
+        "think-4",
+        "fin-5"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một công ty cắt giảm 100% ngân sách đào tạo và kiểm thử chất lượng để tăng lợi nhuận quý này lên 15%. Dưới góc nhìn Tư duy Bậc hai, rủi ro lớn nhất là gì?",
+      "applyA": "Hệ quả bậc 1 là lợi nhuận ngắn hạn đẹp, nhưng hệ quả bậc 2 (sau 2–3 quý) là lỗi sản phẩm tăng vọt, khách hàng rời bỏ và nhân sự giỏi nghỉ việc, gây thiệt hại lớn gấp nhiều lần khoản tiết kiệm."
     },
     {
       "id": "think-7",
@@ -787,17 +890,23 @@
         "think-3"
       ],
       "relatedTool": "builder",
-      "related": [],
+      "related": [
+        "comm-2",
+        "comm-4",
+        "legal-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trước khi vào bàn đàm phán lương hoặc hợp đồng mua bán, yếu tố nào quyết định sức mạnh và sự bình tĩnh của bạn lớn nhất?",
+      "applyA": "BATNA (Phương án thay thế tốt nhất nếu không đạt thỏa thuận) — có phương án dự phòng rõ ràng giúp bạn không bị ép ký các điều khoản bất lợi."
     },
     {
       "id": "think-8",
@@ -820,18 +929,22 @@
       ],
       "relatedTool": "decision",
       "related": [
-        "legal-3"
+        "learn-8",
+        "legal-3",
+        "think-1"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm năng lực tư duy kỷ nguyên AI · Đã kiểm định 3 vòng theo khung NIST AI RMF & nghiên cứu nhận thức 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm năng lực tư duy kỷ nguyên AI · Biên tập & đối chiếu nội bộ theo khung NIST AI RMF & nghiên cứu nhận thức 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "AI trả lời rất trôi chảy kèm trích dẫn số điều luật và tỷ lệ phần trăm cụ thể cho báo cáo công việc của bạn. Bước bắt buộc trước khi đưa vào báo cáo là gì?",
+      "applyA": "Kiểm chứng chéo trực tiếp tại nguồn sơ cấp (văn bản luật, báo cáo tài chính, bài báo khoa học gốc) vì AI có thể tạo ra trích dẫn nghe rất thuyết phục nhưng hoàn toàn sai lệch."
     },
     {
       "id": "time-1",
@@ -853,18 +966,22 @@
       "prerequisites": [],
       "relatedTool": "eisenhower",
       "related": [
+        "time-2",
+        "comm-3",
         "time-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một tin nhắn nhóm chat réo liên tục đòi góp ý gấp cho một việc không liên quan tới mục tiêu chính của bạn rơi vào góc phần tư nào của Ma trận Eisenhower và nên xử lý ra sao?",
+      "applyA": "Góc 3 (Khẩn cấp nhưng Không quan trọng) — nên ủy thác, đặt khung giờ phản hồi gộp hoặc từ chối lịch sự để không bị cướp mất thời gian của việc Quan trọng."
     },
     {
       "id": "time-2",
@@ -887,18 +1004,22 @@
       ],
       "relatedTool": "focus",
       "related": [
-        "time-5"
+        "time-5",
+        "time-8",
+        "learn-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi đang ở phút thứ 15 của phiên Tập trung sâu thì bạn chợt nhớ ra cần chuyển tiền điện và trả lời tin nhắn bạn bè. Cách xử lý đúng để không đứt mạch tư duy là gì?",
+      "applyA": "Ghi nhanh việc đó ra tờ giấy nháp (Parking Lot) trong 5 giây rồi quay lại làm tiếp ngay; chỉ xử lý chúng trong giờ nghỉ hoặc khung việc lặt vặt sau phiên."
     },
     {
       "id": "time-3",
@@ -922,17 +1043,23 @@
         "eq-1"
       ],
       "relatedTool": "eisenhower",
-      "related": [],
+      "related": [
+        "time-1",
+        "eq-3",
+        "learn-4"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao nhiều mục tiêu S.M.A.R.T rất rõ ràng trên giấy nhưng vẫn không đạt được sau 3 tháng?",
+      "applyA": "Vì thiếu bước chuyển hóa thành 'hành động dẫn dắt hàng tuần' (lead measures) được khóa lịch cố định và không có nhịp rà soát điều chỉnh mỗi cuối tuần."
     },
     {
       "id": "time-4",
@@ -954,17 +1081,23 @@
         "comm-2"
       ],
       "relatedTool": "templates",
-      "related": [],
+      "related": [
+        "comm-6",
+        "comm-7",
+        "time-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi viết email trình sếp duyệt phương án xử lý sự cố khách hàng, thông tin nào bắt buộc phải nằm ở 2 dòng đầu tiên?",
+      "applyA": "Kết luận/đề xuất hành động chính xác bạn cần sếp phê duyệt và thời hạn cần phản hồi — không bắt người đọc phải cuộn hết 3 đoạn bối cảnh mới biết cần làm gì."
     },
     {
       "id": "time-5",
@@ -988,18 +1121,22 @@
       ],
       "relatedTool": "focus",
       "related": [
-        "health-1"
+        "health-1",
+        "time-2",
+        "eq-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trì hoãn thực chất bắt nguồn từ sự lười biếng hay từ cơ chế tâm lý nào, và cách phá vỡ nhanh nhất là gì?",
+      "applyA": "Trì hoãn chủ yếu là cơ chế 'né tránh cảm xúc khó chịu' (sợ làm kém, mơ hồ, quá tải); cách phá nhanh nhất là chia nhỏ bước đầu xuống 2–5 phút thật dễ để não vượt qua ngưỡng kháng cự."
     },
     {
       "id": "time-6",
@@ -1021,17 +1158,23 @@
         "time-4"
       ],
       "relatedTool": "templates",
-      "related": [],
+      "related": [
+        "comm-6",
+        "comm-8",
+        "time-4"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Sau một cuộc họp rất sôi nổi, mọi người gật đầu 'chúng ta sẽ sớm cải thiện quy trình chăm sóc khách hàng' rồi giải tán. Lỗi cốt lõi nào khiến việc này dễ chìm xuồng?",
+      "applyA": "Thiếu 3 yếu tố bắt buộc của biên bản W-W-W: không chỉ định 1 cá nhân chịu trách nhiệm duy nhất (Who), không có đầu ra đo được (What) và không có ngày giờ hoàn thành (When)."
     },
     {
       "id": "time-7",
@@ -1055,18 +1198,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "learn-5"
+        "learn-5",
+        "legal-3",
+        "time-1"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trước khi đầu tư thời gian cài đặt công cụ tự động hóa cho một quy trình lặp lại, bước kiểm tra nào cần làm đầu tiên?",
+      "applyA": "Đặt câu hỏi 'Việc này có thật sự cần làm không?' và đơn giản hóa quy trình trước — tự động hóa một quy trình rườm rà, vô ích chỉ khiến bạn tạo ra rác nhanh hơn."
     },
     {
       "id": "time-8",
@@ -1089,17 +1236,23 @@
         "time-5"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "eq-4",
+        "time-2",
+        "health-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm quản trị chú ý & nhịp sống số · Đã kiểm định 3 vòng theo nghiên cứu tâm lý học nhận thức.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm quản trị chú ý & nhịp sống số · Biên tập & đối chiếu nội bộ theo nghiên cứu tâm lý học nhận thức.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao việc chỉ tự hứa 'mình sẽ cố gắng ít lướt điện thoại lại' thường thất bại sau 2 ngày, và giải pháp bền vững hơn là gì?",
+      "applyA": "Vì ý chí khó thắng thiết kế gây nghiện của thông báo và thuật toán; cần thiết kế lại môi trường số (tắt thông báo đẩy, bỏ app khỏi màn hình chính, đặt giới hạn thời gian và có hoạt động thay thế rõ ràng)."
     },
     {
       "id": "fin-1",
@@ -1121,18 +1274,22 @@
       "prerequisites": [],
       "relatedTool": "budget",
       "related": [
-        "legal-2"
+        "fin-2",
+        "legal-2",
+        "fin-4"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Thu nhập của bạn tăng thêm 5 triệu/tháng sau kỳ xét lương. Sai lầm tài chính phổ biến nhất cần tránh ngay trong tháng đầu tiên là gì?",
+      "applyA": "Lạm phát lối sống (Lifestyle Creep) — nâng ngay chi tiêu cố định theo mức lương mới; thay vào đó hãy tự động chuyển ít nhất 50–70% phần tăng thêm vào quỹ tiết kiệm/đầu tư trước."
     },
     {
       "id": "fin-2",
@@ -1154,17 +1311,23 @@
         "fin-1"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "fin-1",
+        "fin-6",
+        "legal-5"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn đang có 80 triệu Quỹ khẩn cấp và thấy bạn bè khoe lãi 25% từ tiền mã hóa/cổ phiếu đầu cơ. Có nên mang Quỹ khẩn cấp đi đầu tư sinh lời cao không?",
+      "applyA": "Tuyệt đối KHÔNG — mục tiêu của Quỹ khẩn cấp là 'an toàn vốn và rút được ngay trong 24 giờ khi gặp biến cố', không phải tối đa hóa lợi nhuận; hãy giữ ở tiền gửi ngân hàng linh hoạt."
     },
     {
       "id": "fin-3",
@@ -1187,17 +1350,23 @@
         "fin-2"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "fin-2",
+        "fin-8",
+        "think-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một người quen mời bạn góp vốn đầu tư cam kết 'lãi chắc chắn 3%/tháng (36%/năm), hoàn toàn không rủi ro'. Phản xạ tài chính chuẩn là gì?",
+      "applyA": "Nhận diện ngay dấu hiệu cảnh báo đỏ (Red Flag) của mô hình lừa đảo/Ponzi vì lợi nhuận luôn đi kèm rủi ro và không kênh hợp pháp nào cam kết lãi phi rủi ro vượt xa lãi suất ngân hàng gấp nhiều lần."
     },
     {
       "id": "fin-4",
@@ -1220,17 +1389,23 @@
         "fin-2"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "fin-1",
+        "fin-2",
+        "legal-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao việc chỉ thanh toán 'số tiền tối thiểu' (thường 5%) trên sao kê thẻ tín dụng mỗi tháng là cái bẫy tài chính cực kỳ đắt đỏ?",
+      "applyA": "Khi không trả đủ 100% dư nợ, bạn mất toàn bộ thời gian miễn lãi 45 ngày và bị tính lãi suất kép 25–35%/năm ngay từ ngày giao dịch trên toàn bộ số dư."
     },
     {
       "id": "fin-5",
@@ -1253,17 +1428,23 @@
         "think-3"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "fin-1",
+        "legal-6",
+        "think-3"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi ngân hàng chào gói vay mua nhà 'ưu đãi 6,5%/năm trong 12 tháng đầu', con số quan trọng nhất bạn bắt buộc phải tính trước khi ký là gì?",
+      "applyA": "Mức lãi suất thả nổi sau ưu đãi (Lãi suất cơ sở + biên độ, thường 10–12%/năm) và phí phạt trả nợ trước hạn, để kiểm tra xem gia đình có gánh nổi khi hết ưu đãi hay không."
     },
     {
       "id": "fin-6",
@@ -1285,17 +1466,23 @@
         "fin-2"
       ],
       "relatedTool": "decision",
-      "related": [],
+      "related": [
+        "fin-2",
+        "fin-8",
+        "legal-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trong 21 ngày cân nhắc sau khi nhận bộ hợp đồng bảo hiểm nhân thọ, người mua có quyền gì theo quy định tại Việt Nam?",
+      "applyA": "Có quyền hủy hợp đồng bằng văn bản và nhận lại toàn bộ phí bảo hiểm đã đóng (sau khi trừ chi phí khám sức khỏe hợp lý nếu có) nếu thấy điều khoản hoặc dòng tiền không phù hợp."
     },
     {
       "id": "fin-7",
@@ -1319,18 +1506,22 @@
       ],
       "relatedTool": "budget",
       "related": [
-        "legal-2"
+        "fin-1",
+        "legal-2",
+        "legal-1"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Freelancer nhận thu nhập vãng lai từ 2 triệu đồng/lần trở lên bị doanh nghiệp khấu trừ tại nguồn 10% thuế TNCN. Vì sao bạn cần yêu cầu và lưu giữ Chứng từ khấu trừ thuế?",
+      "applyA": "Để làm căn cứ hợp pháp khi tự quyết toán thuế TNCN cuối năm — nếu tổng thu nhập sau giảm trừ gia cảnh chưa đến ngưỡng chịu thuế, bạn có thể làm hồ sơ hoàn lại số tiền đã bị khấu trừ."
     },
     {
       "id": "fin-8",
@@ -1351,17 +1542,23 @@
         "comm-5"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "eq-8",
+        "comm-5",
+        "fin-3"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm tài chính gia đình & hưu trí · Đã kiểm định 3 vòng theo quy định BHXH/BHYT Việt Nam 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm tài chính gia đình & hưu trí · Biên tập & đối chiếu nội bộ theo quy định BHXH/BHYT Việt Nam 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao chuyên gia tài chính khuyên thế hệ kẹp giữa không nên hy sinh toàn bộ Quỹ Hưu trí của mình để dồn 100% cho quỹ du học/mua nhà sớm cho con?",
+      "applyA": "Vì con cái có nhiều lựa chọn (học bổng, vay học tập, tự lập), còn bạn không thể vay tiền để nghỉ hưu; giữ vững quỹ hưu trí là cách tốt nhất để tương lai không trở thành gánh nặng tài chính cho con."
     },
     {
       "id": "health-1",
@@ -1385,17 +1582,23 @@
         "time-5"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "time-5",
+        "eq-4",
+        "eq-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn ngủ thiếu 2 tiếng mỗi đêm từ thứ Hai đến thứ Sáu và định 'ngủ bù' tới 11h trưa cuối tuần. Điều gì thực sự xảy ra với đồng hồ sinh học của bạn?",
+      "applyA": "Gây hiện tượng 'lệch múi giờ xã hội' (Social Jetlag), làm rối loạn tiết melatonin khiến tối Chủ nhật càng khó ngủ hơn và đầu tuần càng mệt mỏi; tốt hơn là giữ giờ thức ổn định và chợp mắt trưa 20 phút."
     },
     {
       "id": "health-2",
@@ -1418,18 +1621,21 @@
       "relatedTool": "sos",
       "related": [
         "health-4",
-        "health-5"
+        "health-7",
+        "health-6"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Y khoa · Đã kiểm định 3 vòng theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi gặp người bất tỉnh ngoài đường, vì sao bạn nên chỉ định đích danh một người cụ thể ('Chị áo đỏ gọi 115 giúp em!') thay vì hô chung chung 'Ai đó gọi cấp cứu đi!'?",
+      "applyA": "Để phá vỡ Hiệu ứng Người ngoài cuộc (Bystander Effect) — khi hô chung chung, mọi người đều tưởng người khác đã gọi dẫn tới chậm trễ những phút vàng cứu sống nạn nhân."
     },
     {
       "id": "health-3",
@@ -1451,18 +1657,22 @@
       "prerequisites": [],
       "relatedTool": "sos",
       "related": [
-        "legal-4"
+        "health-8",
+        "legal-7",
+        "legal-8"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Một tin nhắn SMS mang đúng tên thương hiệu ngân hàng (SMS Brandname) báo tài khoản sắp bị khóa kèm đường link đăng nhập xác minh. Bạn cần xử lý thế nào?",
+      "applyA": "Tuyệt đối KHÔNG bấm link (vì kẻ gian có thể dùng trạm BTS giả mạo SMS Brandname); hãy tự mở ứng dụng ngân hàng chính thức hoặc gọi hotline in sau mặt thẻ để kiểm tra."
     },
     {
       "id": "health-4",
@@ -1485,17 +1695,23 @@
         "health-2"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "health-2",
+        "health-5",
+        "health-7"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Y khoa · Đã kiểm định 3 vòng theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi cứu một nạn nhân đuối nước lên bờ thấy đã ngừng thở, sai lầm nguy hiểm và phổ biến nhất cần tuyệt đối tránh là gì?",
+      "applyA": "Dốc ngược nạn nhân vác lên vai chạy để 'xốc nước' — việc này làm mất những phút vàng quý giá gây tổn thương não không hồi phục; cần khai thông đường thở và hô hấp nhân tạo/ép tim (CPR) ngay tại chỗ."
     },
     {
       "id": "health-5",
@@ -1519,17 +1735,23 @@
         "health-4"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "health-6",
+        "health-2",
+        "fin-2"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Đang lái xe máy/ô tô gặp đường ngập sâu nước chảy xiết trong mưa bão, quyết định an toàn nhất là gì?",
+      "applyA": "Dừng lại, quay đầu tìm tuyến đường cao hơn hoặc nơi trú ẩn kiên cố — chỉ 15–30 cm nước chảy xiết có thể quật ngã người/xe máy và gây thủy kích hỏng nặng động cơ ô tô."
     },
     {
       "id": "health-6",
@@ -1553,17 +1775,23 @@
         "health-5"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "health-2",
+        "health-5",
+        "health-7"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Y khoa · Đã kiểm định 3 vòng theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi phát hiện cháy trong chung cư và bạn định mở cửa hành lang để chạy xuống cầu thang bộ, thao tác an toàn bắt buộc trước khi mở cửa là gì?",
+      "applyA": "Dùng mu bàn tay kiểm tra nhiệt độ bề mặt cửa và tay nắm: nếu nóng, tuyệt đối không mở (vì lửa/khói áp suất cao sẽ ập vào), hãy bịt kín khe cửa bằng khăn ướt, ra ban công và gọi 114 báo vị trí."
     },
     {
       "id": "health-7",
@@ -1584,17 +1812,23 @@
         "health-4"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "health-2",
+        "health-4",
+        "eq-8"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Y khoa · Đã kiểm định 3 vòng theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Ông ngoại 72 tuổi đột ngột méo miệng một bên, yếu tay phải và nói ngọng. Gia đình tuyệt đối KHÔNG được làm gì và phải làm gì ngay lập tức?",
+      "applyA": "Tuyệt đối KHÔNG chích máu đầu ngón tay, KHÔNG cạo gió, KHÔNG tự cho uống thuốc hạ áp hay An cung ngưu hoàng hoàn; gọi ngay 115 đưa thẳng tới bệnh viện có đơn vị Đột quỵ trong giờ vàng (< 4,5 giờ)."
     },
     {
       "id": "health-8",
@@ -1617,18 +1851,22 @@
       ],
       "relatedTool": "sos",
       "related": [
-        "legal-4"
+        "health-3",
+        "legal-8",
+        "think-8"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm an toàn số & phòng chống lừa đảo · Đã kiểm định 3 vòng theo khuyến cáo Cục An toàn thông tin & A05 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm an toàn số & phòng chống lừa đảo · Biên tập & đối chiếu nội bộ theo khuyến cáo Cục An toàn thông tin & A05 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Bạn nhận cuộc gọi video thấy đúng gương mặt và giọng nói người thân/sếp yêu cầu chuyển khoản gấp vì việc khẩn. Cách xác minh chống Deepfake chắc chắn nhất là gì?",
+      "applyA": "Cúp máy và gọi lại trực tiếp qua một kênh độc lập (số di động gốc hoặc gặp trực tiếp), đồng thời hỏi câu hỏi mật khẩu/chi tiết đời tư chỉ hai người biết mà AI không thể đoán."
     },
     {
       "id": "learn-1",
@@ -1650,18 +1888,21 @@
       "relatedTool": "focus",
       "related": [
         "learn-2",
+        "learn-6",
         "learn-3"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao bước 'Đặt câu hỏi trước khi đọc' (Question) trong phương pháp SQ3R lại giúp bạn nhớ lâu hơn hẳn so với đọc bình thường?",
+      "applyA": "Vì nó chuyển não từ trạng thái tiếp nhận thụ động sang trạng thái 'săn tìm câu trả lời', giúp kích hoạt sự tập trung chọn lọc và gắn kiến thức mới vào mạng lưới tư duy sẵn có."
     },
     {
       "id": "learn-2",
@@ -1684,18 +1925,22 @@
       ],
       "relatedTool": "templates",
       "related": [
-        "learn-3"
+        "learn-1",
+        "learn-5",
+        "learn-7"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Phần nào trên trang ghi chép Cornell thực sự tạo ra hiệu quả học sâu và ôn tập nhanh nhất, nhưng lại hay bị người học bỏ qua nhất?",
+      "applyA": "Cột trái (viết câu hỏi gợi nhớ) và phần Tóm tắt đáy trang ngay trong vòng 24 giờ sau buổi học — vì chúng biến ghi chép thành công cụ tự kiểm tra (Active Recall) thay vì bản chép chính tả."
     },
     {
       "id": "learn-3",
@@ -1718,17 +1963,23 @@
         "learn-2"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "learn-4",
+        "learn-7",
+        "time-2"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao đọc lại giáo trình nhiều lần và tô highlight đẹp mắt thường mang lại điểm thi thấp hơn nhiều so với việc gấp sách lại và tự kiểm tra?",
+      "applyA": "Đọc lại tạo 'Ảo giác thành thạo' (nhận diện quen mắt khi thấy chữ) chứ không luyện khả năng truy xuất thông tin từ bộ nhớ dài hạn khi không có gợi ý."
     },
     {
       "id": "learn-4",
@@ -1751,17 +2002,23 @@
         "time-2"
       ],
       "relatedTool": "eisenhower",
-      "related": [],
+      "related": [
+        "learn-3",
+        "learn-7",
+        "eq-3"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Theo nguyên tắc Học siêu tốc 20 giờ, mục tiêu của 20 giờ đầu tiên là gì và lỗi nào dễ làm người học bỏ cuộc giữa chừng?",
+      "applyA": "Mục tiêu là đạt mức 'đủ dùng thành thạo để giải quyết việc thực tế' (không phải trình độ chuyên gia đỉnh cao); lỗi hay gặp là ôm đồm quá nhiều tài liệu lý thuyết thay vì nhảy vào thực hành ngay."
     },
     {
       "id": "learn-5",
@@ -1784,17 +2041,23 @@
         "time-1"
       ],
       "relatedTool": "eisenhower",
-      "related": [],
+      "related": [
+        "learn-2",
+        "time-7",
+        "learn-6"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi lưu một bài viết hay hoặc mẫu biểu vào Bộ não thứ hai (Second Brain), tiêu chí tốt nhất để quyết định đặt nó vào thư mục nào trong P.A.R.A là gì?",
+      "applyA": "Hỏi 'Mình sẽ cần dùng tài liệu này cho dự án cụ thể nào sắp tới?' (ưu tiên đưa vào Projects trước, rồi Areas, rồi mới tới Resources) để thông tin phục vụ trực tiếp hành động."
     },
     {
       "id": "learn-6",
@@ -1817,17 +2080,23 @@
         "learn-5"
       ],
       "relatedTool": "focus",
-      "related": [],
+      "related": [
+        "learn-1",
+        "think-1",
+        "learn-5"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Điểm khác biệt cốt lõi giữa 'đọc 3 cuốn sách liên tiếp về cùng một chủ đề' và 'Đọc tổng hợp đa nguồn (Syntopical Reading)' là gì?",
+      "applyA": "Syntopical Reading không đọc thụ động từng cuốn từ đầu đến cuối mà lấy 'câu hỏi của bạn' làm trung tâm, chủ động đối chiếu các đoạn liên quan giữa nhiều tác giả để phát hiện điểm đồng thuận và góc khuất."
     },
     {
       "id": "learn-7",
@@ -1850,17 +2119,23 @@
         "learn-4"
       ],
       "relatedTool": "builder",
-      "related": [],
+      "related": [
+        "learn-3",
+        "comm-7",
+        "learn-8"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi giải thích một khái niệm chuyên môn bằng Kỹ thuật Feynman, dấu hiệu rõ nhất cho thấy bạn vẫn chưa thực sự hiểu bản chất vấn đề là gì?",
+      "applyA": "Khi bạn phải núp sau các thuật ngữ hàn lâm phức tạp, trích nguyên văn định nghĩa sách giáo khoa hoặc bị khựng lại không lấy được ví dụ đời thường cụ thể."
     },
     {
       "id": "learn-8",
@@ -1882,17 +2157,23 @@
         "learn-7"
       ],
       "relatedTool": "builder",
-      "related": [],
+      "related": [
+        "think-8",
+        "legal-3",
+        "learn-7"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm phương pháp học tập chủ động với AI · Đã kiểm định 3 vòng theo khoa học học tập.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm phương pháp học tập chủ động với AI · Biên tập & đối chiếu nội bộ theo khoa học học tập.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Làm thế nào để dùng AI hỗ trợ học tập và làm việc mà không bị teo dần năng lực tư duy độc lập?",
+      "applyA": "Luôn tự suy nghĩ, lập dàn ý hoặc giải thử bước đầu trước khi hỏi AI; dùng AI để phản biện, gợi ý góc nhìn mù và kiểm tra lỗi thay vì sao chép nguyên văn câu trả lời."
     },
     {
       "id": "legal-1",
@@ -1915,18 +2196,21 @@
       "relatedTool": "templates",
       "related": [
         "legal-2",
+        "comm-4",
         "legal-5"
       ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Theo Bộ luật Lao động 2019, mức tiền lương trong thời gian thử việc tối thiểu phải bằng bao nhiêu phần trăm mức lương của công việc đó?",
+      "applyA": "Ít nhất bằng 85% mức lương của công việc đó (Điều 26 BLLĐ 2019); và thời gian thử việc tối đa là 60 ngày đối với công việc cần trình độ chuyên môn kỹ thuật từ cao đẳng trở lên."
     },
     {
       "id": "legal-2",
@@ -1949,17 +2233,23 @@
         "fin-1"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "legal-1",
+        "fin-1",
+        "legal-5"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Vì sao người lao động cần kiểm tra ứng dụng VssID định kỳ mỗi quý dù hàng tháng bảng lương vẫn thấy trừ tiền BHXH?",
+      "applyA": "Để phát hiện sớm tình trạng doanh nghiệp trừ lương nhân viên nhưng chậm đóng/nợ đóng BHXH với cơ quan bảo hiểm, tránh ảnh hưởng trực tiếp đến quyền lợi thai sản, ốm đau và BHTN."
     },
     {
       "id": "legal-3",
@@ -1982,17 +2272,23 @@
         "health-3"
       ],
       "relatedTool": "templates",
-      "related": [],
+      "related": [
+        "legal-8",
+        "think-8",
+        "learn-8"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (V5.0).",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Trước khi đưa một bảng dữ liệu nội bộ lên công cụ AI công khai để nhờ phân tích hoặc viết công thức, bước bảo mật bắt buộc phải làm là gì?",
+      "applyA": "Ẩn danh hóa hoàn toàn (xóa tên thật, SĐT, email, CCCD, tên công ty, số hợp đồng và các con số tài chính mật) — chỉ giữ cấu trúc cột hoặc số liệu giả lập."
     },
     {
       "id": "legal-4",
@@ -2015,17 +2311,23 @@
         "health-3"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "legal-8",
+        "health-3",
+        "legal-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi mua hàng giá trị cao trên sàn thương mại điện tử và muốn bảo vệ tối đa quyền đổi trả/hoàn tiền nếu hàng lỗi hoặc thiếu món, bằng chứng quan trọng nhất cần chuẩn bị là gì?",
+      "applyA": "Video quay liền mạch không cắt ghép từ lúc nguyên kiện (thấy rõ mã vận đơn 6 mặt hộp) đến khi mở kiểm tra ngoại quan và cắm thử thiết bị, kết hợp giữ toàn bộ trao đổi ngay trên kênh chat của sàn."
     },
     {
       "id": "legal-5",
@@ -2049,17 +2351,23 @@
         "fin-2"
       ],
       "relatedTool": "budget",
-      "related": [],
+      "related": [
+        "legal-2",
+        "fin-2",
+        "comm-4"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Người lao động chấm dứt hợp đồng lao động đúng pháp luật và đủ điều kiện hưởng BHTN phải nộp hồ sơ hưởng trợ cấp thất nghiệp trong thời hạn bao lâu?",
+      "applyA": "Trong thời hạn 03 tháng kể từ ngày chấm dứt hợp đồng lao động (nếu nộp muộn quá 3 tháng sẽ không được giải quyết hưởng ngay đợt đó mà thời gian đóng được bảo lưu cho lần sau)."
     },
     {
       "id": "legal-6",
@@ -2082,17 +2390,23 @@
         "fin-2"
       ],
       "relatedTool": "templates",
-      "related": [],
+      "related": [
+        "fin-5",
+        "fin-4",
+        "legal-1"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Khi cho người quen vay một khoản tiền lớn, vì sao nên chuyển khoản ngân hàng ghi rõ nội dung 'Cho [Tên] vay tiền theo giấy vay ngày...' thay vì đưa tiền mặt không giấy tờ?",
+      "applyA": "Sao kê chuyển khoản có nội dung rõ ràng kết hợp giấy vay tiền có chữ ký (và thông tin CCCD) là chứng cứ pháp lý vững chắc chứng minh giao dịch cho vay thực tế nếu phát sinh tranh chấp dân sự."
     },
     {
       "id": "legal-7",
@@ -2116,17 +2430,23 @@
         "legal-3"
       ],
       "relatedTool": "templates",
-      "related": [],
+      "related": [
+        "health-3",
+        "health-8",
+        "legal-8"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Đã kiểm định 3 vòng theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Hành động nào của phụ huynh trên mạng xã hội tưởng như vô hại nhưng lại vô tình tạo rủi ro lớn về an toàn cho con nhỏ?",
+      "applyA": "Đăng ảnh công khai có lộ tên trường học, lớp học, lịch trình sinh hoạt cố định, địa chỉ nhà hoặc hình ảnh nhạy cảm của trẻ (Sharenting), giúp kẻ xấu dễ dàng theo dõi hoặc giả mạo lừa đảo."
     },
     {
       "id": "legal-8",
@@ -2149,17 +2469,23 @@
         "health-3"
       ],
       "relatedTool": "sos",
-      "related": [],
+      "related": [
+        "legal-3",
+        "legal-4",
+        "health-8"
+      ],
       "meta": {
-        "version": "6.5",
-        "lastVerifiedDate": "2026-12-07",
+        "version": "12.0",
+        "lastVerifiedDate": "2026-12-12",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm pháp lý dữ liệu số · Đã kiểm định 3 vòng theo Luật BVDLCN 2025 (91/2025/QH15) và hành lang pháp lý bảo vệ dữ liệu cá nhân 2026.",
-        "qaLabel": "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập",
-        "lastReviewed": "2026-12-07"
-      }
+        "qaNote": "Nhóm pháp lý dữ liệu số · Biên tập & đối chiếu nội bộ theo Luật BVDLCN 2025 (91/2025/QH15) và hành lang pháp lý bảo vệ dữ liệu cá nhân 2026.",
+        "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
+        "lastReviewed": "2026-12-12"
+      },
+      "applyQ": "Theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15), sự 'im lặng hoặc không phản hồi' của cá nhân khi thấy ô thông báo thu thập dữ liệu có được coi là đã đồng ý không?",
+      "applyA": "KHÔNG — sự đồng ý của chủ thể dữ liệu phải được thể hiện rõ ràng, cụ thể bằng văn bản, giọng nói, đánh dấu vào ô đồng ý hoặc hình thức có thể kiểm chứng; im lặng không được coi là đồng ý."
     }
   ],
   "situationHub": [
@@ -2505,6 +2831,54 @@
       "tag": "Học tập · Nghiên cứu",
       "body": "TỔNG HỢP ĐA NGUỒN — CHỦ ĐỀ: [Câu hỏi trung tâm]\n- Nguồn 1 (Chính thống/Luật): [Tên + Năm]\n- Nguồn 2 (Sách/Chuyên gia): [Tên + Năm]\n- Nguồn 3 (Phản biện/Thực tế VN): [Tên + Năm]\n\n1. ĐIỂM CÁC NGUỒN ĐỒNG THUẬN CAO: [3 nguyên tắc cốt lõi]\n2. ĐIỂM KHÁC BIỆT / PHỤ THUỘC BỐI CẢNH: [2 điểm tranh luận]\n3. KẾT LUẬN ĐỘC LẬP & 1 HÀNH ĐỘNG ÁP DỤNG CỦA TÔI: [...]",
       "group": "Học tập & Hiệu suất"
+    },
+    {
+      "title": "25. Đơn xin nghỉ việc đúng luật (BLLĐ 2019)",
+      "tag": "Pháp lý · BLLĐ 2019",
+      "group": "Pháp lý & Hợp đồng",
+      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nĐƠN XIN CHẤM DỨT HỢP ĐỒNG LAO ĐỘNG\n\nKính gửi: Ban Giám đốc & Phòng Nhân sự Công ty [Tên công ty]\nTôi tên là: [Họ tên] · Chức danh: [Chức danh] · Bộ phận: [Phòng ban]\nEmail: [Email] · SĐT: [SĐT]\n\nCăn cứ Điều 35 Bộ luật Lao động 2019 về quyền đơn phương chấm dứt hợp đồng lao động của người lao động, tôi làm đơn này xin thông báo trước [30 hoặc 45 ngày theo loại HĐ] về việc chấm dứt Hợp đồng lao động số [Số HĐ].\n\nNgày làm việc cuối cùng dự kiến: [Ngày/Tháng/Năm].\nTrong thời gian báo trước, tôi cam kết hoàn tất bàn giao đầy đủ công việc, hồ sơ và tài sản cho người tiếp nhận theo biên bản.\n\nKính đề nghị Công ty hỗ trợ giải quyết các quyền lợi theo quy định (tiền lương, ngày phép năm chưa nghỉ, quyết định chấm dứt HĐLĐ và chốt sổ BHXH đúng thời hạn 14 ngày làm việc kể từ ngày chấm dứt).\n\nXin chân thành cảm ơn Công ty đã đồng hành và tạo cơ hội trong thời gian qua.\nNgày [Ngày/Tháng/Năm] – Người làm đơn: [Họ tên]"
+    },
+    {
+      "title": "26. Đơn khiếu nại Quyền Người tiêu dùng / Sàn TMĐT",
+      "tag": "Người tiêu dùng · 2023",
+      "group": "Pháp lý & Hợp đồng",
+      "body": "Tiêu đề: YÊU CẦU GIẢI QUYẾT KHIẾU NẠI – Đơn hàng #[Mã đơn hàng] – [Tên sản phẩm]\n\nKính gửi: Bộ phận Bảo vệ Người mua [Tên sàn TMĐT / Doanh nghiệp]\nNgười khiếu nại: [Họ tên] · SĐT: [SĐT] · Email: [Email]\n\n1. Thông tin giao dịch:\n- Mã đơn hàng: #[Mã đơn hàng] · Ngày đặt: [Ngày đặt] · Giá trị: [Số tiền] VNĐ\n- Cửa hàng / Người bán: [Tên shop]\n\n2. Nội dung khuyết tật / vi phạm:\n- Khi nhận hàng, sản phẩm gặp lỗi: [Mô tả lỗi cụ thể].\n- Tôi đã liên hệ cửa hàng nhưng chưa được giải quyết thỏa đáng.\n\n3. Bằng chứng đính kèm:\n- Video quay liền mạch mở kiện hàng (rõ mã vận đơn) · Ảnh chụp lỗi · Hóa đơn điện tử · Lịch sử chat.\n\n4. Đề nghị giải quyết:\nCăn cứ Luật Bảo vệ quyền lợi người tiêu dùng 2023, tôi đề nghị quý đơn vị hỗ trợ [Yêu cầu hoàn tiền / đổi mới] trong vòng 48 giờ làm việc. Nếu không nhận được phản hồi thỏa đáng, tôi sẽ chuyển hồ sơ tới Tổng đài 1800.6838 / Ủy ban Cạnh tranh Quốc gia.\n\nTrân trọng, [Họ tên]"
+    },
+    {
+      "title": "27. Bảng Kế hoạch Thoát nợ Tuyết lở / Cầu tuyết 12 tháng",
+      "tag": "Tài chính · Thoát nợ",
+      "group": "Tài chính & Nợ",
+      "body": "KẾ HOẠCH THOÁT NỢ 12 THÁNG – [Họ tên]\nNguyên tắc: Ngừng phát sinh nợ tiêu dùng mới · Đóng tối thiểu tất cả khoản · Dồn 100% tiền dư vào 1 mục tiêu duy nhất.\n\n1. BẢNG LIỆT KÊ TOÀN BỘ KHOẢN NỢ HIỆN TẠI:\n- Khoản 1 (Ưu tiên #1): [Thẻ tín dụng / Vay tiêu dùng] · Dư nợ: [Số tiền] · Lãi suất/năm: [XX%] · Trả tối thiểu/tháng: [Số tiền]\n- Khoản 2: [Tên khoản nợ] · Dư nợ: [Số tiền] · Lãi suất/năm: [XX%] · Trả tối thiểu/tháng: [Số tiền]\n- Khoản 3: [Tên khoản nợ] · Dư nợ: [Số tiền] · Lãi suất/năm: [XX%] · Trả tối thiểu/tháng: [Số tiền]\n\n2. CHIẾN LƯỢC CHỌN: ☐ Tuyết lở (Trả lãi cao nhất trước – tiết kiệm lãi nhất)  ☐ Cầu tuyết (Trả số dư nhỏ nhất trước – tạo đà tâm lý)\n\n3. NGÂN SÁCH TRẢ NỢ CỐ ĐỊNH HÀNG THÁNG:\n- Tổng trả tối thiểu: [Số tiền]/tháng\n- Khoản dồn thêm cố định (từ cắt chi Mong muốn + thu nhập phụ): [Số tiền]/tháng\n- Ngày chuyển trả tự động: Ngày [XX] hàng tháng (ngay sau nhận lương).\n\n4. MỐC RÀ SOÁT HÀNG THÁNG:\n- Đã khóa/cắt thẻ tín dụng gây nợ chưa? [Có/Chưa]\n- Tổng dư nợ đầu tháng vs. cuối tháng: [Giảm bao nhiêu %]"
+    },
+    {
+      "title": "28. Mẫu Phản hồi Khách hàng / Sếp giận dữ (Khung L.A.S.T)",
+      "tag": "Giao tiếp · L.A.S.T",
+      "group": "Giao tiếp & Ranh giới",
+      "body": "Tiêu đề: Phản hồi & phương án xử lý sự cố [Tên vấn đề] – [Họ tên]\n\nChào anh/chị [Tên],\n\n1) Ghi nhận (Listen): Em đã tiếp nhận đầy đủ phản ánh của anh/chị về việc [nêu đúng sự việc xảy ra] và hoàn toàn hiểu sự bất tiện/áp lực mà việc này gây ra cho tiến độ của anh/chị.\n\n2) Xin lỗi cụ thể (Apologize): Em xin lỗi vì sự chậm trễ/thiếu sót ở khâu [nêu ngắn gọn điểm lỗi] đã không đáp ứng đúng kỳ vọng.\n\n3) Giải pháp ngay (Solve): Để khắc phục ngay lập tức, bên em đang triển khai:\n1. Hành động xử lý ngay: [Mô tả hành động] — hoàn tất trước [Giờ, Ngày].\n2. Biện pháp ngừa lặp lại: [Thêm bước kiểm tra / đầu mối xác nhận].\n\n4) Cảm ơn & Cập nhật (Thank): Cảm ơn anh/chị đã phản hồi thẳng thắn để bên em kịp thời chấn chỉnh. Em sẽ cập nhật kết quả trực tiếp tới anh/chị lúc [Giờ] hôm nay.\n\nTrân trọng,\n[Họ tên] · [SĐT]"
+    },
+    {
+      "title": "29. Checklist Ứng phó Khẩn cấp Lộ OTP / Chuyển nhầm tiền / Mất máy",
+      "tag": "An toàn số · SOS",
+      "group": "Gia đình & An toàn số",
+      "body": "CHECKLIST ỨNG PHÓ KHẨN CẤP 15 PHÚT ĐẦU (LỘ OTP / BỊ LỪA CHUYỂN TIỀN / MẤT ĐIỆN THOẠI)\n\nBƯỚC 1 (PHÚT 0–3) – KHÓA CHẶN THIỆT HẠI NGAY:\n☐ Gọi ngay tổng đài chính thức in sau thẻ ngân hàng yêu cầu KHÓA KHẨN CẤP thẻ + ứng dụng Mobile Banking.\n☐ Nếu mất điện thoại: gọi tổng đài nhà mạng (Viettel 18008098 / VinaPhone 18001091 / MobiFone 18001090) khóa SIM ngay để chặn nhận mã OTP.\n☐ Nếu lỡ cài file .apk lạ: NGẮT NGAY Wi-Fi + 4G/5G (bật Chế độ Máy bay), rút SIM, không nhập thêm bất kỳ mật khẩu nào.\n\nBƯỚC 2 (PHÚT 3–10) – BẢO VỆ TÀI KHOẢN & LƯU CHỨNG CỨ:\n☐ Dùng thiết bị sạch khác đổi mật khẩu Email chính, Apple ID/Google Account, Facebook/Zalo và đăng xuất tất cả thiết bị.\n☐ Chụp màn hình toàn bộ biên lai chuyển khoản, số tài khoản nhận, số điện thoại gọi tới, nội dung chat và đường link lừa đảo.\n\nBƯỚC 3 (TRONG 24 GIỜ) – TRÌNH BÁO CHÍNH THỐNG:\n☐ Ra chi nhánh ngân hàng làm văn bản đề nghị tra soát/hỗ trợ phong tỏa (nếu chuyển nhầm/lừa đảo).\n☐ Trình báo trực tiếp Công an phường/xã nơi cư trú kèm toàn bộ chứng cứ đã lưu.\n☐ CẢNH BÁO ĐỎ: Tuyệt đối KHÔNG tin dịch vụ 'lấy lại tiền bị lừa' trên Facebook/Zalo — đó là bẫy lừa đảo lần 2!"
+    },
+    {
+      "title": "30. Khung Tự học Siêu tốc 20 Giờ & Feynman 1 Trang",
+      "tag": "Học tập · 20h & Feynman",
+      "group": "Học tập & Hiệu suất",
+      "body": "BẢN ĐỒ TỰ HỌC 20 GIỜ – KỸ NĂNG: [Tên kỹ năng]\nMục tiêu đầu ra thực tế sau 20 giờ: [Sản phẩm đầu ra cụ thể]\n\n1. PHÂN RÃ 4 TIỂU KỸ NĂNG CỐT LÕI (20% DÙNG NHIỀU NHẤT):\n- Mảnh 1 (5 giờ): [Tên tiểu kỹ năng + bài tập thực hành]\n- Mảnh 2 (5 giờ): [Tên tiểu kỹ năng + bài tập thực hành]\n- Mảnh 3 (5 giờ): [Tên tiểu kỹ năng + bài tập thực hành]\n- Mảnh 4 (5 giờ): [Làm 1 sản phẩm hoàn chỉnh từ đầu đến cuối]\n\n2. LỊCH CAM KẾT: [45 phút/ngày] lúc [Khung giờ cố định] · Môi trường không điện thoại.\n\n3. KIỂM TRA ĐỘ HIỂU BẰNG KỸ THUẬT FEYNMAN:\n- Giải thích khái niệm cốt lõi bằng ngôn ngữ đời thường (không dùng từ hàn lâm): [Viết 5–7 dòng]\n- Ví dụ thực tế minh họa: [Viết 1 ví dụ cụ thể]\n- Điểm mình còn ấp úng cần quay lại học bù: [Ghi rõ 1–2 lỗ hổng]"
+    },
+    {
+      "title": "31. Biên bản Bàn giao Công việc & Tài sản (Khi nghỉ/chuyển vị trí)",
+      "tag": "Sự nghiệp · Bàn giao",
+      "group": "Sự nghiệp & Lương",
+      "body": "BIÊN BẢN BÀN GIAO CÔNG VIỆC VÀ TÀI SẢN\nNgày lập: [Ngày lập] · Tại: [Tên công ty]\n\nBên bàn giao: [Họ tên] · Chức danh: [Chức danh] · SĐT: [SĐT]\nBên tiếp nhận: [Họ tên người nhận] · Quản lý xác nhận: [Họ tên quản lý]\n\nI. HẠNG MỤC CÔNG VIỆC & HỒ SƠ ĐANG TRIỂN KHAI:\n1. [Tên dự án 1] · Trạng thái & hạn chót: [Tiến độ và hạn chót] · Đường dẫn tài liệu: [Link thư mục]\n2. Đầu mối khách hàng/đối tác cần lưu ý: [Danh sách đầu mối]\n\nII. TÀI KHOẢN & TÀI SẢN CÔNG TY HOÀN TRẢ:\n- Email / Drive / Phần mềm nội bộ: Đã chuyển quyền sở hữu thư mục cho quản lý.\n- Laptop / Sạc / Thẻ nhân viên / Chìa khóa: Đã bàn giao nguyên vẹn, hoạt động bình thường.\n\nBiên bản lập thành 03 bản có giá trị như nhau (Bên bàn giao giữ 01 bản đối chiếu).\nĐại diện Bên giao: __________ · Đại diện Bên nhận: __________ · Quản lý: __________"
+    },
+    {
+      "title": "32. Thư Đề xuất Tăng lương / Thăng chức dựa trên Dữ liệu",
+      "tag": "Sự nghiệp · BLUF + STAR",
+      "group": "Sự nghiệp & Lương",
+      "body": "Tiêu đề: Đề xuất trao đổi về lộ trình phát triển & điều chỉnh đãi ngộ – [Họ tên]\n\nKính gửi anh/chị [Tên quản lý],\n\nEm rất trân trọng cơ hội đồng hành cùng nhóm trong [số năm/tháng] qua. Nhân kỳ đánh giá sắp tới, em xin hẹn anh/chị một buổi trao đổi 20 phút để cùng nhìn lại kết quả đóng góp của em và đề xuất điều chỉnh mức thu nhập lên [Mức đề xuất Gross] (hoặc nâng bậc lên [Vị trí mới]).\n\nTóm tắt 3 đóng góp nổi bật có số liệu trong [6–12 tháng] qua:\n1. [Thành tựu 1 kèm số liệu].\n2. [Thành tựu 2 kèm số liệu].\n3. [Thành tựu 3 kèm số liệu].\n\nTrong 6 tháng tới, em đặt mục tiêu tiếp tục đóng góp ở [Mục tiêu 6 tháng tới]. Nếu hiện tại ngân sách chưa cho phép điều chỉnh ngay, em rất mong anh/chị chia sẻ các tiêu chí cụ thể để em đạt mốc này trong kỳ rà soát tiếp theo.\n\nEm có thể gặp anh/chị vào [Khung giờ A] hoặc [Khung giờ B] tuần này. Cảm ơn anh/chị!\nTrân trọng, [Họ tên]"
     }
   ],
   "glossary": [
@@ -3431,6 +3805,182 @@
           "verdict": "CÓ THỂ TỰ CHĂM SÓC & THEO DÕI THÊM",
           "color": "emerald",
           "msg": "Hiện tại phù hợp để áp dụng hộp công cụ tự phục hồi: khóa giấc ngủ 7–8h, đi bộ sáng, thở 4-7-8 và giảm tải đầu việc Góc 3. Nếu sau 2 tuần không đỡ, hãy đi kiểm tra chuyên khoa."
+        }
+      ]
+    },
+    "ai_share": {
+      "id": "ai_share",
+      "tabLabel": "9. Có nên đưa file này lên AI?",
+      "title": "Cây quyết định: Có an toàn để tải tài liệu/dữ liệu này lên công cụ AI công khai?",
+      "lessonId": "legal-3",
+      "questions": [
+        "Tài liệu KHÔNG chứa thông tin định danh cá nhân (họ tên, SĐT, email, CCCD, hồ sơ bệnh án, số tài khoản ngân hàng) của bất kỳ ai?",
+        "Tài liệu KHÔNG chứa bí mật kinh doanh, hợp đồng mật (NDA), bảng lương, mã nguồn độc quyền hoặc dữ liệu nội bộ công ty?",
+        "Bạn đang dùng tài khoản AI gói doanh nghiệp có cam kết không dùng dữ liệu để huấn luyện (hoặc đã ẩn danh hóa hoàn toàn mọi con số/tên thật)?",
+        "Bạn có kế hoạch tự kiểm chứng lại 100% số liệu, trích dẫn luật và lập luận đầu ra của AI trước khi sử dụng chính thức?"
+      ],
+      "rules": [
+        {
+          "requireFalse": [
+            0
+          ],
+          "verdict": "⛔ DỪNG NGAY — RỦI RO VI PHẠM DỮ LIỆU CÁ NHÂN",
+          "color": "rose",
+          "msg": "Không được tải dữ liệu chứa thông tin định danh/nhạy cảm lên AI công khai vì có nguy cơ rò rỉ và vi phạm Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15). Hãy xóa sạch hoặc thay bằng mã ẩn danh (KH001...) trước."
+        },
+        {
+          "requireFalse": [
+            1
+          ],
+          "verdict": "⛔ CẤM TẢI LÊN — RỦI RO LỘ BÍ MẬT & NDA",
+          "color": "rose",
+          "msg": "Đưa hợp đồng mật, bảng lương hoặc mã nguồn công ty lên AI công khai có thể vi phạm thỏa thuận bảo mật và gây kỷ luật sa thải. Chỉ dùng công cụ AI nội bộ được công ty phê duyệt hoặc mô tả vấn đề bằng dữ liệu giả lập."
+        },
+        {
+          "minYes": 4,
+          "verdict": "✓ AN TOÀN ĐỂ SỬ DỤNG AI HỖ TRỢ",
+          "color": "emerald",
+          "msg": "Dữ liệu đã sạch và bạn có bước kiểm chứng đầu ra. Hãy áp dụng khung R.C.T.F để lấy kết quả sắc nét nhất và luôn kiểm tra nguồn sơ cấp với mọi số liệu/điều luật."
+        },
+        {
+          "default": true,
+          "verdict": "⚖ CẦN ẨN DANH HÓA & TẮT LƯU HUẤN LUYỆN TRƯỚC",
+          "color": "amber",
+          "msg": "Hãy tắt tùy chọn 'Cải thiện mô hình bằng dữ liệu của tôi' (Opt-out training), ẩn danh hóa các thông tin nhận diện và luôn tự rà soát lại đầu ra thay vì sao chép nguyên văn."
+        }
+      ]
+    },
+    "car_buy": {
+      "id": "car_buy",
+      "tabLabel": "10. Có nên mua ô tô lúc này?",
+      "title": "Cây quyết định: Có nên mua ô tô cá nhân ở thời điểm hiện tại?",
+      "lessonId": "fin-5",
+      "questions": [
+        "Bạn đã có đủ Quỹ khẩn cấp 6 tháng VÀ sau khi trả tiền mua xe (hoặc trả trước ≥ 50% giá xe) vẫn còn khoản dự phòng tài chính ổn định?",
+        "Tổng chi phí nuôi xe hàng tháng (trả góp nếu có + gửi xe 2 đầu + xăng + bảo dưỡng + bảo hiểm + đăng kiểm, thường 6–10 triệu/tháng) chiếm dưới 15–20% thu nhập ròng gia đình?",
+        "Tần suất sử dụng thực tế đủ lớn (đi làm xa/thời tiết khắc nghiệt, chở con nhỏ/người già thường xuyên hoặc phục vụ công việc tạo thêm thu nhập) — hiệu quả hơn hẳn gọi xe công nghệ?",
+        "Bạn đã có chỗ đỗ xe thuận tiện gần nhà/cơ quan và tính xong tổng chi phí cơ hội trong 5 năm (khấu hao xe ~10–15%/năm)?"
+      ],
+      "rules": [
+        {
+          "requireFalse": [
+            0
+          ],
+          "verdict": "⛔ CHƯA NÊN MUA — RỦI RO RỖNG DỰ PHÒNG",
+          "color": "rose",
+          "msg": "Ô tô là tiêu sản khấu hao nhanh kèm chi phí cố định hàng tháng. Đừng rút cạn Quỹ khẩn cấp hoặc vay trên 50% để mua xe; hãy xây xong quỹ dự phòng trước."
+        },
+        {
+          "requireFalse": [
+            1
+          ],
+          "verdict": "⚠ QUÁ TẢI DÒNG TIỀN NUÔI XE",
+          "color": "amber",
+          "msg": "Nhiều người chỉ tính tiền mua xe mà quên phí nuôi xe 7–10 triệu/tháng ở đô thị. Nếu tổng chi phí vượt 20% thu nhập ròng, chiếc xe sẽ bóp nghẹt khả năng tiết kiệm và đầu tư của gia đình."
+        },
+        {
+          "minYes": 4,
+          "verdict": "✓ ĐỦ ĐIỀU KIỆN MUA XE AN TOÀN",
+          "color": "emerald",
+          "msg": "Tài chính và nhu cầu thực tế đều rất vững. Hãy ưu tiên xe bền lành, chi phí bảo dưỡng hợp lý (hoặc xe lướt 2–3 năm đã qua giai đoạn khấu hao mạnh nhất) và mua đủ bảo hiểm vật chất + TNDS."
+        },
+        {
+          "default": true,
+          "verdict": "⚖ NÊN THUÊ XE / ĐI TAXI CÔNG NGHỆ THÊM 6–12 THÁNG",
+          "color": "blue",
+          "msg": "Hãy thử cộng toàn bộ tiền đi taxi/thuê xe tự lái cuối tuần trong 3 tháng tới — rất có thể tổng chi phí chỉ bằng 30–40% chi phí nuôi xe riêng mà bạn vẫn giữ trọn tự do tài chính."
+        }
+      ]
+    },
+    "side_hustle": {
+      "id": "side_hustle",
+      "tabLabel": "11. Nhận việc tay trái / Khởi nghiệp nhỏ?",
+      "title": "Cây quyết định: Có nên nhận thêm dự án ngoài hoặc mở kinh doanh phụ?",
+      "lessonId": "think-5",
+      "questions": [
+        "Công việc chính hiện tại đang ổn định, không có xung đột lợi ích/vi phạm điều khoản không cạnh tranh trong HĐLĐ và bạn còn dư ít nhất 6–8 giờ rảnh/tuần mà không cắt giấc ngủ?",
+        "Bạn đã kiểm chứng có người sẵn sàng trả tiền thật cho kỹ năng/sản phẩm này (MVP nhỏ, vốn thử nghiệm ≤ 10% tiền tiết kiệm, không vay nợ)?",
+        "Sức khỏe thể chất & tinh thần hiện tại ở mức tốt (không có dấu hiệu Burnout và gia đình đồng thuận với quỹ thời gian mới)?",
+        "Bạn đã đặt rõ ngưỡng dừng lỗ (ví dụ: sau 3 tháng nếu không đạt mốc doanh thu X hoặc kiệt sức thì dừng lại rút kinh nghiệm)?"
+      ],
+      "rules": [
+        {
+          "requireFalse": [
+            2
+          ],
+          "verdict": "⛔ TẠM HOÃN — ƯU TIÊN PHỤC HỒI NĂNG LƯỢNG",
+          "color": "rose",
+          "msg": "Ôm thêm việc tay trái khi đang kiệt sức hoặc thiếu đồng thuận gia đình dễ dẫn tới sụp đổ cả công việc chính lẫn sức khỏe. Hãy nghỉ ngơi và tối ưu công việc chính trước."
+        },
+        {
+          "minYes": 4,
+          "verdict": "✓ NÊN THỬ NGHIỆM QUY MÔ NHỎ (LEAN MVP)",
+          "color": "emerald",
+          "msg": "Điều kiện rất lý tưởng để bắt đầu tinh gọn! Hãy tách riêng tài khoản thu chi, trích sẵn quỹ thuế 10% (nếu là cá nhân/freelancer) và đánh giá lại sau 90 ngày."
+        },
+        {
+          "minYes": 2,
+          "verdict": "⚖ CẦN THU HẸP RỦI RO TRƯỚC KHI BẮT ĐẦU",
+          "color": "amber",
+          "msg": "Đừng bỏ vốn lớn hay nghỉ việc chính ngay. Hãy kiểm tra kỹ điều khoản HĐLĐ, thử nghiệm bán/nhận 1–2 đơn hàng nhỏ không tốn vốn cố định trước để đo nhu cầu thật."
+        },
+        {
+          "default": true,
+          "verdict": "⏸ CHƯA PHÙ HỢP — TẬP TRUNG TĂNG GIÁ TRỊ NGHỀ CHÍNH",
+          "color": "blue",
+          "msg": "Ở giai đoạn này, đầu tư thời gian nâng kỹ năng lõi để tăng 20–30% thu nhập từ công việc chính thường mang lại hiệu suất trên mỗi giờ cao và an toàn hơn nhiều."
+        }
+      ]
+    },
+    "emergency_er": {
+      "id": "emergency_er",
+      "tabLabel": "12. Tự theo dõi hay Đi cấp cứu 115?",
+      "title": "Cây quyết định Y tế: Triệu chứng này nên tự theo dõi, đi khám hay gọi Cấp cứu 115 ngay?",
+      "lessonId": "health-2",
+      "questions": [
+        "Người bệnh có BẤT KỲ dấu hiệu cờ đỏ nào sau đây: đau thắt ngực/khó thở nặng, méo miệng/yếu liệt tay chân/nói ngọng (F.A.S.T), bất tỉnh/co giật, chảy máu ồ ạt không cầm hoặc phản vệ sưng môi/khó thở?",
+        "Người bệnh thuộc nhóm nguy cơ cao (trẻ dưới 1 tuổi, người trên 65 tuổi, phụ nữ mang thai, người có bệnh nền tim mạch/tiểu đường/suy giảm miễn dịch) và đang sốt cao > 39°C không hạ hoặc lừ đừ?",
+        "Triệu chứng đang nặng lên nhanh trong vài giờ gần đây (đau bụng dữ dội khu trú, nôn liên tục không uống được nước, cứng cổ, phát ban xuất huyết không mất khi ấn)?",
+        "Triệu chứng nhẹ kéo dài trên 3–5 ngày không cải thiện dù đã nghỉ ngơi và chăm sóc đúng cách tại nhà?"
+      ],
+      "rules": [
+        {
+          "requireTrue": [
+            0
+          ],
+          "verdict": "🚨 GỌI CẤP CỨU 115 NGAY LẬP TỨC",
+          "color": "rose",
+          "msg": "Đây là tình trạng cấp cứu đe dọa tính mạng trong 'giờ vàng'. Gọi ngay 115 hoặc đưa tới khoa Cấp cứu bệnh viện gần nhất; tuyệt đối KHÔNG cạo gió, KHÔNG chích máu ngón tay và KHÔNG tự cho uống thuốc truyền miệng."
+        },
+        {
+          "requireTrue": [
+            1
+          ],
+          "verdict": "⚠ ĐI KHÁM BÁC SĨ / CẤP CỨU SỚM TRONG HÔM NAY",
+          "color": "amber",
+          "msg": "Nhóm đối tượng nguy cơ cao có thể diễn tiến nặng rất nhanh. Hãy đưa người bệnh tới cơ sở y tế uy tín để bác sĩ đánh giá trực tiếp ngay trong ngày, không tự dùng kháng sinh hay đơn thuốc cũ."
+        },
+        {
+          "requireTrue": [
+            2
+          ],
+          "verdict": "⚠ CẦN THĂM KHÁM Y TẾ NGAY TRONG NGÀY",
+          "color": "amber",
+          "msg": "Diễn tiến nhanh kèm các dấu hiệu cảnh báo cần được bác sĩ thăm khám và xét nghiệm sớm để loại trừ bệnh lý cấp tính (như viêm ruột thừa, sốt xuất huyết trở nặng, mất nước nặng)."
+        },
+        {
+          "requireTrue": [
+            3
+          ],
+          "verdict": "🩺 ĐẶT LỊCH KHÁM CHUYÊN KHOA SỚM",
+          "color": "blue",
+          "msg": "Triệu chứng kéo dài quá 3–5 ngày cần được bác sĩ chẩn đoán nguyên nhân chính xác. Hãy ghi lại mốc khởi phát, nhiệt độ và các thuốc đã dùng để cung cấp cho bác sĩ."
+        },
+        {
+          "default": true,
+          "verdict": "✓ CÓ THỂ THEO DÕI TẠI NHÀ & CHĂM SÓC HỖ TRỢ",
+          "color": "emerald",
+          "msg": "Nghỉ ngơi, bù nước/điện giải đủ và theo dõi sát các dấu hiệu sinh tồn mỗi 4–6 giờ. Lưu ý: Công cụ này chỉ mang tính tham khảo sàng lọc, KHÔNG thay thế chẩn đoán bác sĩ — nếu thấy bất an hoặc triệu chứng nặng hơn, hãy đi khám ngay."
         }
       ]
     }

@@ -1,6 +1,8 @@
-// Service Worker — Offline-First PWA Bundle (Auto-versioned by cms/build_from_cms.js)
-const CACHE_NAME = 'cam-nang-kns-v10.1.1-20261209';
-const CORE_ASSETS = [
+// Service Worker v12.0.0 — Resilient 2-Tier Offline-First PWA Bundle
+const CACHE_NAME = 'cam-nang-kns-v12.0.0-20261212';
+
+// Tier 1: Critical App Shell (~500 KB) — atomic install so flaky mobile 4G never breaks offline install
+const CRITICAL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -10,15 +12,27 @@ const CORE_ASSETS = [
   './icon-maskable-512.png',
   './assets/styles.min.css',
   './assets/css/app-theme.css',
+  './vendor/lucide.min.js',
   './assets/js/utils.js',
-  './assets/js/diagrams.js',
   './assets/js/modules/calculators.js',
   './assets/js/modules/decision-trees.js',
   './assets/js/modules/templates-sos.js',
   './assets/js/modules/scenarios.js',
   './assets/js/modules/mobile-diagrams.js',
+  './assets/js/modules/gestures.js',
+  './assets/js/modules/audio-reader.js',
+  './assets/js/modules/backup-theme.js',
+  './assets/js/modules/search-spotlight.js',
+  './assets/js/modules/v12-enhancements.js',
   './assets/js/app.js',
-  './assets/data/core.json',
+  './assets/data/core.json'
+];
+
+// Tier 2: Full Offline Content Pack — warmed resiliently via Promise.allSettled in activate
+const OPTIONAL_ASSETS = [
+  './vendor/chart.umd.min.js',
+  './assets/js/diagrams.js',
+  './assets/data/quizzes.json',
   './assets/data/scenarios/index.json',
   './assets/data/scenarios/eq.json',
   './assets/data/scenarios/comm.json',
@@ -28,7 +42,6 @@ const CORE_ASSETS = [
   './assets/data/scenarios/health.json',
   './assets/data/scenarios/learn.json',
   './assets/data/scenarios/legal.json',
-  './assets/data/quizzes.json',
   './assets/data/pillars/eq.json',
   './assets/data/pillars/comm.json',
   './assets/data/pillars/think.json',
@@ -37,8 +50,6 @@ const CORE_ASSETS = [
   './assets/data/pillars/health.json',
   './assets/data/pillars/learn.json',
   './assets/data/pillars/legal.json',
-  './cam_nang_ky_nang_song_in_an_A4.pdf',
-  './bo_the_hanh_dong_theo_persona_A4.pdf',
   './assets/img/hero.webp',
   './assets/img/pillar-eq.webp',
   './assets/img/pillar-comm.webp',
@@ -48,13 +59,13 @@ const CORE_ASSETS = [
   './assets/img/pillar-health.webp',
   './assets/img/pillar-learn.webp',
   './assets/img/pillar-legal.webp',
-  './vendor/chart.umd.min.js',
-  './vendor/lucide.min.js'
+  './cam_nang_ky_nang_song_in_an_A4.pdf',
+  './bo_the_hanh_dong_theo_persona_A4.pdf'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CRITICAL_ASSETS))
   );
 });
 
@@ -69,6 +80,11 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => caches.open(CACHE_NAME).then((cache) =>
+        Promise.allSettled(OPTIONAL_ASSETS.map((url) =>
+          cache.match(url).then((hit) => hit || cache.add(url))
+        ))
+      ))
   );
 });
 

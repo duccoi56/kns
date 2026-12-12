@@ -128,30 +128,30 @@
   {
     "pillarId": "eq",
     "level": "Cơ bản",
-    "q": "Trạng thái H.A.L.T nhắc nhở bạn KHÔNG nên đưa ra quyết định lớn hoặc tranh luận căng thẳng khi đang ở 4 trạng thái nào?",
+    "lessonId": "eq-3",
+    "q": "Theo kỹ thuật 'Chồng thói quen' (Habit Stacking) trong Atomic Habits, cách thiết kế nào giúp thói quen đọc sách 10 phút dễ duy trì nhất?",
     "options": [
-      "Hưng phấn – An toàn – Lạc quan – Tự tin.",
-      "Đói – Giận – Cô đơn – Mệt mỏi.",
-      "Hấp tấp – Áp lực – Lo lắng – Thiếu thông tin.",
-      "Hối hận – Ám ảnh – Lưỡng lự – Thất vọng."
+      "Gắn ngay sau một thói quen đã cố định: 'Sau khi rót tách trà sáng xong, tôi đọc 5 trang sách.'",
+      "Đặt mục tiêu đọc bất cứ khi nào có thời gian rảnh trong ngày, không cần cố định khung giờ.",
+      "Cam kết đọc liền 1 tiếng vào cuối tuần để bù cho những ngày đi làm bận rộn trong tuần.",
+      "Thay đổi vị trí đọc sách mỗi ngày giữa quán cà phê, phòng khách và bàn làm việc để đổi gió."
     ],
-    "correct": 1,
-    "explain": "H.A.L.T (Hungry, Angry, Lonely, Tired) là 4 trạng thái sinh lý–tâm lý khiến khả năng tự chủ và phán đoán sụt giảm mạnh.",
-    "lessonId": "eq-2"
+    "correct": 0,
+    "explain": "Habit Stacking neo hành vi mới vào tín hiệu (cue) của một thói quen đã ăn sâu sẵn trong não, giảm tối đa ma sát ra quyết định."
   },
   {
     "pillarId": "eq",
     "level": "Trung cấp",
-    "q": "Khi gọi tên cảm xúc (Affect Labeling — \"Name it to Tame it\"), cách diễn đạt nào giúp hạ nhiệt hạch hạnh nhân hiệu quả hơn?",
+    "lessonId": "eq-5",
+    "q": "Khi bị Hội chứng Kẻ mạo danh (Imposter Syndrome) sau một thành tích tốt, cách ghi nhận nào giúp xây dựng sự tự tin lành mạnh nhất?",
     "options": [
-      "\"Tôi đang rất điên tiết vì anh ta quá vô lý!\" — ưu tiên phản xạ nhanh theo thói quen cũ thay vì dừng lại quan sát cảm xúc và nhu cầu cốt lõi.",
-      "\"Tôi không được phép giận, tôi phải bình tĩnh ngay.\"",
-      "\"Tôi thấy mọi thứ hôm nay thật tồi tệ.\" — tập trung xử lý cảm giác khó chịu trước mắt mà chưa đánh giá tác động dài hạn lên năng lượng tinh thần.",
-      "\"Tôi nhận ra mình đang cảm thấy lo lắng và bị thiếu tôn trọng vì công sức chuẩn bị chưa được lắng nghe.\""
+      "Lưu 'Nhật ký bằng chứng năng lực' ghi lại hành động cụ thể bạn đã làm dẫn đến kết quả đó.",
+      "Phủ nhận hoàn toàn lời khen của đồng nghiệp và nhấn mạnh rằng thành công chỉ do may mắn.",
+      "Tăng khối lượng làm việc lên gấp đôi để chứng minh bản thân không hề kém cỏi trước cả nhóm.",
+      "Hạn chế nhận các dự án khó hơn để tránh nguy cơ bị phát hiện những lỗ hổng kiến thức."
     ],
-    "correct": 3,
-    "explain": "Gọi tên chính xác sắc thái cảm xúc cụ thể kích hoạt vỏ não trước trán và làm dịu phản ứng cảm xúc bốc đồng.",
-    "lessonId": "eq-2"
+    "correct": 0,
+    "explain": "Hồ sơ bằng chứng khách quan (Evidence Log) giúp tách cảm giác chủ quan 'mình ăn may' khỏi chuỗi hành động và năng lực thực tế."
   },
   {
     "pillarId": "eq",
@@ -197,17 +197,17 @@
   },
   {
     "pillarId": "eq",
-    "level": "Cơ bản",
-    "q": "Khi áp dụng quy tắc \"Để nháp 15 phút\" với một email gây bức xúc nhận được lúc 17h chiều, lợi ích lớn nhất là gì?",
+    "level": "Trung cấp",
+    "lessonId": "eq-7",
+    "q": "Theo Kristin Neff, 3 trụ cột cấu thành Tự trắc ẩn (Self-Compassion) khi đối diện thất bại lớn là gì?",
     "options": [
-      "Cho phép làn sóng cảm xúc cấp tính lắng xuống để bạn lọc bỏ lời công kích và giữ lại phần dữ kiện.",
-      "Có thêm thời gian CC thêm nhiều lãnh đạo cấp cao hơn vào email.",
-      "Trì hoãn để sang tuần sau mọi người tự quên vấn đề.",
-      "Khiến người gửi phải sốt ruột chờ đợi phản hồi của bạn."
+      "Tử tế với bản thân, nhận thức tính nhân loại chung và chánh niệm quan sát nỗi đau không phóng đại.",
+      "Tự tha thứ không cần rút kinh nghiệm, so sánh mình hơn người khác và quên ngay sai lầm vừa xảy ra.",
+      "Phê bình bản thân thật nghiêm khắc, cô lập một mình suy ngẫm và đặt kỷ luật thép cho lần sau.",
+      "Tìm nguyên nhân khách quan bên ngoài, giữ thái độ lạc quan bề mặt và tránh nhắc lại sự cố."
     ],
     "correct": 0,
-    "explain": "Khoảng đệm 15 phút (hoặc qua đêm) ngăn những email bốc đồng gây tổn hại uy tín và mối quan hệ lâu dài.",
-    "lessonId": "eq-2"
+    "explain": "3 trụ cột Tự trắc ẩn (Self-Kindness, Common Humanity, Mindfulness) giúp phục hồi tâm lý vững vàng để sửa sai mà không rơi vào tự hành hạ."
   },
   {
     "pillarId": "comm",
@@ -589,31 +589,31 @@
   },
   {
     "pillarId": "think",
-    "level": "Trung cấp",
-    "q": "Kỹ thuật \"Steelmanning\" (ngược với Strawman — công kích bù nhìn rơm) trong tư duy phản biện có nghĩa là gì?",
+    "level": "Nâng cao",
+    "lessonId": "think-4",
+    "q": "Trong Tư duy Hệ thống, vì sao giải pháp 'can thiệp điểm đòn bẩy' (Leverage Point) thường hiệu quả hơn nỗ lực xử lý từng sự cố lẻ tẻ?",
     "options": [
-      "Chỉ tranh luận với những người có cùng quan điểm.",
-      "Giữ cứng quan điểm ban đầu của mình như thép không thay đổi.",
-      "Tìm điểm yếu nhỏ nhất trong lập luận của đối phương để bác bỏ toàn bộ ý kiến họ.",
-      "Chủ động xây dựng và xem xét phiên bản mạnh nhất."
+      "Vì thay đổi đúng quy tắc hoặc vòng phản hồi cốt lõi sẽ cải thiện bền vững toàn bộ hành vi hệ thống.",
+      "Vì điểm đòn bẩy luôn là giải pháp tốn ít thời gian phân tích nhất và cho thấy kết quả ngay trong ngày.",
+      "Vì cách làm này cho phép bỏ qua hoàn toàn các nguyên nhân gốc rễ để tập trung sửa triệu chứng nhanh.",
+      "Vì điểm đòn bẩy giúp loại bỏ mọi độ trễ thời gian và rủi ro phát sinh trong môi trường phức tạp."
     ],
-    "correct": 3,
-    "explain": "Steelmanning giúp phá vỡ Thiên kiến Xác nhận và kiểm tra xem lập luận của chính bạn có thực sự đứng vững không.",
-    "lessonId": "think-1"
+    "correct": 0,
+    "explain": "Tác động đúng điểm đòn bẩy (cấu trúc khuyến khích, luồng thông tin, luật chơi) tạo chuyển biến hệ thống dài hạn thay vì chữa cháy lặp lại."
   },
   {
     "pillarId": "think",
-    "level": "Cơ bản",
-    "q": "Thống kê cho thấy vào mùa hè, doanh số kem tăng mạnh đồng thời số ca đuối nước cũng tăng mạnh. Kết luận nào đúng về mặt logic?",
+    "level": "Nâng cao",
+    "lessonId": "think-7",
+    "q": "Khi đàm phán phân chia lợi ích bị bế tắc ở hai con số cố định (đàm phán lập trường), bước mở khóa theo mô hình Harvard (Win-Win) là gì?",
     "options": [
-      "Ăn nhiều kem làm tăng nguy cơ bị chuột rút đuối nước.",
-      "Số liệu thống kê chắc chắn bị thu thập sai.",
-      "Tương quan do cùng chịu tác động của biến thứ ba.",
-      "Cần cấm bán kem gần bãi biển để giảm đuối nước."
+      "Chuyển câu hỏi từ 'Bạn muốn con số nào?' sang 'Lợi ích cốt lõi đằng sau yêu cầu đó là gì?' để mở rộng phương án.",
+      "Kiên quyết giữ nguyên mức giá mở đầu và kéo dài thời gian im lặng cho đến khi đối phương nhượng bộ trước.",
+      "Chia đôi ngay lập tức khoảng chênh lệch giữa hai con số mà không cần tìm hiểu ưu tiên của mỗi bên.",
+      "Nhượng bộ toàn bộ yêu cầu hiện tại của đối tác để đổi lấy lời hứa miệng hỗ trợ trong dự án tương lai."
     ],
-    "correct": 2,
-    "explain": "Hai đại lượng tăng giảm cùng nhau thường do biến thứ ba (confounding variable) chi phối chứ không phải cái này gây ra cái kia.",
-    "lessonId": "think-1"
+    "correct": 0,
+    "explain": "Tách con người khỏi vấn đề và tập trung vào lợi ích gốc (Interests) thay vì lập trường cứng (Positions) giúp sáng tạo phương án hai bên cùng thắng."
   },
   {
     "pillarId": "think",
@@ -677,7 +677,7 @@
     "q": "Mục tiêu nào sau đây đáp ứng ĐẦY ĐỦ tiêu chí S.M.A.R.T kèm chỉ số dẫn dắt hành động?",
     "options": [
       "\"Tôi sẽ đọc xong 50 cuốn sách trong năm nay dù bận đến đâu.\"",
-      "\"Trong 90 ngày, tôi giảm 4kg bằng cách đi bộ nhanh 30 phút lúc 18h Thứ 2–6 và ăn đủ đĩa 50-25-25 ở 2 bữa chính.\".",
+      "\"Trong 90 ngày giảm 4kg nhờ đi bộ nhanh 30 phút lúc 18h Thứ 2–6 và ăn theo đĩa 50-25-25.\"",
       "\"Từ mai tôi sẽ dậy sớm hơn để học thêm ngoại ngữ.\"",
       "\"Năm nay tôi sẽ cố gắng giảm cân và sống lành mạnh hơn.\""
     ],
@@ -705,7 +705,7 @@
     "q": "Bạn thường xuyên trì hoãn việc mở file báo cáo quý dù biết nó rất quan trọng. Theo nghiên cứu của TS. Tim Pychyl, gốc rễ của sự trì hoãn là gì và cách phá băng hiệu quả nhất?",
     "options": [
       "Do bạn yếu kỹ năng quản lý lịch — cần mua thêm ứng dụng lịch mới.",
-      "Trì hoãn là vấn đề điều tiết cảm xúc tiêu cực → Phá băng bằng \"Quy tắc 5 phút\": chỉ cam kết mở file và viết nháp đúng 5 phút đầu.",
+      "Trì hoãn là vấn đề cảm xúc → phá băng bằng Quy tắc 5 phút chỉ cam kết viết nháp đúng 5 phút.",
       "Do bạn lười biếng — cần chờ tới sát deadline để có áp lực adrenaline.",
       "Cần dọn sạch toàn bộ nhà cửa trước khi ngồi vào bàn làm việc."
     ],
@@ -814,30 +814,30 @@
   {
     "pillarId": "time",
     "level": "Cơ bản",
-    "q": "Khi một vị trí công việc đòi hỏi trực phản hồi khách hàng trực tiếp (CSKH live / vận hành sự cố), cách áp dụng Deep Work thực tế là gì?",
+    "lessonId": "time-1",
+    "q": "Trong Ma trận Eisenhower, nhóm việc 'Khẩn cấp nhưng KHÔNG quan trọng' (Góc 3 — như tin nhắn hỏi vặt, cuộc họp không rõ mục tiêu) nên được xử lý theo nguyên tắc nào?",
     "options": [
-      "Tắt điện thoại suốt 4 tiếng sáng bất chấp khách hàng gọi.",
-      "Vừa nghe điện thoại khách vừa viết tài liệu quy trình.",
-      "Không bao giờ có thể tập trung sâu nên bỏ hẳn ý định lập kế hoạch.",
-      "Thỏa thuận chia ca trực luân phiên với đồng nghiệp để mỗi người có ít nhất 1–2 khối 60 phút không bị cắt ngang cho việc cải tiến/học tập."
+      "Ủy thác, gom xử lý theo lô vào khung giờ cố định hoặc thương lượng lại phạm vi để bảo vệ thời gian cho Góc 2.",
+      "Ưu tiên xử lý ngay lập tức mỗi khi có thông báo nhảy lên để giữ hộp thư luôn trống suốt cả ngày.",
+      "Hoàn thành hết toàn bộ Góc 3 vào buổi sáng rồi mới dành thời gian cuối chiều cho các việc chiến lược.",
+      "Bỏ qua toàn bộ tin nhắn và không phản hồi đồng nghiệp để tập trung tuyệt đối cho mục tiêu cá nhân."
     ],
-    "correct": 3,
-    "explain": "Deep Work cần điều chỉnh linh hoạt theo đặc thù vai trò — chia ca trực luân phiên là giải pháp tối ưu cho nhóm vận hành.",
-    "lessonId": "time-2"
+    "correct": 0,
+    "explain": "Góc 3 là 'bẫy bận rộn' lớn nhất; cần lọc, ủy thác hoặc gom xử lý theo lô (batching) thay vì phản xạ trả lời tức thì làm vỡ mạch Deep Work."
   },
   {
     "pillarId": "time",
-    "level": "Nâng cao",
-    "q": "Trong 4 trách nhiệm sau của một quản lý, việc nào KHÔNG nên giao (delegate) cho nhân viên cấp dưới làm thay?",
+    "level": "Trung cấp",
+    "lessonId": "time-5",
+    "q": "Khi đối diện một đầu việc lớn gây tâm lý ngại bắt đầu (trì hoãn cảm xúc), kỹ thuật khởi động nào hiệu quả nhất theo khoa học hành vi?",
     "options": [
-      "Tổng hợp báo cáo số liệu định kỳ hàng tuần theo mẫu chuẩn.",
-      "Hướng dẫn quy trình công cụ cơ bản cho thực tập sinh mới.",
-      "Đánh giá hiệu suất, xử lý kỷ luật/sa thải nhân sự và đối thoại khủng hoảng pháp lý nghiêm trọng.",
-      "Lên bản nháp kế hoạch sự kiện nội bộ quý tới."
+      "Thu nhỏ bước đầu xuống 'quy tắc 2–5 phút' (ví dụ chỉ mở file viết 3 gạch đầu dòng nháp) để vượt qua sức ỳ kích hoạt.",
+      "Chờ đến khi cảm thấy thật sự có cảm hứng và tràn đầy năng lượng mới bắt tay vào làm cho đạt chất lượng cao.",
+      "Đặt mục tiêu phải hoàn thành toàn bộ bản báo cáo trong một mạch 4 tiếng liên tục không được đứng dậy.",
+      "Dọn dẹp lại toàn bộ bàn làm việc, kiểm tra hết email và tin nhắn trước rồi mới bắt đầu mở tài liệu chính."
     ],
-    "correct": 2,
-    "explain": "Trách nhiệm lõi về nhân sự, đạo đức và khủng hoảng nghiêm trọng bắt buộc thuộc về người quản lý trực tiếp.",
-    "lessonId": "time-6"
+    "correct": 0,
+    "explain": "Trì hoãn thường xuất phát từ cảm giác choáng ngợp cảm xúc; bước khởi động siêu nhỏ (2–5 phút) phá vỡ kháng cự ban đầu và kích hoạt hiệu ứng Zeigarnik."
   },
   {
     "pillarId": "finance",
@@ -889,7 +889,7 @@
       "Hai phương pháp luôn cho ra cùng một tổng tiền lãi phải trả.",
       "Nên chia đều tiền trả thêm cho tất cả các khoản nợ cùng lúc.",
       "Snowball luôn tiết kiệm tổng tiền lãi nhiều hơn Avalanche.",
-      "Avalanche tối ưu toán học, còn Snowball tạo động lực tâm lý nhanh nếu bạn đang quá nản vì nhiều khoản nợ lặt vặt."
+      "Avalanche tiết kiệm lãi nhất; Snowball tạo động lực nhanh nếu bạn đang nản vì nhiều khoản nợ nhỏ."
     ],
     "correct": 3,
     "explain": "Avalanche thắng về tiền lãi tiết kiệm; Snowball hữu ích khi rào cản lớn nhất là tâm lý dễ bỏ cuộc.",
@@ -942,7 +942,7 @@
     "level": "Nâng cao",
     "q": "Bạn làm công việc văn phòng toàn thời gian, đồng thời làm Freelance ngoài giờ có 4 hóa đơn (mỗi hóa đơn 10 triệu đã bị công ty thuê khấu trừ 10% thuế tại nguồn). Cuối năm bạn cần làm gì?",
     "options": [
-      "Thu thập đủ Chứng từ khấu trừ thuế điện tử từ các bên chi trả và tự quyết toán TNCN trên eTax Mobile trước 30/04 để nộp bổ sung hoặc nhận hoàn thuế.",
+      "Thu thập chứng từ khấu trừ thuế điện tử và tự quyết toán TNCN trên eTax Mobile trước 30/04.",
       "Không cần làm gì thêm vì đã nộp đủ 10% thuế vãng lai.",
       "Chỉ cần báo miệng cho kế toán công ty chính.",
       "Ủy quyền cho công ty chính quyết toán thay là xong vì đã bị trừ 10% rồi."
@@ -1000,7 +1000,7 @@
     "options": [
       "Mua hợp đồng nhân thọ lớn nhất đứng tên 2 con nhỏ để tích lũy học đại học.",
       "Chỉ mua bảo hiểm cho người lớn tuổi nhất trong nhà.",
-      "Duy trì BHYT cho cả 4 người trước → Bảo vệ nhân thọ ưu tiên cho người trụ cột tạo thu nhập chính → Thẻ sức khỏe bổ trợ phù hợp ngân sách.",
+      "Đủ BHYT cả nhà → ưu tiên bảo hiểm nhân thọ cho trụ cột chính → thẻ sức khỏe vừa ngân sách.",
       "Bỏ BHYT nhà nước vì đã có bảo hiểm nhân thọ."
     ],
     "correct": 2,
@@ -1070,7 +1070,7 @@
     "options": [
       "Dùng ngón tay trỏ móc sâu vào cổ họng bé để lôi thức ăn ra.",
       "Đứng sau ôm eo bé làm thủ thuật ép bụng Heimlich giống người lớn.",
-      "Đặt bé nằm sấp dọc cẳng tay đầu thấp hơn thân → Vỗ dứt khoát 5 cái giữa hai bả vai → Lật ngửa đầu thấp hơn thân → Dùng 2 ngón tay ấn ngực 5 cái.",
+      "Đặt bé nằm sấp đầu thấp trên cẳng tay → vỗ lưng 5 cái → lật ngửa ấn ngực 5 cái bằng 2 ngón tay.",
       "Cầm hai chân bé dốc ngược lên trời và lắc mạnh."
     ],
     "correct": 2,
@@ -1152,10 +1152,10 @@
     "level": "Cơ bản",
     "q": "Khi xử lý vết thương chảy máu rất nặng ở cánh tay mà lớp gạc sạch đầu tiên đã thấm đẫm máu sau 3 phút, bạn phải làm gì tiếp theo?",
     "options": [
-      "Rắc thuốc lá hoặc bột cầm máu tự chế lên vết thương.",
-      "Buộc dây garô thật chặt ngay lập tức cho mọi vết thương.",
-      "Giữ nguyên lớp gạc cũ, đặt chồng thêm lớp gạc mới lên trên và tiếp tục ấn ép trực tiếp ổn định 10–15 phút kết hợp gọi 115.",
-      "Gỡ bỏ lớp gạc cũ ra rửa lại bằng nước rồi thay lớp gạc mới."
+      "Rắc thuốc lá sợi, bột cầm máu dân gian hoặc lá cây giã nát trực tiếp lên bề mặt vết thương để đông máu nhanh.",
+      "Buộc ngay dây garô siết thật chặt phía trên vết thương cho mọi trường hợp chảy máu để cắt đứt hoàn toàn tuần hoàn.",
+      "Giữ nguyên lớp gạc cũ, đặt chồng thêm gạc mới lên trên và ấn ép trực tiếp ổn định 10–15 phút kết hợp gọi 115.",
+      "Nhanh chóng gỡ bỏ lớp gạc đã thấm máu ra, rửa sạch lại vết thương dưới vòi nước mạnh rồi mới đắp lớp gạc mới."
     ],
     "correct": 2,
     "explain": "Gỡ lớp gạc cũ sẽ phá vỡ cục máu đông vừa hình thành khiến máu chảy ồ ạt trở lại.",
@@ -1182,7 +1182,7 @@
     "options": [
       "Gửi ảnh CCCD trước để họ kiểm tra giúp xem có bị nhầm tên không.",
       "Bấm link xem giao diện có giống logo Bộ Công an không rồi mới quyết định.",
-      "Cúp máy ngay lập tức; nhớ rằng cơ quan công an không làm việc qua điện thoại/Zalo và chỉ cài VNeID từ App Store/Google Play chính thức.",
+      "Cúp máy ngay: công an không làm việc qua Zalo và chỉ cài VNeID từ kho ứng dụng chính thức.",
       "Chuyển thử 1 triệu vào tài khoản \"tạm giữ\" để chứng minh vô tội."
     ],
     "correct": 2,
@@ -1191,17 +1191,17 @@
   },
   {
     "pillarId": "health",
-    "level": "Trung cấp",
-    "q": "Người mắc bệnh đái tháo đường đột ngột vã mồ hôi lạnh, run tay, chóng mặt nhưng vẫn còn tỉnh táo nuốt được (nghi hạ đường huyết). Quy tắc 15-15 được áp dụng thế nào?",
+    "level": "Cơ bản",
+    "lessonId": "health-5",
+    "q": "Khi có cảnh báo bão lớn sắp đổ bộ trong 24 giờ tới, bộ chuẩn bị tối thiểu cho gia đình theo nguyên tắc an toàn thiên tai gồm những gì?",
     "options": [
-      "Cho ăn 1 bát cơm đầy kèm nhiều thịt mỡ để no lâu.",
-      "Tiêm thêm 15 đơn vị insulin ngay lập tức.",
-      "Để nằm nghỉ yên 15 phút không ăn uống gì.",
-      "Cho uống ngay 15g đường hấp thu nhanh."
+      "Nước sạch và thực phẩm khô cho 72 giờ, đèn pin/sạc dự phòng đầy, thuốc thiết yếu và túi chống nước đựng giấy tờ gốc.",
+      "Rút hết tiền mặt mang theo người, mở hé toàn bộ cửa kính để cân bằng áp suất gió và đợi bão tới mới di chuyển.",
+      "Chỉ cần trữ đủ mì gói cho 1 ngày vì hệ thống điện nước đô thị luôn được khôi phục trong vòng vài giờ.",
+      "Lái xe máy di chuyển ra vùng ngoại ô ngay khi gió bắt đầu giật mạnh để tránh ngập úng trong nội thành."
     ],
-    "correct": 3,
-    "explain": "Hạ đường huyết tụt rất nhanh; 15g đường nhanh giúp nâng đường máu an toàn trong 15 phút (nếu đã lơ mơ/bất tỉnh thì KHÔNG đổ nước mà gọi 115 ngay).",
-    "lessonId": "health-7"
+    "correct": 0,
+    "explain": "Bộ dự phòng 72 giờ (nước, thực phẩm ăn liền, nguồn sáng/pin, y tế và giấy tờ chống nước) là chuẩn an toàn ứng phó thiên tai quốc tế."
   },
   {
     "pillarId": "health",
@@ -1278,10 +1278,10 @@
     "level": "Trung cấp",
     "q": "Trong phương pháp ghi chép Cornell (3 vùng), sai lầm phổ biến nhất khiến người dùng không nhận được lợi ích của Cornell là gì?",
     "options": [
-      "Chỉ ghi chép vào cột phải 70% trong buổi học rồi để trống mãi mãi cột trái và phần Tóm tắt đáy trang.",
-      "Dùng gạch đầu dòng ngắn thay vì viết nguyên câu dài.",
-      "Ghi chép bằng máy tính thay vì viết tay.",
-      "Không kẻ khung bằng thước kẻ thẳng."
+      "Chỉ ghi chép vào cột phải 70% trong buổi học rồi bỏ trống mãi cột từ khóa bên trái và phần Tóm tắt đáy trang.",
+      "Ghi ý chính bằng cụm từ ngắn gọn và ký hiệu tự quy ước thay vì chép đầy đủ nguyên câu của giảng viên.",
+      "Sử dụng ứng dụng ghi chú kỹ thuật số có chia 3 vùng Cornell thay vì viết hoàn toàn bằng bút trên sổ giấy.",
+      "Vẽ thêm sơ đồ nhỏ hoặc đánh dấu màu sắc ngay trong cột nội dung chính để nhấn mạnh các khái niệm trọng tâm."
     ],
     "correct": 0,
     "explain": "Sức mạnh của Cornell nằm ở việc tự tạo câu hỏi kiểm tra ở cột trái và viết tóm tắt bằng lời của mình trong vòng 24 giờ.",
@@ -1320,7 +1320,7 @@
     "level": "Trung cấp",
     "q": "Mục đích chính của bước Survey (Khảo sát 3–5 phút) và Question (Đặt câu hỏi) trong SQ3R trước khi đọc sách chuyên môn là gì?",
     "options": [
-      "Nắm khung xương cấu trúc sách và kích hoạt \"chế độ săn tìm câu trả lời\" giúp lọc đúng chương trọng tâm và hiểu sâu gấp nhiều lần.",
+      "Nắm khung cấu trúc sách và tạo mục tiêu săn câu trả lời để lọc đúng chương trọng tâm.",
       "Để đọc lướt cho xong cuốn sách trong 10 phút.",
       "Để đếm xem sách có bao nhiêu trang và hình minh họa.",
       "Áp dụng bắt buộc cho cả tiểu thuyết và truyện ngắn giải trí."
@@ -1404,10 +1404,10 @@
     "level": "Trung cấp",
     "q": "Tỷ lệ thời gian giữa Nạp kiến thức (Input: đọc/xem) và Tạo đầu ra (Output: thực hành, viết lại, dạy lại) nào giúp học kỹ năng mới hiệu quả nhất?",
     "options": [
-      "Không cần nạp kiến thức nền, chỉ làm mò từ đầu.",
-      "90% Nạp vào : 10% Thực hành.",
-      "100% xem hết toàn bộ khóa học rồi tháng sau mới thực hành.",
-      "30% Nạp vào : 70% Thực hành & Tạo sản phẩm đầu ra."
+      "0% Nạp kiến thức nền và 100% tự mày mò thử sai từ đầu để hình thành tư duy độc lập hoàn toàn.",
+      "90% Nạp kiến thức qua đọc sách, xem khóa học và 10% dành cho làm bài tập thực hành cuối khóa.",
+      "Xem trọn vẹn 100% toàn bộ video khóa học để nắm bức tranh tổng thể trước rồi tháng sau mới bắt đầu thực hành.",
+      "Khoảng 30% Nạp kiến thức trọng tâm kết hợp 70% Thực hành trực tiếp, viết lại và tạo sản phẩm đầu ra."
     ],
     "correct": 3,
     "explain": "Học tập hướng đầu ra (Output-Driven) biến kiến thức thụ động thành năng lực giải quyết vấn đề thực tế.",
@@ -1457,17 +1457,17 @@
   },
   {
     "pillarId": "learn",
-    "level": "Cơ bản",
-    "q": "Loại thông tin nào KHÔNG nên đưa vào Flashcard để học thuộc lòng bằng Spaced Repetition?",
+    "level": "Trung cấp",
+    "lessonId": "learn-7",
+    "q": "Trong 4 bước của Kỹ thuật Feynman, bước nào giúp phát hiện chính xác nhất những 'lỗ hổng hiểu biết' bị che giấu bởi thuật ngữ phức tạp?",
     "options": [
-      "Các công thức cốt lõi dùng thường xuyên (NVC, S.T.A.R, 50/30/20).",
-      "Số điện thoại dịch vụ ít dùng.",
-      "Các quy tắc an toàn số và quyền lợi pháp lý cơ bản.",
-      "Các nguyên tắc sơ cứu khẩn cấp sống còn (DRSABCD, F.A.S.T, 5 vỗ lưng – 5 ấn ngực)."
+      "Diễn giải lại toàn bộ khái niệm bằng ngôn ngữ đời thường như đang dạy cho một học sinh lớp 6 không dùng biệt ngữ.",
+      "Đọc lại toàn bộ giáo trình gốc thêm 2 lượt và gạch chân tất cả các định nghĩa học thuật quan trọng.",
+      "Tóm tắt lại nguyên văn các công thức chuyên ngành vào một tờ giấy nhớ để dán trước bàn làm việc.",
+      "Xem thêm nhiều video bài giảng nâng cao từ các giảng viên khác nhau trước khi thử tự giải thích."
     ],
-    "correct": 1,
-    "explain": "Não dùng để tư duy và phản xạ cốt lõi; dữ liệu tra cứu ít dùng hãy giao cho \"Bộ não thứ hai\" lưu trữ.",
-    "lessonId": "learn-3"
+    "correct": 0,
+    "explain": "Khi buộc phải giải thích đơn giản không núp sau thuật ngữ chuyên môn, chỗ nào bạn ấp úng hoặc giải thích vòng vo chính là lỗ hổng cần lấp lại."
   },
   {
     "pillarId": "legal",
@@ -1600,7 +1600,7 @@
     "level": "Cơ bản",
     "q": "Khi thuê nhà trọ/chung cư, bằng chứng nào bảo vệ bạn mạnh nhất trước việc chủ nhà đòi trừ tiền cọc vô lý vì những vết xước có sẵn trên tường?",
     "options": [
-      "Video quay liền mạch toàn bộ hiện trạng phòng ngày nhận bàn giao đã gửi ngay qua Zalo/Email cho chủ nhà để chốt mốc thời gian + điều khoản hao mòn tự nhiên trong hợp đồng.",
+      "Video quay liền mạch hiện trạng phòng ngày nhận nhà đã gửi ngay qua Zalo/Email cho chủ nhà.",
       "Chụp ảnh phòng sau khi đã dọn đồ đi hết.",
       "Tin nhắn hỏi thăm chủ nhà vào ngày cuối cùng trả phòng.",
       "Lời hứa miệng của chủ nhà hôm đi xem phòng."
@@ -1639,17 +1639,17 @@
   },
   {
     "pillarId": "legal",
-    "level": "Nâng cao",
-    "q": "Khi cho một người bạn thân vay 50 triệu đồng, cách làm nào vừa giữ được tình cảm vừa có giá trị pháp lý vững chắc nếu không may phát sinh tranh chấp?",
+    "level": "Trung cấp",
+    "lessonId": "legal-2",
+    "q": "Theo Luật Thuế TNCN 109/2025/QH15 áp dụng từ kỳ tính thuế 2026, biểu thuế lũy tiến từng phần đối với thu nhập từ tiền lương, tiền công có đặc điểm nào?",
     "options": [
-      "Nhờ bạn viết tay 1 dòng \"Tôi nợ 50tr\" không ghi ngày tháng và không có số CCCD.",
-      "Lập Giấy vay tiền ghi rõ CCCD hai bên, số tiền, lãi suất, ngày trả cụ thể + chuyển khoản ngân hàng ghi rõ nội dung \"Cho [Họ tên] vay tiền theo giấy ngày [DD/MM/YYYY]\".",
-      "Đưa tiền mặt cho đỡ ngại, chỉ cần nhắn 1 tin \"Mình gửi cậu 50tr nhé\" — bỏ qua các mốc thời hạn hành chính quan trọng vì cho rằng vẫn có thể bổ sung giấy tờ sau này một cách dễ dàng.",
-      "Giữ tạm giấy đăng ký xe của bạn mà không cần viết giấy vay."
+      "Rút gọn còn 5 bậc thuế từ 5% đến 35%, với khoảng cách các bậc rộng hơn giúp giảm gánh nặng thuế cho nhóm thu nhập trung bình.",
+      "Áp dụng một mức thuế suất phẳng 10% duy nhất cho mọi mức thu nhập chịu thuế không phân biệt cao thấp.",
+      "Giữ nguyên 7 bậc thuế cũ từ 5% đến 35% và chỉ điều chỉnh tăng mức trần đóng bảo hiểm xã hội bắt buộc.",
+      "Miễn hoàn toàn thuế thu nhập cá nhân cho mọi lao động có hợp đồng toàn thời gian ký trên 12 tháng."
     ],
-    "correct": 1,
-    "explain": "Giấy vay đầy đủ nhân thân + hạn trả rõ + sao kê chuyển khoản ghi rõ mục đích \"Cho vay\" là bộ chứng cứ đầy đủ nhất theo BLDS 2015.",
-    "lessonId": "legal-6"
+    "correct": 0,
+    "explain": "Biểu thuế TNCN 2026 rút gọn từ 7 bậc xuống 5 bậc (5% – 10% – 20% – 30% – 35%) cùng mức giảm trừ bản thân 15,5 triệu và người phụ thuộc 6,2 triệu."
   },
   {
     "pillarId": "legal",
@@ -1727,7 +1727,7 @@
     "q": "Khi anh chị em trong nhà ít chủ động phụ giúp chăm sóc cha mẹ già khiến bạn dần tích tụ oán trách, bước xử lý hiệu quả nhất là gì?",
     "options": [
       "Giữ im lặng làm hết mọi việc với hy vọng mọi người tự nhìn thấy mà thay đổi.",
-      "Chuyển sang vai trò điều phối: liệt kê danh sách đầu việc cụ thể (đưa đi khám, mua thuốc, trực cuối tuần) và họp gia đình phân chia minh bạch.",
+      "Chuyển sang điều phối: liệt kê đầu việc chăm sóc cụ thể và họp gia đình phân công minh bạch.",
       "Đăng trạng thái bóng gió trên mạng xã hội để người thân hiểu áp lực của bạn.",
       "Tuyên bố từ bỏ hoàn toàn trách nhiệm để mọi người tự lo liệu."
     ],
@@ -1783,7 +1783,7 @@
     "q": "Khi lái xe phòng thủ trên đường cao tốc hoặc quốc lộ có xe container chạy bên cạnh, nguyên tắc cốt lõi là gì?",
     "options": [
       "Chạy song song sát hông xe container để tránh gió tạt và dễ quan sát phía trước.",
-      "Giữ khoảng cách tối thiểu theo Quy tắc 3 giây (tăng lên 5–6 giây khi trời mưa) và không đi lâu trong vùng điểm mù hai bên hông/đầu xe tải lớn.",
+      "Giữ khoảng cách Quy tắc 3 giây (5–6 giây khi mưa) và tránh đi song song trong điểm mù xe tải.",
       "Bám sát đuôi xe phía trước khoảng 2–3 mét để xe khác không chen vào làn.",
       "Đeo tai nghe chống ồn để không bị phân tâm bởi tiếng còi xe xung quanh."
     ],
@@ -1811,7 +1811,7 @@
     "q": "Cách nào giúp bảo vệ cha mẹ lớn tuổi hiệu quả nhất trước lừa đảo công nghệ cao và giả mạo cơ quan chức năng?",
     "options": [
       "Chỉ dặn miệng một lần \"đừng tin ai trên mạng\" là đủ.",
-      "Dán thẻ quy ước \"Không chuyển tiền/không cài app lạ khi chưa gọi xác nhận con cái\", bật chặn số lạ và khóa cài ứng dụng ngoài kho chính thức.",
+      "Dán quy ước 'Gọi xác nhận con cái trước khi chuyển tiền/cài app' và khóa cài app ngoài kho.",
       "Cấm cha mẹ dùng hoàn toàn điện thoại thông minh và tài khoản ngân hàng.",
       "Đăng công khai nhiều video gia đình lên mạng để kẻ gian biết nhà đông người."
     ],
@@ -1825,7 +1825,7 @@
     "q": "Bạn muốn dùng AI để học nhanh một kỹ năng chuyên môn mới mà vẫn nhớ lâu và tự làm được. Cách cộng tác nào hiệu quả nhất?",
     "options": [
       "Gửi toàn bộ tài liệu cho AI tóm tắt thành 5 gạch đầu dòng rồi đọc lướt qua một lần.",
-      "Tự giải thích lại kiến thức bằng lời của mình trước (Feynman First), sau đó yêu cầu AI đóng vai Gia sư Socratic đặt câu hỏi phản biện và chấm lỗ hổng.",
+      "Tự diễn giải trước theo Feynman rồi nhờ AI đóng vai gia sư Socratic phản biện và chỉ ra lỗ hổng.",
       "Nhờ AI làm trọn gói bài tập thực hành rồi lưu lại làm tài liệu tham khảo.",
       "Chỉ hỏi AI đáp án cuối cùng để tiết kiệm thời gian suy nghĩ."
     ],
@@ -1852,10 +1852,10 @@
     "level": "Nâng cao",
     "q": "Nhân sự liên tục trễ hạn nên quản lý yêu cầu cả nhóm tăng ca đêm suốt 3 tuần; kết quả là lỗi tăng gấp đôi và phải tốn thêm thời gian sửa lỗi. Theo Tư duy Hệ thống, đây là hiện tượng gì?",
     "options": [
-      "Quan hệ nhân quả tuyến tính đơn giản, chỉ cần tăng ca thêm để bù.",
-      "Vòng phản hồi tăng cường tiêu cực (Vòng xoáy): giải pháp chữa triệu chứng ngắn hạn làm suy giảm năng lực dài hạn.",
-      "Sự cố ngẫu nhiên do cá nhân thiếu cố gắng.",
-      "Hiệu ứng giảm dần lợi ích không thể khắc phục."
+      "Quan hệ nhân quả tuyến tính trực tiếp, chỉ cần bổ sung thêm giờ làm vào cuối tuần là sẽ xử lý dứt điểm tồn đọng.",
+      "Vòng phản hồi tăng cường tiêu cực: giải pháp chữa triệu chứng ngắn hạn làm suy kiệt năng lực và đẻ thêm lỗi về sau.",
+      "Sự cố biến động ngẫu nhiên theo mùa vụ do một vài cá nhân trong nhóm chưa tập trung đủ vào quy trình kiểm thử.",
+      "Giới hạn năng lực cố định của đội ngũ hiện tại mà không thể cải thiện nếu không tuyển gấp thêm nhân sự mới."
     ],
     "correct": 1,
     "explain": "Tư duy Hệ thống chỉ ra rằng sửa triệu chứng (ép tăng ca) tạo vòng xoáy mệt mỏi → sai lỗi → sửa lỗi → càng trễ hạn; cần tìm điểm đòn bẩy ở quy trình và phạm vi việc.",
@@ -1866,10 +1866,10 @@
     "level": "Nâng cao",
     "q": "Trong Tư duy Hệ thống, vì sao yếu tố \"Độ trễ thời gian\" (Time Delay) thường khiến người ra quyết định hành động quá tay?",
     "options": [
-      "Vì mọi thay đổi hệ thống đều cho kết quả ngay lập tức trong 24 giờ.",
-      "Vì chưa thấy kết quả ngay sau hành động đầu tiên, ta dễ vội vã điều chỉnh mạnh thêm và gây dao động quá mức (như vặn vòi nước nóng liên tục).",
-      "Vì độ trễ làm cho dữ liệu lịch sử hoàn toàn vô nghĩa.",
-      "Vì càng trì hoãn ra quyết định thì hệ thống càng tự cân bằng tốt hơn."
+      "Vì phần lớn các thay đổi trong hệ thống đều phản ánh hiệu quả ngay trong 24 giờ nên việc chờ đợi gây lãng phí.",
+      "Vì chưa thấy kết quả ngay sau tác động đầu, ta dễ vội điều chỉnh mạnh thêm và gây dao động quá mức cho hệ thống.",
+      "Vì độ trễ làm cho toàn bộ dữ liệu thống kê lịch sử trở nên lỗi thời và không thể dùng để dự báo xu hướng.",
+      "Vì càng trì hoãn hành động can thiệp thì hệ thống phức tạp càng có xu hướng tự cân bằng mà không cần điều chỉnh."
     ],
     "correct": 1,
     "explain": "Tính đến độ trễ giúp bạn kiên nhẫn đo lường tác động thật của một thay đổi trước khi liên tục bẻ lái gây rối loạn hệ thống.",
@@ -1881,7 +1881,7 @@
     "q": "AI viết cho bạn một bản phân tích rất mượt mà kèm trích dẫn số điều luật và số liệu thị trường để gửi khách hàng. Bước kiểm chứng bắt buộc trước khi gửi là gì?",
     "options": [
       "Gửi ngay vì câu chữ mạch lạc và AI trả lời rất tự tin.",
-      "Đối chiếu từng điều luật và số liệu trực tiếp với văn bản/nguồn sơ cấp, đồng thời yêu cầu AI tự phản biện (Red-teaming) chỉ ra lỗ hổng.",
+      "Đối chiếu từng điều luật/số liệu với nguồn sơ cấp và yêu cầu AI tự phản biện lỗ hổng.",
       "Hỏi lại chính AI câu \"Bạn có chắc chắn 100% không?\" và tin nếu AI xác nhận.",
       "Chỉ sửa lại vài từ ngữ cho tự nhiên hơn rồi giữ nguyên các số liệu."
     ],
@@ -1895,7 +1895,7 @@
     "q": "Vì sao câu lệnh dạng \"Hãy chứng minh phương án A của tôi chắc chắn vượt trội hơn phương án B\" dễ khiến AI đưa ra phân tích sai lệch?",
     "options": [
       "Vì AI không thể so sánh hai phương án trong cùng một câu trả lời.",
-      "Vì câu lệnh định hướng kích hoạt thiên kiến nịnh hót (Sycophancy), khiến AI tìm mọi lý lẽ chiều theo giả định sẵn có của người dùng.",
+      "Câu lệnh định hướng kích hoạt thiên kiến nịnh hót (Sycophancy), khiến AI chiều theo giả định sẵn có.",
       "Vì câu lệnh quá ngắn khiến AI không hiểu tiếng Việt.",
       "Vì AI luôn ưu tiên phương án B hơn phương án A."
     ],
@@ -1923,12 +1923,768 @@
     "q": "Thói quen nào giúp bảo vệ nhịp sinh học và khả năng tập trung sâu hiệu quả nhất trong 60 phút đầu ngày?",
     "options": [
       "Nằm trên giường lướt tin tức và kiểm tra tin nhắn nhóm ngay khi vừa tắt báo thức.",
-      "Để điện thoại ở chế độ Tập trung/sạc ngoài tầm với giường ngủ, uống nước, tiếp xúc ánh sáng tự nhiên và chỉ mở thông báo sau khi xong 1 việc quan trọng đầu ngày.",
+      "Sạc máy xa giường, uống nước, đón ánh sáng tự nhiên và chỉ mở thông báo sau 1 việc trọng tâm.",
       "Mở đồng thời cả email, Zalo và mạng xã hội để xử lý nhanh trong 15 phút đầu.",
       "Tắt chuông nhưng vẫn giữ màn hình sáng liên tục trên bàn để tiện liếc nhìn."
     ],
     "correct": 1,
     "explain": "Bảo vệ 60 phút đầu ngày không màn hình giúp não giữ trạng thái chủ động thay vì rơi vào vòng xoáy phản ứng với yêu cầu của người khác ngay khi mở mắt.",
     "lessonId": "time-8"
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-1",
+    "level": "Trung cấp",
+    "q": "Bạn liên tục cảm thấy kiệt sức dù lương cao và đồng nghiệp thân thiện. Cách kiểm tra gốc rễ theo trục 'Giá trị cốt lõi' hiệu quả nhất là gì?",
+    "options": [
+      "Ghi nhật ký năng lượng 14 ngày để xem những hoạt động nào đang xung đột trực tiếp với 3 giá trị cốt lõi của bản thân.",
+      "Xin nghỉ phép 3 ngày rồi quay lại ép bản thân tích cực hơn vì công việc hiện tại đang trả lương tốt.",
+      "Chuyển ngay sang công ty khác có mức lương cao hơn 20% để lấy lại động lực.",
+      "Đăng ký thêm 2 khóa học kỹ năng mềm buổi tối để lấp cảm giác trống rỗng."
+    ],
+    "correct": 0,
+    "explain": "Cạn kiệt không phải lúc nào cũng do quá tải giờ làm; nhiều trường hợp đến từ việc làm trái giá trị cốt lõi kéo dài. Nhật ký năng lượng giúp nhận diện chính xác điểm lệch."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-3",
+    "level": "Cơ bản",
+    "q": "Theo mô hình Atomic Habits, khi bạn vừa bỏ lỡ 1 buổi tập thể dục vì tăng ca đột xuất, nguyên tắc quan trọng nhất để không đứt hẳn thói quen là gì?",
+    "options": [
+      "Tập bù gấp đôi thời lượng vào ngày hôm sau để giữ đúng tổng số phút trong tuần.",
+      "Áp dụng quy tắc 'không bỏ lỡ 2 ngày liên tiếp' — hôm sau làm phiên bản rút gọn 2–5 phút để giữ danh tính người tập đều.",
+      "Tạm dừng đến đầu tuần sau để bắt đầu lại chuỗi mới cho tròn ngày.",
+      "Đặt thêm 5 báo thức liên tiếp và tự phạt tiền mỗi lần lỡ buổi."
+    ],
+    "correct": 1,
+    "explain": "Bỏ lỡ 1 lần là tai nạn, bỏ lỡ 2 lần liên tiếp là khởi đầu của thói quen bỏ cuộc. Phiên bản rút gọn giúp giữ mạch hành vi mà không cần gồng ý chí."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-4",
+    "level": "Trung cấp",
+    "q": "Dấu hiệu nào giúp phân biệt 'Kiệt sức nghề nghiệp (Burnout)' với mệt mỏi thông thường sau một tuần làm việc căng thẳng?",
+    "options": [
+      "Chỉ cần ngủ bù đủ 10 tiếng cuối tuần là tinh thần phấn chấn trở lại ngay.",
+      "Thỉnh thoảng thấy buồn ngủ sau bữa trưa và hơi ngại họp đầu tuần.",
+      "Cảm giác cạn kiệt kéo dài đi kèm thái độ hoài nghi/tách rời cảm xúc với công việc và hiệu suất giảm sút dù đã nghỉ ngắn hạn.",
+      "Bị đau mỏi vai gáy do ngồi sai tư thế 2 ngày liên tiếp."
+    ],
+    "correct": 2,
+    "explain": "Burnout gồm 3 trụ triệu chứng đặc trưng: kiệt quệ năng lượng, hoài nghi/xa lánh công việc và giảm cảm giác hiệu quả cá nhân — nghỉ 1–2 ngày không giải quyết được tận gốc."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-5",
+    "level": "Trung cấp",
+    "q": "Khi được giao phụ trách một dự án lớn hơn năng lực từng làm, người bị Hội chứng Kẻ mạo danh (Imposter Syndrome) dễ rơi vào cái bẫy hành vi nào nhất?",
+    "options": [
+      "Chủ động đặt lịch hỏi đồng nghiệp kỳ cựu về những điểm mình chưa rõ.",
+      "Lập danh sách rủi ro và đề xuất mốc kiểm tra sớm với quản lý.",
+      "Ghi chép lại các thành tựu trước đây để củng cố sự tự tin dựa trên bằng chứng.",
+      "Làm việc quá sức một cách cực đoan để che giấu nỗi sợ 'bị lộ' hoặc trì hoãn không dám bắt đầu vì sợ không hoàn hảo."
+    ],
+    "correct": 3,
+    "explain": "Hội chứng Kẻ mạo danh thường dẫn đến 2 phản ứng cực đoan: làm quá sức để tự chứng minh hoặc trì hoãn vì sợ thất bại, cả hai đều bào mòn sức khỏe tinh thần."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-6",
+    "level": "Nâng cao",
+    "q": "Bạn nhận thấy mình buồn bã, mất ngủ, mất hoàn toàn hứng thú với những việc từng yêu thích và giảm tập trung kéo dài liên tục 3 tuần. Bước xử lý đúng chuẩn là gì?",
+    "options": [
+      "Chủ động thăm khám bác sĩ chuyên khoa tâm thần hoặc chuyên gia tâm lý lâm sàng được cấp phép để được đánh giá chính xác.",
+      "Cố gắng tự ép mình nghĩ tích cực và giấu kín với người thân để tránh bị đánh giá.",
+      "Chỉ cần đổi môi trường làm việc là các triệu chứng sẽ tự biến mất hoàn toàn.",
+      "Tự mua thực phẩm chức năng và thuốc ngủ theo lời khuyên trên hội nhóm mạng xã hội."
+    ],
+    "correct": 0,
+    "explain": "Khi triệu chứng kéo dài ≥ 14 ngày và ảnh hưởng rõ tới sinh hoạt/công việc, việc thăm khám chuyên khoa sớm là an toàn và hiệu quả nhất."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-7",
+    "level": "Cơ bản",
+    "q": "Hiểu đúng về 'Tự trắc ẩn (Self-Compassion)' khác với 'tự nuông chiều hay bao biện' ở điểm cốt lõi nào?",
+    "options": [
+      "Tự trắc ẩn nghĩa là bỏ qua mọi sai lầm của mình và không cần đặt mục tiêu cao.",
+      "Tự trắc ẩn giúp bạn nhận trách nhiệm sửa lỗi rõ ràng mà không tự sỉ vả bản thân, nhờ đó giữ đủ năng lượng để đứng dậy học hỏi.",
+      "Tự trắc ẩn chỉ dành cho những người không gặp áp lực công việc lớn.",
+      "Tự trắc ẩn là đổ lỗi cho hoàn cảnh bên ngoài để cảm thấy nhẹ nhõm hơn."
+    ],
+    "correct": 1,
+    "explain": "Nghiên cứu của Kristin Neff cho thấy tự trắc ẩn làm giảm nỗi sợ thất bại và tăng trách nhiệm sửa lỗi tốt hơn nhiều so với tự chỉ trích khắc nghiệt."
+  },
+  {
+    "pillarId": "eq",
+    "lessonId": "eq-8",
+    "level": "Nâng cao",
+    "q": "Là người thuộc Thế hệ Kẹp giữa (vừa chăm cha mẹ già vừa lo con nhỏ và sự nghiệp), cách phân bổ trách nhiệm nào giúp giảm nguy cơ kiệt sức gia đình bền vững nhất?",
+    "options": [
+      "Một mình âm thầm gánh toàn bộ để không làm phiền anh chị em và tránh mâu thuẫn.",
+      "Tạm dừng toàn bộ sự nghiệp ngay lập tức dù chưa có quỹ dự phòng tài chính.",
+      "Họp gia đình minh bạch để chia ca chăm sóc/quỹ đóng góp với anh chị em và khóa cố định ít nhất 30 phút hồi phục cá nhân mỗi ngày.",
+      "Cắt hoàn toàn mọi giao tiếp xã hội và ngủ ít đi 2 tiếng mỗi đêm để có thêm thời gian."
+    ],
+    "correct": 2,
+    "explain": "Chia sẻ trách nhiệm minh bạch và bảo vệ khoảng nạp năng lượng cá nhân (nguyên tắc 'đeo mặt nạ dưỡng khí cho mình trước') giúp duy trì sức bền chăm sóc dài hạn."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-1",
+    "level": "Cơ bản",
+    "q": "Khi người thân đang chia sẻ nỗi buồn về mâu thuẫn ở công ty, phản hồi nào dễ làm đứt mạch kết nối nhất?",
+    "options": [
+      "Gật đầu lắng nghe hết câu chuyện và hỏi: 'Bạn muốn mình nghe tiếp hay cùng bàn cách gỡ?'.",
+      "Phản chiếu lại cảm xúc: 'Nghe có vẻ bạn đang thấy rất ấm ức và mệt mỏi'.",
+      "Tắt chuông điện thoại và giữ ánh mắt tập trung khi họ nói.",
+      "Ngắt lời ngay giữa chừng: 'Chuyện đó có gì đâu, hồi xưa mình còn bị nặng hơn nhiều, bạn cứ làm thế này đi...'."
+    ],
+    "correct": 3,
+    "explain": "Hạ thấp cảm xúc người nói ('có gì đâu'), kéo câu chuyện về mình hoặc vội dạy đời trước khi thấu hiểu là những rào cản lớn nhất của lắng nghe thấu cảm."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-1",
+    "level": "Trung cấp",
+    "q": "Kỹ thuật 'Diễn đạt lại (Paraphrasing)' trong lắng nghe chủ động mang lại tác dụng chính nào?",
+    "options": [
+      "Kiểm chứng mình đã hiểu đúng ý và cảm xúc của đối phương trước khi phản hồi, giảm mạnh nguy cơ hiểu lầm.",
+      "Lặp lại nguyên văn từng chữ người nói vừa phát biểu để chứng minh mình nhớ tốt.",
+      "Kéo dài thời gian cuộc nói chuyện để nghĩ ra lý lẽ phản bác sắc bén hơn.",
+      "Thể hiện quyền kiểm soát cuộc hội thoại bằng cách tóm tắt thật nhanh để kết thúc."
+    ],
+    "correct": 0,
+    "explain": "Paraphrasing bằng lời của mình giúp đối phương cảm thấy được lắng nghe thực sự và kịp chỉnh sửa ngay nếu có điểm nào bị hiểu sai."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-2",
+    "level": "Cơ bản",
+    "q": "Trong 4 bước Giao tiếp Phi bạo lực (NVC: Quan sát – Cảm xúc – Nhu cầu – Đề nghị), câu mở đầu nào thể hiện đúng bước 'Quan sát không phán xét'?",
+    "options": [
+      "'Anh lúc nào cũng vô trách nhiệm và coi thường giờ giấc của cả nhóm.'",
+      "'Tuần này anh gửi báo cáo muộn hơn mốc 15h vào thứ Ba và thứ Năm.'",
+      "'Tôi thấy anh cố tình nộp báo cáo muộn để làm khó bộ phận khác.'",
+      "'Thái độ làm việc của anh dạo này quá thiếu chuyên nghiệp.'"
+    ],
+    "correct": 1,
+    "explain": "Quan sát chuẩn NVC chỉ nêu sự kiện khách quan như máy quay ghi lại (ngày, giờ, số lần), không gắn nhãn phán xét hay suy đoán động cơ."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-2",
+    "level": "Trung cấp",
+    "q": "Điều gì phân biệt một 'Đề nghị (Request)' lành mạnh trong NVC với một 'Mệnh lệnh (Demand)'?",
+    "options": [
+      "Đề nghị phải nói thật dài dòng và vòng vo để tránh làm mất lòng.",
+      "Đề nghị chỉ dùng khi nói chuyện với cấp trên, còn với cấp dưới phải dùng mệnh lệnh.",
+      "Đề nghị có hành động cụ thể, khả thi và bạn sẵn sàng tôn trọng nếu đối phương thương lượng phương án khác thay vì trừng phạt/dằn dỗi.",
+      "Đề nghị không được nêu thời hạn hoàn thành để đối phương tự do."
+    ],
+    "correct": 2,
+    "explain": "Sự khác biệt nằm ở cách bạn phản ứng khi nghe 'Không': nếu bạn nổi nóng hoặc gây áp lực tội lỗi, đó thực chất là mệnh lệnh chứ không phải đề nghị."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-3",
+    "level": "Trung cấp",
+    "q": "Khi từ chối một lời nhờ vả ngoài phạm vi ưu tiên, vì sao việc bịa ra lý do quá chi tiết thường phản tác dụng?",
+    "options": [
+      "Vì lý do chi tiết giúp đối phương thấy bạn rất nhiệt tình.",
+      "Vì nói ngắn gọn sẽ khiến người khác nghĩ bạn không bận gì cả.",
+      "Vì quy tắc giao tiếp bắt buộc phải giải thích ít nhất 3 lý do mới lịch sự.",
+      "Vì người nhờ dễ soi kẽ hở trong lý do để thuyết phục ngược lại, đồng thời làm giảm sự tin cậy nếu họ phát hiện bạn nói dối."
+    ],
+    "correct": 3,
+    "explain": "Từ chối rõ ràng, lịch sự và ngắn gọn ('Mình hiểu việc này gấp, nhưng lịch tuần này mình đã kín nên không nhận được') giữ ranh giới vững và đáng tin hơn nhiều."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-5",
+    "level": "Nâng cao",
+    "q": "Để giảm xung đột tài chính trong gia đình, mô hình '3 Quỹ' (Quỹ chung – Quỹ cá nhân – Quỹ mục tiêu/biếu tặng) hoạt động hiệu quả nhất khi đi kèm nguyên tắc nào?",
+    "options": [
+      "Thống nhất tỷ lệ đóng góp công bằng theo thu nhập, chốt ngưỡng chi phải bàn trước và tôn trọng quyền tự do của quỹ cá nhân.",
+      "Không bao giờ nói chuyện về tiền bạc để giữ hòa khí vợ chồng.",
+      "Một người giữ toàn bộ thẻ ngân hàng và quyết định mọi khoản chi không cần báo trước.",
+      "Chia đôi chính xác 50/50 mọi hóa đơn bất kể thu nhập hai bên chênh lệch gấp 3 lần."
+    ],
+    "correct": 0,
+    "explain": "Minh bạch tỷ lệ đóng góp hợp lý, đặt ngưỡng chi cần đồng thuận và giữ khoảng tự do hợp lý cho quỹ riêng giúp vừa kỷ luật vừa tôn trọng nhau."
+  },
+  {
+    "pillarId": "comm",
+    "lessonId": "comm-8",
+    "level": "Trung cấp",
+    "q": "Trong nhóm làm việc kết hợp (Hybrid), nguyên tắc nào giúp tránh 'thiên kiến hiện diện' (ưu ái người ngồi văn phòng hơn người làm từ xa)?",
+    "options": [
+      "Đánh giá hiệu suất dựa trên số giờ trực tuyến liên tục và tốc độ phản hồi tin nhắn trên ứng dụng chat nội bộ.",
+      "Đánh giá dựa trên đầu ra đo lường được và ghi nhận mọi quyết định quan trọng lên kênh tài liệu chung minh bạch.",
+      "Ưu tiên giao các hạng mục chiến lược cho nhân sự làm việc tại văn phòng đủ 5 ngày để tiện trao đổi trực tiếp.",
+      "Tổ chức thêm 2 buổi họp điểm danh trực tuyến mỗi ngày để nắm sát tiến độ của từng thành viên làm từ xa."
+    ],
+    "correct": 1,
+    "explain": "Đo lường theo kết quả đầu ra và minh bạch thông tin bất đồng bộ (async-first) đảm bảo công bằng và hiệu suất cho cả nhóm văn phòng lẫn từ xa."
+  },
+  {
+    "pillarId": "think",
+    "lessonId": "think-2",
+    "level": "Trung cấp",
+    "q": "Khi áp dụng kỹ thuật '5 Whys' cho sự cố khách hàng nhận nhầm đơn hàng, dấu hiệu nào cho thấy bạn đã chạm tới nguyên nhân gốc rễ đúng?",
+    "options": [
+      "Tìm ra đúng tên nhân viên đóng gói để lập biên bản trừ lương.",
+      "Hỏi đủ đúng 5 câu bất kể câu thứ 5 đã rõ ràng hay chưa.",
+      "Xác định được lỗ hổng trong quy trình/hệ thống mà khi khắc phục sẽ ngăn lỗi tái diễn ngay cả khi thay người mới.",
+      "Kết luận do 'khách hàng đặt hàng quá nhiều vào ngày khuyến mãi'."
+    ],
+    "correct": 2,
+    "explain": "Nguyên nhân gốc rễ luôn nằm ở thiết kế quy trình, công cụ hoặc cơ chế kiểm tra — không phải việc chỉ trích cá nhân."
+  },
+  {
+    "pillarId": "think",
+    "lessonId": "think-3",
+    "level": "Trung cấp",
+    "q": "Điểm mạnh độc đáo của kỹ thuật 'Pre-mortem' (Khám nghiệm trước khi chết) so với việc chỉ hỏi 'Dự án này có rủi ro gì không?' là gì?",
+    "options": [
+      "Tập trung tìm người chịu trách nhiệm nếu dự án không đạt KPI.",
+      "Giúp nhóm hủy bỏ mọi dự án có rủi ro để đảm bảo an toàn 100%.",
+      "Chỉ áp dụng sau khi dự án đã thất bại để rút kinh nghiệm cho lần sau.",
+      "Giả định dự án ĐÃ thất bại sau 1 năm để phá tâm lý lạc quan quá mức và lộ sớm điểm mù."
+    ],
+    "correct": 3,
+    "explain": "Đặt bộ não vào giả định thất bại đã xảy ra giúp vượt qua thiên kiến lạc quan và tâm lý ngại nói gở trong tập thể, từ đó thiết kế phương án phòng ngừa từ sớm."
+  },
+  {
+    "pillarId": "think",
+    "lessonId": "think-5",
+    "level": "Trung cấp",
+    "q": "Trong Tư duy Xác suất, 'Thiên kiến kết quả (Resulting Bias)' là sai lầm gì?",
+    "options": [
+      "Đánh giá chất lượng quyết định chỉ qua kết quả may/rủi cuối cùng thay vì dữ kiện và quy trình tại thời điểm chọn.",
+      "Phân tích xác suất và mô phỏng kịch bản quá chi tiết khiến thời điểm ra quyết định bị chậm so với thị trường.",
+      "Chia nguồn lực theo 3 kịch bản tốt – trung bình – xấu để giới hạn mức thiệt hại tối đa nếu dự báo sai lệch.",
+      "Thiết lập sẵn ngưỡng cắt lỗ và tiêu chí dừng dự án ngay trước khi xuống tiền đầu tư vào lĩnh vực mới."
+    ],
+    "correct": 0,
+    "explain": "Một quyết định liều lĩnh (như vượt đèn đỏ không bị tai nạn) vẫn là quyết định tồi; đánh giá đúng quy trình mới giúp cải thiện tỷ lệ thắng dài hạn."
+  },
+  {
+    "pillarId": "think",
+    "lessonId": "think-5",
+    "level": "Nâng cao",
+    "q": "Nguyên tắc 'Bảo vệ đáy (Avoid Risk of Ruin)' trong quản trị rủi ro cá nhân khuyên bạn điều gì?",
+    "options": [
+      "Không bao giờ thử bất kỳ cơ hội mới nào có xác suất thất bại trên 10%.",
+      "Không đánh cược tài sản/sức khỏe không thể chịu mất vào ván cược có nguy cơ trắng tay.",
+      "Dồn toàn bộ tài sản vào một cơ hội duy nhất có lợi nhuận kỳ vọng cao nhất.",
+      "Chỉ đầu tư khi được người quen đảm bảo chắc chắn không lỗ."
+    ],
+    "correct": 1,
+    "explain": "Một khi chạm 'rủi ro hủy diệt' (mất sạch vốn hoặc vỡ nợ), bạn bị loại khỏi cuộc chơi và không còn cơ hội hưởng lợi từ xác suất dài hạn nữa."
+  },
+  {
+    "pillarId": "think",
+    "lessonId": "think-8",
+    "level": "Trung cấp",
+    "q": "Khi dùng AI tra cứu quy định pháp luật hoặc số liệu tài chính tại Việt Nam, hiện tượng 'ảo giác AI (Hallucination)' nguy hiểm nhất ở dạng nào?",
+    "options": [
+      "AI thẳng thắn từ chối trả lời và thông báo rằng hệ thống không có dữ liệu cập nhật về văn bản pháp luật đó.",
+      "AI sử dụng văn phong hành chính dài dòng và đưa ra quá nhiều điều khoản liên quan khiến người đọc khó lọc ý.",
+      "AI tự bịa số điều luật, số nghị định hoặc con số thống kê sai lệch nhưng trình bày với giọng điệu cực kỳ tự tin.",
+      "AI liên tục đặt ngược câu hỏi yêu cầu người dùng bổ sung bối cảnh địa phương và thời điểm áp dụng quy định."
+    ],
+    "correct": 2,
+    "explain": "Mô hình ngôn ngữ dự đoán từ có xác suất cao nên có thể tạo ra trích dẫn luật/số liệu giả nghe rất thuyết phục; luôn phải kiểm chứng tại nguồn gốc."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-3",
+    "level": "Cơ bản",
+    "q": "Mục tiêu nào dưới đây đạt chuẩn S.M.A.R.T nhất cho một người đi làm muốn cải thiện sức khỏe?",
+    "options": [
+      "'Năm nay mình sẽ cố gắng duy trì thói quen tập thể dục đều đặn hơn và ăn uống khoa học để cải thiện thể lực.'",
+      "'Đăng ký gói hội viên phòng gym cao cấp 1 năm ngay trong tuần này để tạo áp lực tài chính giúp đi tập chăm hơn.'",
+      "'Cắt hoàn toàn tinh bột và tập cường độ cao mỗi ngày để giảm cấp tốc 10 kg trong vòng 2 tuần tới bằng mọi giá.'",
+      "'Đi bộ nhanh 30 phút lúc 18h các ngày Thứ 2, 4, 6 và Chủ nhật trong 8 tuần tới, ghi nhận qua ứng dụng Sức khỏe.'"
+    ],
+    "correct": 3,
+    "explain": "Mục tiêu chuẩn S.M.A.R.T có đủ Cụ thể (đi bộ nhanh 30 phút), Đo lường được (4 buổi/tuần), Khả thi, Liên quan và Có thời hạn (8 tuần)."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-3",
+    "level": "Trung cấp",
+    "q": "Trong lập kế hoạch tuần, vì sao nên để trống khoảng 15–20% quỹ thời gian làm 'vùng đệm (Buffer Time)'?",
+    "options": [
+      "Lịch kín 100% dễ sụp đổ dây chuyền khi có việc phát sinh, khiến bạn căng thẳng và bỏ kế hoạch.",
+      "Để có thêm thời gian lướt mạng xã hội giữa các cuộc họp.",
+      "Để chứng minh với đồng nghiệp rằng mình làm việc rất nhàn.",
+      "Không nên để vùng đệm mà phải lấp kín từng khối 15 phút trong ngày."
+    ],
+    "correct": 0,
+    "explain": "Vùng đệm giúp hấp thụ sự cố bất ngờ và độ trễ công việc mà không phá vỡ các khối Tập trung sâu quan trọng nhất trong tuần."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-4",
+    "level": "Cơ bản",
+    "q": "Theo nguyên tắc viết email/báo cáo BLUF (Bottom Line Up Front), câu mở đầu nên chứa thông tin gì?",
+    "options": [
+      "Lịch sử dự án từ 6 tháng trước để người đọc hiểu đầy đủ bối cảnh.",
+      "Kết luận chính, yêu cầu hành động cụ thể và thời hạn cần phản hồi.",
+      "Lời chào hỏi dài dòng và lời xin lỗi vì đã làm phiền.",
+      "Toàn bộ bảng số liệu thô chưa tổng hợp."
+    ],
+    "correct": 1,
+    "explain": "BLUF đặt thông điệp quan trọng nhất lên đầu giúp người bận rộn nắm ngay cần quyết định gì trong 10 giây đầu tiên."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-4",
+    "level": "Trung cấp",
+    "q": "Tiêu đề email nào dưới đây tối ưu nhất cho việc phối hợp công việc và dễ tìm lại sau này?",
+    "options": [
+      "'Gấp!!! Xem giúp em'",
+      "'Báo cáo'",
+      "'[Cần duyệt trước 16h T5] Đề xuất ngân sách Q4 – Dự án Alpha'",
+      "'Trao đổi một số vấn đề liên quan đến công việc tuần tới'"
+    ],
+    "correct": 2,
+    "explain": "Tiêu đề chuẩn gồm [Hành động + Thời hạn] + Chủ đề/Tên dự án giúp người nhận ưu tiên đúng và tra cứu nhanh."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-7",
+    "level": "Cơ bản",
+    "q": "Thứ tự đúng khi tối ưu một quy trình lặp đi lặp lại trong công việc cá nhân là gì?",
+    "options": [
+      "Tự động hóa ngay lập tức → Rồi mới xem bước nào thừa.",
+      "Giữ nguyên cách làm thủ công vì tự động hóa tốn thời gian học.",
+      "Thuê phần mềm đắt nhất trước → Điều chỉnh công việc chạy theo phần mềm.",
+      "Loại bỏ việc không cần thiết → Đơn giản hóa/Chuẩn hóa mẫu → Cuối cùng mới Tự động hóa."
+    ],
+    "correct": 3,
+    "explain": "Theo nguyên tắc Eliminate → Simplify → Automate, tự động hóa một bước thừa chỉ tạo ra lãng phí nhanh hơn."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-7",
+    "level": "Trung cấp",
+    "q": "Ví dụ nào dưới đây là bước 'tự động hóa nhẹ (Lightweight Automation)' dễ triển khai ngay trong 15 phút mà tiết kiệm nhiều giờ mỗi tháng?",
+    "options": [
+      "Tạo bộ lọc Gmail tự phân nhãn, dùng gõ tắt cho câu lặp lại và lưu sẵn mẫu báo cáo chuẩn.",
+      "Tự viết một hệ thống trí tuệ nhân tạo riêng từ đầu cho việc nhắc lịch.",
+      "Ghi nhớ toàn bộ các bước làm việc trong đầu để khỏi phải mở tài liệu.",
+      "Kiểm tra hộp thư đến thủ công mỗi 5 phút một lần."
+    ],
+    "correct": 0,
+    "explain": "Bộ lọc email, phím gõ tắt và mẫu tái sử dụng không cần lập trình phức tạp nhưng cắt giảm lượng lớn thao tác lặp nhàm chán."
+  },
+  {
+    "pillarId": "time",
+    "lessonId": "time-8",
+    "level": "Trung cấp",
+    "q": "Giải pháp nào thuộc trường phái Digital Minimalism giúp giảm mạnh tần suất cầm điện thoại vô thức trong ngày?",
+    "options": [
+      "Tự nhắc bản thân phải có ý chí mạnh hơn nhưng vẫn giữ nguyên toàn bộ thông báo đẩy.",
+      "Tắt thông báo không từ người thật, gỡ app gây nghiện khỏi màn chính và đặt giờ kiểm tra cố định.",
+      "Chuyển toàn bộ mạng xã hội sang máy tính bảng để khỏi mở điện thoại.",
+      "Cài thêm 4 ứng dụng đếm giờ nhưng không thay đổi môi trường thông báo."
+    ],
+    "correct": 1,
+    "explain": "Giảm tín hiệu kích hoạt (thông báo) và tăng ma sát truy cập hiệu quả bền vững hơn nhiều so với chỉ dựa vào ý chí."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-1",
+    "level": "Cơ bản",
+    "q": "Với người sống tại đô thị lớn có chi phí thuê nhà cao (chiếm gần 30% lương), cách vận dụng quy tắc 50/30/20 linh hoạt và thực tế nhất là gì?",
+    "options": [
+      "Cắt bỏ hoàn toàn khoản tiết kiệm 20% để trang trải tiền nhà và ăn uống cho tới khi được tăng lương.",
+      "Dùng hạn mức thẻ tín dụng bù vào nhóm Mong muốn để vẫn giữ đủ tỷ lệ 30% tận hưởng mỗi tháng.",
+      "Điều chỉnh linh hoạt sang 60/20/20 hoặc 55/20/25, giảm nhóm Mong muốn nhưng giữ nguyên kỷ luật trích tiết kiệm đầu tháng.",
+      "Tạm dừng lập ngân sách theo tỷ lệ cho đến khi chuyển sang nơi ở có chi phí thuê nhà thấp hơn."
+    ],
+    "correct": 2,
+    "explain": "50/30/20 là khung tham chiếu linh hoạt; cốt lõi là kiểm soát chi phí cố định, nén phần mong muốn khi cần và giữ kỷ luật 'trả cho mình trước'."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-1",
+    "level": "Trung cấp",
+    "q": "Thao tác nào giúp biến mục tiêu tiết kiệm hàng tháng thành tự động thay vì chờ 'cuối tháng còn dư mới cất'?",
+    "options": [
+      "Để toàn bộ lương trong một tài khoản thanh toán chung và tự nhủ không tiêu quá tay.",
+      "Chỉ tiết kiệm vào các tháng có thưởng quý hoặc thưởng Tết.",
+      "Rút hết tiền mặt để ở nhà để nhìn thấy tiền cho đỡ tiêu.",
+      "Cài lệnh chuyển khoản định kỳ tự động ngay ngày nhận lương sang một tài khoản tiết kiệm/đầu tư tách biệt khác ngân hàng."
+    ],
+    "correct": 3,
+    "explain": "Nguyên tắc 'Pay Yourself First' loại bỏ sự cám dỗ chi tiêu trước khi tiết kiệm bằng tự động hóa ngay đầu kỳ lương."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-2",
+    "level": "Cơ bản",
+    "q": "Mức Quỹ Khẩn cấp tiêu chuẩn 3–6 tháng nên được tính dựa trên con số nào?",
+    "options": [
+      "3–6 tháng tổng chi tiêu THIẾT YẾU tối thiểu (nhà ở, ăn uống cơ bản, điện nước, bảo hiểm, nghĩa vụ nợ bắt buộc).",
+      "3–6 tháng tổng mức chi tiêu bao gồm cả du lịch, mua sắm và giải trí.",
+      "3–6 tháng hạn mức thẻ tín dụng hiện có.",
+      "Đúng bằng 1 tháng lương Gross."
+    ],
+    "correct": 0,
+    "explain": "Tính theo chi tiêu thiết yếu giúp mục tiêu quỹ thực tế, dễ đạt hơn và đủ duy trì cuộc sống ổn định khi mất thu nhập tạm thời."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-5",
+    "level": "Trung cấp",
+    "q": "Theo quy tắc an toàn vay mua nhà 28/36, tổng số tiền trả nợ gốc + lãi hàng tháng cho tất cả các khoản vay (nhà, xe, tiêu dùng) tối đa không nên vượt bao nhiêu phần trăm thu nhập?",
+    "options": [
+      "Không vượt quá 60% thu nhập.",
+      "Không vượt quá 36% thu nhập (trong đó riêng khoản trả góp nhà ≤ 28–30%).",
+      "Không vượt quá 50% thu nhập, miễn là ngân hàng đồng ý giải ngân.",
+      "Càng vay tối đa 80–90% giá trị nhà càng có lợi về đòn bẩy."
+    ],
+    "correct": 1,
+    "explain": "Giữ tổng nghĩa vụ trả nợ ≤ 36% thu nhập tạo vùng an toàn dòng tiền khi lãi suất thả nổi tăng hoặc thu nhập tạm giảm."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-5",
+    "level": "Nâng cao",
+    "q": "Trước khi ký hợp đồng vay mua nhà có lãi suất ưu đãi 12 tháng đầu, bài kiểm tra chịu tải (Stress-test) bắt buộc bạn cần chạy là gì?",
+    "options": [
+      "Chỉ cần tính số tiền phải trả trong 12 tháng ưu đãi xem có vừa lương hiện tại không.",
+      "Tính giá nhà sẽ tăng bao nhiêu sau 2 năm để lướt sóng bán lại.",
+      "Tính kịch bản lãi thả nổi 10–12%/năm và đảm bảo dòng tiền gia đình vẫn dư 15–20% sau trả nợ.",
+      "Hỏi nhân viên môi giới bất động sản xem lãi suất tương lai có tăng không."
+    ],
+    "correct": 2,
+    "explain": "Rất nhiều hộ gia đình vỡ trận dòng tiền vào năm thứ 2 khi hết ưu đãi; Stress-test với lãi thả nổi +3% giúp tránh bẫy nợ bất động sản."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-7",
+    "level": "Trung cấp",
+    "q": "Vì sao người làm tự do (Freelancer) nên tách riêng 1 tài khoản nhận doanh thu và tự trả cho mình một mức 'lương cố định' hàng tháng sang tài khoản sinh hoạt?",
+    "options": [
+      "Để tách nhỏ dòng tiền nhận về qua nhiều tài khoản nhằm giảm mức doanh thu kê khai khi quyết toán thuế cuối năm.",
+      "Để tăng điểm tín dụng nội bộ với ngân hàng và dễ được duyệt hạn mức vay tiêu dùng hoặc mở thẻ tín dụng mới.",
+      "Vì quy định hiện hành yêu cầu mọi cá nhân kinh doanh tự do phải mở tối thiểu 3 tài khoản riêng tại các ngân hàng.",
+      "Để làm phẳng thu nhập thất thường theo mùa, trích sẵn quỹ thuế ngay khi thu tiền và tránh tiêu lố ở tháng cao điểm."
+    ],
+    "correct": 3,
+    "explain": "Cơ chế tự trả lương cố định giúp biến dòng tiền bấp bênh thành ngân sách ổn định và luôn có quỹ đệm cho mùa thấp điểm + nghĩa vụ thuế."
+  },
+  {
+    "pillarId": "finance",
+    "lessonId": "fin-8",
+    "level": "Nâng cao",
+    "q": "Với người ở độ tuổi 35–45 thuộc Thế hệ Kẹp giữa, chiến lược phân bổ tài chính nào bảo vệ bền vững cho cả 3 thế hệ?",
+    "options": [
+      "Khóa chặt BHYT/bảo hiểm y tế cho cha mẹ, thiết lập quỹ y tế chung cùng anh chị em và duy trì bất khả xâm phạm khoản trích Quỹ Hưu trí cá nhân.",
+      "Rút toàn bộ tiền hưu trí để cho con học trường đắt nhất, sau này về già sẽ nhờ con nuôi lại.",
+      "Không mua BHYT cho bố mẹ vì đã có tiền mặt tiết kiệm.",
+      "Dồn toàn bộ tiền nhàn rỗi vào một tài sản kém thanh khoản duy nhất."
+    ],
+    "correct": 0,
+    "explain": "Phòng ngừa rủi ro y tế cho cha mẹ bằng bảo hiểm kết hợp bảo toàn quỹ hưu trí bản thân giúp cắt đứt vòng lặp gánh nặng tài chính liên thế hệ."
+  },
+  {
+    "pillarId": "health",
+    "lessonId": "health-1",
+    "level": "Cơ bản",
+    "q": "Yếu tố nào giúp neo nhịp sinh học (Circadian Rhythm) và dễ đi vào giấc ngủ sâu ban đêm hiệu quả nhất?",
+    "options": [
+      "Uống một ly rượu nhẹ trước khi ngủ 30 phút để dễ lim dim.",
+      "Đón ánh sáng tự nhiên 10–15 phút buổi sáng, giữ giờ dậy cố định và hạn chế caffeine sau 14h.",
+      "Tập thể dục cường độ rất nặng lúc 22h30 để cơ thể mệt lả.",
+      "Ngủ bù thêm 4 tiếng vào sáng Thứ Bảy và Chủ Nhật."
+    ],
+    "correct": 1,
+    "explain": "Ánh sáng sớm buổi sáng kích hoạt đồng hồ sinh học để cơ thể tự tiết melatonin đúng giờ vào buổi tối; rượu làm đứt giấc ngủ sâu REM."
+  },
+  {
+    "pillarId": "health",
+    "lessonId": "health-1",
+    "level": "Trung cấp",
+    "q": "Theo khuyến nghị phổ quát của Tổ chức Y tế Thế giới (WHO) cho người trưởng thành khỏe mạnh, ngưỡng vận động thể chất tối thiểu mỗi tuần là bao nhiêu?",
+    "options": [
+      "30 phút đi bộ nhẹ mỗi tuần là đủ.",
+      "Bắt buộc chạy bộ ít nhất 10 km mỗi ngày không nghỉ.",
+      "Tối thiểu 150 phút vận động vừa (hoặc 75 phút mạnh) mỗi tuần, kèm 2 buổi tập sức mạnh cơ.",
+      "Chỉ cần tập dồn 1 buổi 3 tiếng vào ngày Chủ nhật."
+    ],
+    "correct": 2,
+    "explain": "150 phút vận động vừa/tuần kết hợp tập kháng lực 2 buổi giúp bảo vệ tim mạch, chuyển hóa và khối cơ bền vững theo tuổi tác."
+  },
+  {
+    "pillarId": "health",
+    "lessonId": "health-3",
+    "level": "Cơ bản",
+    "q": "Bạn nhận được cuộc gọi tự xưng cán bộ công an/tòa án yêu cầu tải ứng dụng qua file .apk gửi trên Zalo để 'xác minh vụ án rửa tiền'. Hành động đúng là gì?",
+    "options": [
+      "Tải thử ứng dụng trên một chiếc điện thoại phụ không lưu dữ liệu ngân hàng để kiểm tra giấy tờ họ gửi.",
+      "Cung cấp số CCCD và địa chỉ thường trú qua điện thoại để xác minh xem có bị nhầm lẫn hồ sơ điều tra không.",
+      "Chuyển khoản tạm một số tiền nhỏ vào tài khoản chỉ định để chứng minh nguồn tiền hợp pháp theo hướng dẫn.",
+      "Cúp máy ngay vì cơ quan công an không làm việc qua Zalo/điện thoại và không bao giờ yêu cầu cài file .apk hay chuyển tiền."
+    ],
+    "correct": 3,
+    "explain": "Cài file .apk ngoài kho ứng dụng chính thức cho phép kẻ gian chiếm quyền điều khiển điện thoại, đọc trộm mã OTP và rút sạch tiền trong tài khoản."
+  },
+  {
+    "pillarId": "health",
+    "lessonId": "health-3",
+    "level": "Trung cấp",
+    "q": "Trong bảo mật tài khoản cá nhân, cách đặt và quản lý mật khẩu nào an toàn và thực tế nhất hiện nay?",
+    "options": [
+      "Dùng mật khẩu dài, duy nhất cho từng dịch vụ (ưu tiên cụm từ/Trình quản lý mật khẩu uy tín) và bật Xác thực 2 lớp (2FA) qua ứng dụng xác thực/Passkey.",
+      "Dùng một mật khẩu thật phức tạp cho tất cả các tài khoản ngân hàng, email và mạng xã hội để dễ nhớ.",
+      "Đặt mật khẩu theo ngày sinh kết hợp tên công ty và ghi chú công khai trên mạng.",
+      "Tắt xác thực 2 lớp để đăng nhập cho nhanh."
+    ],
+    "correct": 0,
+    "explain": "Dùng lại mật khẩu khiến 1 trang bị rò rỉ dữ liệu có thể làm lộ toàn bộ tài khoản khác (Credential Stuffing); Password Manager + 2FA/Passkey là lá chắn chuẩn."
+  },
+  {
+    "pillarId": "health",
+    "lessonId": "health-8",
+    "level": "Nâng cao",
+    "q": "Tại sao kỹ thuật 'Mật khẩu gia đình bí mật' kết hợp 'gọi lại bằng kênh độc lập' lại đánh bại được kịch bản lừa đảo Deepfake giọng nói và khuôn mặt?",
+    "options": [
+      "Vì công nghệ Deepfake chưa thể nhái được giọng tiếng Việt.",
+      "Kẻ gian sao chép được mặt/giọng nói từ mạng xã hội nhưng không thể biết quy ước bí mật gia đình.",
+      "Vì cuộc gọi Deepfake luôn bị mờ hoàn toàn không thấy mặt.",
+      "Vì mạng di động tự động chặn tất cả cuộc gọi Deepfake."
+    ],
+    "correct": 1,
+    "explain": "Xác minh qua kênh thứ 2 độc lập và câu hỏi bí mật gia đình chặn đứng hoàn toàn kịch bản giả mạo khẩn cấp bằng AI."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-1",
+    "level": "Cơ bản",
+    "q": "Trong phương pháp đọc sách chủ động SQ3R, bước đầu tiên 'Survey (Khảo sát)' nên thực hiện như thế nào?",
+    "options": [
+      "Đọc chậm từng chữ từ lời nói đầu đến trang cuối không bỏ sót câu nào.",
+      "Tô đậm bằng bút dạ quang mọi câu thấy hay ngay lần đọc đầu.",
+      "Dành 5–10 phút lướt mục lục, tiêu đề, biểu đồ và tóm tắt để nắm khung sách trước khi đọc.",
+      "Chỉ đọc phần đánh giá trên mạng mà không cần mở sách."
+    ],
+    "correct": 2,
+    "explain": "Khảo sát tổng quan giúp não xây sẵn 'khung giá sách' để xếp chi tiết vào đúng chỗ khi đọc kỹ, tăng tốc độ hiểu và ghi nhớ."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-1",
+    "level": "Trung cấp",
+    "q": "Bước 'Recite (Tự nhắc lại)' trong SQ3R được thực hiện đúng cách nhất là gì?",
+    "options": [
+      "Đọc to thành tiếng nguyên văn đoạn sách ngay trước mặt.",
+      "Đọc lướt lại đoạn vừa đọc thêm 2 lần liên tiếp.",
+      "Chụp ảnh màn hình các trang sách để lưu vào thư viện ảnh.",
+      "Gấp sách lại sau mỗi mục lớn và tự diễn đạt lại ý chính cùng câu trả lời bằng ngôn ngữ của chính mình."
+    ],
+    "correct": 3,
+    "explain": "Gấp sách tự diễn đạt lại buộc não thực hiện gợi nhớ chủ động (Active Recall) — bước quyết định kiến thức đi vào trí nhớ dài hạn."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-2",
+    "level": "Cơ bản",
+    "q": "Cột hẹp bên trái (Cue Column) trong trang ghi chép Cornell dùng để ghi nội dung gì?",
+    "options": [
+      "Ghi các từ khóa cốt lõi và câu hỏi gợi nhớ (sau buổi học) để che cột phải lại tự ôn tập.",
+      "Chép nguyên văn toàn bộ lời giảng của diễn giả.",
+      "Ghi danh sách việc cần làm không liên quan đến bài học.",
+      "Để trống cho trang giấy nhìn thoáng mắt hơn."
+    ],
+    "correct": 0,
+    "explain": "Cột trái đóng vai trò như mặt trước của thẻ Flashcard, giúp bạn biến sổ ghi chép thành công cụ tự kiểm tra cực nhanh."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-2",
+    "level": "Trung cấp",
+    "q": "Khoảng thời gian vàng để hoàn thiện cột câu hỏi gợi nhớ và phần Tóm tắt đáy trang trong phương pháp Cornell là khi nào?",
+    "options": [
+      "Ngay trước ngày thi 1 tháng sau.",
+      "Trong vòng 24 giờ sau buổi học/cuộc họp khi trí nhớ ngắn hạn còn tươi mới và đường cong quên chưa rơi sâu.",
+      "Không cần viết tóm tắt nếu đã chép rất đầy đủ ở cột phải.",
+      "Chỉ cần chụp lại bảng của giảng viên thay cho việc tóm tắt."
+    ],
+    "correct": 1,
+    "explain": "Xử lý lại ghi chép trong 24 giờ đầu giúp củng cố dấu vết trí nhớ trước khi đường cong Ebbinghaus làm rơi rụng quá nửa thông tin."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-4",
+    "level": "Cơ bản",
+    "q": "Theo nguyên tắc Học kỹ năng mới siêu tốc trong 20 giờ, bước quan trọng nhất trước khi bắt đầu luyện tập là gì?",
+    "options": [
+      "Mua sẵn 10 cuốn giáo trình dày nhất và đọc hết trước khi thực hành.",
+      "Chờ có đủ 10.000 giờ rảnh mới bắt đầu học.",
+      "Phân rã kỹ năng lớn thành 3–5 tiểu kỹ năng dùng nhiều nhất (80/20) và tập trung luyện đúng phần lõi đó trước.",
+      "Học dàn trải 5 kỹ năng mới cùng lúc cho đỡ chán."
+    ],
+    "correct": 2,
+    "explain": "Phân rã kỹ năng và nhắm đúng 20% tiểu kỹ năng cốt lõi giúp bạn đạt ngưỡng 'đủ dùng thực tế' chỉ sau ~20 giờ luyện tập có chủ đích."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-4",
+    "level": "Trung cấp",
+    "q": "Yếu tố tâm lý nào là rào cản lớn nhất khiến người học bỏ cuộc trong 3–5 giờ đầu tiên khi học một kỹ năng hoàn toàn mới?",
+    "options": [
+      "Thiếu tài liệu miễn phí trên Internet.",
+      "Kỹ năng mới không thể học được sau tuổi 25.",
+      "Không có thiết bị đắt tiền nhất ngay từ ngày đầu.",
+      "Rào cản cảm xúc khi cảm thấy mình làm vụng về, chậm chạp và 'ngu ngơ' ở giai đoạn khởi đầu."
+    ],
+    "correct": 3,
+    "explain": "Cam kết trước tối thiểu 20 giờ thực hành giúp bạn vượt qua 'thung lũng vụng về' ban đầu thay vì bỏ cuộc ngay khi thấy mình làm còn lúng túng."
+  },
+  {
+    "pillarId": "learn",
+    "lessonId": "learn-8",
+    "level": "Nâng cao",
+    "q": "Cách sử dụng AI nào dưới đây giúp tăng tốc học sâu thực sự thay vì làm suy giảm năng lực tự tư duy?",
+    "options": [
+      "Tự phác thảo lời giải/dàn ý trước, sau đó yêu cầu AI đóng vai người phản biện chỉ ra lỗ hổng lập luận và gợi ý bài tập tự kiểm tra.",
+      "Dán thẳng đề bài vào AI rồi nộp nguyên văn câu trả lời để tiết kiệm thời gian.",
+      "Chỉ đọc bản tóm tắt 3 dòng do AI viết thay cho mọi tài liệu chuyên môn quan trọng.",
+      "Tin tuyệt đối mọi giải thích của AI mà không cần tự kiểm chứng."
+    ],
+    "correct": 0,
+    "explain": "Giữ bước tự tư duy ở đầu (effortful processing) và dùng AI làm gia sư phản biện Socratic giúp tối ưu cả tốc độ lẫn độ sâu ghi nhớ."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-3",
+    "level": "Cơ bản",
+    "q": "Loại dữ liệu nào tuyệt đối KHÔNG nên dán trực tiếp vào các công cụ AI công khai bản miễn phí chưa có cam kết bảo mật doanh nghiệp?",
+    "options": [
+      "Đoạn văn tiếng Anh công khai cần nhờ gợi ý cách diễn đạt tự nhiên hơn.",
+      "Danh sách khách hàng chứa số CCCD, SĐT, hồ sơ bệnh án, hợp đồng mật hoặc mã nguồn độc quyền của công ty.",
+      "Một bài toán logic cơ bản cần gợi ý cách giải.",
+      "Bản nháp lịch trình du lịch cá nhân không có thông tin định danh."
+    ],
+    "correct": 1,
+    "explain": "Dữ liệu cá nhân nhạy cảm và bí mật kinh doanh khi đưa lên AI công khai có nguy cơ rò rỉ hoặc bị dùng làm dữ liệu huấn luyện, vi phạm Luật BVDLCN và NDA."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-3",
+    "level": "Trung cấp",
+    "q": "Khi dùng AI hỗ trợ soạn thảo văn bản pháp lý hoặc báo cáo công việc quan trọng, trách nhiệm cuối cùng về tính chính xác thuộc về ai?",
+    "options": [
+      "Thuộc về nhà cung cấp công cụ AI vì AI tạo ra nội dung đó.",
+      "Không ai chịu trách nhiệm vì đây là lỗi kỹ thuật tự động.",
+      "Thuộc hoàn toàn về người dùng/người ký duyệt — phải tự kiểm chứng mọi dữ kiện và điều khoản.",
+      "Chỉ cần ghi chú 'được viết bằng AI' là được miễn trách nhiệm."
+    ],
+    "correct": 2,
+    "explain": "AI chỉ là công cụ hỗ trợ; người dùng chịu trách nhiệm pháp lý và nghề nghiệp hoàn toàn đối với đầu ra mình gửi đi hoặc ký kết."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-4",
+    "level": "Cơ bản",
+    "q": "Tài khoản định danh điện tử VNeID mức 2 mang lại lợi ích hợp pháp nào cho công dân tại Việt Nam?",
+    "options": [
+      "Miễn toàn bộ lệ phí khi thực hiện mọi thủ tục hành chính.",
+      "Tự động thay thế chữ ký công chứng trong mọi giao dịch mua bán bất động sản.",
+      "Cho phép cài đặt từ bất kỳ đường link lạ nào gửi qua tin nhắn Zalo.",
+      "Tích hợp CCCD, BHYT, GPLX và thực hiện nhiều thủ tục trực tuyến trên Cổng Dịch vụ công."
+    ],
+    "correct": 3,
+    "explain": "VNeID mức 2 (đăng ký trực tiếp tại cơ quan công an) tích hợp nhiều giấy tờ thiết yếu và là chìa khóa sử dụng dịch vụ công số chính thống."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-4",
+    "level": "Trung cấp",
+    "q": "Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, khi mua phải hàng hóa có khuyết tật hoặc giao dịch gian lận trên sàn TMĐT mà thương lượng với người bán không thành, người tiêu dùng có thể sử dụng kênh hỗ trợ chính thức nào?",
+    "options": [
+      "Khiếu nại qua sàn TMĐT kèm video mở hộp/hóa đơn; nếu chưa thỏa đáng thì gửi Hội Bảo vệ NTD.",
+      "Chỉ có thể chấp nhận mất tiền vì mua online không được pháp luật bảo vệ.",
+      "Đăng tải công khai số CCCD và địa chỉ nhà riêng của người bán lên mạng để gây áp lực.",
+      "Bỏ qua kênh chính thức vì giá trị đơn hàng dưới 50 triệu không được tiếp nhận."
+    ],
+    "correct": 0,
+    "explain": "Pháp luật bảo vệ người tiêu dùng có đầy đủ cơ chế khiếu nại qua sàn, Tổng đài tư vấn 1800.6838 và cơ quan quản lý nhà nước khi bạn lưu giữ đủ chứng cứ hợp pháp."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-5",
+    "level": "Trung cấp",
+    "q": "Trường hợp nào sau đây người lao động KHÔNG đủ điều kiện hưởng Trợ cấp thất nghiệp (BHTN) dù đã đóng trên 12 tháng?",
+    "options": [
+      "Hết hạn hợp đồng lao động xác định thời hạn và không tái ký.",
+      "Đơn phương chấm dứt hợp đồng lao động trái pháp luật (tự ý nghỉ ngang không báo trước đúng luật) hoặc đã hưởng lương hưu hàng tháng.",
+      "Đơn phương chấm dứt hợp đồng lao động đúng quy định thời hạn báo trước (30 ngày với HĐ xác định thời hạn, 45 ngày với HĐ không xác định thời hạn).",
+      "Công ty thay đổi cơ cấu công nghệ và chấm dứt hợp đồng đúng trình tự luật định."
+    ],
+    "correct": 1,
+    "explain": "Nghỉ ngang trái pháp luật là lý do phổ biến khiến người lao động mất quyền hưởng BHTN dù đã đóng nhiều năm; luôn tuân thủ đúng thời hạn báo trước bằng văn bản."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-7",
+    "level": "Cơ bản",
+    "q": "Biện pháp kỹ thuật và đồng hành nào giúp bảo vệ trẻ em trên môi trường mạng hiệu quả nhất trong gia đình?",
+    "options": [
+      "Đưa điện thoại riêng cho trẻ dùng tự do trong phòng đóng kín cửa để trẻ tự lập.",
+      "Cấm tuyệt đối trẻ tiếp xúc với mọi thiết bị số cho đến năm 18 tuổi.",
+      "Bật Family Link/Screen Time, đặt máy ở không gian chung và đặt quy tắc báo ngay khi gặp rủi ro.",
+      "Thường xuyên đăng ảnh con mặc đồng phục kèm tên trường công khai lên mạng xã hội."
+    ],
+    "correct": 2,
+    "explain": "Kết hợp hàng rào kỹ thuật (kiểm soát phụ huynh), không gian sử dụng minh bạch và sự tin cậy để con dám chia sẻ là lá chắn toàn diện nhất."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-7",
+    "level": "Trung cấp",
+    "q": "Khi phát hiện trẻ em bị quấy rối, bắt nạt hoặc đe dọa tống tiền bằng hình ảnh trên mạng, phụ huynh cần ưu tiên làm gì ngay lập tức?",
+    "options": [
+      "Trách mắng con nặng lời và xóa ngay toàn bộ tin nhắn cho đỡ xấu hổ.",
+      "Im lặng chờ sự việc tự lắng xuống.",
+      "Chuyển tiền cho kẻ đe dọa để chúng xóa ảnh.",
+      "Trấn an con, lưu ảnh/link chứng cứ, chặn tài khoản vi phạm và báo cáo nền tảng hoặc tổng đài 111."
+    ],
+    "correct": 3,
+    "explain": "Bảo vệ tâm lý trẻ, lưu giữ nguyên vẹn chứng cứ số và kết nối Tổng đài 111 / cơ quan chức năng là quy trình chuẩn; trả tiền chỉ khiến kẻ xấu tiếp tục tống tiền."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-8",
+    "level": "Trung cấp",
+    "q": "Theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15, hiệu lực từ 01/01/2026), dữ liệu nào dưới đây thuộc nhóm 'Dữ liệu cá nhân nhạy cảm' cần mức bảo vệ đặc biệt cao?",
+    "options": [
+      "Dữ liệu sức khỏe, tài chính/ngân hàng, sinh trắc học, định vị và đời sống riêng tư nhạy cảm.",
+      "Họ tên và chức danh công khai trên danh thiếp công việc.",
+      "Tên tỉnh/thành phố nơi đang sinh sống.",
+      "Tên trường đại học đã tốt nghiệp."
+    ],
+    "correct": 0,
+    "explain": "Dữ liệu nhạy cảm gắn liền với quyền riêng tư cốt lõi của cá nhân; khi bị xâm phạm sẽ gây ảnh hưởng trực tiếp đến quyền và lợi ích hợp pháp nên chịu chế tài xử lý nghiêm ngặt."
+  },
+  {
+    "pillarId": "legal",
+    "lessonId": "legal-8",
+    "level": "Nâng cao",
+    "q": "Khi muốn rút lại sự đồng ý và yêu cầu một doanh nghiệp xóa dữ liệu cá nhân của mình (ví dụ số điện thoại, email tiếp thị), cách thực hiện đúng quy định nhất là gì?",
+    "options": [
+      "Chỉ cần chặn số điện thoại gọi tới là doanh nghiệp tự hiểu phải xóa dữ liệu.",
+      "Gửi yêu cầu bằng văn bản/email tới kênh chính thức (DPO) của tổ chức và lưu giữ bằng chứng gửi.",
+      "Chờ hết 5 năm dữ liệu sẽ tự động hết hiệu lực.",
+      "Không thể rút lại sự đồng ý một khi đã từng bấm 'Đồng ý' khi đăng ký tài khoản."
+    ],
+    "correct": 1,
+    "explain": "Chủ thể dữ liệu có quyền rút lại sự đồng ý và yêu cầu xóa dữ liệu bằng hình thức có thể kiểm chứng (văn bản/email), trừ các trường hợp pháp luật quy định bắt buộc lưu trữ."
   }
 ]

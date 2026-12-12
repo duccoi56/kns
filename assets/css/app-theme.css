@@ -655,22 +655,6 @@ html.dark #backup-nudge-banner .text-amber-800 {
 html.dark #backup-nudge-banner .text-slate-700 {
   color: #E2E8F0 !important;
 }
-html.dark #profile-theme-selector {
-  background-color: #1E293B !important;
-}
-html.dark .profile-theme-btn.is-active {
-  background-color: #0F172A !important;
-  color: #5EEAD4 !important;
-}
-html.oled .profile-theme-btn.is-active {
-  background-color: #000000 !important;
-  color: #FCD34D !important;
-}
-.profile-theme-btn.is-active {
-  background-color: #FFFFFF;
-  color: #1B4D4B;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-}
 
 .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
 @media (min-width: 640px) {
@@ -714,4 +698,495 @@ html.oled .profile-theme-btn.is-active {
 }
 @media (prefers-reduced-motion: reduce) {
   .tab-slide-from-right, .tab-slide-from-left { animation: none !important; }
+}
+
+/* ==================== v10.2 iPHONE HOME SCREEN LIVE TAB PAGER ==================== */
+#main-content {
+  position: relative;
+  overflow-x: clip;
+}
+.view-section.is-ios-dragging {
+  will-change: transform;
+  transition: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.view-section.is-ios-settling {
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.view-section.is-ios-peek {
+  position: absolute !important;
+  left: 1rem;
+  right: 1rem;
+  z-index: 15;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .view-section.is-ios-peek {
+    left: 1.5rem;
+    right: 1.5rem;
+  }
+}
+#ios-swipe-dots {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#ios-swipe-dots.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#ios-swipe-dots .ios-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.38);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+#ios-swipe-dots .ios-dot.is-active {
+  background: #FFFFFF;
+  transform: scale(1.35);
+}
+@media (min-width: 768px) {
+  #ios-swipe-dots { bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-section.is-ios-settling { transition: none !important; }
+}
+
+/* ==================== v10.2.1 HEADER PULL-DOWN DISMISS AT ANY SCROLL ==================== */
+#lesson-modal-drag-handle {
+  touch-action: none;
+  cursor: grab;
+}
+#lesson-modal-drag-handle:active {
+  cursor: grabbing;
+}
+#pull-back-indicator {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(27, 77, 75, 0.94);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+/* ==================== v11.1.0 UX-A + UX-B: OLED CONTRAST, SPRING TABS, EDGE GLOW & AUTO-HIDE READER ==================== */
+html.dark #edge-back-indicator,
+html.dark #pull-back-indicator {
+  background: rgba(15, 23, 42, 0.90);
+  color: #E0F2FE;
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+html.oled #edge-back-indicator,
+html.oled #pull-back-indicator {
+  background: rgba(12, 16, 22, 0.94);
+  color: #F0F9FF;
+  border: 1px solid rgba(125, 211, 252, 0.48);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes tabIconSpring {
+  0% { transform: scale(0.84); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+.bottom-tab-btn.is-active .tab-pill svg {
+  animation: tabIconSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#ios-edge-glow {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  z-index: 44;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+#ios-edge-glow.is-glow-left {
+  left: 0;
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(17, 75, 95, 0.24), transparent);
+}
+#ios-edge-glow.is-glow-right {
+  right: 0;
+  opacity: 1;
+  background: linear-gradient(270deg, rgba(17, 75, 95, 0.24), transparent);
+}
+html.dark #ios-edge-glow.is-glow-left,
+html.oled #ios-edge-glow.is-glow-left {
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.26), transparent);
+}
+html.dark #ios-edge-glow.is-glow-right,
+html.oled #ios-edge-glow.is-glow-right {
+  background: linear-gradient(270deg, rgba(125, 211, 252, 0.26), transparent);
+}
+
+#lesson-modal-drag-handle {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+#lesson-modal-drag-handle.is-topbar-hidden {
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-tab-btn.is-active .tab-pill svg { animation: none !important; }
+  #lesson-modal-drag-handle { transition: none !important; }
+}
+
+@media (min-width: 640px) { .sm\:space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; } }
+
+/* v11.1.1 — Missing utility classes for Mobile Diagram step badges */
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+
+/* ==================== v12.0.0 UPGRADE: SEPIA THEME, 44PX TOUCH TARGETS, MOBILE ERGONOMICS ==================== */
+
+/* 1. Sepia Warm-Paper Reader Theme (html.sepia) */
+html.sepia {
+  --bg-page: #F4ECD8;
+  --bg-surface: #FBF6EA;
+  --bg-surface-alpha: rgba(251, 246, 234, 0.96);
+  --bg-subtle: #EAE0C8;
+  --bg-elevated: #F2E7CE;
+  --border-default: #DDD0B4;
+  --text-primary: #3B2F23;
+  --text-secondary: #6B5845;
+  --accent-primary: #114B5F;
+  --accent-hover: #0D3B4B;
+  --accent-soft: #E5ECE2;
+  --svg-bg: #F4ECD8;
+  --svg-card: #FBF6EA;
+  --svg-text: #3B2F23;
+  --svg-muted: #6B5845;
+  --svg-border: #CBBBA0;
+  color-scheme: light;
+}
+html.sepia body { background-color: var(--bg-page); color: var(--text-primary); }
+html.sepia header, html.sepia footer, html.sepia #ios-bottom-tab-bar { background-color: var(--bg-surface-alpha); border-color: var(--border-default); }
+html.sepia .bg-white { background-color: var(--bg-surface); }
+html.sepia .bg-white\/95, html.sepia .bg-white\/90 { background-color: var(--bg-surface-alpha); }
+html.sepia .bg-cream, html.sepia .bg-cream\/60, html.sepia .bg-cream\/50, html.sepia .bg-cream\/70 { background-color: var(--bg-page); }
+html.sepia .bg-sand, html.sepia .bg-sand\/70, html.sepia .bg-sand\/80 { background-color: var(--bg-subtle); }
+html.sepia .border-\[\#E8E2D5\], html.sepia .border-slate-200 { border-color: var(--border-default); }
+html.sepia .text-slate-800, html.sepia .text-slate-700 { color: var(--text-primary); }
+html.sepia .text-slate-600, html.sepia .text-slate-500 { color: var(--text-secondary); }
+html.sepia input, html.sepia select, html.sepia textarea { background-color: var(--bg-surface); color: var(--text-primary); border-color: var(--border-default); }
+
+/* 2. P0 Fix: 12 Decision Tree Horizontal Pill Strip & Scroll Affordance */
+#decision-tabs {
+  scroll-margin-top: 84px;
+  -webkit-overflow-scrolling: touch;
+}
+#decision-tabs > button,
+.dt-tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#tool-panel-decision {
+  scroll-margin-top: 76px;
+}
+
+/* Horizontal Scroll Fade Affordance for Mobile Strips */
+.h-scroll-wrap {
+  position: relative;
+}
+.h-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 4px;
+  width: 28px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--bg-surface) 92%);
+}
+@media (min-width: 768px) {
+  .h-scroll-wrap.md-no-fade::after { display: none; }
+}
+
+/* 3. P0/P1 Fix: Apple HIG >= 44px Touch Targets on Mobile */
+.v12-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v12-btn-44 {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  header .v12-icon-btn { min-width: 40px; min-height: 44px; padding: 0.5rem; }
+  #pillar-filter-pills > button,
+  .fc-filter-btn,
+  .fstage-btn,
+  .budget-sub-btn,
+  #scenario-selector > button {
+    min-height: 44px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+  #home-today-go-btn,
+  #home-today-all-btn,
+  #home-srs-jump-btn,
+  #home-persona-open-btn,
+  #home-persona-change-btn,
+  #lib-filter-toggle-btn,
+  #filter-reset-btn,
+  #fc-filter-toggle-btn,
+  .lesson-card-open-btn,
+  .lesson-card-bm-btn,
+  .pillar-open-btn {
+    min-height: 44px;
+  }
+  .lesson-card-bm-btn {
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Single-line Segmented Controls on 390px iPhone */
+  .ios-segmented-bar > button {
+    white-space: nowrap;
+    min-height: 44px;
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Lesson Modal Tabs single-line & clean sticky footer spacing */
+  .reader-tab-btn {
+    white-space: nowrap;
+    min-height: 44px;
+    font-size: 12px;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  #modal-body {
+    padding-bottom: 5.5rem;
+  }
+  #modal-close-btn,
+  #modal-bookmark-btn,
+  #modal-more-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #modal-more-menu .fscale-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  #modal-audio-rate {
+    min-height: 44px;
+  }
+  #onboarding-close-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* Compact Flashcard scene so 4 SM-2 action buttons stay comfortably above bottom nav on 390x844 */
+  .fc-card {
+    min-height: 192px;
+  }
+}
+
+/* 4. 1-Tap Emergency SOS Pill in Header */
+.header-sos-btn {
+  min-height: 40px;
+  padding: 0 0.65rem;
+  border-radius: 0.75rem;
+  background-color: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #BE123C;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.header-sos-btn:hover { background-color: #FFE4E6; }
+.header-sos-btn:active { transform: scale(0.96); }
+html.dark .header-sos-btn, html.oled .header-sos-btn {
+  background-color: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.48);
+  color: #FECDD3;
+}
+
+/* 5. Hide Generic Tools Hero When Inside a Sub-tool on Mobile (Instant SOS & Calculators) */
+#view-tools.is-tool-open #tools-hero-card,
+#view-tools.is-subtool-open #tools-hero-card {
+  display: none;
+}
+@media (min-width: 768px) {
+  #view-tools.is-tool-open #tools-hero-card,
+  #view-tools.is-subtool-open #tools-hero-card {
+    display: block;
+  }
+}
+
+/* 6. Flashcard Swipe Visual Feedback + SM-2 4-Level Controls */
+.fc-scene {
+  position: relative;
+  touch-action: pan-y;
+}
+.fc-swipe-stamp {
+  position: absolute;
+  top: 14px;
+  z-index: 15;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.fc-swipe-stamp.is-right {
+  left: 14px;
+  background: #059669;
+  color: #FFFFFF;
+}
+.fc-swipe-stamp.is-left {
+  right: 14px;
+  background: #D97706;
+  color: #FFFFFF;
+}
+.fc-sm2-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.fc-sm2-btn {
+  min-height: 44px;
+  border-radius: 0.75rem;
+  padding: 0.35rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  font-weight: 800;
+  font-size: 11px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.fc-sm2-btn:active { transform: scale(0.96); }
+.fc-sm2-btn .sm2-sub { font-size: 10px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+
+/* 7. Floating Back-to-Top Button */
+#back-to-top-fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 38;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#back-to-top-fab.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (min-width: 768px) {
+  #back-to-top-fab { bottom: 24px; right: 24px; }
+}
+html.dark #back-to-top-fab, html.oled #back-to-top-fab {
+  color: #0B1220;
+}
+
+/* 8. Library Accordion Group Cards */
+.lib-accordion-group {
+  border-radius: 1rem;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.lib-accordion-summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 54px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 800;
+}
+.lib-accordion-summary::-webkit-details-marker { display: none; }
+.lib-accordion-chevron { transition: transform 0.2s ease; }
+.lib-accordion-group[open] .lib-accordion-chevron { transform: rotate(180deg); }
+
+/* 9. Onboarding 2x3 Compact Grid on Mobile */
+#onboarding-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+/* 10. Offer Comparator & Audio Live Bar Helpers */
+.offer-diff-positive { color: #059669; }
+.offer-diff-negative { color: #E11D48; }
+html.dark .offer-diff-positive { color: #6EE7B7; }
+html.dark .offer-diff-negative { color: #FDA4AF; }
+.audio-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--accent-soft);
+  font-size: 12px;
 }

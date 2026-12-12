@@ -15,7 +15,7 @@
     let APP_MANIFEST = null;
     let LESSONS = [];
     const DEFAULT_PILLAR_QUIZ_COUNTS = { eq: 17, comm: 17, think: 19, time: 17, finance: 17, health: 19, learn: 17, legal: 15 };
-    function getTotalQuizCount() { return QUIZ_QUESTIONS.length || (APP_MANIFEST && APP_MANIFEST.stats && APP_MANIFEST.stats.quizzes) || 138; }
+    function getTotalQuizCount() { return QUIZ_QUESTIONS.length || (APP_MANIFEST && APP_MANIFEST.stats && APP_MANIFEST.stats.quizzes) || 192; }
     let SCENARIOS = [];
     let QUIZ_QUESTIONS = [];
     let LESSON_DEPTH = {};
@@ -49,8 +49,24 @@
       ]
     };
 
-    // ==================== SVG DIAGRAMS (24 + 4 NEW PHASE 3 = 28) ====================
-    // renderDiagramSVG() loaded from ./assets/js/diagrams.js
+    // ==================== v12.0 ENHANCEMENTS & LAZY LOADERS ====================
+    const MOD_V12 = (window.KNSModules && window.KNSModules.v12) || {};
+    const lessonScrollMemory = {};
+    let libViewMode = 'list'; // 'list' | 'grouped'
+    async function ensureChartLoaded() {
+      if (typeof window.Chart !== 'undefined') return true;
+      if (MOD_V12.loadScriptOnce) {
+        try { await MOD_V12.loadScriptOnce('./vendor/chart.umd.min.js'); return typeof window.Chart !== 'undefined'; } catch (e) { return false; }
+      }
+      return false;
+    }
+    async function ensureDiagramsLoaded() {
+      if (typeof window.renderDiagramSVG === 'function') return true;
+      if (MOD_V12.loadScriptOnce) {
+        try { await MOD_V12.loadScriptOnce('./assets/js/diagrams.js'); return typeof window.renderDiagramSVG === 'function'; } catch (e) { return false; }
+      }
+      return false;
+    }
 
     function copyTextSafe(text, toastMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -124,6 +140,10 @@
     const MOD_TPL_SOS = (window.KNSModules && window.KNSModules.templatesSos) || {};
     const MOD_SCEN = (window.KNSModules && window.KNSModules.scenarios) || {};
     const MOD_DIAG_MOB = (window.KNSModules && window.KNSModules.mobileDiagrams) || {};
+    const MOD_GESTURES = (window.KNSModules && window.KNSModules.gestures) || {};
+    const MOD_AUDIO = (window.KNSModules && window.KNSModules.audioReader) || {};
+    const MOD_BKTHEME = (window.KNSModules && window.KNSModules.backupTheme) || {};
+    const MOD_SEARCH = (window.KNSModules && window.KNSModules.searchSpotlight) || {};
 
     function extractTemplateVars(body) { return MOD_TPL_SOS.extractTemplateVars ? MOD_TPL_SOS.extractTemplateVars(body) : []; }
     function applyTemplateVars(body, valuesMap) { return MOD_TPL_SOS.applyTemplateVars ? MOD_TPL_SOS.applyTemplateVars(body, valuesMap) : (body || ''); }
@@ -781,76 +801,19 @@
     // ==================== NEXT-GEN JS: AUDIO READER, MASTERY BADGES, FRESHNESS & PERSONA PACKS ====================
     const FRESHNESS_2026_IDS = ['legal-1', 'legal-2', 'legal-4', 'legal-5', 'legal-6', 'legal-7', 'legal-8', 'health-2', 'health-4', 'health-5', 'health-6', 'health-7', 'health-8', 'fin-5', 'fin-6', 'fin-7', 'fin-8', 'eq-8', 'comm-8', 'think-8', 'time-8', 'learn-8'];
 
-    let isSpeakingLesson = false;
-    let audioSessionToken = 0;
-    let activeUtterance = null;
-    let audioChunks = [];
-    let audioChunkIdx = 0;
-    // getPreferredViVoice & buildAudioChunks loaded from ./assets/js/utils.js
+    const audioReaderCtrl = MOD_AUDIO.createAudioReader
+      ? MOD_AUDIO.createAudioReader({
+          getLesson: () => LESSONS.find(l => l.id === currentModalLessonId),
+          getRate: () => state.ttsRate || 1,
+          getPreferredViVoice,
+          buildAudioChunks,
+          onToast: showToast
+        })
+      : { stop: () => {}, toggle: () => {}, jump: () => {}, isSpeaking: () => false };
 
-    function stopAudioReader() {
-      audioSessionToken += 1;
-      if (activeUtterance) {
-        activeUtterance.onend = null;
-        activeUtterance.onerror = null;
-        activeUtterance = null;
-      }
-      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-      isSpeakingLesson = false;
-      const lbl = document.getElementById('modal-audio-label');
-      const btn = document.getElementById('modal-audio-btn');
-      const nav = document.getElementById('modal-audio-nav');
-      if (lbl) lbl.textContent = 'Nghe bài';
-      if (btn) { btn.classList.remove('bg-terracotta', 'text-white'); btn.classList.add('bg-sand', 'text-tealDeep'); }
-      if (nav) nav.classList.add('hidden');
-    }
-
-    function speakAudioChunkAt(idx, token) {
-      if (token !== audioSessionToken || !isSpeakingLesson) return;
-      if (idx < 0) idx = 0;
-      if (idx >= audioChunks.length) {
-        stopAudioReader();
-        return;
-      }
-      audioChunkIdx = idx;
-      const lbl = document.getElementById('modal-audio-label');
-      if (lbl) lbl.textContent = `Dừng (${idx + 1}/${audioChunks.length})`;
-      try {
-        const utter = new SpeechSynthesisUtterance(audioChunks[idx]);
-        activeUtterance = utter;
-        utter.lang = 'vi-VN';
-        const viVoice = getPreferredViVoice();
-        if (viVoice) utter.voice = viVoice;
-        utter.rate = Number(state.ttsRate) || Number(document.getElementById('modal-audio-rate')?.value) || 1;
-        utter.onend = () => {
-          if (token === audioSessionToken && isSpeakingLesson) speakAudioChunkAt(idx + 1, token);
-        };
-        utter.onerror = (ev) => {
-          if (token !== audioSessionToken) return;
-          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-          stopAudioReader();
-        };
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        stopAudioReader();
-        showToast('Không thể khởi chạy trình đọc giọng nói');
-      }
-    }
-
-    function jumpAudioChunk(delta) {
-      if (!isSpeakingLesson || !audioChunks.length) return;
-      const nextIdx = Math.max(0, Math.min(audioChunks.length - 1, audioChunkIdx + delta));
-      audioSessionToken += 1;
-      const myToken = audioSessionToken;
-      if (activeUtterance) { activeUtterance.onend = null; activeUtterance.onerror = null; }
-      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-      speakAudioChunkAt(nextIdx, myToken);
-    }
-
-    // v7.1: Clean up iOS Safari TTS state when app goes to background or screen locks
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isSpeakingLesson) stopAudioReader();
-    });
+    function stopAudioReader() { audioReaderCtrl.stop(); }
+    function jumpAudioChunk(delta) { audioReaderCtrl.jump(delta); }
+    function toggleAudioReader() { audioReaderCtrl.toggle(); }
 
     // v7.1: Fullscreen Diagram Lightbox Zoom/Pan Viewer for iPhone readability
     let diagramZoomPct = 175;
@@ -916,42 +879,6 @@
         return { url: 'https://handbook.gitlab.com/', label: 'GitLab Handbook' };
       }
       return { url: 'https://www.google.com/search?q=' + encodeURIComponent(raw), label: 'Tra cứu nguồn' };
-    }
-
-    function toggleAudioReader() {
-      if (isSpeakingLesson) { stopAudioReader(); return; }
-      if (!('speechSynthesis' in window)) {
-        showToast('Trình duyệt hiện tại không hỗ trợ đọc giọng nói tự động');
-        return;
-      }
-      const lesson = LESSONS.find(l => l.id === currentModalLessonId);
-      if (!lesson) return;
-      stopAudioReader();
-      audioChunks = buildAudioChunks(lesson);
-      if (!audioChunks.length) return;
-      audioChunkIdx = 0;
-
-      const myToken = audioSessionToken;
-      isSpeakingLesson = true;
-      const btn = document.getElementById('modal-audio-btn');
-      const nav = document.getElementById('modal-audio-nav');
-      if (btn) { btn.classList.remove('bg-sand', 'text-tealDeep'); btn.classList.add('bg-terracotta', 'text-white'); }
-      if (nav && audioChunks.length > 1) nav.classList.remove('hidden');
-
-      // Warm up voices on iOS Safari if not populated yet
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      if (!voices.length && 'onvoiceschanged' in window.speechSynthesis) {
-        let started = false;
-        const startOnce = () => {
-          if (started || myToken !== audioSessionToken) return;
-          started = true;
-          speakAudioChunkAt(0, myToken);
-        };
-        window.speechSynthesis.onvoiceschanged = startOnce;
-        setTimeout(startOnce, 250);
-      } else {
-        speakAudioChunkAt(0, myToken);
-      }
     }
 
     function renderMasteryBadges() {
@@ -1074,6 +1001,7 @@
       for (const l of pool) {
         if (cardType === 'all' || cardType === 'core') ids.push(l.id);
         if ((cardType === 'all' || cardType === 'limit') && l.whenNotToUse) ids.push(`${l.id}::limit`);
+        if ((cardType === 'all' || cardType === 'apply') && l.applyQ) ids.push(`${l.id}::apply`);
       }
       return ids;
     }
@@ -1296,7 +1224,7 @@
       const validViews = new Set(['home', 'library', 'tools', 'assess', 'profile']);
       const validTools = new Set(['eisenhower', 'focus', 'budget', 'sos', 'templates', 'builder', 'decision']);
       const validFScales = new Set(['sm', 'md', 'lg']);
-      const validThemes = new Set(['light', 'dark', 'oled', 'auto']);
+      const validThemes = new Set(['light', 'sepia', 'dark', 'oled', 'auto']);
       const validLessonIds = LESSONS.length ? new Set(LESSONS.map(l => l.id)) : null;
       const keepLessonId = (id) => typeof id === 'string' && /^[a-z0-9-]+$/i.test(id) && (!validLessonIds || validLessonIds.has(id));
 
@@ -1335,7 +1263,7 @@
       }
       const keepCardId = (k) => {
         if (typeof k !== 'string') return false;
-        const baseId = k.endsWith('::limit') ? k.slice(0, -7) : k;
+        const baseId = (k.endsWith('::limit') || k.endsWith('::apply')) ? k.slice(0, -7) : k;
         return keepLessonId(baseId);
       };
       if (isPlainObject(raw.flashStatus)) {
@@ -1347,9 +1275,24 @@
         for (const [k, v] of Object.entries(raw.flashSchedule)) {
           if (keepCardId(k) && isPlainObject(v)) {
             const nextDate = typeof v.nextDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.nextDate) ? v.nextDate : '';
-            base.flashSchedule[k] = { level: clampInt(v.level, 0, 4, 0), nextDate };
+            const ef = Number(v.ef);
+            base.flashSchedule[k] = {
+              level: clampInt(v.level, 0, 4, 0),
+              reps: clampInt(v.reps !== undefined ? v.reps : v.level, 0, 100, 0),
+              interval: clampInt(v.interval, 1, 365, 1),
+              ef: Number.isFinite(ef) ? Math.max(1.3, Math.min(2.8, Math.round(ef * 100) / 100)) : 2.5,
+              nextDate
+            };
           }
         }
+      }
+      base.wheelSnapshots = [];
+      if (Array.isArray(raw.wheelSnapshots)) {
+        base.wheelSnapshots = raw.wheelSnapshots.slice(-12).filter(isPlainObject).map(snap => {
+          const scores = {};
+          PILLARS.forEach(p => { scores[p.id] = clampInt(snap.scores && snap.scores[p.id], 1, 10, 5); });
+          return { date: typeof snap.date === 'string' ? snap.date.slice(0, 20) : '', scores };
+        }).filter(s => s.date);
       }
       if (isPlainObject(raw.microActions)) {
         for (const [k, v] of Object.entries(raw.microActions)) {
@@ -1421,7 +1364,7 @@
           .slice(0, 200);
         if (cleanItems.length > 0) {
           base.quizSession = {
-            mode: raw.quizSession.mode === 'full' ? 'full' : 'quick15',
+            mode: ['full', 'quick15', 'missed'].includes(raw.quizSession.mode) ? raw.quizSession.mode : 'quick15',
             pillarFilter: validQuizPillars.has(raw.quizSession.pillarFilter) ? raw.quizSession.pillarFilter : 'all',
             items: cleanItems,
             idx: clampInt(raw.quizSession.idx, 0, cleanItems.length - 1, 0),
@@ -1431,6 +1374,9 @@
             finished: Boolean(raw.quizSession.finished),
             missedLessonIds: Array.isArray(raw.quizSession.missedLessonIds)
               ? raw.quizSession.missedLessonIds.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,30}$/i.test(x)).slice(0, 120)
+              : [],
+            missedQIndices: Array.isArray(raw.quizSession.missedQIndices)
+              ? raw.quizSession.missedQIndices.filter(x => Number.isInteger(x) && x >= 0 && x < 500).slice(0, 120)
               : []
           };
         }
@@ -1479,7 +1425,14 @@
     }
 
     let storageWarnedThisSession = false;
+    let tabPagerController = null;
+    let modalPullController = null;
+    let modalSwipeController = null;
+    let lastModalScrollTop = 0;
     function saveState() {
+      if (tabPagerController && typeof tabPagerController.invalidatePeekCache === 'function') {
+        tabPagerController.invalidatePeekCache();
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1565,11 +1518,15 @@
 
     function showToast(msg) {
       const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 1) {
+        container.firstElementChild.remove();
+      }
       const el = document.createElement('div');
       el.className = 'bg-tealDeep text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-opacity duration-300';
       el.innerHTML = `<span>✓</span><span>${escapeHtml(msg)}</span>`;
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2500);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2200);
     }
 
     // normalizeVi, matchesViQuery, scoreLessonMatch, escapeHtml, formatVND loaded from ./assets/js/utils.js
@@ -1616,33 +1573,16 @@
     }
 
     function isDarkTheme() {
-      if (state.theme === 'dark' || state.theme === 'oled') return true;
-      if (state.theme === 'light') return false;
-      return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      return MOD_BKTHEME.isDarkTheme ? MOD_BKTHEME.isDarkTheme(state.theme) : false;
     }
     function applyTheme() {
-      const isOled = state.theme === 'oled';
-      const isDark = isDarkTheme();
-      document.documentElement.classList.toggle('dark', isDark);
-      document.documentElement.classList.toggle('oled', isOled);
-      const bg = isOled ? '#000000' : (isDark ? '#0B1220' : '#FAF7F0');
-      document.documentElement.style.backgroundColor = bg;
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', bg);
-      const btn = document.getElementById('theme-toggle-btn');
-      if (btn) {
-        btn.innerHTML = isOled
-          ? '<i data-lucide="sparkles" class="w-4 h-4 text-amberWarm"></i>'
-          : (isDark ? '<i data-lucide="sun" class="w-4 h-4 text-amberWarm"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>');
-        btn.title = isOled ? 'Chế độ Tối OLED (bấm để sang Sáng)' : (isDark ? 'Chế độ Tối (bấm để sang Đen sâu OLED)' : 'Chế độ Sáng (bấm để sang Tối)');
+      if (MOD_BKTHEME.applyThemeDom) {
+        MOD_BKTHEME.applyThemeDom({
+          theme: state.theme,
+          onChartsUpdate: updateAllChartsTheme,
+          onIconsRefresh: refreshIcons
+        });
       }
-      document.querySelectorAll('.profile-theme-btn').forEach(tb => {
-        const active = tb.dataset.themeChoice === (state.theme || 'auto');
-        tb.classList.toggle('is-active', active);
-        tb.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      updateAllChartsTheme();
-      refreshIcons();
     }
 
     function applyFontScale(scale) {
@@ -1678,7 +1618,7 @@
         const byId = new Map((doc.lessons || []).map(l => [l.id, l]));
         for (let i = 0; i < LESSONS.length; i++) {
           const full = byId.get(LESSONS[i].id);
-          if (full) LESSONS[i] = { ...full, whenNotToUse: LESSONS[i].whenNotToUse || (doc.lessonDepth && doc.lessonDepth[full.id] && doc.lessonDepth[full.id].whenNotToUse) || '', _loaded: true };
+          if (full) { const dObj = doc.lessonDepth && doc.lessonDepth[full.id]; LESSONS[i] = { ...full, whenNotToUse: LESSONS[i].whenNotToUse || (dObj && dObj.whenNotToUse) || '', applyQ: LESSONS[i].applyQ || full.applyQ || (dObj && dObj.applyQ) || '', applyA: LESSONS[i].applyA || full.applyA || (dObj && dObj.applyA) || '', _loaded: true }; }
         }
         Object.assign(LESSON_DEPTH, doc.lessonDepth || {});
         loadedPillars.add(pillarId);
@@ -1763,20 +1703,7 @@
     }
 
     function isBackupNudgeDue() {
-      const hasProgress = (state.completedLessons && state.completedLessons.length >= 3)
-        || (state.scenarioBest && Object.keys(state.scenarioBest).length >= 2)
-        || (state.lessonNotes && Object.keys(state.lessonNotes).length >= 3)
-        || (state.bookmarkedLessons && state.bookmarkedLessons.length >= 5);
-      if (!hasProgress) return false;
-      const now = Date.now();
-      if (state.backupNudgeSnoozedUntil) {
-        const snoozeMs = Date.parse(state.backupNudgeSnoozedUntil);
-        if (Number.isFinite(snoozeMs) && now < snoozeMs) return false;
-      }
-      if (!state.lastBackupAt) return true;
-      const lastMs = Date.parse(state.lastBackupAt);
-      if (!Number.isFinite(lastMs)) return true;
-      return (now - lastMs) >= 7 * 86400000;
+      return MOD_BKTHEME.isBackupNudgeDue ? MOD_BKTHEME.isBackupNudgeDue(state) : false;
     }
 
     function renderBackupNudge() {
@@ -1786,15 +1713,8 @@
       banner.classList.toggle('hidden', !due);
       if (!due) return;
       const msgEl = document.getElementById('backup-nudge-msg');
-      if (msgEl) {
-        const lCnt = (state.completedLessons || []).length;
-        const sCnt = Object.keys(state.scenarioBest || {}).length;
-        if (!state.lastBackupAt) {
-          msgEl.textContent = `Bạn đã hoàn thành ${lCnt} chuyên đề và ${sCnt} kịch bản nhưng chưa sao lưu lần nào. Hãy tải tệp JSON để bảo vệ dữ liệu trên Safari.`;
-        } else {
-          const days = Math.max(7, Math.floor((Date.now() - Date.parse(state.lastBackupAt)) / 86400000));
-          msgEl.textContent = `Đã ${days} ngày kể từ lần sao lưu gần nhất (${lCnt} chuyên đề, ${sCnt} kịch bản). Hãy tải tệp sao lưu mới nhé.`;
-        }
+      if (msgEl && MOD_BKTHEME.formatBackupNudgeMessage) {
+        msgEl.textContent = MOD_BKTHEME.formatBackupNudgeMessage(state);
       }
     }
 
@@ -1861,6 +1781,9 @@
     }
 
     function switchView(viewName, opts = {}) {
+      if (tabPagerController && !opts.fromTabSwipe && typeof tabPagerController.cancelPendingSwipe === 'function') {
+        tabPagerController.cancelPendingSwipe();
+      }
       state.activeView = viewName;
       saveState();
       if (!opts.skipHashSync) {
@@ -1881,7 +1804,7 @@
         if (active) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: opts.instantScroll ? 'auto' : 'smooth' });
 
       if (viewName === 'home') renderHome();
       else if (viewName === 'library') renderLibrary();
@@ -2043,7 +1966,7 @@
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500"><span>Tiến độ</span><span class="text-tealDeep" data-pillar-count="${p.id}">0/${pLessons.length}</span></div>
                   <div class="w-full h-1.5 bg-sand rounded-full overflow-hidden"><div data-pillar-bar="${p.id}" class="h-full rounded-full transition-all duration-300" style="width:0%; background:${p.color}"></div></div>
-                  <button type="button" data-open-pillar="${p.id}" class="open-pillar-btn w-full py-2 rounded-xl bg-cream border border-[#E8E2D5] text-tealDeep text-xs font-bold hover:bg-tealDeep hover:text-white transition">Xem chuyên đề →</button>
+                  <button type="button" data-open-pillar="${p.id}" class="open-pillar-btn v12-btn-44 w-full py-2.5 rounded-xl bg-cream border border-[#E8E2D5] text-tealDeep text-xs font-bold hover:bg-tealDeep hover:text-white transition">Xem chuyên đề →</button>
                 </div>
               </div>
             </article>
@@ -2075,28 +1998,61 @@
 
     function renderRadarChart(canvasId, instanceKey) {
       const ctx = document.getElementById(canvasId);
-      if (!ctx || typeof Chart === 'undefined') return;
+      if (!ctx) return;
+      if (typeof Chart === 'undefined') {
+        ensureChartLoaded().then((ok) => { if (ok) renderRadarChart(canvasId, instanceKey); });
+        return;
+      }
       const labels = PILLARS.map(p => p.shortName);
       const data = PILLARS.map(p => state.wheelScores[p.id] || 5);
       const c = getChartColors();
+      const snaps = Array.isArray(state.wheelSnapshots) ? state.wheelSnapshots : [];
+      const prevSnap = snaps.length ? snaps[snaps.length - 1] : null;
+      const snapLbl = document.getElementById('wheel-snapshot-label');
+      if (snapLbl && instanceKey === 'assess') {
+        snapLbl.textContent = prevSnap
+          ? `Đang so sánh với mốc đã lưu ngày ${prevSnap.date} (đường nét đứt).`
+          : 'Lưu mốc định kỳ để so sánh sự tiến bộ (nét đứt vs nét liền).';
+      }
+
+      const datasets = [{
+        label: 'Hiện tại',
+        data,
+        backgroundColor: c.fill,
+        borderColor: c.border,
+        borderWidth: 2.5,
+        pointBackgroundColor: '#D96B43',
+        pointBorderColor: '#FFFFFF',
+        pointBorderWidth: 2,
+        pointRadius: 4
+      }];
+      if (prevSnap && prevSnap.scores) {
+        datasets.push({
+          label: `Mốc ${prevSnap.date}`,
+          data: PILLARS.map(p => prevSnap.scores[p.id] || 5),
+          backgroundColor: 'rgba(148, 163, 184, 0.08)',
+          borderColor: '#94A3B8',
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 2.5,
+          pointBackgroundColor: '#94A3B8'
+        });
+      }
 
       if (instanceKey === 'home' && homeRadarChart) {
-        homeRadarChart.data.labels = labels; homeRadarChart.data.datasets[0].data = data; homeRadarChart.resize(); homeRadarChart.update(); return;
+        homeRadarChart.data.labels = labels; homeRadarChart.data.datasets = datasets; homeRadarChart.options.plugins.legend.display = Boolean(prevSnap); homeRadarChart.resize(); homeRadarChart.update(); return;
       }
       if (instanceKey === 'assess' && assessRadarChart) {
-        assessRadarChart.data.labels = labels; assessRadarChart.data.datasets[0].data = data; assessRadarChart.resize(); assessRadarChart.update(); return;
+        assessRadarChart.data.labels = labels; assessRadarChart.data.datasets = datasets; assessRadarChart.options.plugins.legend.display = Boolean(prevSnap); assessRadarChart.resize(); assessRadarChart.update(); return;
       }
 
       const chart = new Chart(ctx, {
         type: 'radar',
-        data: {
-          labels,
-          datasets: [{ label: 'Điểm năng lực', data, backgroundColor: c.fill, borderColor: c.border, borderWidth: 2.5, pointBackgroundColor: '#D96B43', pointBorderColor: '#FFFFFF', pointBorderWidth: 2, pointRadius: 4 }]
-        },
+        data: { labels, datasets },
         options: {
           responsive: true, maintainAspectRatio: false,
           scales: { r: { min: 0, max: 10, ticks: { stepSize: 2, backdropColor: 'transparent', font: { size: 10 }, color: c.text }, grid: { color: c.grid }, angleLines: { color: c.grid }, pointLabels: { font: { size: 10.5, weight: '600' }, color: c.text } } },
-          plugins: { legend: { display: false } }
+          plugins: { legend: { display: Boolean(prevSnap), position: 'bottom', labels: { color: c.text, font: { size: 11, weight: '600' } } } }
         }
       });
       if (instanceKey === 'home') homeRadarChart = chart;
@@ -2167,15 +2123,15 @@
       }
 
       const personaPrioritySet = new Set((state.userPersona && PERSONA_PACKS[state.userPersona] && PERSONA_PACKS[state.userPersona].lessons) || []);
-      grid.innerHTML = filtered.map(l => {
+      const renderOneCard = (l) => {
         const pillar = PILLARS.find(p => p.id === l.pillarId);
         const isDone = state.completedLessons.includes(l.id);
         const isSaved = state.bookmarkedLessons.includes(l.id);
         const isPriority = personaPrioritySet.has(l.id);
         const hasNote = !!(state.lessonNotes[l.id] && state.lessonNotes[l.id].trim());
         return `
-          <article class="bg-white rounded-2xl border ${isDone ? 'border-sage/60' : 'border-[#E8E2D5]'} p-5 card-hover flex flex-col justify-between space-y-4">
-            <div class="space-y-2.5">
+          <article class="bg-white rounded-2xl border ${isDone ? 'border-sage/60' : 'border-[#E8E2D5]'} p-4 sm:p-5 card-hover flex flex-col justify-between space-y-3.5">
+            <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${pillar.badgeBg}">${escapeHtml(pillar.shortName)}</span>
@@ -2184,19 +2140,51 @@
                 <div class="flex items-center gap-1">
                   ${hasNote ? '<span class="text-[10px] font-bold text-tealDeep bg-sageLight px-2 py-0.5 rounded-full" title="Có ghi chú cá nhân">📝</span>' : ''}
                   ${isDone ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Đã học</span>' : ''}
-                  <button data-bm-id="${l.id}" class="card-bm-btn p-1 rounded-lg hover:bg-sand transition ${isSaved ? 'text-amberWarm' : 'text-slate-400'}" title="Lưu yêu thích"><i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i></button>
+                  <button data-bm-id="${l.id}" class="card-bm-btn lesson-card-bm-btn p-2 rounded-xl hover:bg-sand transition ${isSaved ? 'text-amberWarm' : 'text-slate-400'}" title="Lưu yêu thích" aria-label="Lưu yêu thích"><i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i></button>
                 </div>
               </div>
               <h3 class="font-extrabold text-tealDeep text-base leading-snug">${escapeHtml(l.title)}</h3>
               <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(l.summary)}</p>
             </div>
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-[11px] text-slate-500 font-medium"><span>${escapeHtml(l.level)}</span><span>·</span><span>${escapeHtml(l.readTime)}</span></div>
-              <button data-open-lesson="${l.id}" class="open-lesson-btn px-3.5 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Học ngay</button>
+              <button data-open-lesson="${l.id}" class="open-lesson-btn lesson-card-open-btn px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Học ngay</button>
             </div>
           </article>
         `;
-      }).join('');
+      };
+
+      const viewModeLbl = document.getElementById('lib-view-mode-label');
+      if (viewModeLbl) viewModeLbl.textContent = libViewMode === 'grouped' ? 'Xem danh sách' : 'Nhóm 8 trụ cột';
+
+      if (libViewMode === 'grouped') {
+        grid.className = 'space-y-3';
+        grid.innerHTML = PILLARS.map((p, pIdx) => {
+          const items = filtered.filter(l => l.pillarId === p.id);
+          if (!items.length) return '';
+          const doneCnt = items.filter(l => state.completedLessons.includes(l.id)).length;
+          return `
+            <details class="lib-accordion-group" ${pIdx === 0 || filterState.pillar !== 'all' || filterState.search ? 'open' : ''}>
+              <summary class="lib-accordion-summary text-tealDeep">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full ${p.badgeBg} shrink-0">${escapeHtml(p.shortName)}</span>
+                  <span class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(p.name)}</span>
+                </span>
+                <span class="flex items-center gap-2 shrink-0 text-xs font-bold text-slate-500">
+                  <span>${doneCnt}/${items.length}</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 lib-accordion-chevron"></i>
+                </span>
+              </summary>
+              <div class="p-3 sm:p-4 pt-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 border-t border-[#E8E2D5]">
+                ${items.map(renderOneCard).join('')}
+              </div>
+            </details>
+          `;
+        }).join('');
+      } else {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
+        grid.innerHTML = filtered.map(renderOneCard).join('');
+      }
 
       grid.querySelectorAll('.open-lesson-btn').forEach(btn => btn.addEventListener('click', () => openLessonModal(btn.dataset.openLesson)));
       grid.querySelectorAll('.card-bm-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); toggleBookmark(btn.dataset.bmId); }));
@@ -2227,6 +2215,18 @@
         nextStepEl.classList.toggle('hidden', !justCompleted);
         if (justCompleted) {
           const lesson = LESSONS.find(l => l.id === lessonId);
+          const badgeProgEl = document.getElementById('modal-pillar-mastery-progress');
+          if (badgeProgEl && lesson) {
+            const pInfo = PILLARS.find(p => p.id === lesson.pillarId);
+            const pLessons = LESSONS.filter(l => l.pillarId === lesson.pillarId);
+            const pDone = pLessons.filter(l => state.completedLessons.includes(l.id)).length;
+            const rem = Math.max(0, pLessons.length - pDone);
+            const pName = pInfo ? pInfo.shortName : lesson.pillarId;
+            badgeProgEl.textContent = rem === 0
+              ? `🏆 Tuyệt đỉnh! Bạn đã mở khóa Huy hiệu trụ cột ${pName} (${pDone}/${pLessons.length} bài)!`
+              : `🏅 Huy hiệu ${pName}: ${pDone}/${pLessons.length} bài — còn ${rem} bài để mở khóa.`;
+            badgeProgEl.classList.remove('hidden');
+          }
           const fcBtn = document.getElementById('modal-next-flashcard-btn');
           const scBtn = document.getElementById('modal-next-scenario-btn');
           const toolBtn = document.getElementById('modal-next-tool-btn');
@@ -2288,6 +2288,8 @@
     let lastFocusedBeforeModal = null;
     let openModalRequestSeq = 0;
     async function openLessonModal(lessonId, opts = {}) {
+      if (modalPullController && typeof modalPullController.cancelPending === 'function') modalPullController.cancelPending();
+      if (modalSwipeController && typeof modalSwipeController.cancelPending === 'function') modalSwipeController.cancelPending();
       const reqSeq = ++openModalRequestSeq;
       if (!currentModalLessonId) lastFocusedBeforeModal = document.activeElement;
       let lesson = LESSONS.find(l => l.id === lessonId);
@@ -2303,6 +2305,8 @@
           return;
         }
       }
+      if (reqSeq !== openModalRequestSeq) return;
+      await ensureDiagramsLoaded();
       if (reqSeq !== openModalRequestSeq) return;
       currentModalLessonId = lessonId;
       if (!opts.skipHashSync) syncHashRoute(`#library/${encodeURIComponent(lessonId)}`);
@@ -2332,7 +2336,7 @@
         focus: 'Pomodoro & Hơi thở 4-7-8',
         budget: '50/30/20 · Gross/Net & BHTN 2026',
         sos: 'Thẻ SOS Khẩn cấp',
-        templates: 'Kho 24 Mẫu văn bản',
+        templates: 'Kho 32 Mẫu văn bản',
         builder: 'Xưởng Ghép Khung (NVC · STAR · SMART)',
         decision: 'Cây Quyết định Tương tác'
       };
@@ -2380,18 +2384,15 @@
               </div>
               <div class="flex items-center gap-1.5 no-print">
                 <div class="sm:hidden inline-flex items-center bg-sand rounded-lg p-0.5 text-[11px] font-bold">
-                  <button type="button" data-diag-mode="cards" class="diagram-mode-btn is-active px-2 py-1 rounded-md transition">Thẻ dễ đọc</button>
-                  <button type="button" data-diag-mode="svg" class="diagram-mode-btn px-2 py-1 rounded-md text-slate-600 transition">Sơ đồ SVG</button>
+                  <button type="button" data-diag-mode="svg" class="diagram-mode-btn is-active px-2 py-1 rounded-md transition">Sơ đồ SVG</button>
+                  <button type="button" data-diag-mode="cards" class="diagram-mode-btn px-2 py-1 rounded-md text-slate-600 transition">Thẻ dễ đọc</button>
                 </div>
-                <button type="button" data-open-diagram-zoom="1" class="px-2.5 py-1.5 rounded-lg bg-sand text-tealDeep text-[11px] font-bold hover:opacity-90 transition flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> Phóng to
-                </button>
               </div>
             </div>
-            <div id="diagram-mobile-cards-pane" class="sm:hidden">
+            <div id="diagram-mobile-cards-pane" class="hidden sm:hidden">
               ${MOD_DIAG_MOB.buildMobileDiagramCardsHtml ? MOD_DIAG_MOB.buildMobileDiagramCardsHtml(lesson, escapeHtml) : ''}
             </div>
-            <div id="diagram-svg-pane" class="hidden sm:block">
+            <div id="diagram-svg-pane" class="block">
               <div data-open-diagram-zoom="1" role="button" tabindex="0" aria-label="Chạm để phóng to sơ đồ minh họa" class="diagram-trigger-wrap">
                 ${renderDiagramSVG(lesson.diagramType)}
               </div>
@@ -2485,6 +2486,29 @@
               </div>
             </div>
           </div>
+
+          ${depth.vnCase ? `
+          <div id="sec-vncase" class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4 sm:p-5 space-y-2 scroll-mt-28">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
+              <i data-lucide="map" class="w-4 h-4 text-tealDeep"></i> Tình huống Thực tế Việt Nam &amp; Cách xử lý
+            </div>
+            <p class="text-xs sm:text-sm text-teal-950 leading-relaxed">${escapeHtml(depth.vnCase)}</p>
+          </div>
+          ` : ''}
+
+          ${depth.quickFormula ? `
+          <div id="sec-formula" class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5 space-y-2 scroll-mt-28">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-terracotta"></i> Công thức Bỏ túi &amp; Chỉ số 7 ngày
+              </div>
+              <button type="button" id="modal-export-formula-btn" class="v12-btn-44 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-cream transition flex items-center gap-1.5 no-print">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Lưu ảnh thẻ (.png)
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">${escapeHtml(depth.quickFormula)}</p>
+          </div>
+          ` : ''}
 
           <div id="sec-edge" class="rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-2 scroll-mt-28 text-xs sm:text-sm text-blue-900">
             <div>
@@ -2667,11 +2691,33 @@
       prevBtn.disabled = curIdx <= 0; prevBtn.classList.toggle('opacity-40', curIdx <= 0);
       nextBtn.disabled = curIdx >= LESSONS.length - 1; nextBtn.classList.toggle('opacity-40', curIdx >= LESSONS.length - 1);
 
+      const exportFormulaBtn = document.getElementById('modal-export-formula-btn');
+      if (exportFormulaBtn && MOD_V12.exportFormulaCardPng) {
+        exportFormulaBtn.addEventListener('click', async () => {
+          try {
+            const mode = await MOD_V12.exportFormulaCardPng({
+              title: lesson.title,
+              pillarName: pillar ? pillar.shortName : 'Kỹ năng Sống',
+              formula: depth.quickFormula || lesson.flashA || lesson.summary,
+              microAction: (lesson.microAction && lesson.microAction.prompt) || '',
+              filename: `cong-thuc-${lesson.id}.png`
+            });
+            if (mode !== 'canceled') showToast(mode === 'shared' ? 'Đã mở bảng chia sẻ thẻ công thức!' : 'Đã tải ảnh thẻ công thức (.png)');
+          } catch (e) {
+            showToast('Không thể xuất ảnh thẻ công thức trên thiết bị này');
+          }
+        });
+      }
+
       const nextStepBox = document.getElementById('modal-completed-next-step');
       if (nextStepBox) nextStepBox.classList.add('hidden');
       const modal = document.getElementById('lesson-modal');
       modal.classList.remove('hidden');
-      modal.scrollTop = 0;
+      const savedScroll = lessonScrollMemory[lessonId] || 0;
+      modal.scrollTop = savedScroll;
+      lastModalScrollTop = savedScroll;
+      const topbarEl = document.getElementById('lesson-modal-drag-handle');
+      if (topbarEl) topbarEl.classList.remove('is-topbar-hidden');
       document.getElementById('reader-progress-bar').style.width = '0%';
       document.body.classList.add('overflow-hidden');
       refreshIcons();
@@ -2685,19 +2731,28 @@
       bmBtn.classList.toggle('bg-amber-50', isSaved);
       const compBtn = document.getElementById('modal-complete-btn');
       if (isDone) {
-        compBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition flex items-center gap-2 shadow-sm';
-        compBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Đã hoàn thành bài học';
+        compBtn.className = 'v12-btn-44 flex-1 sm:flex-none justify-center whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition flex items-center gap-1.5 shadow-sm';
+        compBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> <span><span class="sm:hidden">Đã hoàn thành</span><span class="hidden sm:inline">Đã hoàn thành bài học</span></span>';
       } else {
-        compBtn.className = 'px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition flex items-center gap-2 shadow-sm';
-        compBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4"></i> Đánh dấu đã hoàn thành';
+        compBtn.className = 'v12-btn-44 flex-1 sm:flex-none justify-center whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-xl bg-tealDeep text-white text-xs sm:text-sm font-bold hover:bg-tealMid transition flex items-center gap-1.5 shadow-sm';
+        compBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i> <span><span class="sm:hidden">Hoàn thành bài</span><span class="hidden sm:inline">Đánh dấu đã hoàn thành</span></span>';
       }
       refreshIcons();
     }
 
     function closeLessonModal(opts = {}) {
+      if (currentModalLessonId) {
+        const modalEl = document.getElementById('lesson-modal');
+        if (modalEl) lessonScrollMemory[currentModalLessonId] = modalEl.scrollTop || 0;
+      }
+      if (modalPullController && typeof modalPullController.cancelPending === 'function') modalPullController.cancelPending();
+      if (modalSwipeController && typeof modalSwipeController.cancelPending === 'function') modalSwipeController.cancelPending();
       openModalRequestSeq += 1;
       const mm = document.getElementById('modal-more-menu'); if (mm) mm.classList.add('hidden');
       stopAudioReader();
+      lastModalScrollTop = 0;
+      const topbarEl = document.getElementById('lesson-modal-drag-handle');
+      if (topbarEl) topbarEl.classList.remove('is-topbar-hidden');
       const sheetEl = document.getElementById('lesson-modal-sheet');
       if (sheetEl) { sheetEl.classList.remove('is-dragging'); sheetEl.style.transform = ''; }
       document.getElementById('lesson-modal').classList.add('hidden');
@@ -2716,9 +2771,9 @@
       focus: 'Pomodoro & Thở 4-7-8',
       budget: 'Tài chính & Gross/Net 2026',
       sos: 'Sơ cứu & Khẩn cấp SOS',
-      templates: 'Kho 24 Mẫu biểu',
+      templates: 'Kho 32 Mẫu biểu',
       builder: 'Xưởng Ghép Khung',
-      decision: '8 Cây Quyết định'
+      decision: '12 Cây Quyết định'
     };
 
     function switchToolTab(tab, opts = {}) {
@@ -2943,7 +2998,11 @@
       document.getElementById('budget-emergency-months').textContent = monthsNeeded > 0 ? `Đạt được sau ${monthsNeeded} tháng tích lũy đều ${pSav}%` : 'Nhập thu nhập để tính lộ trình';
 
       const ctx = document.getElementById('budgetChart');
-      if (!ctx || typeof Chart === 'undefined') return;
+      if (!ctx) return;
+      if (typeof Chart === 'undefined') {
+        ensureChartLoaded().then((ok) => { if (ok) updateBudgetCalc(); });
+        return;
+      }
       const values = income > 0 ? [needs, wants, savings] : [pNeeds, pWants, pSav];
       const labels = [`Thiết yếu (${pNeeds}%)`, `Mong muốn (${pWants}%)`, `Tiết kiệm & Đầu tư (${pSav}%)`];
       const c = getChartColors();
@@ -2957,6 +3016,48 @@
 
     let lastComputedNet = 0;
     let gnDirection = 'g2n'; // 'g2n' or 'n2g'
+    function updateOfferComparison() {
+      const outEl = document.getElementById('offer-compare-result');
+      if (!outEl || !MOD_V12.calcOfferComparison || !MOD_CALC.calcFromGross2026) return;
+      const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents')?.value) || 0)));
+      const regionMin = Number(document.getElementById('gn-region')?.value) || 5310000;
+      const offerA = {
+        gross: Number(document.getElementById('cmp-a-gross')?.value) || 0,
+        months: Number(document.getElementById('cmp-a-months')?.value) || 12,
+        insMode: document.getElementById('cmp-a-ins')?.value || 'full',
+        deps, regionMin
+      };
+      const offerB = {
+        gross: Number(document.getElementById('cmp-b-gross')?.value) || 0,
+        months: Number(document.getElementById('cmp-b-months')?.value) || 12,
+        insMode: document.getElementById('cmp-b-ins')?.value || 'full',
+        deps, regionMin
+      };
+      const cmp = MOD_V12.calcOfferComparison(MOD_CALC.calcFromGross2026, LEGAL_2026, offerA, offerB);
+      if (!cmp) return;
+      const diffCls = cmp.diffAnnualNet >= 0 ? 'offer-diff-positive' : 'offer-diff-negative';
+      const diffSign = cmp.diffAnnualNet >= 0 ? '+' : '−';
+      const winner = cmp.diffAnnualNet > 0 ? 'Offer B cao hơn' : (cmp.diffAnnualNet < 0 ? 'Offer A cao hơn' : 'Hai Offer tương đương');
+      outEl.innerHTML = `
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-cream border border-[#E8E2D5]">
+            <div class="text-[11px] font-bold text-slate-500">Offer A · Net / tháng</div>
+            <div class="text-xs sm:text-sm font-extrabold text-tealDeep whitespace-nowrap">${formatVND(cmp.a.monthlyNet)}</div>
+            <div class="text-[11px] text-slate-600 mt-1">Tổng năm (${cmp.a.bonusMonths} th): <strong class="whitespace-nowrap">${formatVND(cmp.a.annualNet)}</strong></div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-cream border border-[#E8E2D5]">
+            <div class="text-[11px] font-bold text-slate-500">Offer B · Net / tháng</div>
+            <div class="text-xs sm:text-sm font-extrabold text-terracotta whitespace-nowrap">${formatVND(cmp.b.monthlyNet)}</div>
+            <div class="text-[11px] text-slate-600 mt-1">Tổng năm (${cmp.b.bonusMonths} th): <strong class="whitespace-nowrap">${formatVND(cmp.b.annualNet)}</strong></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E8E2D5]">
+          <span class="font-bold text-slate-700">Chênh lệch thực nhận cả năm (B so với A):</span>
+          <span class="text-sm font-extrabold ${diffCls}">${diffSign}${formatVND(Math.abs(cmp.diffAnnualNet))} (${winner})</span>
+        </div>
+      `;
+    }
+
     function updateGrossNet2026() {
       const val = Math.max(0, Number(document.getElementById('gn-gross').value) || 0);
       const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents').value) || 0)));
@@ -2985,6 +3086,7 @@
       document.getElementById('gn-pit').textContent = formatVND(res.pit);
       document.getElementById('gn-taxable').textContent = formatVND(res.taxable);
       document.getElementById('gn-deduct').textContent = formatVND(res.deduct);
+      updateOfferComparison();
     }
 
     function updateCompoundCalc() {
@@ -2998,7 +3100,11 @@
       document.getElementById('ci-final-val').textContent = formatVND(ci.finalBalance);
 
       const ctx = document.getElementById('compoundChart');
-      if (!ctx || typeof Chart === 'undefined') return;
+      if (!ctx) return;
+      if (typeof Chart === 'undefined') {
+        ensureChartLoaded().then((ok) => { if (ok) updateCompoundCalc(); });
+        return;
+      }
       const c = getChartColors();
       if (compoundChart) { compoundChart.data.labels = ci.labels; compoundChart.data.datasets[0].data = ci.contribSeries; compoundChart.data.datasets[1].data = ci.totalSeries; compoundChart.resize(); compoundChart.update(); return; }
       compoundChart = new Chart(ctx, {
@@ -3018,13 +3124,14 @@
       });
     }
 
-    // ==================== FLASHCARDS (28 CARDS) ====================
+    // ==================== FLASHCARDS (192 CARDS · SM-2 ADAPTIVE) ====================
     function rebuildFlashDeck() {
       const baseLessons = fcState.pillar === 'all' ? LESSONS : LESSONS.filter(l => l.pillarId === fcState.pillar);
       const baseCardIds = getAllSRSCardIds(baseLessons, fcState.cardType || 'all');
       const allCardIds = getAllSRSCardIds(LESSONS, 'all');
       const reviewIds = baseCardIds.filter(cid => state.flashStatus[cid] === 'review');
       const dueIds = baseCardIds.filter(cid => isCardDueToday(cid));
+      const newIds = baseCardIds.filter(cid => isCardNew(cid));
 
       const totalEl = document.getElementById('fc-total-count');
       if (totalEl) totalEl.textContent = baseCardIds.length;
@@ -3042,6 +3149,9 @@
       } else if (fcState.filter === 'due') {
         nextPool = dueIds.length > 0 ? dueIds : baseCardIds;
         if (dueIds.length === 0) { fcState.filter = 'all'; fcState.isShuffled = false; showToast('Tuyệt vời! Chưa có thẻ nào đến hạn ôn hôm nay'); }
+      } else if (fcState.filter === 'daily') {
+        const dailySet = [...dueIds, ...newIds.slice(0, Math.max(0, 10 - dueIds.length))];
+        nextPool = dailySet.length > 0 ? dailySet.slice(0, 15) : baseCardIds.slice(0, 10);
       } else {
         nextPool = baseCardIds;
       }
@@ -3063,35 +3173,46 @@
       const allBtn = document.getElementById('fc-filter-all');
       const revBtn = document.getElementById('fc-filter-review');
       const dueBtn = document.getElementById('fc-filter-due');
-      allBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'all' ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700'}`;
-      revBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'review' ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700'}`;
+      const dailyBtn = document.getElementById('fc-filter-daily');
+      if (allBtn) allBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'all' ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700'}`;
+      if (revBtn) revBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'review' ? 'bg-tealDeep text-white' : 'bg-sand text-slate-700'}`;
       if (dueBtn) dueBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'due' ? 'bg-tealDeep text-white' : 'bg-amber-50 border border-amber-200 text-amber-800'}`;
+      if (dailyBtn) dailyBtn.className = `fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold ${fcState.filter === 'daily' ? 'bg-tealDeep text-white' : 'bg-sageLight text-tealDeep'}`;
     }
 
     function renderFlashcard() {
       const id = fcState.deck[fcState.idx] || (LESSONS[0] && LESSONS[0].id);
       if (!id) return;
       const isLimit = id.endsWith('::limit');
-      const baseId = isLimit ? id.slice(0, -7) : id;
+      const isApply = id.endsWith('::apply');
+      const baseId = (isLimit || isApply) ? id.slice(0, -7) : id;
       const lesson = LESSONS.find(l => l.id === baseId) || LESSONS[0];
       const pillar = PILLARS.find(p => p.id === lesson.pillarId);
 
       document.getElementById('fc-counter').textContent = `Thẻ ${fcState.idx + 1} / ${fcState.deck.length}`;
-      document.getElementById('fc-front-pillar').textContent = `${isLimit ? '⚠️ Ranh giới · ' : ''}${pillar.shortName} · ${lesson.title}`;
+      const typePrefix = isLimit ? '⚠️ Ranh giới · ' : (isApply ? '🎯 Thực chiến · ' : '');
+      document.getElementById('fc-front-pillar').textContent = `${typePrefix}${pillar.shortName} · ${lesson.title}`;
       document.getElementById('fc-front-title').textContent = isLimit
         ? `Khi nào KHÔNG nên áp dụng kỹ thuật "${lesson.title}"?`
-        : lesson.flashQ;
+        : (isApply ? (lesson.applyQ || lesson.flashQ) : lesson.flashQ);
       document.getElementById('fc-back-answer').textContent = isLimit
         ? (lesson.whenNotToUse || 'Luôn đánh giá bối cảnh thực tế trước khi áp dụng.')
-        : lesson.flashA;
-      document.getElementById('fc-back-tip').textContent = isLimit
+        : (isApply ? (lesson.applyA || lesson.flashA) : lesson.flashA);
+      document.getElementById('fc-back-tip').textContent = (isLimit || isApply)
         ? `Gợi nhớ cốt lõi: ${lesson.flashA}`
         : (lesson.summary ? lesson.summary.slice(0, 140) + (lesson.summary.length > 140 ? '…' : '') : '');
       document.getElementById('fc-card-inner').classList.toggle('is-flipped', fcState.flipped);
       const sch = state.flashSchedule && state.flashSchedule[id];
       const badge = document.getElementById('fc-next-due-badge');
-      const intervalDays = sch && sch.level ? SR_INTERVALS[Math.max(0, Math.min(sch.level - 1, 3))] : 1;
-      if (badge) badge.textContent = sch && sch.nextDate ? `Ôn tiếp: ${sch.nextDate} (Mốc ${intervalDays} ngày)` : 'Nhịp ôn 1–3–7–21 ngày';
+      const intervalDays = (sch && sch.interval) || (sch && sch.level ? SR_INTERVALS[Math.max(0, Math.min(sch.level - 1, 3))] : 1);
+      if (badge) badge.textContent = sch && sch.nextDate ? `Ôn tiếp: ${sch.nextDate} (${intervalDays} ngày)` : 'SM-2 thích ứng';
+      if (MOD_V12.previewSM2Intervals) {
+        const ints = MOD_V12.previewSM2Intervals(sch);
+        ints.forEach((d, i) => {
+          const el = document.getElementById(`fc-int-${i}`);
+          if (el) el.textContent = `${d} ngày`;
+        });
+      }
     }
 
     // ==================== ASSESSMENT, MULTI-STEP SCENARIOS & QUIZ ====================
@@ -3242,7 +3363,7 @@
         return;
       }
       if (!scenarioProgress[sc.id] || !scenarioProgress[sc.id].currentNodeId) {
-        scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined };
+        scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined, seed: Math.floor(Math.random() * 1e9) };
       }
       const prog = scenarioProgress[sc.id];
       const node = sc.nodes[prog.currentNodeId] || sc.nodes[sc.startNodeId];
@@ -3252,6 +3373,10 @@
       const liveMeters = MOD_SCEN.computeScenarioMeters
         ? MOD_SCEN.computeScenarioMeters(prog.history, currentChosen)
         : { eff: 50, rel: 50, safe: 50, lastDelta: null };
+      const choiceOrder = MOD_SCEN.getShuffledOrder
+        ? MOD_SCEN.getShuffledOrder(node.choices.length, `${sc.id}:${prog.currentNodeId}:${prog.seed || 1}`)
+        : node.choices.map((_, i) => i);
+      const choiceLetters = ['A', 'B', 'C', 'D'];
 
       stage.innerHTML = `
         <div class="space-y-4">
@@ -3260,7 +3385,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(sc.tag)}</span>
               <span class="text-xs font-bold text-slate-500">${escapeHtml(node.roundLabel || ('Vòng ' + roundNum + ' / ' + sc.totalRounds))}</span>
             </div>
-            <button id="sc-reset-btn" class="text-xs font-bold text-terracotta underline">Chơi lại / Thử nhánh khác</button>
+            <button id="sc-reset-btn" class="v12-btn-44 px-2 text-xs font-bold text-terracotta underline">Chơi lại / Thử nhánh khác</button>
           </div>
 
           ${MOD_SCEN.buildConsequenceHudHtml ? MOD_SCEN.buildConsequenceHudHtml(liveMeters) : ''}
@@ -3268,14 +3393,16 @@
           <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">${escapeHtml(node.situation)}</p>
 
           <div class="space-y-2.5">
-            ${node.choices.map((c, idx) => {
-              const isPicked = pickedInCurrent === idx;
+            ${choiceOrder.map((origIdx, dispPos) => {
+              const c = node.choices[origIdx];
+              const isPicked = pickedInCurrent === origIdx;
               let cls = 'bg-white border-slate-200 hover:border-tealMid text-slate-700';
               if (pickedInCurrent !== undefined) {
                 if (isPicked) cls = c.score >= 8 ? 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold' : 'bg-amber-50 border-amber-400 text-amber-950 font-semibold';
                 else cls = 'bg-white/60 border-slate-200 text-slate-400';
               }
-              return `<button data-sc-choice="${idx}" ${pickedInCurrent !== undefined ? 'disabled' : ''} class="sc-choice-btn w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">${escapeHtml(c.text)}</button>`;
+              const lbl = choiceLetters[dispPos] || String(dispPos + 1);
+              return `<button data-sc-choice="${origIdx}" ${pickedInCurrent !== undefined ? 'disabled' : ''} class="sc-choice-btn w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition ${cls}"><strong class="text-tealDeep">${lbl}.</strong> ${escapeHtml(c.text)}</button>`;
             }).join('')}
           </div>
 
@@ -3287,21 +3414,21 @@
             const maxScore = sc.totalRounds * 10;
             return `
               <div class="p-4 rounded-2xl ${chosen.score >= 8 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} space-y-3 text-xs sm:text-sm">
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold">${chosen.score >= 8 ? '🌟 Phản xạ rất tốt!' : '💡 Hệ quả & Diễn biến nhánh này:'}</span>
-                  <span class="font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-800">Điểm vòng này: ${chosen.score}/10</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-extrabold">${chosen.score >= 8 ? '🌟 Phản xạ rất tốt!' : '💡 Hệ quả nhánh này'}</span>
+                  <span class="shrink-0 whitespace-nowrap font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-800">${chosen.score}/10 điểm</span>
                 </div>
                 <p class="leading-relaxed">${escapeHtml(chosen.reply)}</p>
                 ${!hasNext && MOD_SCEN.buildDebriefHtml ? MOD_SCEN.buildDebriefHtml(sc, prog, chosen, liveMeters, totalScore, maxScore, escapeHtml) : ''}
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                   ${hasNext
-                    ? `<button id="sc-next-step-btn" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Đi tiếp nhánh này (Vòng ${roundNum + 1}) →</button>`
+                    ? `<button id="sc-next-step-btn" class="v12-btn-44 px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Đi tiếp (Vòng ${roundNum + 1}) →</button>`
                     : `<div class="flex flex-wrap items-center gap-3 w-full justify-between">
-                        <span class="font-extrabold text-tealDeep">Tổng điểm nhánh đã đi: ${totalScore} / ${maxScore}</span>
+                        <span class="font-extrabold text-tealDeep">Tổng điểm: ${totalScore} / ${maxScore}</span>
                         <div class="flex flex-wrap items-center gap-3">
-                          <button id="sc-queue-srs-btn" type="button" class="px-3 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">+ Ôn SRS ngày mai</button>
-                          <button id="sc-replay-inline-btn" type="button" class="text-xs font-bold text-terracotta underline">Thử nhánh khác</button>
-                          <button id="sc-open-lesson-btn" type="button" class="font-bold text-tealDeep underline">Đọc chuyên đề liên quan →</button>
+                          <button id="sc-queue-srs-btn" type="button" class="v12-btn-44 px-3 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">+ Ôn SRS ngày mai</button>
+                          <button id="sc-replay-inline-btn" type="button" class="v12-btn-44 text-xs font-bold text-terracotta underline">Thử nhánh khác</button>
+                          <button id="sc-open-lesson-btn" type="button" class="v12-btn-44 font-bold text-tealDeep underline">Đọc bài liên quan →</button>
                         </div>
                        </div>`
                   }
@@ -3332,7 +3459,7 @@
           renderScenarios();
         });
       });
-      const resetAction = () => { scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined }; renderScenarios(); };
+      const resetAction = () => { scenarioProgress[sc.id] = { currentNodeId: sc.startNodeId, history: [], pickedChoiceIdx: undefined, seed: Math.floor(Math.random() * 1e9) }; renderScenarios(); };
       const scResetBtn = document.getElementById('sc-reset-btn'); if (scResetBtn) scResetBtn.addEventListener('click', resetAction);
       const replayInline = document.getElementById('sc-replay-inline-btn');
       if (replayInline) replayInline.addEventListener('click', resetAction);
@@ -3352,7 +3479,7 @@
           if (!state.flashSchedule) state.flashSchedule = {};
           if (!state.flashStatus) state.flashStatus = {};
           const tomorrow = addDaysISO(1);
-          [sc.lessonId, `${sc.lessonId}::limit`].forEach(cid => {
+          [sc.lessonId, `${sc.lessonId}::limit`, `${sc.lessonId}::apply`].forEach(cid => {
             state.flashStatus[cid] = 'review';
             state.flashSchedule[cid] = { level: 0, nextDate: tomorrow };
           });
@@ -3390,7 +3517,7 @@
       indices = shuffleArr(indices);
       if (mode === 'quick15' && pf === 'all') indices = indices.slice(0, 15);
       const items = indices.map(qIdx => ({ qIdx, optOrder: shuffleArr([0, 1, 2, 3]) }));
-      state.quizSession = { mode, pillarFilter: pf, items, idx: 0, score: 0, answered: false, selected: null, finished: false, missedLessonIds: [] };
+      state.quizSession = { mode, pillarFilter: pf, items, idx: 0, score: 0, answered: false, selected: null, finished: false, missedLessonIds: [], missedQIndices: [] };
       saveState();
       return state.quizSession;
     }
@@ -3411,6 +3538,11 @@
         if (pct < 60) msg = 'Hãy ôn thêm bằng Kho Flashcards và các chuyên đề trong Thư viện nhé.';
         else if (pct < 80) msg = 'Nền tảng của bạn khá tốt! Củng cố thêm vài tình huống chuyên sâu là hoàn hảo.';
         const missedIds = Array.from(new Set(qs.missedLessonIds || [])).filter(id => LESSONS.some(l => l.id === id));
+        const missedQList = Array.from(new Set(qs.missedQIndices || [])).filter(qi => Number.isInteger(qi) && qi >= 0 && qi < QUIZ_QUESTIONS.length);
+        const fallbackMissedQ = missedQList.length ? missedQList : QUIZ_QUESTIONS.map((q, qi) => (q.lessonId && missedIds.includes(q.lessonId) ? qi : -1)).filter(qi => qi >= 0);
+        const retryMissedBtnHtml = fallbackMissedQ.length
+          ? `<button id="quiz-retry-missed-btn" type="button" class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-bold hover:opacity-90 transition shadow-sm">Làm lại ${fallbackMissedQ.length} câu vừa sai</button>`
+          : '';
         const missedHtml = missedIds.length ? `
           <div class="max-w-xl mx-auto text-left p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
             <div class="text-xs font-extrabold text-amber-900">Chuyên đề cần củng cố (đã tự động thêm vào hàng đợi ôn SRS):</div>
@@ -3421,7 +3553,9 @@
               }).join('')}
             </div>
           </div>` : '';
-        container.innerHTML = `<div class="text-center py-6 space-y-4"><div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-tealDeep text-white text-2xl font-extrabold shadow-md">${qs.score}/${total}</div><h3 class="text-xl font-extrabold text-tealDeep">Kết quả: ${pct}% chính xác</h3><p class="text-sm text-slate-600 max-w-md mx-auto">${msg}</p>${missedHtml}<div class="flex flex-wrap justify-center gap-3 pt-2"><button id="quiz-retry-inline" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">Làm lại trắc nghiệm</button><button id="quiz-go-lib" type="button" class="px-5 py-2.5 rounded-xl bg-sand text-tealDeep text-sm font-bold hover:opacity-90 transition">Xem Thư viện ${LESSONS.length} chuyên đề</button></div></div>`;
+        container.innerHTML = `<div class="text-center py-6 space-y-4"><div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-tealDeep text-white text-2xl font-extrabold shadow-md">${qs.score}/${total}</div><h3 class="text-xl font-extrabold text-tealDeep">Kết quả: ${pct}% chính xác</h3><p class="text-sm text-slate-600 max-w-md mx-auto">${msg}</p>${missedHtml}<div class="flex flex-wrap justify-center gap-3 pt-2">${retryMissedBtnHtml}<button id="quiz-retry-inline" type="button" class="px-5 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-bold hover:bg-tealMid transition">Làm lại trắc nghiệm</button><button id="quiz-go-lib" type="button" class="px-5 py-2.5 rounded-xl bg-sand text-tealDeep text-sm font-bold hover:opacity-90 transition">Xem Thư viện ${LESSONS.length} chuyên đề</button></div></div>`;
+        const retryMissedBtn = document.getElementById('quiz-retry-missed-btn');
+        if (retryMissedBtn) retryMissedBtn.addEventListener('click', () => startRetryMissedQuiz(fallbackMissedQ));
         document.getElementById('quiz-retry-inline').addEventListener('click', resetQuiz);
         document.getElementById('quiz-go-lib').addEventListener('click', () => switchView('library'));
         container.querySelectorAll('[data-quiz-open-lesson]').forEach(b => b.addEventListener('click', () => openLessonModal(b.dataset.quizOpenLesson)));
@@ -3463,14 +3597,18 @@
         qs.answered = true; qs.selected = chosen;
         if (chosen === correctDisplayIdx) {
           qs.score += 1;
-        } else if (qObj.lessonId) {
-          if (!Array.isArray(qs.missedLessonIds)) qs.missedLessonIds = [];
-          if (!qs.missedLessonIds.includes(qObj.lessonId)) qs.missedLessonIds.push(qObj.lessonId);
-          if (!state.flashStatus) state.flashStatus = {};
-          if (!state.flashSchedule) state.flashSchedule = {};
-          state.flashStatus[qObj.lessonId] = 'review';
-          state.flashSchedule[qObj.lessonId] = { level: 0, nextDate: getTodayISO() };
-          renderHomeSRSBanner();
+        } else {
+          if (!Array.isArray(qs.missedQIndices)) qs.missedQIndices = [];
+          if (!qs.missedQIndices.includes(item.qIdx)) qs.missedQIndices.push(item.qIdx);
+          if (qObj.lessonId) {
+            if (!Array.isArray(qs.missedLessonIds)) qs.missedLessonIds = [];
+            if (!qs.missedLessonIds.includes(qObj.lessonId)) qs.missedLessonIds.push(qObj.lessonId);
+            if (!state.flashStatus) state.flashStatus = {};
+            if (!state.flashSchedule) state.flashSchedule = {};
+            state.flashStatus[qObj.lessonId] = 'review';
+            state.flashSchedule[qObj.lessonId] = { level: 0, nextDate: getTodayISO() };
+            renderHomeSRSBanner();
+          }
         }
         saveState();
         renderQuiz();
@@ -3493,16 +3631,38 @@
         renderQuiz();
       });
     }
+    function startRetryMissedQuiz(qIndices) {
+      const valid = Array.from(new Set(qIndices || [])).filter(qi => Number.isInteger(qi) && qi >= 0 && qi < QUIZ_QUESTIONS.length);
+      if (!valid.length) { resetQuiz(); return; }
+      const items = valid.map(qi => ({
+        qIdx: qi,
+        optOrder: shuffleArray(QUIZ_QUESTIONS[qi].options.map((_, i) => i))
+      }));
+      state.quizSession = {
+        mode: 'missed',
+        pillarFilter: state.quizSession ? state.quizSession.pillarFilter : 'all',
+        items,
+        idx: 0,
+        score: 0,
+        answered: false,
+        selected: null,
+        finished: false,
+        missedLessonIds: [],
+        missedQIndices: []
+      };
+      saveState();
+      renderQuiz();
+      showToast(`Đang luyện lại ${items.length} câu vừa sai`);
+    }
     function resetQuiz() { ensureQuizSession(true); renderQuiz(); }
 
     // ==================== BACKUP / RESTORE ====================
     function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); document.getElementById('backup-import-text').value = ''; refreshIcons(); }
     function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
     function exportBackupFile() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'cam_nang_ky_nang_song_backup.json';
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      if (MOD_BKTHEME.downloadJsonFile) {
+        MOD_BKTHEME.downloadJsonFile(state, 'cam_nang_ky_nang_song_backup.json');
+      }
       state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
       showToast('Đã tải tệp sao lưu JSON');
     }
@@ -3553,34 +3713,80 @@
       document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.nav)));
       document.getElementById('brand-btn').addEventListener('click', () => switchView('home'));
       document.getElementById('header-progress-btn').addEventListener('click', () => switchView('library'));
-      // Mobile navigation handled exclusively by #ios-bottom-tab-bar
+      document.getElementById('header-sos-btn')?.addEventListener('click', () => {
+        state.activeToolTab = 'sos';
+        switchView('tools', { openToolOnMobile: true });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
 
-      // Theme & Backup
+      // v12.0: 5-Mode Theme Switcher (Auto / Light / Sepia / Dark / OLED)
+      const THEME_TOASTS = {
+        light: 'Đã chuyển sang Chế độ Sáng',
+        sepia: 'Đã bật Chế độ Giấy ấm (Sepia) dịu mắt',
+        dark: 'Đã chuyển sang Chế độ Tối',
+        oled: 'Đã bật Chế độ Đen OLED tiết kiệm pin',
+        auto: 'Giao diện tự động theo hệ thống'
+      };
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-        if (state.theme === 'oled') {
-          state.theme = 'light';
-          showToast('Đã chuyển sang Chế độ Sáng');
-        } else if (isDarkTheme()) {
-          state.theme = 'oled';
-          showToast('Đã bật Chế độ Tối OLED (Đen sâu tiết kiệm pin)');
-        } else {
-          state.theme = 'dark';
-          showToast('Đã chuyển sang Chế độ Tối');
-        }
+        state.theme = MOD_BKTHEME.getNextTheme ? MOD_BKTHEME.getNextTheme(state.theme) : (isDarkTheme() ? 'light' : 'dark');
         saveState();
         applyTheme();
+        showToast(THEME_TOASTS[state.theme] || 'Đã đổi giao diện');
       });
       document.querySelectorAll('.profile-theme-btn').forEach(tb => {
         tb.addEventListener('click', () => {
-          const choice = tb.dataset.themeChoice;
-          if (!choice) return;
-          state.theme = choice;
+          const ch = tb.dataset.themeChoice;
+          if (!ch) return;
+          state.theme = ch;
           saveState();
           applyTheme();
-          const labels = { auto: 'Tự động theo iOS', light: 'Sáng', dark: 'Tối', oled: 'Tối OLED (Đen sâu)' };
-          showToast(`Giao diện: ${labels[choice] || choice}`);
+          showToast(THEME_TOASTS[ch] || 'Đã đổi giao diện');
         });
       });
+
+      // v12.0: Live Audio Bar controls
+      document.getElementById('modal-audio-bar-prev')?.addEventListener('click', () => jumpAudioChunk(-1));
+      document.getElementById('modal-audio-bar-next')?.addEventListener('click', () => jumpAudioChunk(1));
+      document.getElementById('modal-audio-bar-stop')?.addEventListener('click', () => stopAudioReader());
+
+      // v12.0: Library View Mode Toggle (Grouped 8 Pillars Accordion vs Flat List)
+      document.getElementById('lib-view-mode-btn')?.addEventListener('click', () => {
+        libViewMode = libViewMode === 'grouped' ? 'list' : 'grouped';
+        renderLibrary();
+      });
+
+      // v12.0: Offer A vs Offer B Comparator inputs
+      ['cmp-a-gross', 'cmp-a-months', 'cmp-a-ins', 'cmp-b-gross', 'cmp-b-months', 'cmp-b-ins'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener('input', updateOfferComparison); el.addEventListener('change', updateOfferComparison); }
+      });
+
+      // v12.0: Wheel of Life Snapshot Save
+      document.getElementById('wheel-save-snapshot-btn')?.addEventListener('click', () => {
+        if (!Array.isArray(state.wheelSnapshots)) state.wheelSnapshots = [];
+        const today = getTodayISO();
+        const snap = { date: today, scores: { ...state.wheelScores } };
+        const existingIdx = state.wheelSnapshots.findIndex(s => s.date === today);
+        if (existingIdx >= 0) state.wheelSnapshots[existingIdx] = snap;
+        else state.wheelSnapshots.push(snap);
+        if (state.wheelSnapshots.length > 12) state.wheelSnapshots = state.wheelSnapshots.slice(-12);
+        saveState();
+        renderRadarChart('assessRadarChart', 'assess');
+        renderRadarChart('homeRadarChart', 'home');
+        showToast(`Đã lưu mốc Bánh xe Cuộc đời (${today}) để so sánh tiến bộ!`);
+      });
+
+      // v12.0: Floating Back-to-Top FAB
+      const backTopBtn = document.getElementById('back-to-top-fab');
+      if (backTopBtn) {
+        const syncBackTop = () => backTopBtn.classList.toggle('is-visible', window.scrollY > 520);
+        window.addEventListener('scroll', syncBackTop, { passive: true });
+        backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // v12.0: Request persistent storage where supported (helps prevent Safari/browser storage eviction)
+      try { if (navigator.storage && typeof navigator.storage.persist === 'function') navigator.storage.persist().catch(() => {}); } catch (e) {}
+
       const audioRateSel = document.getElementById('modal-audio-rate');
       if (audioRateSel) {
         audioRateSel.value = String(state.ttsRate || 1);
@@ -3588,7 +3794,7 @@
           const nextRate = Number(audioRateSel.value) || 1;
           state.ttsRate = nextRate;
           saveState();
-          if (isSpeakingLesson) jumpAudioChunk(0);
+          if (audioReaderCtrl.isSpeaking()) jumpAudioChunk(0);
         });
       }
       document.getElementById('backup-nudge-now-btn')?.addEventListener('click', exportBackupFile);
@@ -3653,168 +3859,88 @@
         if (e.target.id === 'diagram-lightbox') closeDiagramLightbox();
       });
 
-      // v9.0: Shared Unified Search Engine (Home Quick Search + Global Spotlight Modal)
-      function renderUnifiedSearchResults(val, containerEl, onPicked) {
-        const lessonMatches = LESSONS
-          .filter(l => matchesViQuery(l.title + ' ' + l.summary + ' ' + (l.flashQ || '') + ' ' + (l.mechanism || '') + ' ' + (l.searchText || ''), val))
-          .sort((a, b) => scoreLessonMatch(b, val) - scoreLessonMatch(a, val))
-          .slice(0, 5);
-        const sitMatches = SITUATION_HUB
-          .filter(s => matchesViQuery(s.title + ' ' + s.desc, val))
-          .slice(0, 2);
-        const tplMatches = TEMPLATES_DATA
-          .map((t, idx) => ({ ...t, idx }))
-          .filter(t => matchesViQuery(t.title + ' ' + t.tag + ' ' + t.body, val))
-          .slice(0, 2);
-        const glossMatches = GLOSSARY_TERMS
-          .filter(g => matchesViQuery(g.term + ' ' + g.cat + ' ' + g.def, val))
-          .slice(0, 2);
-        const scenMatches = SCENARIOS
-          .filter(sc => matchesViQuery(sc.title + ' ' + sc.tag, val))
-          .slice(0, 3);
-
-        const rows = [];
-        lessonMatches.forEach(m => {
-          const p = PILLARS.find(x => x.id === m.pillarId);
-          rows.push(`<button type="button" data-qtype="lesson" data-qid="${escapeHtml(m.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(m.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep shrink-0">${escapeHtml(p ? p.shortName : 'Chuyên đề')}</span></button>`);
-        });
-        sitMatches.forEach(s => {
-          rows.push(`<button type="button" data-qtype="sit" data-qid="${escapeHtml(s.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${s.icon} ${escapeHtml(s.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Tình huống</span></button>`);
-        });
-        tplMatches.forEach(t => {
-          rows.push(`<button type="button" data-qtype="tpl" data-qid="${t.idx}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(t.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 shrink-0">Mẫu văn bản</span></button>`);
-        });
-        scenMatches.forEach(sc => {
-          rows.push(`<button type="button" data-qtype="scenario" data-qid="${escapeHtml(sc.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(sc.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 shrink-0">Mô phỏng 3 vòng</span></button>`);
-        });
-        glossMatches.forEach(g => {
-          rows.push(`<button type="button" data-qtype="gloss" data-qid="${escapeHtml(g.term)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(g.term)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sand text-slate-700 shrink-0">Thuật ngữ</span></button>`);
-        });
-
-        if (rows.length === 0) {
-          containerEl.innerHTML = '<div class="p-3 text-xs text-slate-500">Không tìm thấy chuyên đề, tình huống, mẫu biểu hay thuật ngữ khớp từ khóa.</div>';
-          return;
-        }
-        containerEl.innerHTML = rows.join('');
-        containerEl.querySelectorAll('[data-qtype]').forEach(b => b.addEventListener('click', () => {
-          const qt = b.dataset.qtype;
-          const qid = b.dataset.qid;
-          if (onPicked) onPicked();
-          if (qt === 'lesson') {
-            openLessonModal(qid);
-          } else if (qt === 'sit') {
-            activeSituationId = qid;
-            switchView('home');
-            renderSituationHub();
-            setTimeout(() => document.getElementById('situation-hub-detail')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-          } else if (qt === 'tpl') {
-            activeTemplateGroup = 'all';
-            state.activeToolTab = 'templates';
-            switchView('tools', { openToolOnMobile: true });
-            setTimeout(() => {
-              const card = document.querySelector(`[data-tpl-idx="${qid}"]`);
-              if (card) {
-                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                card.classList.add('search-jump-highlight');
-                setTimeout(() => card.classList.remove('search-jump-highlight'), 2200);
+      // v11.0: Shared Unified Search Engine & Global Spotlight delegated to MOD_SEARCH
+      const unifiedSearchCtrl = MOD_SEARCH.initUnifiedSearch
+        ? MOD_SEARCH.initUnifiedSearch({
+            getData: () => ({
+              lessons: LESSONS,
+              pillars: PILLARS,
+              situations: SITUATION_HUB,
+              templates: TEMPLATES_DATA,
+              glossary: GLOSSARY_TERMS,
+              scenarios: SCENARIOS
+            }),
+            escapeHtml,
+            matchesViQuery,
+            scoreLessonMatch,
+            preloadScenarios: (onLoaded) => {
+              if (scenarioIndexLoaded) return;
+              ensureScenarioIndexLoaded().then(() => { if (typeof onLoaded === 'function') onLoaded(); }).catch(() => {});
+            },
+            onIconsRefresh: refreshIcons,
+            onSelect: (qt, qid) => {
+              if (qt === 'lesson') {
+                openLessonModal(qid);
+              } else if (qt === 'sit') {
+                activeSituationId = qid;
+                switchView('home');
+                renderSituationHub();
+                setTimeout(() => document.getElementById('situation-hub-detail')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+              } else if (qt === 'tpl') {
+                activeTemplateGroup = 'all';
+                state.activeToolTab = 'templates';
+                switchView('tools', { openToolOnMobile: true });
+                setTimeout(() => {
+                  const card = document.querySelector(`[data-tpl-idx="${qid}"]`);
+                  if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.add('search-jump-highlight');
+                    setTimeout(() => card.classList.remove('search-jump-highlight'), 2200);
+                  }
+                }, 80);
+              } else if (qt === 'scenario') {
+                setAssessSubTab('scenarios');
+                switchView('assess');
+                ensureAssessDataLoaded().then(() => {
+                  const matched = SCENARIOS.find(s => s.id === qid);
+                  if (matched) {
+                    activeScenarioPillar = getScenarioPillarId(matched) || 'all';
+                    activeScenarioStatus = 'all';
+                    activeScenarioQuery = '';
+                    const scSearch = document.getElementById('scenario-search-input');
+                    if (scSearch) scSearch.value = '';
+                    activeScenarioId = matched.id;
+                    renderScenarios();
+                  }
+                }).catch(() => {});
+              } else if (qt === 'gloss') {
+                setLibrarySubTab('glossary');
+                switchView('library');
+                const gs = document.getElementById('glossary-search');
+                if (gs) gs.value = qid;
+                renderGlossary(qid);
+                setTimeout(() => document.getElementById('glossary-grid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
               }
-            }, 80);
-          } else if (qt === 'scenario') {
-            setAssessSubTab('scenarios');
-            switchView('assess');
-            ensureAssessDataLoaded().then(() => {
-              const matched = SCENARIOS.find(s => s.id === qid);
-              if (matched) {
-                activeScenarioPillar = getScenarioPillarId(matched) || 'all';
-                activeScenarioStatus = 'all';
-                activeScenarioQuery = '';
-                const scSearch = document.getElementById('scenario-search-input');
-                if (scSearch) scSearch.value = '';
-                activeScenarioId = matched.id;
-                renderScenarios();
-              }
-            }).catch(() => {});
-          } else if (qt === 'gloss') {
-            setLibrarySubTab('glossary');
-            switchView('library');
-            const gs = document.getElementById('glossary-search');
-            if (gs) gs.value = qid;
-            renderGlossary(qid);
-            setTimeout(() => document.getElementById('glossary-grid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-          }
-        }));
-      }
-
+            }
+          })
+        : { openGlobalSearch: () => {}, closeGlobalSearch: () => {} };
+      const openGlobalSearch = unifiedSearchCtrl.openGlobalSearch;
+      const closeGlobalSearch = unifiedSearchCtrl.closeGlobalSearch;
       const quickInput = document.getElementById('home-quick-search');
       const quickDrop = document.getElementById('home-search-dropdown');
-      const preloadScenariosForQuickSearch = () => {
-        if (scenarioIndexLoaded) return;
-        ensureScenarioIndexLoaded().then(() => {
-          const curVal = quickInput.value.trim();
-          if (curVal && !quickDrop.classList.contains('hidden')) {
-            renderUnifiedSearchResults(curVal, quickDrop, () => { quickDrop.classList.add('hidden'); quickInput.value = ''; });
-          }
-        }).catch(() => {});
-      };
-      quickInput.addEventListener('focus', preloadScenariosForQuickSearch);
-      quickInput.addEventListener('input', () => {
-        const val = quickInput.value.trim();
-        if (!val) { quickDrop.classList.add('hidden'); return; }
-        preloadScenariosForQuickSearch();
-        renderUnifiedSearchResults(val, quickDrop, () => { quickDrop.classList.add('hidden'); quickInput.value = ''; });
-        quickDrop.classList.remove('hidden');
-      });
-
-      const gsModal = document.getElementById('global-search-modal');
-      const gsInput = document.getElementById('global-search-input');
-      const gsResults = document.getElementById('global-search-results');
-      const openGlobalSearch = () => {
-        if (!gsModal) return;
-        ensureScenarioIndexLoaded().then(() => {
-          if (gsModal && !gsModal.classList.contains('hidden') && gsInput && gsResults && gsInput.value.trim()) {
-            renderUnifiedSearchResults(gsInput.value.trim(), gsResults, closeGlobalSearch);
-          }
-        }).catch(() => {});
-        gsModal.classList.remove('hidden');
-        if (gsInput) { gsInput.value = ''; setTimeout(() => gsInput.focus(), 40); }
-        if (gsResults) gsResults.innerHTML = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...)</div>';
-        refreshIcons();
-      };
-      const closeGlobalSearch = () => {
-        if (gsModal) gsModal.classList.add('hidden');
-      };
-      document.getElementById('header-search-btn')?.addEventListener('click', openGlobalSearch);
-      document.getElementById('global-search-close')?.addEventListener('click', closeGlobalSearch);
-      if (gsModal) gsModal.addEventListener('click', (e) => { if (e.target === gsModal) closeGlobalSearch(); });
-      if (gsInput && gsResults) {
-        gsInput.addEventListener('input', () => {
-          const val = gsInput.value.trim();
-          if (!val) {
-            gsResults.innerHTML = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...)</div>';
-            return;
-          }
-          renderUnifiedSearchResults(val, gsResults, closeGlobalSearch);
-        });
-        gsInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && gsInput.value.trim()) {
-            const q = gsInput.value.trim();
-            closeGlobalSearch();
-            setLibrarySubTab('lessons');
-            filterState.query = q; filterState.pillar = 'all';
-            document.getElementById('library-search').value = q;
+      if (quickInput && quickDrop) {
+        quickInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            quickDrop.classList.add('hidden');
+            filterState.query = quickInput.value; filterState.pillar = 'all';
+            document.getElementById('library-search').value = quickInput.value;
             switchView('library');
           }
         });
+        document.addEventListener('click', (e) => {
+          if (!quickInput.contains(e.target) && !quickDrop.contains(e.target)) quickDrop.classList.add('hidden');
+        });
       }
-      quickInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          quickDrop.classList.add('hidden');
-          filterState.query = quickInput.value; filterState.pillar = 'all';
-          document.getElementById('library-search').value = quickInput.value;
-          switchView('library');
-        }
-      });
-      document.addEventListener('click', (e) => { if (!quickInput.contains(e.target) && !quickDrop.contains(e.target)) quickDrop.classList.add('hidden'); });
 
       // Library filters
       document.getElementById('library-search').addEventListener('input', (e) => { filterState.query = e.target.value; renderLibrary(); });
@@ -3857,10 +3983,24 @@
       // Modal controls + Reading progress bar + Quick TOC jump
       const modalEl = document.getElementById('lesson-modal');
       modalEl.addEventListener('scroll', () => {
+        const st = modalEl.scrollTop;
         const maxScroll = modalEl.scrollHeight - modalEl.clientHeight;
-        const pct = maxScroll > 0 ? Math.min(100, Math.round((modalEl.scrollTop / maxScroll) * 100)) : 0;
+        const pct = maxScroll > 0 ? Math.min(100, Math.round((st / maxScroll) * 100)) : 0;
         document.getElementById('reader-progress-bar').style.width = `${pct}%`;
-      });
+        const topbar = document.getElementById('lesson-modal-drag-handle');
+        const moreMenu = document.getElementById('modal-more-menu');
+        const menuOpen = moreMenu && !moreMenu.classList.contains('hidden');
+        if (topbar) {
+          if (menuOpen || st <= 56) {
+            topbar.classList.remove('is-topbar-hidden');
+          } else if (st - lastModalScrollTop > 14 && st > 72) {
+            topbar.classList.add('is-topbar-hidden');
+          } else if (lastModalScrollTop - st > 10) {
+            topbar.classList.remove('is-topbar-hidden');
+          }
+        }
+        lastModalScrollTop = st;
+      }, { passive: true });
 
       document.getElementById('modal-close-btn').addEventListener('click', closeLessonModal);
       modalEl.addEventListener('click', (e) => { if (e.target.id === 'lesson-modal') closeLessonModal(); });
@@ -3869,7 +4009,6 @@
       document.getElementById('modal-audio-btn').addEventListener('click', toggleAudioReader);
       document.getElementById('modal-audio-prev')?.addEventListener('click', () => jumpAudioChunk(-1));
       document.getElementById('modal-audio-next')?.addEventListener('click', () => jumpAudioChunk(1));
-      document.getElementById('modal-audio-rate').addEventListener('change', () => { if (isSpeakingLesson) { stopAudioReader(); toggleAudioReader(); } });
       document.querySelectorAll('.persona-btn').forEach(btn => btn.addEventListener('click', () => {
         activePersona = btn.dataset.persona;
         document.querySelectorAll('.persona-btn').forEach(b => {
@@ -3990,73 +4129,68 @@
       });
       syncMoneyReadoutHints();
 
-      // Flashcards controls + iOS Swipe Gestures (Right = Known, Left = Review)
+      // Flashcards controls + v12.0 Live Touch Swipe & SM-2 4-Level Adaptive Scheduling
       const fcArea = document.getElementById('fc-click-area');
-      let fcTouchX = 0, fcTouchY = 0, fcSwiped = false;
-      fcArea.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        fcTouchX = e.touches[0].clientX;
-        fcTouchY = e.touches[0].clientY;
-        fcSwiped = false;
-      }, { passive: true });
-      fcArea.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - fcTouchX;
-        const dy = e.touches[0].clientY - fcTouchY;
-        if (Math.abs(dx) > 25 && Math.abs(dx) > Math.abs(dy)) {
-          fcArea.classList.toggle('swiping-right', dx > 45);
-          fcArea.classList.toggle('swiping-left', dx < -45);
+      const fcCardInner = document.getElementById('fc-card-inner');
+      const applyFlashcardSM2 = (quality) => {
+        const id = fcState.deck[fcState.idx];
+        if (!id) return;
+        if (!state.flashSchedule) state.flashSchedule = {};
+        const prev = state.flashSchedule[id];
+        const nextSch = MOD_V12.scheduleSM2
+          ? MOD_V12.scheduleSM2(prev, quality, addDaysISO)
+          : { step: quality <= 0 ? 0 : 1, reps: quality <= 0 ? 0 : 1, interval: quality <= 0 ? 1 : 3, ef: 2.5, nextDate: quality <= 0 ? getTodayISO() : addDaysISO(3), status: quality <= 0 ? 'review' : 'known' };
+        state.flashStatus[id] = nextSch.status;
+        state.flashSchedule[id] = {
+          level: Math.min(4, nextSch.reps || 0),
+          reps: nextSch.reps,
+          interval: nextSch.interval,
+          ef: nextSch.ef,
+          nextDate: quality <= 0 ? getTodayISO() : nextSch.nextDate
+        };
+        saveState();
+        fcState.flipped = false;
+        if (fcState.filter === 'all' || fcState.filter === 'daily') {
+          fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
         }
-      }, { passive: true });
-      fcArea.addEventListener('touchend', (e) => {
-        fcArea.classList.remove('swiping-right', 'swiping-left');
-        if (!e.changedTouches || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - fcTouchX;
-        const dy = e.changedTouches[0].clientY - fcTouchY;
-        if (Math.abs(dx) >= 65 && Math.abs(dy) < 55) {
-          fcSwiped = true;
-          if (dx > 0) document.getElementById('fc-mark-known').click();
-          else document.getElementById('fc-mark-review').click();
-        }
-      }, { passive: true });
+        rebuildFlashDeck();
+        const msgMap = [
+          'Đặt lại ôn hôm nay (Quên)',
+          `Ôn lại sau ${nextSch.interval} ngày (Khó)`,
+          `Đã nhớ ✓ Ôn tiếp sau ${nextSch.interval} ngày`,
+          `Thuộc chắc ★ Ôn tiếp sau ${nextSch.interval} ngày`
+        ];
+        showToast(msgMap[quality] || 'Đã cập nhật lịch ôn SM-2');
+      };
+
+      const fcSwipeCtrl = MOD_V12.initFlashcardSwipe
+        ? MOD_V12.initFlashcardSwipe({
+            sceneEl: fcArea,
+            cardEl: fcCardInner,
+            onSwipeRight: () => applyFlashcardSM2(2),
+            onSwipeLeft: () => applyFlashcardSM2(0)
+          })
+        : null;
       fcArea.addEventListener('click', () => {
-        if (fcSwiped) { fcSwiped = false; return; }
+        if (fcSwipeCtrl && fcSwipeCtrl.wasJustSwiped()) return;
         fcState.flipped = !fcState.flipped;
         renderFlashcard();
       });
       document.getElementById('fc-prev-btn').addEventListener('click', () => { if (!fcState.deck.length) return; fcState.idx = (fcState.idx - 1 + fcState.deck.length) % fcState.deck.length; fcState.flipped = false; renderFlashcard(); });
       document.getElementById('fc-next-btn').addEventListener('click', () => { if (!fcState.deck.length) return; fcState.idx = (fcState.idx + 1) % fcState.deck.length; fcState.flipped = false; renderFlashcard(); });
-      document.getElementById('fc-mark-known').addEventListener('click', () => {
-        const id = fcState.deck[fcState.idx];
-        if (!id) return;
-        const canAdvance = isCardNew(id) || isCardDueToday(id);
-        state.flashStatus[id] = 'known';
-        if (!state.flashSchedule) state.flashSchedule = {};
-        const prevLv = (state.flashSchedule[id] && state.flashSchedule[id].level) || 0;
-        const nextLv = canAdvance ? Math.min(4, prevLv + 1) : Math.max(1, prevLv);
-        const days = SR_INTERVALS[nextLv - 1];
-        if (canAdvance) {
-          state.flashSchedule[id] = { level: nextLv, nextDate: addDaysISO(days) };
-        }
-        saveState();
-        fcState.flipped = false;
-        if (fcState.filter === 'all') {
-          fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
-        }
-        rebuildFlashDeck();
-        showToast(canAdvance ? `Đã thuộc ✓ Lịch ôn tiếp theo sau ${days} ngày` : 'Thẻ này đã ôn xong hôm nay (giữ nguyên mốc lịch)');
+      document.querySelectorAll('[data-sm2-q]').forEach(btn => {
+        btn.addEventListener('click', () => applyFlashcardSM2(Number(btn.dataset.sm2Q)));
       });
-      document.getElementById('fc-mark-review').addEventListener('click', () => {
-        const id = fcState.deck[fcState.idx];
-        if (!id) return;
-        state.flashStatus[id] = 'review';
-        if (!state.flashSchedule) state.flashSchedule = {};
-        state.flashSchedule[id] = { level: 0, nextDate: getTodayISO() };
-        saveState();
-        fcState.flipped = false;
-        fcState.idx = (fcState.idx + 1) % Math.max(1, fcState.deck.length);
-        rebuildFlashDeck(); showToast('Đã đặt lại lịch ôn về hôm nay (Đến hạn)');
-      });
+      const fcFilterToggle = document.getElementById('fc-filter-toggle-btn');
+      const fcFilterDrawer = document.getElementById('fc-filter-drawer');
+      if (fcFilterToggle && fcFilterDrawer) {
+        fcFilterToggle.addEventListener('click', () => {
+          const isHidden = fcFilterDrawer.classList.toggle('hidden');
+          fcFilterDrawer.classList.toggle('flex', !isHidden);
+          fcFilterToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+      document.getElementById('fc-filter-daily')?.addEventListener('click', () => { fcState.filter = 'daily'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       document.getElementById('fc-filter-all').addEventListener('click', () => { fcState.filter = 'all'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       document.getElementById('fc-filter-review').addEventListener('click', () => { fcState.filter = 'review'; fcState.isShuffled = false; fcState.idx = 0; fcState.flipped = false; rebuildFlashDeck(); });
       const fcDueBtn = document.getElementById('fc-filter-due');
@@ -4229,245 +4363,48 @@
         });
       }
 
-      // iOS Sheet Pull-to-Dismiss on Lesson Modal Drag Handle (v8.2)
+      // v11.0: Native iOS Touch Gestures delegated to MOD_GESTURES
       const dragHandle = document.getElementById('lesson-modal-drag-handle');
       const modalSheet = document.getElementById('lesson-modal-sheet');
-      const lModalForPull = document.getElementById('lesson-modal');
-      if (dragHandle && modalSheet && lModalForPull) {
-        let pullStartY = 0, pullStartX = 0, pullDy = 0, isPulling = false;
-        const resetPull = () => {
-          isPulling = false;
-          pullDy = 0;
-          modalSheet.classList.remove('is-dragging');
-          modalSheet.style.transform = '';
-        };
-        dragHandle.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1 || lModalForPull.scrollTop > 2) return;
-          if (e.target && e.target.closest && e.target.closest('button, select, input, #modal-more-menu')) return;
-          pullStartY = e.touches[0].clientY;
-          pullStartX = e.touches[0].clientX;
-          pullDy = 0;
-          isPulling = true;
-          modalSheet.classList.add('is-dragging');
-        }, { passive: true });
-        dragHandle.addEventListener('touchmove', (e) => {
-          if (!isPulling || e.touches.length !== 1) return;
-          const dy = e.touches[0].clientY - pullStartY;
-          const dx = Math.abs(e.touches[0].clientX - pullStartX);
-          if (dy > 8 && dy > dx) {
-            if (e.cancelable) e.preventDefault();
-            pullDy = Math.min(260, dy);
-            modalSheet.style.transform = `translateY(${pullDy}px)`;
-          }
-        }, { passive: false });
-        dragHandle.addEventListener('touchend', () => {
-          if (!isPulling) return;
-          const shouldClose = pullDy >= 95;
-          resetPull();
-          if (shouldClose) closeLessonModal();
-        }, { passive: true });
-        dragHandle.addEventListener('touchcancel', resetPull, { passive: true });
-      }
-
-      // v10.1: Lesson Modal Gestures — Left-Edge Swipe-Back to List + In-Body Reader Sub-tab Swipe
       const lModal = document.getElementById('lesson-modal');
-      if (lModal) {
-        let edgeIndicator = document.getElementById('edge-back-indicator');
-        if (!edgeIndicator && document.body) {
-          edgeIndicator = document.createElement('div');
-          edgeIndicator.id = 'edge-back-indicator';
-          edgeIndicator.setAttribute('aria-hidden', 'true');
-          edgeIndicator.textContent = '← Danh sách';
-          document.body.appendChild(edgeIndicator);
-        }
-        let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-        let ignoreSwipe = false, isEdgeZone = false, isEdgeDragging = false, edgeDx = 0;
-
-        const resetEdgeDrag = (animateBack = false) => {
-          isEdgeZone = false;
-          isEdgeDragging = false;
-          edgeDx = 0;
-          if (edgeIndicator) {
-            edgeIndicator.style.opacity = '0';
-            edgeIndicator.style.transform = 'translateY(-50%) translateX(-12px)';
-          }
-          if (modalSheet) {
-            modalSheet.classList.remove('is-dragging');
-            if (animateBack) {
-              modalSheet.classList.add('is-edge-sliding');
-              modalSheet.style.transform = 'translateX(0)';
-              setTimeout(() => {
-                modalSheet.classList.remove('is-edge-sliding');
-                modalSheet.style.transform = '';
-              }, 190);
-            } else {
-              modalSheet.classList.remove('is-edge-sliding');
-              modalSheet.style.transform = '';
-            }
-          }
-        };
-
-        lModal.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1) { ignoreSwipe = true; isEdgeZone = false; return; }
-          const lb = document.getElementById('diagram-lightbox');
-          if (lb && !lb.classList.contains('hidden')) { ignoreSwipe = true; isEdgeZone = false; return; }
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-          touchStartTime = Date.now();
-          edgeDx = 0;
-          isEdgeDragging = false;
-          const target = e.target;
-          const blockedTarget = Boolean(
-            (target && target.closest && target.closest('.overflow-x-auto, input, textarea, select, pre, table, #modal-more-menu')) ||
-            (window.getSelection && window.getSelection().toString().length > 0)
-          );
-          if (touchStartX <= 44 && !blockedTarget) {
-            isEdgeZone = true;
-            ignoreSwipe = true;
-          } else {
-            isEdgeZone = false;
-            ignoreSwipe = blockedTarget;
-          }
-        }, { passive: true });
-
-        lModal.addEventListener('touchmove', (e) => {
-          if (!isEdgeZone || e.touches.length !== 1) return;
-          const dx = e.touches[0].clientX - touchStartX;
-          const dy = e.touches[0].clientY - touchStartY;
-          if (!isEdgeDragging) {
-            if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx)) {
-              isEdgeZone = false;
-              return;
-            }
-            if (dx > 10 && dx > Math.abs(dy) * 1.3) {
-              isEdgeDragging = true;
-              if (modalSheet) {
-                modalSheet.classList.remove('is-edge-sliding');
-                modalSheet.classList.add('is-dragging');
-              }
-            } else {
-              return;
-            }
-          }
-          if (isEdgeDragging) {
-            if (e.cancelable) e.preventDefault();
-            edgeDx = Math.max(0, Math.min(window.innerWidth || 430, dx));
-            if (modalSheet) modalSheet.style.transform = `translateX(${edgeDx}px)`;
-            if (edgeIndicator) {
-              const ratio = Math.min(1, edgeDx / 90);
-              edgeIndicator.style.opacity = String(ratio);
-              edgeIndicator.style.transform = `translateY(-50%) translateX(${Math.round(-12 + ratio * 16)}px)`;
-              edgeIndicator.textContent = edgeDx >= 85 ? '← Thả để quay lại' : '← Danh sách';
-            }
-          }
-        }, { passive: false });
-
-        lModal.addEventListener('touchend', (e) => {
-          if (isEdgeDragging) {
-            const dt = Date.now() - touchStartTime;
-            const shouldClose = edgeDx >= 85 || (edgeDx >= 48 && dt < 220);
-            if (shouldClose && modalSheet) {
-              isEdgeZone = false;
-              isEdgeDragging = false;
-              if (edgeIndicator) edgeIndicator.style.opacity = '0';
-              modalSheet.classList.remove('is-dragging');
-              modalSheet.classList.add('is-edge-sliding');
-              modalSheet.style.transform = 'translateX(100%)';
-              setTimeout(() => {
-                resetEdgeDrag(false);
-                closeLessonModal();
-              }, 170);
-            } else {
-              resetEdgeDrag(true);
-            }
-            return;
-          }
-          isEdgeZone = false;
-          if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
-          if (window.getSelection && window.getSelection().toString().length > 0) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dy) > 45 || Math.abs(dx) < 75) return;
-          const tabOrder = ['core', 'deep', 'practice'];
-          const activeBtn = lModal.querySelector('.reader-tab-btn.is-active');
-          const cur = activeBtn ? activeBtn.dataset.readerTab : 'core';
-          const idx = tabOrder.indexOf(cur);
-          const nextIdx = dx < 0 ? Math.min(tabOrder.length - 1, idx + 1) : Math.max(0, idx - 1);
-          if (nextIdx !== idx) {
-            const targetBtn = lModal.querySelector(`.reader-tab-btn[data-reader-tab="${tabOrder[nextIdx]}"]`);
-            if (targetBtn) targetBtn.click();
-          }
-        }, { passive: true });
-        lModal.addEventListener('touchcancel', () => resetEdgeDrag(false), { passive: true });
+      if (MOD_GESTURES.initModalPullToDismiss) {
+        modalPullController = MOD_GESTURES.initModalPullToDismiss({
+          dragHandle,
+          modalSheet,
+          modalEl: lModal,
+          onClose: closeLessonModal
+        });
       }
-
-      // v10.1: Main 5-Tab Horizontal Swipe Navigation (Hôm nay <-> Thư viện <-> Công cụ <-> Ôn tập <-> Hồ sơ)
-      const mainContentEl = document.getElementById('main-content');
-      if (mainContentEl) {
-        const MAIN_TAB_ORDER = ['home', 'library', 'tools', 'assess', 'profile'];
-        let tabSwipeX = 0, tabSwipeY = 0, tabSwipeTime = 0, ignoreTabSwipe = false;
-
-        const hasOpenOverlay = () => {
-          if (currentModalLessonId) return true;
-          const overlayIds = ['lesson-modal', 'global-search-modal', 'diagram-lightbox', 'backup-modal', 'onboarding-modal'];
-          return overlayIds.some(oid => {
-            const el = document.getElementById(oid);
-            return el && !el.classList.contains('hidden');
-          });
-        };
-
-        const isInsideHorizontalScroller = (node) => {
-          let cur = node;
-          while (cur && cur !== mainContentEl && cur !== document.body) {
-            if (cur.scrollWidth && cur.clientWidth && cur.scrollWidth > cur.clientWidth + 6) {
-              const style = window.getComputedStyle ? window.getComputedStyle(cur) : null;
-              const ox = style ? style.overflowX : '';
-              if (ox === 'auto' || ox === 'scroll') return true;
-            }
-            cur = cur.parentElement;
-          }
-          return false;
-        };
-
-        mainContentEl.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1 || hasOpenOverlay()) { ignoreTabSwipe = true; return; }
-          tabSwipeX = e.touches[0].clientX;
-          tabSwipeY = e.touches[0].clientY;
-          tabSwipeTime = Date.now();
-          const target = e.target;
-          ignoreTabSwipe = Boolean(
-            tabSwipeX < 20 ||
-            (window.innerWidth && tabSwipeX > window.innerWidth - 20) ||
-            (target && target.closest && target.closest('input, textarea, select, canvas, [draggable="true"], .overflow-x-auto, #fc-card-area, #scenario-selector, #guided-tracks-tabs')) ||
-            isInsideHorizontalScroller(target) ||
-            (window.getSelection && window.getSelection().toString().length > 0)
-          );
-        }, { passive: true });
-
-        mainContentEl.addEventListener('touchend', (e) => {
-          if (ignoreTabSwipe || hasOpenOverlay() || !e.changedTouches || e.changedTouches.length !== 1) return;
-          if (window.getSelection && window.getSelection().toString().length > 0) return;
-          const dx = e.changedTouches[0].clientX - tabSwipeX;
-          const dy = e.changedTouches[0].clientY - tabSwipeY;
-          const dt = Date.now() - tabSwipeTime;
-          if (dt > 650 || Math.abs(dx) < 65 || Math.abs(dy) > 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-
-          const curIdx = MAIN_TAB_ORDER.indexOf(state.activeView || 'home');
-          if (curIdx < 0) return;
-          const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
-          if (nextIdx < 0 || nextIdx >= MAIN_TAB_ORDER.length) return;
-
-          const nextView = MAIN_TAB_ORDER[nextIdx];
-          switchView(nextView);
-          const nextEl = document.getElementById(`view-${nextView}`);
-          if (nextEl) {
-            const animCls = dx < 0 ? 'tab-slide-from-right' : 'tab-slide-from-left';
-            nextEl.classList.remove('tab-slide-from-right', 'tab-slide-from-left');
-            void nextEl.offsetWidth;
-            nextEl.classList.add(animCls);
-            setTimeout(() => nextEl.classList.remove(animCls), 260);
-          }
-        }, { passive: true });
+      if (MOD_GESTURES.initLessonModalSwipe) {
+        modalSwipeController = MOD_GESTURES.initLessonModalSwipe({
+          modalEl: lModal,
+          modalSheet,
+          onClose: closeLessonModal
+        });
+      }
+      if (MOD_GESTURES.initMainTabLivePager) {
+        tabPagerController = MOD_GESTURES.initMainTabLivePager({
+          mainContentEl: document.getElementById('main-content'),
+          tabOrder: ['home', 'library', 'tools', 'assess', 'profile'],
+          getActiveView: () => state.activeView || 'home',
+          hasOpenOverlay: () => {
+            if (currentModalLessonId) return true;
+            const overlayIds = ['lesson-modal', 'global-search-modal', 'diagram-lightbox', 'backup-modal', 'onboarding-modal'];
+            return overlayIds.some(oid => {
+              const el = document.getElementById(oid);
+              return el && !el.classList.contains('hidden');
+            });
+          },
+          onPreparePeek: (vName) => {
+            if (vName === 'home') renderHome();
+            else if (vName === 'library') renderLibrary();
+            else if (vName === 'tools') switchToolTab(state.activeToolTab, { skipHashSync: true, openToolOnMobile: false });
+            else if (vName === 'assess') ensureAssessDataLoaded().then(() => { renderAssessment(); refreshIcons(); }).catch(() => {});
+            else if (vName === 'profile') renderProfile();
+            refreshIcons();
+          },
+          onCommitView: (targetView) => switchView(targetView, { instantScroll: true, fromTabSwipe: true })
+        });
       }
 
       // Modal focus trap, Cmd/Ctrl+K Spotlight & Escape handling
@@ -4547,17 +4484,26 @@
         const modal = document.getElementById('onboarding-modal');
         const grid = document.getElementById('onboarding-persona-grid');
         if (!modal || !grid) return;
+        const PERSONA_SHORT = {
+          freelancer: { icon: '💻', name: 'Freelancer & Tự do', tag: 'Thuế · Hợp đồng · Dòng tiền' },
+          manager: { icon: '👥', name: 'Quản lý Mới', tag: 'Giao việc · Họp · Managing Up' },
+          parent: { icon: '👶', name: 'Phụ huynh Con nhỏ', tag: 'Sơ cứu · An toàn số · Quỹ dự phòng' },
+          student: { icon: '🎓', name: 'Sinh viên / Fresher', tag: 'Phỏng vấn STAR · Học nhanh' },
+          midcareer: { icon: '🚀', name: 'Tăng tốc 25–35', tag: 'Đàm phán lương · Mua nhà · AI' },
+          preretire: { icon: '🏡', name: 'Gia đình Đa thế hệ', tag: 'Hưu trí · Bảo hiểm · Cân bằng' }
+        };
         const entries = Object.entries(PERSONA_PACKS);
         grid.innerHTML = entries.map(([key, pack]) => {
           const active = state.userPersona === key;
-          const shortTitle = (pack.title || key).replace(/^Bộ Cẩm nang Bỏ túi:\s*/i, '');
+          const info = PERSONA_SHORT[key] || { icon: '✨', name: (pack.title || key).replace(/^Bộ Cẩm nang Bỏ túi:\s*/i, ''), tag: (pack.summary || '').slice(0, 42) };
           return `
-            <button type="button" data-pick-persona="${escapeHtml(key)}" class="text-left p-4 rounded-2xl border-2 transition ${active ? 'border-tealDeep bg-sageLight' : 'border-[#E8E2D5] bg-cream/60 hover:border-tealMid'} space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-extrabold text-tealDeep">${escapeHtml(shortTitle)}</span>
-                ${active ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tealDeep text-white">Đang chọn</span>' : ''}
+            <button type="button" data-pick-persona="${escapeHtml(key)}" class="text-left p-3 rounded-2xl border-2 transition ${active ? 'border-tealDeep bg-sageLight' : 'border-[#E8E2D5] bg-cream/60 hover:border-tealMid'} space-y-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-lg leading-none">${info.icon}</span>
+                ${active ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-tealDeep text-white">Đang chọn</span>' : ''}
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(pack.summary || '')}</p>
+              <div class="text-xs sm:text-sm font-extrabold text-tealDeep leading-snug">${escapeHtml(info.name)}</div>
+              <p class="text-[11px] text-slate-600 leading-snug line-clamp-2">${escapeHtml(info.tag)}</p>
             </button>`;
         }).join('');
         grid.querySelectorAll('[data-pick-persona]').forEach(btn => {

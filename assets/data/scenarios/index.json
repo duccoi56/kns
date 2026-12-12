@@ -100,12 +100,13 @@
   },
   {
     "id": "sc-managingup",
-    "title": "12. Sếp đổi ưu tiên dự án giữa tuần (Managing Up)",
+    "title": "12. Sếp đổi ưu tiên dự án giữa tuần",
     "tag": "Sự nghiệp · Managing Up",
     "lessonId": "comm-6",
     "pillarId": "comm",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Managing Up"
   },
   {
     "id": "sc-freelance",
@@ -154,21 +155,23 @@
   },
   {
     "id": "sc-eq-2",
-    "title": "18. Bị chỉ trích gay gắt trước phòng họp (S.T.O.P)",
+    "title": "18. Bị chỉ trích gay gắt trước phòng họp",
     "tag": "Quản trị cảm xúc (S.T.O.P & 4-7-8)",
     "lessonId": "eq-2",
     "pillarId": "eq",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "S.T.O.P"
   },
   {
     "id": "sc-eq-3",
-    "title": "19. Bỏ cuộc sau 4 ngày tập thể dục (Atomic Habits)",
+    "title": "19. Bỏ cuộc sau 4 ngày tập thể dục",
     "tag": "Xây dựng thói quen (1% mỗi ngày)",
     "lessonId": "eq-3",
     "pillarId": "eq",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Atomic Habits"
   },
   {
     "id": "sc-eq-5",
@@ -262,30 +265,33 @@
   },
   {
     "id": "sc-think-2",
-    "title": "30. Lỗi giao nhầm đơn hàng lặp lại 3 tháng liên tiếp (5 Whys)",
+    "title": "30. Lỗi giao nhầm đơn hàng lặp lại 3 tháng liên tiếp",
     "tag": "Nguyên nhân Gốc rễ (5 Whys)",
     "lessonId": "think-2",
     "pillarId": "think",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "5 Whys"
   },
   {
     "id": "sc-think-3",
-    "title": "31. Quyết định rút 300 triệu mở quán cà phê (10-10-10 & Pre-mortem)",
+    "title": "31. Quyết định rút 300 triệu mở quán cà phê",
     "tag": "Ra quyết định (10-10-10 & Pre-mortem)",
     "lessonId": "think-3",
     "pillarId": "think",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "10-10-10 & Pre-mortem"
   },
   {
     "id": "sc-think-4",
-    "title": "32. Chữa cháy tăng ca liên miên khiến lỗi càng nhiều (Systems Thinking)",
+    "title": "32. Chữa cháy tăng ca liên miên khiến lỗi càng nhiều",
     "tag": "Tư duy Hệ thống & Điểm đòn bẩy",
     "lessonId": "think-4",
     "pillarId": "think",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Systems Thinking"
   },
   {
     "id": "sc-think-6",
@@ -334,12 +340,13 @@
   },
   {
     "id": "sc-time-4",
-    "title": "38. Gửi email xin duyệt đề xuất nhưng 3 ngày sếp chưa trả lời (BLUF)",
+    "title": "38. Gửi email xin duyệt đề xuất nhưng 3 ngày sếp chưa trả lời",
     "tag": "Email & Báo cáo BLUF",
     "lessonId": "time-4",
     "pillarId": "time",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "BLUF"
   },
   {
     "id": "sc-time-5",
@@ -379,21 +386,23 @@
   },
   {
     "id": "sc-fin-1",
-    "title": "43. Lương 18 triệu nhưng ngày 22 hàng tháng đã sạch ví (50/30/20)",
+    "title": "43. Lương 18 triệu nhưng ngày 22 hàng tháng đã sạch ví",
     "tag": "Quản lý Dòng tiền 50/30/20",
     "lessonId": "fin-1",
     "pillarId": "finance",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "50/30/20"
   },
   {
     "id": "sc-fin-3",
-    "title": "44. Đầu tư dài hạn khi thị trường đỏ lửa giảm 25% (Lãi kép & DCA)",
+    "title": "44. Đầu tư dài hạn khi thị trường đỏ lửa giảm 25%",
     "tag": "Lãi suất kép & Đầu tư An toàn",
     "lessonId": "fin-3",
     "pillarId": "finance",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Lãi kép & DCA"
   },
   {
     "id": "sc-fin-4",
@@ -406,12 +415,13 @@
   },
   {
     "id": "sc-fin-5",
-    "title": "46. Chốt vay mua căn hộ 2,5 tỷ khi lãi thả nổi sắp tăng (28/36)",
+    "title": "46. Chốt vay mua căn hộ 2,5 tỷ khi lãi thả nổi sắp tăng",
     "tag": "Vay mua nhà & Quy tắc 28/36",
     "lessonId": "fin-5",
     "pillarId": "finance",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "28/36"
   },
   {
     "id": "sc-fin-8",
@@ -433,12 +443,13 @@
   },
   {
     "id": "sc-health-2",
-    "title": "49. Người thân đột ngột méo miệng, yếu tay trong bữa cơm (F.A.S.T)",
+    "title": "49. Người thân đột ngột méo miệng, yếu tay trong bữa cơm",
     "tag": "Sơ cứu D.R.S.A.B.C & Đột quỵ F.A.S.T",
     "lessonId": "health-2",
     "pillarId": "health",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "F.A.S.T"
   },
   {
     "id": "sc-health-4",
@@ -469,66 +480,73 @@
   },
   {
     "id": "sc-learn-1",
-    "title": "53. Đọc tài liệu chuyên môn 280 trang trong 5 ngày để chuẩn bị hội thảo (SQ3R)",
+    "title": "53. Đọc tài liệu chuyên môn 280 trang trong 5 ngày để chuẩn bị hội thảo",
     "tag": "Tự học • SQ3R",
     "lessonId": "learn-1",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "SQ3R"
   },
   {
     "id": "sc-learn-2",
-    "title": "54. Ghi chép khóa tập huấn chuyên sâu & họp dự án dày đặc (Cornell)",
+    "title": "54. Ghi chép khóa tập huấn chuyên sâu & họp dự án dày đặc",
     "tag": "Tự học • Ghi chép Cornell",
     "lessonId": "learn-2",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Cornell"
   },
   {
     "id": "sc-learn-3",
-    "title": "55. Ôn thi chứng chỉ nghề nghiệp trong 30 ngày & Chống quên (SRS + Active Recall)",
+    "title": "55. Ôn thi chứng chỉ nghề nghiệp trong 30 ngày & Chống quên",
     "tag": "Tự học • Lặp lại ngắt quãng",
     "lessonId": "learn-3",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "SRS + Active Recall"
   },
   {
     "id": "sc-learn-4",
-    "title": "56. Học kỹ năng thuyết trình dữ liệu thực chiến trong 20 giờ (Quy tắc 20 giờ)",
+    "title": "56. Học kỹ năng thuyết trình dữ liệu thực chiến trong 20 giờ",
     "tag": "Tự học • Quy tắc 20 giờ",
     "lessonId": "learn-4",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Quy tắc 20 giờ"
   },
   {
     "id": "sc-learn-6",
-    "title": "57. Đánh giá xu hướng công nghệ mới từ 5 báo cáo trái chiều (Đọc tổng hợp đa nguồn)",
+    "title": "57. Đánh giá xu hướng công nghệ mới từ 5 báo cáo trái chiều",
     "tag": "Tự học • Đọc tổng hợp đa nguồn",
     "lessonId": "learn-6",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Đọc tổng hợp đa nguồn"
   },
   {
     "id": "sc-learn-7",
-    "title": "58. Nắm vững kiến thức chuyên sâu & Truyền đạt lại cho đội ngũ (Kỹ thuật Feynman)",
+    "title": "58. Nắm vững kiến thức chuyên sâu & Truyền đạt lại cho đội ngũ",
     "tag": "Tự học • Kỹ thuật Feynman",
     "lessonId": "learn-7",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Kỹ thuật Feynman"
   },
   {
     "id": "sc-learn-8",
-    "title": "59. Học phân tích tài chính cùng AI mà không bị 'lệ thuộc máy' (AI Socratic Tutor)",
+    "title": "59. Học phân tích tài chính cùng AI mà không bị 'lệ thuộc máy'",
     "tag": "Tự học • Học sâu cùng AI",
     "lessonId": "learn-8",
     "pillarId": "learn",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "AI Socratic Tutor"
   },
   {
     "id": "sc-legal-2",
@@ -541,12 +559,13 @@
   },
   {
     "id": "sc-legal-3",
-    "title": "61. Dùng AI soạn báo cáo khách hàng & Bảo mật dữ liệu công ty (Privacy First + R.C.T.F)",
+    "title": "61. Dùng AI soạn báo cáo khách hàng & Bảo mật dữ liệu công ty",
     "tag": "Pháp lý • AI An toàn & Đạo đức",
     "lessonId": "legal-3",
     "pillarId": "legal",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "Privacy First + R.C.T.F"
   },
   {
     "id": "sc-legal-4",
@@ -559,12 +578,13 @@
   },
   {
     "id": "sc-legal-5",
-    "title": "63. Mất việc đột ngột & Tối ưu quyền lợi Trợ cấp Thất nghiệp (BHTN 2026)",
+    "title": "63. Mất việc đột ngột & Tối ưu quyền lợi Trợ cấp Thất nghiệp",
     "tag": "Pháp lý • BHTN 2026 & Chuyển nghề",
     "lessonId": "legal-5",
     "pillarId": "legal",
     "startNodeId": "r1",
-    "totalRounds": 3
+    "totalRounds": 3,
+    "frameworkHint": "BHTN 2026"
   },
   {
     "id": "sc-legal-8",

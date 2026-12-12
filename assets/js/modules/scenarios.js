@@ -1,9 +1,30 @@
-// Cẩm Nang Kỹ Năng Sống v8.0.0 — Interactive Scenarios Engine (Consequence Meters + Debrief)
+// Cẩm Nang Kỹ Năng Sống v12.0.0 — Interactive Scenarios Engine (Shuffled Choices + Consequence Meters + Debrief)
 (function (global) {
   'use strict';
 
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function getShuffledOrder(length, seedKey) {
+    const arr = Array.from({ length }, (_, i) => i);
+    let s = hashSeed(String(seedKey || 'kns'));
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
   function computeScenarioMeters(history, currentChoice) {
-    // Baseline 50/100 on each axis; each choice shifts by (metric - 5) * 4, clamped 0..100
     let eff = 50, rel = 50, safe = 50;
     let lastDelta = null;
     const applyOne = (item) => {
@@ -86,8 +107,13 @@
       <div class="rounded-2xl bg-white/90 border border-[#E8E2D5] p-3.5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${rank.cls}">${rank.badge}</span>
-          <span class="text-xs font-bold text-slate-600">Điểm cần cải thiện nhất: <strong class="text-terracotta">${escapeHtml(weakest.label)} (${weakest.val}%)</strong></span>
+          <span class="text-xs font-bold text-slate-600">Cần củng cố: <strong class="text-terracotta">${escapeHtml(weakest.label)} (${weakest.val}%)</strong></span>
         </div>
+        ${sc.frameworkHint ? `
+          <div class="text-xs bg-sageLight/70 border border-sage/30 rounded-xl px-3 py-2 text-tealDeep">
+            <strong>💡 Khung tư duy ẩn sau kịch bản:</strong> ${escapeHtml(sc.frameworkHint)}
+          </div>
+        ` : ''}
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep">Tóm tắt điểm ngoặt qua ${fullPath.length} vòng</div>
           ${fullPath.map((step, i) => `
@@ -106,6 +132,7 @@
 
   global.KNSModules = global.KNSModules || {};
   global.KNSModules.scenarios = {
+    getShuffledOrder,
     computeScenarioMeters,
     buildConsequenceHudHtml,
     buildDebriefHtml

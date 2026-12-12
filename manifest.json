@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Cẩm Nang Kỹ Năng Sống Toàn Diện",
   "short_name": "Kỹ Năng Sống",
-  "description": "Cẩm nang kỹ năng sống thực hành v10.1.1 gồm 64 chuyên đề, 138 câu trắc nghiệm, 64 mô phỏng có thanh chỉ số hệ quả, 24 mẫu biểu điền nhanh và bộ công cụ tính toán 2026 dùng ngoại tuyến.",
+  "description": "Cẩm nang kỹ năng sống thực hành v12.0.0 gồm 64 chuyên đề chuyên sâu (đồ thị liên kết 64/64), 192 câu trắc nghiệm cân bằng 3 câu/bài, 192 Flashcards SM-2 vuốt chạm, 64 kịch bản mô phỏng 3 vòng xáo ngẫu nhiên, so sánh 2 Offer lương 2026, chế độ đọc Sepia & SOS 1 chạm; chạy mượt ngoại tuyến trên iOS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
