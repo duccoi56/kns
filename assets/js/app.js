@@ -247,14 +247,33 @@
             <h3 class="font-extrabold text-tealDeep text-sm sm:text-base">${escapeHtml(tpl.title)}</h3>
             ${vars.length ? `
               <details class="rounded-xl bg-sand/50 border border-[#E8E2D5] px-3 py-2">
-                <summary class="text-xs font-bold text-tealDeep cursor-pointer select-none">Điền nhanh ${vars.length} trường thông tin [...]</summary>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
-                  ${vars.map(v => `
-                    <input type="text" data-tpl-var-idx="${idx}" data-tpl-var-key="${escapeHtml(v)}" value="${escapeHtml(vals[v] || '')}" placeholder="${escapeHtml(v)}" class="tpl-var-input w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+                <summary class="text-xs font-bold text-tealDeep cursor-pointer select-none min-h-[36px] flex items-center">Điền nhanh ${vars.length} trường thông tin [...]</summary>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                  ${vars.map((v, vIdx) => `
+                    <label class="block space-y-1">
+                      <span class="block text-[11px] font-bold text-slate-600 truncate">${escapeHtml(v)}</span>
+                      <input type="text" data-tpl-var-idx="${idx}" data-tpl-var-key="${escapeHtml(v)}" aria-label="${escapeHtml(v)}" value="${escapeHtml(vals[v] || '')}" placeholder="Nhập ${escapeHtml(v)}..." class="tpl-var-input w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+                    </label>
                   `).join('')}
                 </div>
               </details>
             ` : ''}
+            ${(() => {
+              const checkLines = (tpl.body || '').split('\n').filter(ln => ln.trim().startsWith('[ ]') || ln.trim().startsWith('☐'));
+              if (!checkLines.length) return '';
+              return `
+                <div class="rounded-xl bg-sageLight/50 border border-sage/30 p-3 space-y-1.5">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-tealDeep">✓ Đánh dấu kiểm tra trực tiếp (${checkLines.length} mục)</div>
+                  ${checkLines.map((ln, ci) => {
+                    const cleanText = ln.trim().replace(/^(\[ \]|☐)\s*/, '');
+                    return `
+                      <label class="flex items-start gap-2.5 py-1 cursor-pointer text-xs text-slate-700 leading-snug">
+                        <input type="checkbox" class="tpl-inline-check mt-0.5 w-4 h-4 rounded accent-tealDeep shrink-0" aria-label="${escapeHtml(cleanText.slice(0, 60))}" />
+                        <span>${escapeHtml(cleanText)}</span>
+                      </label>`;
+                  }).join('')}
+                </div>`;
+            })()}
             <pre data-tpl-preview="${idx}" class="whitespace-pre-wrap font-sans text-xs text-slate-600 bg-cream p-3.5 rounded-xl border border-[#E8E2D5] leading-relaxed">${escapeHtml(renderedBody)}</pre>
           </div>
         </div>
@@ -759,7 +778,7 @@
         if (!hint) {
           hint = document.createElement('div');
           hint.id = `${id}-hint`;
-          hint.className = 'money-readout-hint';
+          hint.className = 'money-readout-hint whitespace-nowrap';
           inp.insertAdjacentElement('afterend', hint);
         }
         const v = Number(inp.value) || 0;
@@ -827,12 +846,13 @@
       }
       if (pctLabel) pctLabel.textContent = diagramZoomPct + '%';
     }
-    function openDiagramLightbox(lesson) {
+    async function openDiagramLightbox(lesson) {
       const lb = document.getElementById('diagram-lightbox');
       const canvas = document.getElementById('diagram-lightbox-canvas');
       const titleEl = document.getElementById('diagram-lightbox-title');
       const capEl = document.getElementById('diagram-lightbox-caption');
       if (!lb || !canvas || !lesson) return;
+      await ensureDiagramsLoaded();
       canvas.innerHTML = renderDiagramSVG(lesson.diagramType);
       if (titleEl) titleEl.textContent = lesson.title || 'Sơ đồ minh họa';
       if (capEl) capEl.textContent = lesson.diagramCaption || '';
@@ -1523,6 +1543,7 @@
         container.firstElementChild.remove();
       }
       const el = document.createElement('div');
+      el.setAttribute('role', 'status');
       el.className = 'bg-tealDeep text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-opacity duration-300';
       el.innerHTML = `<span>✓</span><span>${escapeHtml(msg)}</span>`;
       container.appendChild(el);
@@ -1535,12 +1556,13 @@
     // ==================== THEME, CHART THEME SYNC & FONT SCALE ====================
     function getChartColors() {
       const dark = isDarkTheme();
+      const sepia = !dark && document.documentElement.classList.contains('sepia');
       return {
-        text: dark ? '#CBD5E1' : '#334155',
-        grid: dark ? 'rgba(148,163,184,0.2)' : 'rgba(148,163,184,0.28)',
-        border: dark ? '#38BDF8' : '#114B5F',
-        fill: dark ? 'rgba(56,189,248,0.22)' : 'rgba(17,75,95,0.18)',
-        cardBg: dark ? '#162033' : '#FFFFFF'
+        text: dark ? '#CBD5E1' : (sepia ? '#3B3022' : '#334155'),
+        grid: dark ? 'rgba(148,163,184,0.2)' : (sepia ? 'rgba(139,115,85,0.22)' : 'rgba(148,163,184,0.28)'),
+        border: dark ? '#38BDF8' : (sepia ? '#1A4B56' : '#114B5F'),
+        fill: dark ? 'rgba(56,189,248,0.22)' : (sepia ? 'rgba(26,75,86,0.16)' : 'rgba(17,75,95,0.18)'),
+        cardBg: dark ? '#162033' : (sepia ? '#FBF6EA' : '#FFFFFF')
       };
     }
 
@@ -2172,7 +2194,7 @@
                 </span>
                 <span class="flex items-center gap-2 shrink-0 text-xs font-bold text-slate-500">
                   <span>${doneCnt}/${items.length}</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 lib-accordion-chevron"></i>
+                  <svg class="w-4 h-4 lib-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </summary>
               <div class="p-3 sm:p-4 pt-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 border-t border-[#E8E2D5]">
@@ -3776,13 +3798,34 @@
         showToast(`Đã lưu mốc Bánh xe Cuộc đời (${today}) để so sánh tiến bộ!`);
       });
 
-      // v12.0: Floating Back-to-Top FAB
+      // v12.5: Floating Back-to-Top FAB (auto-hides near page bottom so it never overlaps primary bottom actions)
       const backTopBtn = document.getElementById('back-to-top-fab');
       if (backTopBtn) {
-        const syncBackTop = () => backTopBtn.classList.toggle('is-visible', window.scrollY > 520);
+        const syncBackTop = () => {
+          const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 180);
+          backTopBtn.classList.toggle('is-visible', window.scrollY > 520 && !nearBottom);
+        };
         window.addEventListener('scroll', syncBackTop, { passive: true });
+        window.addEventListener('resize', syncBackTop, { passive: true });
         backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
+
+      // v12.5: Dynamic scroll-end fade toggle for all .h-scroll-wrap horizontal strips
+      function syncHScrollWraps() {
+        document.querySelectorAll('.h-scroll-wrap').forEach(wrap => {
+          const scroller = wrap.firstElementChild;
+          if (!scroller) return;
+          const atEnd = (scroller.scrollWidth - scroller.clientWidth) <= 6 || (scroller.scrollLeft + scroller.clientWidth) >= (scroller.scrollWidth - 8);
+          wrap.classList.toggle('is-scrolled-end', atEnd);
+        });
+      }
+      document.querySelectorAll('.h-scroll-wrap').forEach(wrap => {
+        const scroller = wrap.firstElementChild;
+        if (scroller) scroller.addEventListener('scroll', syncHScrollWraps, { passive: true });
+      });
+      document.addEventListener('click', () => requestAnimationFrame(syncHScrollWraps), { passive: true });
+      window.addEventListener('resize', syncHScrollWraps, { passive: true });
+      setTimeout(syncHScrollWraps, 120);
 
       // v12.0: Request persistent storage where supported (helps prevent Safari/browser storage eviction)
       try { if (navigator.storage && typeof navigator.storage.persist === 'function') navigator.storage.persist().catch(() => {}); } catch (e) {}

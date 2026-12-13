@@ -12,7 +12,7 @@
         "situation": "19h30 tối thứ Năm, bạn đang ăn tối cùng gia đình thì sếp nhắn: \"Em làm gấp giúp anh bản slide 15 trang, sáng mai 8h họp nhé!\". Bạn biết phần này chỉ cần số liệu chính cho cuộc họp sáng, còn phần chi tiết trưa mới cần.",
         "choices": [
           {
-            "text": "Nhắn gay gắt: \"Ngoài giờ hành chính em không làm việc, để mai em mới xem.\"",
+            "text": "Nhắn gay gắt ngay: \"Ngoài giờ hành chính em không nhận thêm việc đâu anh, để sáng mai vào công ty em mới mở máy xem.\"",
             "score": 4,
             "nextNodeId": "r2_c",
             "reply": "Sếp nhắn lại khá căng thẳng: \"Cuộc họp 8h sáng mai rất quan trọng với khách hàng, em không hỗ trợ thì mai lấy gì trình bày?\"",
@@ -23,7 +23,7 @@
             }
           },
           {
-            "text": "Nhắn bình tĩnh: Xác nhận thông tin, đề xuất gửi trước 3 slide số liệu cốt lõi cho cuộc họp 8h sáng và hoàn thiện đủ 15 trang vào 11h trưa.",
+            "text": "Xác nhận yêu cầu, đề xuất gửi 3 slide số liệu cốt lõi trước 8h sáng và giao đủ 15 trang lúc 11h trưa.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Sếp trả lời: \"Ồ, 3 slide số liệu chính cho buổi 8h là đủ rồi, nhưng anh hơi lo đối tác hỏi thêm biểu đồ so sánh quý trước.\"",
@@ -34,7 +34,7 @@
             }
           },
           {
-            "text": "Im lặng bỏ bữa cơm, thức đến 1h sáng làm hết 15 trang để ghi điểm.",
+            "text": "Im lặng rời mâm cơm, tự nhủ cố chiều lòng sếp cho êm chuyện rồi thức tới 1h sáng làm trọn 15 trang để ghi điểm.",
             "score": 4,
             "nextNodeId": "r2_a",
             "reply": "Bạn làm xong hết lúc 1h sáng nhưng hôm sau kiệt sức. Sếp thấy bạn luôn sẵn sàng 24/7 nên 21h tối thứ Sáu lại tiếp tục nhắn giao thêm việc gấp.",
@@ -51,7 +51,7 @@
         "situation": "21h tối thứ Sáu, sếp lại nhắn: \"Tiện tay em sửa giúp anh bộ tài liệu 20 trang này, sáng thứ Hai cần dùng nhé!\". Bạn đang rất mệt sau đêm thức khuya hôm qua. Bạn xử lý thế nào để thiết lập lại ranh giới?",
         "choices": [
           {
-            "text": "Dùng Positive No: \"Em đã nhận thông tin ạ. Vì sáng thứ Hai mới cần nên em xin phép xử lý dứt điểm vào sáng thứ Bảy/đầu giờ thứ Hai để đảm bảo chất lượng tốt nhất, tối nay em đang có việc gia đình ạ.\"",
+            "text": "Nhắn khéo: \"Em đã nhận ạ. Do thứ Hai mới cần, em xin xử lý kỹ sáng mai hoặc đầu thứ Hai, tối nay em có việc nhà.\"",
             "score": 10,
             "reply": "Rất tốt! Bạn đã kịp dừng vòng xoáy làm việc 24/7 một cách chuyên nghiệp mà vẫn đảm bảo tiến độ sáng thứ Hai.",
             "metrics": {
@@ -62,7 +62,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Tiếp tục thức khuya làm ngay trong đêm thứ Sáu vì ngại sếp đánh giá.",
+            "text": "Cắn răng thức thêm một đêm thứ Sáu nữa để sửa hết 20 trang tài liệu vì sợ từ chối sẽ bị sếp đánh giá thiếu nhiệt huyết.",
             "score": 2,
             "reply": "Ranh giới cá nhân gần như biến mất, nguy cơ kiệt sức (Burnout) tăng rất cao nếu duy trì thói quen này.",
             "metrics": {
@@ -73,7 +73,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Đọc tin nhắn rồi im lặng không trả lời cho đến sáng thứ Hai.",
+            "text": "Mở tin nhắn đọc xong rồi lờ đi tới sáng thứ Hai vì nghĩ ngoài giờ hành chính mình chẳng có nghĩa vụ trả lời.",
             "score": 3,
             "reply": "Sự im lặng khiến sếp hoang mang về tiến độ công việc và giảm độ tin cậy trong giao tiếp.",
             "metrics": {
@@ -90,7 +90,7 @@
         "situation": "Sếp đồng ý phương án 3 slide cốt lõi nhưng còn lo đối tác hỏi thêm biểu đồ so sánh quý trước. Bạn chốt bước tiếp theo thế nào để vừa giữ ranh giới, vừa làm sếp hoàn toàn yên tâm?",
         "choices": [
           {
-            "text": "Chốt phạm vi rõ ràng: \"Em sẽ bổ sung thêm đúng 1 slide biểu đồ so sánh quý trước gửi anh trước 7h30 sáng mai, tổng 4 slide đủ cho buổi họp, và hoàn thiện đầy đủ 15 trang vào 11h trưa ạ.\"",
+            "text": "Chốt gọn: \"Em bổ sung thêm 1 slide biểu đồ quý trước gửi lúc 7h30 cho đủ 4 slide họp sáng, còn 15 trang giao 11h trưa ạ.\"",
             "score": 10,
             "reply": "Hoàn hảo! Sếp hoàn toàn yên tâm, cảm ơn sự chủ động của bạn. Bạn vừa bảo vệ được buổi tối cùng gia đình vừa thể hiện tư duy giải quyết vấn đề sắc bén.",
             "metrics": {
@@ -101,7 +101,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Thấy sếp nói vậy nên đành bỏ dở hết việc nhà, thức làm hết cả 15 slide ngay trong đêm.",
+            "text": "Thấy sếp còn lăn tăn nên đành bỏ dở việc nhà, ngồi thức làm luôn cả bộ 15 slide trong đêm cho chắc ăn.",
             "score": 4,
             "reply": "Bạn đánh mất lợi thế đàm phán vừa tạo ra ở Vòng 1 và tự kéo mình về lại trạng thái quá tải.",
             "metrics": {
@@ -112,7 +112,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Nhắn lại: \"Biểu đồ quý trước phức tạp lắm, em không kịp làm đâu.\" rồi tắt máy.",
+            "text": "Nhắn cộc lốc: \"Biểu đồ quý trước phức tạp lắm, em không kịp làm đâu\" rồi tắt máy khỏi giải thích thêm.",
             "score": 3,
             "reply": "Thiếu đề xuất giải pháp khiến sếp rơi vào thế bị động trước cuộc họp khách hàng sáng mai.",
             "metrics": {
@@ -129,7 +129,7 @@
         "situation": "Không khí giữa bạn và sếp đang rất căng thẳng sau tin nhắn từ chối gay gắt. Bạn xử lý thế nào ngay lúc này để hạ nhiệt mà vẫn giữ được ranh giới hợp lý?",
         "choices": [
           {
-            "text": "Hạ tông và đề xuất giải pháp thực tế: \"Xin lỗi anh vừa rồi em nhắn hơi vội. Em hiểu buổi họp 8h sáng mai rất quan trọng nên em sẽ chuẩn bị trước 3 slide số liệu cốt lõi gửi anh lúc 7h30 sáng mai, phần 12 slide chi tiết em hoàn thiện lúc 11h trưa ạ.\"",
+            "text": "Hạ giọng xin lỗi vì vừa nhắn vội, hẹn gửi 3 slide cốt lõi lúc 7h30 sáng mai và đủ 12 slide chi tiết lúc 11h.",
             "score": 9,
             "reply": "Xử lý xoay chuyển tình thế rất bản lĩnh! Bạn vừa thừa nhận lỗi giao tiếp nóng vội, vừa bảo vệ được buổi tối mà vẫn giải cứu được cuộc họp sáng mai.",
             "metrics": {
@@ -140,7 +140,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Tắt điện thoại đi ngủ luôn, sáng mai tính tiếp.",
+            "text": "Bực mình tắt luôn điện thoại đi ngủ, tự nhủ để sáng mai vào công ty gặp mặt trực tiếp rồi tính sau cũng chưa muộn.",
             "score": 1,
             "reply": "Sự im lặng giữa lúc căng thẳng tạo ra khủng hoảng niềm tin nghiêm trọng vào sáng hôm sau.",
             "metrics": {
@@ -151,7 +151,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Tranh luận tiếp bằng trích dẫn Bộ luật Lao động về giờ làm việc hành chính.",
+            "text": "Chụp điều khoản Bộ luật Lao động về giờ hành chính gửi lại sếp để chứng minh mình từ chối ngoài giờ là đúng luật.",
             "score": 3,
             "reply": "Đúng lý nhưng sai thời điểm và cách thức — mối quan hệ với quản lý rạn nứt nặng nề ngay trước buổi họp quan trọng.",
             "metrics": {
@@ -168,7 +168,7 @@
         "situation": "Sáng hôm sau bạn giao bản nháp lúc 8h30 rất gọn gàng. Sếp hài lòng và hỏi trong buổi 1-on-1: 'Dạo này dự án gấp, cuối tuần em có thể trực tin nhắn Zalo không?' Bạn chốt quy ước nào?",
         "choices": [
           {
-            "text": "Đề xuất quy ước rõ: chỉ gọi điện trực tiếp khi có sự cố khẩn cấp ảnh hưởng khách hàng, còn yêu cầu thường gửi email/ticket để xử lý sáng thứ Hai.",
+            "text": "Đề xuất chỉ gọi điện khi có sự cố gấp ảnh hưởng khách hàng, còn yêu cầu thường gửi email để xử lý đầu giờ thứ Hai.",
             "score": 10,
             "reply": "Xuất sắc! Bạn vừa thể hiện tinh thần trách nhiệm cao vừa thiết lập 'luật chơi' rõ ràng giữa khẩn cấp thật và tin nhắn thường.",
             "metrics": {
@@ -178,7 +178,7 @@
             }
           },
           {
-            "text": "Đồng ý trực tin nhắn cả hai ngày cuối tuần vì sợ từ chối sẽ mất điểm trước kỳ đánh giá quý.",
+            "text": "Gật đầu nhận trực tin nhắn Zalo suốt cả hai ngày cuối tuần vì sợ từ chối ngay trong buổi 1-on-1 sẽ mất điểm đánh giá quý.",
             "score": 4,
             "reply": "Nhượng bộ hoàn toàn khiến ranh giới vừa dựng ở 2 vòng trước sụp đổ và đưa bạn trở lại vòng xoáy kiệt sức.",
             "metrics": {
@@ -188,7 +188,7 @@
             }
           },
           {
-            "text": "Tắt thông báo toàn bộ từ 18h thứ Sáu đến sáng thứ Hai mà không trao đổi trước với sếp hay bàn giao người dự phòng.",
+            "text": "Tự tắt sạch thông báo từ 18h thứ Sáu đến sáng thứ Hai mà không báo trước hay bàn giao người dự phòng.",
             "score": 5,
             "reply": "Giữ ranh giới là đúng, nhưng thiếu thỏa thuận minh bạch dễ gây hiểu lầm về tinh thần phối hợp khi nhóm có việc gấp thật.",
             "metrics": {
@@ -204,7 +204,7 @@
         "situation": "Sau pha thức khuya hôm qua, sáng nay bạn mệt rũ nhưng sếp lại vừa gửi thêm 2 đầu việc phát sinh cần xong trong ngày mai. Bạn phản hồi ra sao?",
         "choices": [
           {
-            "text": "Liệt kê nhanh 3 đầu việc hiện có kèm thời lượng dự kiến, hỏi sếp chọn 1 việc ưu tiên nhất để làm trước và dời 2 việc còn lại sang cuối tuần.",
+            "text": "Liệt kê 3 đầu việc hiện có kèm thời lượng dự kiến, hỏi sếp chọn 1 việc ưu tiên nhất làm trước và dời 2 việc kia sang cuối tuần.",
             "score": 10,
             "reply": "Chuẩn mực Managing Up! Bạn chuyển cuộc trò chuyện từ 'than mệt' sang bài toán ưu tiên nguồn lực minh bạch.",
             "metrics": {
@@ -214,7 +214,7 @@
             }
           },
           {
-            "text": "Cố nhận thêm cả 2 việc rồi tranh thủ làm xuyên trưa và thức thêm một đêm nữa cho xong.",
+            "text": "Cố gật đầu nhận thêm cả 2 việc rồi làm xuyên trưa, định thức thêm một đêm nữa cho xong đúng hạn.",
             "score": 3,
             "reply": "Làm quá sức liên tiếp làm giảm mạnh chất lượng báo cáo và tạo tiền lệ sếp nghĩ khối lượng này là bình thường.",
             "metrics": {
@@ -224,7 +224,7 @@
             }
           },
           {
-            "text": "Nhắn ngắn gọn 'Em đang quá tải không nhận thêm được nữa' mà không kèm danh sách việc đang làm.",
+            "text": "Nhắn ngắn gọn \"Em đang quá tải rồi không nhận thêm được nữa\" mà không gửi danh sách việc đang làm.",
             "score": 5,
             "reply": "Từ chối đúng nhu cầu nhưng thiếu dữ kiện khiến sếp khó sắp xếp lại nguồn lực và dễ thấy bạn thiếu giải pháp.",
             "metrics": {
@@ -240,7 +240,7 @@
         "situation": "Do làm vội đến 1h sáng, bảng số liệu bạn gửi sáng nay bị lệch công thức ở 2 cột tổng. Sếp nhắn hỏi ngay trước buổi họp 30 phút. Bạn xử lý thế nào?",
         "choices": [
           {
-            "text": "Nhận trách nhiệm thẳng thắn, cập nhật bản sửa đúng công thức trong 15 phút kèm phần tóm tắt thay đổi, và xin 10 phút chiều nay trao đổi quy trình kiểm chéo.",
+            "text": "Nhận lỗi thẳng thắn, gửi bản sửa công thức trong 15 phút kèm điểm thay đổi và hẹn chiều bàn quy trình kiểm chéo.",
             "score": 10,
             "reply": "Bản lĩnh! Xử lý lỗi nhanh, minh bạch và chủ động đề xuất quy trình rà soát giúp bạn lấy lại uy tín ngay lập tức.",
             "metrics": {
@@ -250,7 +250,7 @@
             }
           },
           {
-            "text": "Giải thích dài dòng rằng lỗi là do hôm qua sếp giao quá gấp lúc 19h30 nên không kịp kiểm tra.",
+            "text": "Nhắn giải thích dài dòng rằng lỗi lệch cột do tối qua sếp giao gấp lúc 19h30 nên mình làm vội không kịp kiểm tra lại.",
             "score": 4,
             "reply": "Đổ lỗi ngay trước giờ họp làm tăng căng thẳng mà không giải quyết được số liệu khách hàng đang cần.",
             "metrics": {
@@ -260,7 +260,7 @@
             }
           },
           {
-            "text": "Lẳng lặng sửa file trên drive mà không báo lại vì hy vọng trong cuộc họp sếp sẽ không soi kỹ 2 cột tổng.",
+            "text": "Lẳng lặng sửa file trên Drive mà không báo lại, hy vọng vào cuộc họp sếp sẽ lướt qua không soi kỹ 2 cột tổng này.",
             "score": 2,
             "reply": "Che giấu sai sót số liệu là rủi ro uy tín nghiêm trọng nhất nếu sếp đã tải bản cũ ra trình chiếu.",
             "metrics": {
@@ -287,7 +287,7 @@
         "situation": "Bạn vừa vượt qua vòng phỏng vấn cuối. HR gửi thư mời với mức lương 19 triệu Gross, thấp hơn mức kỳ vọng 22–24 triệu Gross bạn đã nghiên cứu theo thị trường.",
         "choices": [
           {
-            "text": "Nhắn cụt lủn: \"19 triệu thấp quá, đúng 24 triệu em mới làm.\"",
+            "text": "Nhắn cụt lủn cho HR: \"Mức 19 triệu thấp quá so với kinh nghiệm của em, đúng 24 triệu Gross thì em mới nhận lời.\"",
             "score": 3,
             "nextNodeId": "r2_c",
             "reply": "HR phản hồi dè dặt: \"Cảm ơn em đã chia sẻ thẳng thắn, để bên anh/chị trao đổi lại với Hiring Manager và cân nhắc thêm các ứng viên khác nhé.\"",
@@ -298,7 +298,7 @@
             }
           },
           {
-            "text": "Sợ mất cơ hội nên đồng ý ký ngay 19 triệu dù thấy chưa tương xứng.",
+            "text": "Sợ thương lượng sẽ mất cơ hội nên vội đồng ý ký ngay 19 triệu dù thấy thu nhập chưa xứng năng lực.",
             "score": 4,
             "nextNodeId": "r2_a",
             "reply": "Bạn nhận việc nhanh nhưng HR hỏi thêm: \"Em có thắc mắc gì về gói đãi ngộ, thưởng hay mức đóng BHXH trước khi nhận hợp đồng không?\"",
@@ -309,7 +309,7 @@
             }
           },
           {
-            "text": "Cảm ơn thiện chí của công ty, bày tỏ sự hào hứng với vị trí và đề xuất trao đổi lại mức 23 triệu Gross dựa trên 2 thành tựu S.T.A.R nổi bật và mặt bằng thị trường.",
+            "text": "Cảm ơn thiện chí, bày tỏ hứng thú và đề xuất 23 triệu Gross dựa trên 2 thành tựu S.T.A.R cùng mặt bằng ngành.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "HR phản hồi tích cực: \"Anh/chị rất đánh giá cao năng lực của em. Ngân sách vị trí này tối đa là 21 triệu Gross thôi, em thấy sao?\"",
@@ -326,7 +326,7 @@
         "situation": "Bạn đã chốt mức lương 19 triệu nhưng vẫn còn cơ hội làm rõ các điều khoản đi kèm trước khi ký HĐLĐ chính thức. Bạn ưu tiên hỏi điều gì?",
         "choices": [
           {
-            "text": "Trả lời \"Em không có thắc mắc gì ạ\" và ký luôn cho nhanh.",
+            "text": "Trả lời nhanh \"Em không có thắc mắc gì ạ\" rồi ký luôn hợp đồng cho xong thủ tục nhận việc sớm.",
             "score": 3,
             "reply": "Bạn bỏ lỡ cơ hội kiểm tra quyền lợi BHXH và có thể bất ngờ khi nhận phiếu lương tháng đầu.",
             "metrics": {
@@ -337,7 +337,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Hỏi rõ 3 điểm cốt lõi: mức lương làm căn cứ đóng BHXH (đóng full hay cơ bản), lộ trình xét tăng lương sau thử việc/6 tháng theo KPI cụ thể và các khoản phụ cấp miễn thuế.",
+            "text": "Hỏi rõ 3 điểm: mức lương đóng BHXH theo thực nhận hay cơ bản, lộ trình tăng lương sau 6 tháng theo KPI và phụ cấp miễn thuế.",
             "score": 9,
             "reply": "Rất thông minh! Việc chốt rõ lộ trình xét tăng lương sau 6 tháng gắn với KPI và kiểm tra mức đóng BHXH giúp bạn tối ưu thu nhập thực tế và mở đường tăng lương sớm.",
             "metrics": {
@@ -348,7 +348,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Bất ngờ đổi ý đòi tăng lên 24 triệu ngay sau khi vừa đồng ý 19 triệu.",
+            "text": "Đột ngột nhắn HR đổi ý đòi tăng vọt lên 24 triệu ngay sau khi vừa xác nhận đồng ý mức 19 triệu hôm qua.",
             "score": 2,
             "reply": "Thiếu nhất quán làm giảm uy tín cá nhân ngay trước ngày nhận việc.",
             "metrics": {
@@ -365,7 +365,7 @@
         "situation": "HR đã nâng từ 19 lên 21 triệu Gross (chạm trần ngân sách vị trí). Bạn xử lý thế nào để tối ưu giá trị tổng gói mà vẫn giữ thiện cảm?",
         "choices": [
           {
-            "text": "Khăng khăng từ chối 21 triệu và ép HR phải xin ngoại lệ 23 triệu bằng mọi giá.",
+            "text": "Khăng khăng từ chối 21 triệu và gây áp lực buộc HR phải xin duyệt ngoại lệ lên đủ 23 triệu bằng mọi giá dù đã chạm trần.",
             "score": 4,
             "reply": "Đẩy quá giới hạn ngân sách đã công bố có thể khiến công ty rút offer nếu họ có ứng viên dự bị sát nút.",
             "metrics": {
@@ -376,7 +376,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Bảo \"21 triệu thấp hơn kỳ vọng nên em sẽ làm việc ở mức vừa phải thôi\".",
+            "text": "Nói thẳng với HR rằng mức 21 triệu thấp hơn kỳ vọng nên vào công ty mình sẽ chỉ đóng góp ở mức vừa phải tương xứng lương.",
             "score": 1,
             "reply": "Tín hiệu cực kỳ thiếu chuyên nghiệp, gần như chắc chắn khiến doanh nghiệp hủy thư mời.",
             "metrics": {
@@ -387,7 +387,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Cảm ơn công ty đã thiện chí nâng lên 21 triệu Gross; đồng ý mức này kèm đề xuất ghi rõ lộ trình đánh giá tăng lương sau 6 tháng nếu đạt KPI [X] và xác nhận mức đóng BHXH/phụ cấp.",
+            "text": "Cảm ơn thiện chí nâng 21 triệu Gross, đồng ý kèm mốc review tăng lương 6 tháng theo KPI và xác nhận BHXH.",
             "score": 10,
             "reply": "Đàm phán bậc thầy! Bạn tăng thêm được 2 triệu/tháng (+24 triệu/năm) và khóa sẵn cơ hội lên 23–24 triệu sau 6 tháng bằng kết quả đo được.",
             "metrics": {
@@ -404,7 +404,7 @@
         "situation": "Cách trả lời cứng nhắc ở Vòng 1 khiến HR bắt đầu cân nhắc ứng viên dự bị. Bạn vẫn rất thích môi trường công ty này. Bạn nên làm gì trong vòng 2 giờ tới?",
         "choices": [
           {
-            "text": "Im lặng chờ 1 tuần xem HR có gọi lại không.",
+            "text": "Im lặng chờ suốt 1 tuần không nhắn gì thêm, tự nhủ cứ để xem HR có chủ động gọi lại xuống nước trước hay không.",
             "score": 3,
             "reply": "Trong 1 tuần đó, công ty nhiều khả năng đã gửi offer cho ứng viên thứ hai.",
             "metrics": {
@@ -415,7 +415,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Nhắn tiếp: \"Nếu bên anh/chị không trả được 24 triệu thì thôi vậy.\"",
+            "text": "Nhắn tiếp đầy cứng rắn: \"Nếu bên anh/chị không trả được 24 triệu thì thôi vậy\" để giữ thể diện cho bản thân.",
             "score": 2,
             "reply": "Đóng sập cánh cửa cơ hội mà không cần thiết.",
             "metrics": {
@@ -426,7 +426,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Gửi email chuyên nghiệp bổ sung thiện chí: bày tỏ sự trân trọng cơ hội, gửi tóm tắt 2 kết quả S.T.A.R bạn có thể đóng góp trong 90 ngày đầu và đề xuất 1 cuộc gọi ngắn 10 phút để tìm mức phù hợp cho cả hai bên.",
+            "text": "Gửi email thiện chí kèm 2 đóng góp S.T.A.R trong 90 ngày đầu và hẹn gọi nhanh 10 phút tìm mức phù hợp hai bên.",
             "score": 9,
             "reply": "Khả năng xoay chuyển tình thế rất cao! Bạn biến cuộc đối đầu giá cả thành cuộc trao đổi về giá trị đóng góp.",
             "metrics": {
@@ -443,7 +443,7 @@
         "situation": "HR đồng ý nâng lương Gross theo đề xuất của bạn và gửi bản Offer Letter. Khi đọc kỹ, bạn thấy ghi 'đóng BHXH trên mức lương cơ bản 6 triệu' thay vì lương thực nhận. Bạn xử lý thế nào?",
         "choices": [
           {
-            "text": "Tính nhanh chênh lệch quyền lợi BHXH/BHTN/thai sản bằng bảng Gross–Net 2026, trao đổi lịch sự với HR để xác nhận cơ cấu lương đóng bảo hiểm và các khoản thưởng cam kết bằng văn bản.",
+            "text": "Tính chênh lệch BHXH, BHTN, thai sản qua bảng Gross–Net 2026 rồi lịch sự hỏi HR xác nhận cơ cấu bảo hiểm và thưởng bằng văn bản.",
             "score": 10,
             "reply": "Chuyên nghiệp tuyệt đối! Kiểm tra mức đóng BHXH và thưởng cam kết trước khi ký giúp bạn tránh hụt hàng chục triệu quyền lợi dài hạn.",
             "metrics": {
@@ -453,7 +453,7 @@
             }
           },
           {
-            "text": "Ký ngay lập tức vì thấy con số Gross đã đạt mục tiêu, còn mức đóng BHXH thấp hơn thì càng đỡ bị trừ tiền hàng tháng.",
+            "text": "Ký ngay vì thấy con số Gross đã đạt mục tiêu, còn đóng BHXH mức cơ bản thì hằng tháng đỡ bị trừ tiền hơn.",
             "score": 4,
             "reply": "Đóng BHXH quá thấp làm giảm mạnh trợ cấp thất nghiệp, ốm đau, thai sản và lương hưu về sau, đồng thời tiềm ẩn rủi ro pháp lý cho doanh nghiệp.",
             "metrics": {
@@ -463,7 +463,7 @@
             }
           },
           {
-            "text": "Tỏ thái độ gay gắt, gửi email tố công ty lách luật bảo hiểm và tuyên bố rút hồ sơ ngay lập tức.",
+            "text": "Gửi email gay gắt tố công ty cố tình lách luật bảo hiểm xã hội rồi tuyên bố rút hồ sơ nhận việc ngay lập tức.",
             "score": 3,
             "reply": "Phản ứng đối đầu sớm khiến bạn mất cơ hội thương lượng điều chỉnh hoặc hiểu rõ chính sách phụ cấp hợp pháp của doanh nghiệp.",
             "metrics": {
@@ -479,7 +479,7 @@
         "situation": "HR giải thích trần ngân sách lương cứng của vị trí này không thể vượt thêm 2 triệu nữa, nhưng họ rất muốn tuyển bạn. Bạn đề xuất phương án Win-Win nào?",
         "choices": [
           {
-            "text": "Chấp nhận mức lương cứng trần kèm văn bản ghi rõ lộ trình xét tăng lương sau 6 tháng gắn KPI đo lường được, hoặc phụ cấp đào tạo/làm việc linh hoạt.",
+            "text": "Nhận mức lương trần kèm văn bản chốt mốc review 6 tháng gắn KPI đo được hoặc phụ cấp đào tạo linh hoạt.",
             "score": 10,
             "reply": "Đỉnh cao đàm phán sáng tạo! Mở rộng 'chiếc bánh' sang lộ trình review 6 tháng có KPI giúp cả hai bên cùng thắng.",
             "metrics": {
@@ -489,7 +489,7 @@
             }
           },
           {
-            "text": "Đồng ý nhận lương thấp hơn kỳ vọng mà không chốt mốc đánh giá lại, tự nhủ vào làm tốt rồi sếp sẽ tự tăng.",
+            "text": "Chấp nhận lương thấp hơn kỳ vọng mà không chốt mốc xét lại, tự nhủ cứ vào làm tốt rồi sếp sẽ tự giác đề xuất tăng.",
             "score": 4,
             "reply": "Nếu không có mốc review bằng văn bản, rất dễ rơi vào tình trạng làm việc 1–2 năm nhưng lương vẫn dậm chân tại chỗ.",
             "metrics": {
@@ -499,7 +499,7 @@
             }
           },
           {
-            "text": "Dùng lời nói khống rằng đã có công ty khác trả cao hơn 30% để ép HR phải phá vỡ khung lương.",
+            "text": "Nói khống rằng đã có công ty khác trả cao hơn 30% nhằm tạo sức ép buộc HR phải phá vỡ khung ngân sách vị trí này.",
             "score": 2,
             "reply": "Bịa đặt offer cạnh tranh rất dễ bị phát hiện trong ngành hẹp và có thể khiến nhà tuyển dụng rút lời mời ngay.",
             "metrics": {
@@ -515,7 +515,7 @@
         "situation": "Bạn đã lỡ chốt con số thấp hơn mặt bằng thị trường 15% trong buổi phỏng vấn trước. Nay nhận Offer chính thức đúng con số đó và chỉ có 48 giờ để trả lời. Bạn làm gì?",
         "choices": [
           {
-            "text": "Gửi email cảm ơn nhã nhặn, chia sẻ thêm phạm vi trách nhiệm lớn hơn bạn vừa nắm được qua vòng cuối để đề xuất điều chỉnh nhẹ hoặc thưởng gắn kết, đồng thời chuẩn bị sẵn phương án BATNA.",
+            "text": "Gửi email cảm ơn, nêu phạm vi trách nhiệm rộng hơn ở vòng cuối để đề xuất chỉnh nhẹ hoặc thưởng gắn kết, kèm BATNA.",
             "score": 9,
             "reply": "Rất khéo léo! Gắn đề xuất điều chỉnh với phạm vi công việc thực tế (không nói 'em đổi ý') vẫn giữ được hình ảnh chuyên nghiệp.",
             "metrics": {
@@ -525,7 +525,7 @@
             }
           },
           {
-            "text": "Ký nhận việc nhưng ngay tuần đầu tiên đã tiếp tục rải CV đi phỏng vấn nơi khác để nhảy việc sớm.",
+            "text": "Vẫn ký nhận việc cho yên tâm có lương nhưng ngay tuần đầu đã lén rải CV đi phỏng vấn khắp nơi để sớm nhảy sang chỗ mới.",
             "score": 4,
             "reply": "Nhảy việc chỉ sau 1–2 tháng gây tổn hại hồ sơ nghề nghiệp và mất thời gian cho cả hai phía.",
             "metrics": {
@@ -535,7 +535,7 @@
             }
           },
           {
-            "text": "Im lặng không trả lời email Offer quá 48 giờ để tự động hủy vì ngại nói lời từ chối.",
+            "text": "Im lặng không phản hồi email Offer quá 48 giờ để thư mời tự hủy vì ngại phải viết lời từ chối với HR.",
             "score": 1,
             "reply": "Biến mất (ghosting) trong tuyển dụng để lại ấn tượng rất xấu với HR và cộng đồng nhân sự trong ngành.",
             "metrics": {
@@ -562,7 +562,7 @@
         "situation": "Thứ Tư, bạn đã làm xong 60% bản đề xuất Dự án A (hạn chiều thứ Sáu) thì sếp nhắn gấp: \"Em làm ngay cho anh báo cáo phân tích đối thủ B để sáng thứ Sáu anh họp ban giám đốc nhé!\". Cả hai việc đều tốn khoảng 12 giờ làm sâu. Bạn xử lý thế nào?",
         "choices": [
           {
-            "text": "Im lặng nhận luôn cả hai và tự thức đến 2h sáng hai đêm liền cho kịp.",
+            "text": "Im lặng nhận luôn cả hai dự án rồi tự thức tới 2h sáng hai đêm liên tiếp để cố chạy kịp hạn.",
             "score": 4,
             "metrics": {
               "eff": 5,
@@ -573,7 +573,7 @@
             "reply": "Bạn làm kiệt sức tới sáng thứ Sáu nhưng do thiếu ngủ, báo cáo đối thủ B bị sai một bảng số liệu lớn ngay trước giờ sếp họp."
           },
           {
-            "text": "Phàn nàn gay gắt: \"Anh cứ đổi xoành xoạch giữa tuần thế này thì em làm sao kịp được!\".",
+            "text": "Phàn nàn gay gắt: \"Anh cứ đổi kế hoạch xoành xoạch giữa tuần thế này thì em làm sao xoay kịp được!\"",
             "score": 3,
             "metrics": {
               "eff": 3,
@@ -584,7 +584,7 @@
             "reply": "Sếp khó chịu trả lời: \"Kế hoạch ban giám đốc thay đổi đột xuất, em không linh hoạt phối hợp được sao?\""
           },
           {
-            "text": "Đồng bộ ưu tiên ngay trong 10 phút: xác nhận yêu cầu B, nêu rõ quỹ giờ thực tế cho A và B, và đề xuất phương án đổi thứ tự (đẩy B xong trước sáng T6, dời A sang chiều T2 hoặc cắt gọn phạm vi A).",
+            "text": "Đồng bộ ưu tiên trong 10 phút: xác nhận B, nêu quỹ giờ thực tế cho A và B, đề xuất xong B sáng T6 và dời A sang chiều T2.",
             "score": 10,
             "metrics": {
               "eff": 10,
@@ -601,7 +601,7 @@
         "situation": "7h30 sáng thứ Sáu (30 phút trước cuộc họp ban giám đốc), bạn phát hiện bảng số liệu trang 4 trong báo cáo B bị lệch công thức. Bạn làm gì?",
         "choices": [
           {
-            "text": "Giấu luôn hy vọng trong cuộc họp không ai để ý tới trang 4.",
+            "text": "Giấu luôn lỗi lệch công thức, thầm cầu mong trong cuộc họp ban giám đốc lát nữa sẽ chẳng ai để ý soi kỹ tới bảng trang 4.",
             "score": 1,
             "metrics": {
               "eff": 1,
@@ -612,7 +612,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Báo ngay lập tức cho sếp trong 2 phút, sửa chính xác bảng số liệu trong 10 phút gửi bản cập nhật rõ điểm thay đổi, và sau buổi họp xin trao đổi lại cách đồng bộ ưu tiên để tránh quá tải.",
+            "text": "Báo sếp trong 2 phút, sửa đúng trong 10 phút kèm điểm thay đổi rồi sau họp hẹn đồng bộ lại ưu tiên.",
             "score": 9,
             "metrics": {
               "eff": 9,
@@ -623,7 +623,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Đổ lỗi do phần mềm Excel bị lỗi phông khi gửi file.",
+            "text": "Nhắn đổ lỗi do phần mềm Excel tự động nhảy lỗi phông khi xuất file gửi đi chứ không phải do mình tính nhầm số liệu.",
             "score": 2,
             "metrics": {
               "eff": 2,
@@ -640,7 +640,7 @@
         "situation": "Đến 15h chiều thứ Năm, bạn đã xong 70% báo cáo B nhưng một nguồn số liệu đối thủ bị thiếu dữ liệu quý gần nhất. Bạn gửi bản check-in cho sếp theo cách nào?",
         "choices": [
           {
-            "text": "Gửi bản nháp chuẩn BLUF nêu rõ 3 phát hiện cốt lõi, minh bạch điểm thiếu dữ liệu kèm 2 phương án thay thế (dùng dữ liệu ước tính từ báo cáo ngành có ghi chú nguồn vs. tập trung 2 đối thủ đủ số liệu) và khuyến nghị 1 hướng.",
+            "text": "Gửi nháp chuẩn BLUF nêu 3 ý lõi, báo rõ điểm thiếu kèm 2 hướng thay thế (ước tính có ghi nguồn hay giữ 2 đối thủ đủ số).",
             "score": 10,
             "metrics": {
               "eff": 10,
@@ -651,7 +651,7 @@
             "nextNodeId": "r3_high"
           },
           {
-            "text": "Tự bịa đại một con số ước chừng điền vào cho đẹp bảng mà không ghi chú.",
+            "text": "Tự bịa đại một con số ước chừng điền vào cho đẹp bảng báo cáo mà không ghi chú nguồn để khỏi phải giải trình thêm với sếp.",
             "score": 1,
             "metrics": {
               "eff": 1,
@@ -662,7 +662,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Gửi file nháp trắng phần bị thiếu và nhắn \"Phần này không có số liệu nên em bỏ trống nhé anh\".",
+            "text": "Gửi file nháp để trống phần đối thủ thiếu dữ liệu và nhắn \"Chỗ này không có số liệu nên em để trắng nhé anh\".",
             "score": 4,
             "metrics": {
               "eff": 4,
@@ -679,7 +679,7 @@
         "situation": "Sếp đang khó chịu vì cách bạn phàn nàn. Bạn điều chỉnh thế nào để vừa hạ nhiệt vừa không phải ôm quá sức?",
         "choices": [
           {
-            "text": "Im lặng tự làm cả hai nhưng tỏ thái độ lạnh nhạt suốt tuần.",
+            "text": "Im lặng tự ôm làm cả hai đầu việc nhưng giữ thái độ lạnh nhạt, trả lời cộc lốc suốt cả tuần làm việc.",
             "score": 3,
             "metrics": {
               "eff": 4,
@@ -690,7 +690,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Gửi email khiếu nại thẳng lên giám đốc nhân sự về việc đổi lịch.",
+            "text": "Viết email khiếu nại thẳng lên giám đốc nhân sự về việc quản lý trực tiếp liên tục thay đổi lịch ưu tiên.",
             "score": 2,
             "metrics": {
               "eff": 2,
@@ -701,7 +701,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Hạ tông và chốt giải pháp: \"Xin lỗi anh vừa rồi em hơi căng vì đang gấp deadline A. Em hiểu báo cáo B cho ban giám đốc rất ưu tiên, nên em sẽ ưu tiên xong B trước sáng T6 và xin phép dời A sang chiều T2 anh nhé?\"",
+            "text": "Hạ tông xin lỗi vì căng thẳng do gấp A, xác nhận ưu tiên xong B trước sáng T6 cho ban giám đốc và xin dời A sang chiều T2.",
             "score": 9,
             "metrics": {
               "eff": 9,
@@ -718,7 +718,7 @@
         "situation": "Sếp đã chốt dừng Dự án A để dồn toàn lực cho Dự án B theo ma trận ưu tiên bạn đề xuất. Đến chiều thứ Năm, một hạng mục nhỏ của Dự án B gặp vướng dữ liệu từ phòng khác, có nguy cơ trễ 4 tiếng. Bạn xử lý sao?",
         "choices": [
           {
-            "text": "Báo sớm cho sếp ngay chiều thứ Năm kèm 2 phương án xử lý (xin sếp hỗ trợ thúc phòng dữ liệu hoặc giao trước phần phân tích đã xong đúng giờ, bổ sung bảng phụ sau 4 tiếng).",
+            "text": "Báo sớm chiều thứ Năm kèm 2 hướng: nhờ sếp thúc phòng dữ liệu hoặc giao phần phân tích trước, bổ sung bảng phụ sau 4h.",
             "score": 10,
             "reply": "Đỉnh cao Managing Up! Nguyên tắc 'Không để sếp bất ngờ vào phút chót' kết hợp luôn mang kèm giải pháp giúp bạn trở thành cộng sự cực kỳ đáng tin.",
             "metrics": {
@@ -728,7 +728,7 @@
             }
           },
           {
-            "text": "Im lặng tự chờ đến sát giờ họp sáng thứ Sáu mới báo cáo là phòng kia gửi dữ liệu chậm.",
+            "text": "Im lặng ngồi chờ đến tận sát giờ họp sáng thứ Sáu mới nhắn báo cho sếp biết bên phòng dữ liệu gửi số liệu quá chậm.",
             "score": 3,
             "reply": "Báo trễ vào phút chót khiến sếp không còn thời gian xoay xở và làm bạn mất hết điểm cộng đã xây dựng.",
             "metrics": {
@@ -738,7 +738,7 @@
             }
           },
           {
-            "text": "Tự ước lượng con số thay thế vào báo cáo cho kịp tiến độ mà không ghi chú đây là số ước tính.",
+            "text": "Tự ước lượng một con số thay thế điền vào báo cáo cho kịp tiến độ mà cố tình không gắn nhãn ghi chú đây là số ước tính.",
             "score": 2,
             "reply": "Đưa số liệu chưa xác thực mà không gắn nhãn 'ước tính' có thể khiến lãnh đạo ra quyết định sai lầm nghiêm trọng.",
             "metrics": {
@@ -754,7 +754,7 @@
         "situation": "Trong cuộc trao đổi nhanh ở hành lang, sếp đồng ý dời Dự án A sang thứ Ba tuần sau. Nhưng bạn biết sếp rất bận và hay quên các thỏa thuận miệng. Bạn làm bước nào ngay khi về bàn?",
         "choices": [
           {
-            "text": "Gửi 1 tin nhắn/email ngắn 3 dòng tóm tắt: 'Như trao đổi, em ưu tiên chốt Dự án B vào 15h thứ Sáu và dời Dự án A sang 14h thứ Ba. Nếu cần điều chỉnh anh/chị báo em nhé.'",
+            "text": "Gửi email 3 dòng xác nhận: chốt Dự án B lúc 15h thứ Sáu, dời Dự án A sang 14h thứ Ba, cần chỉnh thì sếp báo lại.",
             "score": 10,
             "reply": "Thói quen vàng của nhân sự chuyên nghiệp! Tóm tắt 3 dòng xác nhận vừa giúp sếp dễ nhớ vừa là lá chắn bảo vệ bạn khỏi hiểu nhầm tiến độ.",
             "metrics": {
@@ -764,7 +764,7 @@
             }
           },
           {
-            "text": "Chỉ tự ghi chú vào lịch cá nhân của mình vì ngại gửi email xác nhận sợ sếp nghĩ mình máy móc.",
+            "text": "Chỉ tự ghi chú mốc mới vào lịch cá nhân vì ngại gửi email xác nhận lại sợ sếp nghĩ mình làm việc quá máy móc.",
             "score": 5,
             "reply": "Nếu thứ Hai sếp hỏi gấp Dự án A, bạn sẽ rơi vào thế bị động phải giải thích lại từ đầu.",
             "metrics": {
@@ -774,7 +774,7 @@
             }
           },
           {
-            "text": "Cc cả giám đốc cấp trên và bộ phận HR vào email xác nhận để làm bằng chứng phòng thân.",
+            "text": "Gửi email xác nhận lịch mới nhưng cố tình Cc cả giám đốc cấp trên lẫn bộ phận HR vào chung luồng để làm bằng chứng phòng thân.",
             "score": 2,
             "reply": "Cc vượt cấp cho việc điều phối thường ngày tạo cảm giác thiếu tin tưởng và làm căng thẳng quan hệ với quản lý trực tiếp.",
             "metrics": {
@@ -790,7 +790,7 @@
         "situation": "Vì ôm làm song song cả Dự án A và B mà không thương lượng ưu tiên, chiều thứ Năm cả hai đều mới xong 50% và không thể hoàn thành kịp ngày mai. Bạn làm gì?",
         "choices": [
           {
-            "text": "Chủ động xin sếp 10 phút trao đổi thẳng thắn ngay hôm nay, trình bày rõ phần đã hoàn thành ở từng dự án, đề nghị chọn 1 dự án giao trước 100% và xin hỗ trợ/giãn hạn cho dự án còn lại.",
+            "text": "Xin sếp 10 phút trao đổi thẳng hôm nay: báo rõ tiến độ từng dự án, đề xuất giao trọn 100% một việc và xin giãn hạn việc còn lại.",
             "score": 10,
             "reply": "Sửa sai đúng cách! Trung thực sớm khi còn 24 giờ xoay xở luôn tốt hơn gấp nhiều lần so với giao 2 sản phẩm dang dở.",
             "metrics": {
@@ -800,7 +800,7 @@
             }
           },
           {
-            "text": "Cố thức trắng đêm làm qua loa cả hai dự án rồi nộp đại vào sáng mai cho đủ số lượng.",
+            "text": "Cố thức trắng đêm làm qua loa cả hai dự án cho xong hình thức rồi sáng mai nộp đại cho đủ số lượng đầu mục.",
             "score": 3,
             "reply": "Nộp 2 sản phẩm kém chất lượng cùng lúc khiến uy tín chuyên môn sụt giảm nặng hơn nhiều so với xin dời 1 hạng mục.",
             "metrics": {
@@ -810,7 +810,7 @@
             }
           },
           {
-            "text": "Xin nghỉ ốm đột xuất vào sáng thứ Sáu để né buổi báo cáo tiến độ.",
+            "text": "Nhắn xin nghỉ ốm đột xuất vào sáng thứ Sáu để né buổi họp báo cáo tiến độ và đùn phần việc sang đồng đội.",
             "score": 1,
             "reply": "Né tránh trách nhiệm đẩy toàn bộ rắc rối sang đồng đội và phá vỡ hoàn toàn sự tin cậy lâu dài.",
             "metrics": {
@@ -838,7 +838,7 @@
         "situation": "Buổi tối, người bạn thân (hoặc vợ/chồng bạn) đi làm về thở dài: 'Dạo này sếp mới soi từng chút một, mình thấy ngột ngạt quá, chẳng muốn đi làm nữa'. Bạn đang cầm điện thoại lướt tin.",
         "choices": [
           {
-            "text": "Úp điện thoại xuống, nhìn thẳng vào họ và gọi tên cảm xúc: 'Nghe có vẻ dạo này bạn đang rất áp lực và bí bách vì bị kiểm soát chặt quá đúng không?'.",
+            "text": "Úp điện thoại, nhìn thẳng và hỏi: 'Nghe có vẻ dạo này bạn đang rất áp lực vì bị sếp kiểm soát chặt quá đúng không?'.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Họ thở phào nhẹ nhõm, mắt sáng lên: 'Đúng rồi! Mình làm 4 năm rồi mà bị hỏi từng việc nhỏ như thực tập sinh vậy...'. Cuộc trò chuyện mở ra rất sâu.",
@@ -849,7 +849,7 @@
             }
           },
           {
-            "text": "Vừa nhìn màn hình vừa ngắt lời khuyên ngay: 'Ối giời, có gì đâu mà buồn, chỗ nào chẳng thế! Thích thì nộp CV chỗ khác đi'.",
+            "text": "Vừa dán mắt vào màn hình vừa ngắt lời khuyên ngay: 'Ối giời, có gì đâu mà buồn, chỗ nào chẳng thế! Thích thì nộp CV chỗ khác đi'.",
             "score": 3,
             "nextNodeId": "r2_c",
             "reply": "Họ im bặt, thu mình lại: 'Ừ thôi, không có gì đâu'. Việc phủ nhận cảm xúc và 'sửa hộ' quá sớm khiến họ thấy không được tôn trọng.",
@@ -860,7 +860,7 @@
             }
           },
           {
-            "text": "Kể ngay câu chuyện của mình: 'Thế đã là gì, sếp mình hồi xưa còn khó gấp đôi ấy...'.",
+            "text": "Ngắt mạch kể ngay chuyện của mình: 'Thế đã là gì, sếp cũ mình hồi xưa còn khó tính gấp đôi, soi từng dấu chấm phẩy trong email ấy...'.",
             "score": 3,
             "nextNodeId": "r2_a",
             "reply": "Bạn vô tình cướp sân khấu câu chuyện; đối phương gượng cười rồi chuyển chủ đề khác.",
@@ -877,7 +877,7 @@
         "situation": "Sau 10 phút chia sẻ, họ đã dịu lại đáng kể. Bạn nảy ra vài ý tưởng xử lý khá hay. Bạn làm gì tiếp?",
         "choices": [
           {
-            "text": "Diễn đạt lại ý chính họ vừa nói rồi hỏi nhẹ: 'Lúc này bạn chỉ cần mình ngồi nghe cho nhẹ lòng, hay muốn hai đứa cùng bàn cách nói chuyện với sếp?'.",
+            "text": "Tóm lại ý chính họ vừa kể rồi hỏi nhẹ: 'Lúc này bạn chỉ cần mình ngồi nghe hay muốn cùng bàn cách nói với sếp?'.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Chuẩn mực Lắng nghe Cấp 3! Họ mỉm cười: 'Nghe xong mình đỡ 80% rồi, cho mình xin thêm góc nhìn của bạn với'.",
@@ -888,7 +888,7 @@
             }
           },
           {
-            "text": "Lập tức giảng giải một tràng 5 bước họ phải làm ngay sáng mai.",
+            "text": "Lập tức giảng giải một tràng 5 bước cụ thể họ phải làm ngay sáng mai để dằn mặt sếp mới vì thấy cách mình quá hay.",
             "score": 5,
             "nextNodeId": "r3_mid",
             "reply": "Lời khuyên không được hỏi đôi khi lại tạo thêm cảm giác bị dạy đời dù ý bạn rất tốt.",
@@ -899,7 +899,7 @@
             }
           },
           {
-            "text": "Ngồi nghe nhưng đầu bắt đầu nghĩ chuyện khác và gật gù cho xong.",
+            "text": "Vẫn ngồi gật gù ừ à cho xong chuyện trong khi tâm trí đã trôi vẩn vơ sang thực đơn bữa tối mai.",
             "score": 4,
             "nextNodeId": "r3_low",
             "reply": "Đối phương nhận ra ngay sự thiếu kết nối qua ánh mắt và dừng câu chuyện.",
@@ -916,7 +916,7 @@
         "situation": "Bạn chợt nhận ra mình đang nói về chuyện của mình suốt 5 phút trong khi đối phương im lặng.",
         "choices": [
           {
-            "text": "Dừng lại ngay: 'Ôi mình lại nói lan man chuyện mình rồi, xin lỗi nhé. Quay lại chuyện của bạn đi, lúc nãy điều gì làm bạn thấy ngột ngạt nhất?'.",
+            "text": "Dừng lại ngay: 'Ôi mình lại nói lan man chuyện mình rồi, xin lỗi nhé. Quay lại chuyện bạn đi, điều gì làm bạn thấy ngột ngạt nhất?'.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Rất tinh tế! Sự tự nhận ra và trả lại không gian giúp họ tin tưởng mở lòng trở lại.",
@@ -927,7 +927,7 @@
             }
           },
           {
-            "text": "Tiếp tục kể nốt chuyện của mình cho hết mạch.",
+            "text": "Cứ tiếp tục kể nốt câu chuyện ngày xưa của mình cho hết mạch rồi mới hỏi thăm lại đối phương sau.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Đối phương thấy hoàn toàn lạc lõng và lần sau sẽ không chia sẻ khó khăn với bạn nữa.",
@@ -938,7 +938,7 @@
             }
           },
           {
-            "text": "Đổi sang chuyện ăn uống vui vẻ để xóa bầu không khí trầm lắng.",
+            "text": "Lái nhanh sang chuyện cuối tuần đi ăn quán mới cho vui vẻ để xóa bầu không khí trầm lắng hiện tại.",
             "score": 5,
             "nextNodeId": "r3_mid",
             "reply": "Không khí nhẹ hơn nhưng nỗi ấm ức của họ vẫn chưa được lắng nghe.",
@@ -955,7 +955,7 @@
         "situation": "Thấy họ im lặng và cất điện thoại định đứng dậy, bạn nhận ra mình vừa phản ứng quá vội vàng.",
         "choices": [
           {
-            "text": "Đặt điện thoại ra xa, nói chân thành: 'Mình xin lỗi, nãy mình vừa cầm máy vừa vội khuyên mà chưa nghe kỹ. Bạn kể lại cho mình nghe chuyện hôm nay với nhé'.",
+            "text": "Đặt máy ra xa, xin lỗi vì vừa bấm điện thoại vừa vội khuyên chưa nghe kỹ, rồi mời họ kể lại chuyện hôm nay.",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Sự chân thành hóa giải ngay cảm giác bị coi nhẹ. Họ ngồi lại và bắt đầu kể rõ hơn.",
@@ -966,7 +966,7 @@
             }
           },
           {
-            "text": "Bực lại: 'Mình góp ý tốt cho bạn mà bạn lại tự ái thế à?'.",
+            "text": "Bực mình đáp lại ngay: 'Mình thấy thương nên mới góp ý thật lòng cho bạn đỡ khổ, sao bạn lại quay ra tự ái thế à?'.",
             "score": 1,
             "nextNodeId": "r3_low",
             "reply": "Cuộc trò chuyện chuyển thành tranh cãi không đáng có.",
@@ -977,7 +977,7 @@
             }
           },
           {
-            "text": "Để mặc họ đi, nghĩ 'lúc nào hết giận thì tự nói'.",
+            "text": "Để mặc họ đứng dậy đi thẳng vào phòng, tự nhủ cứ kệ đấy lúc nào nguôi giận thì họ sẽ tự chủ động ra nói chuyện thôi.",
             "score": 4,
             "nextNodeId": "r3_low",
             "reply": "Khoảng cách giữa hai người dần rộng ra sau nhiều lần tương tự.",
@@ -994,7 +994,7 @@
         "situation": "Họ hỏi ý kiến bạn: 'Theo bạn mình có nên nói chuyện thẳng với sếp về cách cập nhật tiến độ không?'.",
         "choices": [
           {
-            "text": "Gợi mở bằng câu hỏi + 1 gợi ý cụ thể: 'Mình thấy rất nên, ví dụ chủ động gửi bản tóm tắt cuối ngày để sếp yên tâm hơn. Bạn thấy cách đó có hợp với tính sếp bạn không?'.",
+            "text": "Gợi ý chủ động gửi tóm tắt cuối ngày để sếp yên tâm hơn, rồi hỏi xem cách đó có hợp với tính sếp họ không.",
             "score": 10,
             "reply": "Hoàn hảo! Bạn trao lại quyền chủ động cho họ thay vì áp đặt, xây dựng niềm tin cực kỳ sâu sắc.",
             "metrics": {
@@ -1004,7 +1004,7 @@
             }
           },
           {
-            "text": "Hùa theo chửi sếp họ thật hăng để tỏ ra 'cùng phe'.",
+            "text": "Hùa theo chửi sếp họ thật hăng rằng mấy người hay soi mói đều nhỏ nhen ích kỷ để tỏ ra mình luôn đứng cùng phe.",
             "score": 4,
             "reply": "Đổ dầu vào lửa chỉ tăng bức xúc nhất thời mà không giúp họ giải quyết công việc.",
             "metrics": {
@@ -1014,7 +1014,7 @@
             }
           },
           {
-            "text": "Ép họ phải làm đúng y chang cách bạn bảo.",
+            "text": "Khăng khăng ép họ sáng mai phải vào phòng nói đúng y chang từng câu chữ mà mình vừa vạch sẵn ra.",
             "score": 5,
             "reply": "Áp đặt làm giảm sự tự chủ của đối phương.",
             "metrics": {
@@ -1030,7 +1030,7 @@
         "situation": "Cuộc trò chuyện kết thúc khá ổn. Bạn rút ra điều gì cho những lần lắng nghe tới?",
         "choices": [
           {
-            "text": "Luôn nhớ quy tắc 3 bước: Cất điện thoại → Gọi tên cảm xúc trước → Hỏi nhu cầu rồi mới khuyên.",
+            "text": "Ghi nhớ quy tắc 3 bước: cất điện thoại ra xa, gọi tên cảm xúc đối phương trước, hỏi rõ nhu cầu rồi mới góp ý.",
             "score": 10,
             "reply": "Rất chuẩn xác! Chỉ riêng 3 bước này đã cải thiện vượt bậc chất lượng mọi mối quan hệ.",
             "metrics": {
@@ -1040,7 +1040,7 @@
             }
           },
           {
-            "text": "Cố gắng đưa lời khuyên thật nhanh để tiết kiệm thời gian.",
+            "text": "Cố gắng tìm ra giải pháp và đưa lời khuyên thật nhanh ngay khi họ mới kể xong để tiết kiệm thời gian.",
             "score": 4,
             "reply": "Nhanh về lời nói nhưng lại chậm về kết nối.",
             "metrics": {
@@ -1050,7 +1050,7 @@
             }
           },
           {
-            "text": "Chỉ cần im lặng không nói gì là đủ gọi là lắng nghe.",
+            "text": "Nghĩ rằng chỉ cần ngồi im lặng không nói chen câu nào từ đầu đến cuối là đã đủ gọi là biết lắng nghe.",
             "score": 5,
             "reply": "Im lặng thụ động thiếu phản hồi kiểm chứng khiến người nói không biết bạn có thực sự hiểu không.",
             "metrics": {
@@ -1066,7 +1066,7 @@
         "situation": "Hôm sau bạn thấy áy náy vì hôm qua nghe quá hời hợt. Bạn làm gì?",
         "choices": [
           {
-            "text": "Nhắn 1 tin ngắn ấm áp: 'Hôm qua mình nghe chưa trọn vẹn, hôm nay ở công ty bạn thế nào rồi? Tối rảnh mình nghe bạn kể kỹ hơn nhé'.",
+            "text": "Nhắn tin ấm áp nhận lỗi hôm qua nghe chưa trọn vẹn, hỏi hôm nay ở công ty sao rồi và hẹn tối nghe họ kể kỹ hơn.",
             "score": 9,
             "reply": "Một hành động nhỏ nhưng đủ hàn gắn và mở lại kênh giao tiếp chân thành.",
             "metrics": {
@@ -1076,7 +1076,7 @@
             }
           },
           {
-            "text": "Thôi bỏ qua, coi như chưa có chuyện gì.",
+            "text": "Thôi cho qua luôn coi như tối qua chưa có chuyện gì xảy ra, ngại nhắc lại chuyện cũ sợ cả hai thêm khó xử với nhau.",
             "score": 4,
             "reply": "Sự thờ ơ lặp lại sẽ khiến người thân ngại chia sẻ với bạn về sau.",
             "metrics": {
@@ -1086,7 +1086,7 @@
             }
           },
           {
-            "text": "Gửi cho họ link 5 bài viết 'cách làm việc hiệu quả' không kèm lời hỏi thăm.",
+            "text": "Gửi thẳng cho họ đường link 5 bài viết hướng dẫn 'cách làm việc hiệu quả với sếp khó tính' mà chẳng kèm lời hỏi thăm.",
             "score": 3,
             "reply": "Dễ gây cảm giác bị phán xét thêm lần nữa.",
             "metrics": {
@@ -1102,7 +1102,7 @@
   },
   {
     "id": "sc-comm-2",
-    "title": "25. Góp ý đồng nghiệp liên tục gửi số liệu trễ (NVC)",
+    "title": "25. Góp ý đồng nghiệp liên tục gửi số liệu trễ",
     "tag": "Giao tiếp Phi bạo lực (NVC)",
     "lessonId": "comm-2",
     "startNodeId": "r1",
@@ -1113,7 +1113,7 @@
         "situation": "3 tuần liên tiếp, đồng nghiệp Nam gửi file số liệu vào 16h30 thứ Hai thay vì sáng thứ Hai như đã hẹn, khiến bạn luôn phải ở lại đến 20h để tổng hợp cho buổi họp sáng thứ Ba.",
         "choices": [
           {
-            "text": "Gặp riêng 1-1 và dùng khung NVC 4 bước: '3 tuần gần đây file số liệu được gửi lúc 16h30 thứ Hai (Quan sát). Mình thấy khá căng và bị động (Cảm xúc) vì cần 3 tiếng đối chiếu kỹ trước họp sáng thứ Ba (Nhu cầu). Tuần tới bạn gửi bản nháp trước 11h thứ Hai được không? (Đề nghị)'.",
+            "text": "Gặp riêng 1-1: nêu 3 tuần liền nhận file lúc 16h30, nói mình căng vì cần 3 tiếng rà trước họp sáng T3, đề nghị gửi trước 11h.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Quá mượt! Không có từ phán xét nào ('vô trách nhiệm', 'lề mề') nên Nam không xù lông mà thừa nhận đang bị vướng nguồn dữ liệu từ kho sáng thứ Hai.",
@@ -1124,7 +1124,7 @@
             }
           },
           {
-            "text": "Nhắn vào nhóm chat chung của phòng: 'Anh Nam làm việc thiếu trách nhiệm quá, tuần nào cũng trễ báo hại người khác thức đêm!'.",
+            "text": "Nhắn thẳng vào nhóm chat chung của phòng: 'Anh Nam làm việc thiếu trách nhiệm quá, tuần nào cũng gửi trễ báo hại người khác phải thức đêm!'.",
             "score": 2,
             "nextNodeId": "r2_c",
             "reply": "Nam cảm thấy bị sỉ nhục trước đám đông, lập tức bật chế độ phòng thủ và phản công gay gắt lại trên nhóm.",
@@ -1135,7 +1135,7 @@
             }
           },
           {
-            "text": "Không nói gì vì ngại mất lòng, cứ âm thầm ở lại làm bù rồi đi than phiền sau lưng với người khác.",
+            "text": "Im lặng không nói gì vì ngại mất lòng đồng nghiệp, cứ âm thầm ở lại tăng ca rồi đi than phiền sau lưng với người khác.",
             "score": 3,
             "nextNodeId": "r2_a",
             "reply": "Tuần thứ 4 Nam vẫn tiếp tục gửi trễ vì nghĩ bạn hoàn toàn ổn với giờ đó, còn tin đồn sau lưng làm quan hệ cả hai xấu đi.",
@@ -1152,7 +1152,7 @@
         "situation": "Nam chia sẻ thật: 'Sáng thứ Hai bên kho 11h mới chốt xong bảng tồn, nên mình không gửi trước 11h được'.",
         "choices": [
           {
-            "text": "Linh hoạt tìm phương án đôi bên cùng thắng: 'Vậy bạn gửi trước phần số liệu bán hàng từ chiều thứ Sáu, còn phần tồn kho gửi lúc 13h30 thứ Hai nhé? Mình sẽ ghép xong trước 17h'.",
+            "text": "Đề xuất hướng đôi bên cùng tiện: 'Bạn gửi số bán hàng chiều thứ Sáu, còn tồn kho gửi 13h30 thứ Hai để mình ghép trước 17h nhé?'.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Tuyệt vời! NVC giúp hai bên tập trung giải quyết nhu cầu cốt lõi thay vì thắng-thua cá nhân. Nam đồng ý ngay!",
@@ -1163,7 +1163,7 @@
             }
           },
           {
-            "text": "Gắt lên: 'Đấy là việc của bạn, mình không cần biết, cứ đúng 11h phải có!'.",
+            "text": "Gắt lên ngay: 'Chuyện bên kho là việc của bạn, mình không cần biết, cứ đúng 11h thứ Hai phải có file!'.",
             "score": 4,
             "nextNodeId": "r3_mid",
             "reply": "Đề nghị biến thành mệnh lệnh áp đặt khiến Nam căng thẳng và chỉ làm đối phó.",
@@ -1174,7 +1174,7 @@
             }
           },
           {
-            "text": "Tặc lưỡi: 'Thôi thế cũng được, cứ 16h30 gửi như cũ đi mình ráng chịu'.",
+            "text": "Tặc lưỡi cho xong: 'Thôi khó quá thì cứ gửi lúc 16h30 như cũ đi, để mình ráng ở lại làm bù vậy'.",
             "score": 4,
             "nextNodeId": "r3_low",
             "reply": "Bạn tự bỏ qua nhu cầu chính đáng của chính mình và quay lại vòng lặp tăng ca.",
@@ -1191,7 +1191,7 @@
         "situation": "Tuần thứ 4 lại lặp lại y hệt. Bạn quyết định không im lặng nữa.",
         "choices": [
           {
-            "text": "Mời Nam uống cà phê 10 phút, dùng đúng khung NVC 4 bước (Quan sát – Cảm xúc – Nhu cầu – Đề nghị cụ thể) để chốt lại mốc giờ gửi file.",
+            "text": "Mời Nam cà phê 10 phút, nêu rõ 4 tuần gửi trễ, tác động tới lịch họp và nhu cầu đối chiếu để chốt giờ gửi mới.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Trao đổi thẳng thắn mà tôn trọng giúp tháo gỡ ngay sự bực dọc tích tụ cả tháng qua.",
@@ -1202,7 +1202,7 @@
             }
           },
           {
-            "text": "Bùng nổ xả hết sự dồn nén cả 4 tuần trong 1 tin nhắn dài đầy dấu chấm than.",
+            "text": "Bùng nổ xả hết bức xúc dồn nén suốt 4 tuần qua trong một tin nhắn dài ngoằng đầy dấu chấm than gửi thẳng cho Nam.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Nam bị sốc vì trước giờ không nghe bạn nhắc gì, cuộc nói chuyện trở nên rất căng thẳng.",
@@ -1213,7 +1213,7 @@
             }
           },
           {
-            "text": "Báo thẳng lên sếp mà chưa từng trao đổi riêng với Nam lần nào.",
+            "text": "Viết email báo thẳng lên sếp về việc Nam liên tục trễ hạn dù trước đó mình chưa từng trao đổi riêng với anh ấy lần nào.",
             "score": 4,
             "nextNodeId": "r3_mid",
             "reply": "Sếp giải quyết được nhưng Nam mất hoàn toàn thiện cảm vì nghĩ bạn 'đâm sau lưng'.",
@@ -1230,7 +1230,7 @@
         "situation": "Nhóm chat đang rất căng thẳng, Nam nhắn lại gay gắt bảo bạn không hiểu khối lượng việc của anh ấy.",
         "choices": [
           {
-            "text": "Nhắn ngắn trên nhóm: 'Mình xin lỗi vì nãy góp ý trên nhóm chung hơi nặng lời, để mình trao đổi riêng với Nam nhé', rồi gặp riêng dùng khung NVC 4 bước.",
+            "text": "Nhắn ngắn trên nhóm xin lỗi vì góp ý công khai hơi nặng lời, hẹn gặp riêng Nam trao đổi nhẹ nhàng tìm lịch gửi file mới.",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Cách xử lý rất có văn hóa! Nam dịu xuống và sẵn sàng ngồi lại tìm lịch gửi file khả thi.",
@@ -1241,7 +1241,7 @@
             }
           },
           {
-            "text": "Tiếp tục đôi co từng câu trên nhóm chat để chứng minh mình đúng.",
+            "text": "Tiếp tục đôi co lại từng câu chữ ngay trên nhóm chat chung kèm ảnh chụp giờ gửi file 3 tuần trước để chứng minh mình hoàn toàn đúng.",
             "score": 1,
             "nextNodeId": "r3_low",
             "reply": "Cả hai đều mất điểm nặng trước sếp và đồng nghiệp.",
@@ -1252,7 +1252,7 @@
             }
           },
           {
-            "text": "Tắt thông báo nhóm và từ chối tổng hợp phần của Nam.",
+            "text": "Tức mình tắt luôn thông báo nhóm chat phòng và tuyên bố từ tuần này không tổng hợp phần số liệu của Nam nữa.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Báo cáo sáng thứ Ba bị thiếu số liệu, hậu quả ảnh hưởng đến cả phòng.",
@@ -1269,7 +1269,7 @@
         "situation": "Hai bạn đã thống nhất lịch gửi 2 đợt mới. Bạn chốt lại thế nào để giữ nhịp lâu dài?",
         "choices": [
           {
-            "text": "Nhắn 3 dòng xác nhận mốc giờ vào chat công việc và cảm ơn Nam khi tuần đầu anh ấy gửi đúng hẹn.",
+            "text": "Nhắn 3 dòng xác nhận hai mốc giờ gửi file mới vào chat công việc và chủ động cảm ơn Nam khi tuần đầu anh ấy gửi đúng hẹn.",
             "score": 10,
             "reply": "Hoàn hảo! Ghi nhận tích cực củng cố thói quen phối hợp tốt bền vững cho cả hai bên.",
             "metrics": {
@@ -1279,7 +1279,7 @@
             }
           },
           {
-            "text": "Không cần ghi lại gì, tin trí nhớ miệng là đủ.",
+            "text": "Không cần nhắn lại xác nhận gì thêm vì nghĩ hai anh em vừa bàn miệng với nhau kỹ rồi, tin trí nhớ là đủ.",
             "score": 6,
             "reply": "Thỏa thuận miệng dễ bị trôi khi vào tuần cao điểm; 1 tin nhắn chốt mốc giúp cả hai nhớ rõ.",
             "metrics": {
@@ -1289,7 +1289,7 @@
             }
           },
           {
-            "text": "Nhắc đi nhắc lại mỗi ngày 3 lần để 'phòng Nam quên'.",
+            "text": "Đặt lịch nhắc đi nhắc lại mỗi ngày 3 lần trong chat công việc để 'phòng Nam lại quên giờ gửi file'.",
             "score": 4,
             "reply": "Giám sát quá mức tạo cảm giác không tin tưởng.",
             "metrics": {
@@ -1305,7 +1305,7 @@
         "situation": "Mốc giờ gửi file đã được chốt nhưng bầu không khí giữa hai bạn vẫn còn hơi gượng.",
         "choices": [
           {
-            "text": "Chủ động nhắn cảm ơn khi nhận file đúng giờ tuần tới và hỏi xem phần định dạng bảng của mình có chỗ nào giúp Nam nhập nhanh hơn không.",
+            "text": "Nhắn cảm ơn khi nhận file đúng hẹn tuần tới và hỏi mẫu bảng của mình có chỗ nào giúp Nam nhập nhanh hơn không.",
             "score": 10,
             "reply": "Rất tinh tế! Thiện chí hỗ trợ ngược lại giúp quan hệ đồng nghiệp ấm áp và chuyên nghiệp hơn trước.",
             "metrics": {
@@ -1315,7 +1315,7 @@
             }
           },
           {
-            "text": "Chỉ trao đổi công việc lạnh nhạt, không nói thêm câu nào.",
+            "text": "Giữ thái độ lạnh nhạt, chỉ nhắn đúng hai chữ 'đã nhận' khi thấy file chứ không nói thêm lời xã giao nào cho đỡ phiền.",
             "score": 5,
             "reply": "Công việc chạy được nhưng thiếu sự gắn kết cần thiết khi có việc gấp.",
             "metrics": {
@@ -1325,7 +1325,7 @@
             }
           },
           {
-            "text": "Nếu tuần sau Nam trễ 10 phút là báo ngay cho sếp.",
+            "text": "Đặt sẵn giới hạn cứng rằng tuần sau chỉ cần Nam gửi trễ quá 10 phút là mình chụp màn hình báo thẳng cho sếp xử lý ngay.",
             "score": 4,
             "reply": "Phản ứng cứng nhắc làm phá vỡ thiện chí hợp tác vừa xây.",
             "metrics": {
@@ -1341,7 +1341,7 @@
         "situation": "Xung đột vẫn chưa được giải quyết triệt để và bạn vẫn phải chịu áp lực mỗi chiều thứ Hai.",
         "choices": [
           {
-            "text": "Viết nháp lại thông điệp bằng Xưởng Ghép Khung NVC (bỏ sạch từ phán xét), hẹn gặp 10 phút trao đổi lại trên tinh thần giải quyết việc chung.",
+            "text": "Soạn lại lời góp ý bỏ sạch từ phán xét, hẹn gặp riêng 10 phút trao đổi lại trên tinh thần cùng tháo gỡ việc chung.",
             "score": 9,
             "reply": "Bắt đầu lại đúng phương pháp NVC luôn là cách văn minh và hiệu quả nhất!",
             "metrics": {
@@ -1351,7 +1351,7 @@
             }
           },
           {
-            "text": "Xin chuyển phòng ban khác để khỏi làm việc chung.",
+            "text": "Làm đơn xin điều chuyển sang phòng ban khác cho nhẹ đầu để khỏi phải phối hợp số liệu hằng tuần với Nam nữa.",
             "score": 3,
             "reply": "Trốn tránh kỹ năng góp ý chỉ khiến bạn gặp lại bài toán tương tự ở môi trường mới.",
             "metrics": {
@@ -1361,7 +1361,7 @@
             }
           },
           {
-            "text": "Tiếp tục chịu đựng và than phiền với bạn bè ngoài công ty.",
+            "text": "Tiếp tục cắn răng chịu đựng tăng ca mỗi chiều thứ Hai rồi tối về gặp bạn bè ngoài công ty kể lể xả stress cho đỡ bực.",
             "score": 2,
             "reply": "Không gì thay đổi nếu bạn không nói trực tiếp với đúng người liên quan.",
             "metrics": {
@@ -1388,7 +1388,7 @@
         "situation": "Mẹ chồng/mẹ vợ muốn giữ sổ tiết kiệm 200 triệu của hai vợ chồng bạn 'cho chắc ăn' và nhắc liên tục chuyện phải cho con ăn dặm kiểu cũ dù bác sĩ nhi khuyến cáo khác. Bạn cảm thấy mất quyền tự chủ.",
         "choices": [
           {
-            "text": "Ghi nhận thiện ý trước, giữ ranh giới êm dịu sau: 'Con rất cảm ơn mẹ luôn lo lắng cho vợ chồng con và cháu. Về tiền bạc tụi con đang chia 3 quỹ theo kế hoạch mua nhà nên xin phép tự quản lý, còn ăn dặm tụi con làm theo tờ hướng dẫn bác sĩ nhi kê ạ'.",
+            "text": "Cảm ơn mẹ luôn lo cho vợ chồng và cháu, lễ phép xin tự quản lý 200 triệu theo 3 quỹ mua nhà và cho ăn dặm theo đơn bác sĩ nhi.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Khéo léo và vững vàng! Mẹ có hơi chạnh lòng chút nhưng vì bạn nói rất lễ phép và có căn cứ bác sĩ nên không khí không bị căng thẳng.",
@@ -1399,7 +1399,7 @@
             }
           },
           {
-            "text": "Phản ứng gay gắt ngay trước mặt cả nhà: 'Bây giờ thời đại nào rồi mẹ đừng can thiệp vào tiền bạc và cách nuôi con của tụi con nữa!'.",
+            "text": "Phản ứng gay gắt trước mặt cả nhà: 'Bây giờ thời đại nào rồi, mẹ đừng can thiệp tiền bạc và cách nuôi con nữa!'.",
             "score": 2,
             "nextNodeId": "r2_c",
             "reply": "Mẹ giận dỗi bỏ về phòng, vợ/chồng bạn rơi vào thế kẹt ở giữa và bầu không khí gia đình đóng băng cả tuần.",
@@ -1410,7 +1410,7 @@
             }
           },
           {
-            "text": "Cả nể đồng ý đưa hết sổ tiết kiệm cho mẹ giữ và làm theo ý mẹ dù trong lòng rất bất an.",
+            "text": "Cả nể sợ mẹ giận nên đồng ý đưa hết sổ tiết kiệm cho mẹ giữ và làm theo ý mẹ dù trong lòng rất bất an.",
             "score": 3,
             "nextNodeId": "r2_a",
             "reply": "Hai vợ chồng mất quyền chủ động tài chính và bắt đầu sinh mâu thuẫn ngầm với nhau vì ai cũng ức chế.",
@@ -1427,7 +1427,7 @@
         "situation": "Tối đó, hai vợ chồng ngồi lại bàn chuyện tiền bạc. Một người muốn gộp 100% lương không giữ đồng nào, người kia muốn giữ riêng hoàn toàn để khỏi bị kiểm soát.",
         "choices": [
           {
-            "text": "Đề xuất Mô hình 3 Quỹ minh bạch: (1) Quỹ Chung sinh hoạt & con cái, (2) Quỹ Tích lũy Chung, (3) Quỹ Riêng tự chủ nhỏ cho mỗi người + chốt 'Ngưỡng bàn bạc' cho mọi khoản chi > 3 triệu.",
+            "text": "Đề xuất 3 quỹ: quỹ chung sinh hoạt, quỹ tích lũy chung, quỹ riêng tự chủ và chốt ngưỡng bàn bạc cho khoản trên 3 triệu.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Cả hai gật đầu ngay! Mô hình 3 Quỹ vừa bảo đảm minh bạch mục tiêu chung, vừa giữ sự tôn trọng tự chủ cá nhân.",
@@ -1438,7 +1438,7 @@
             }
           },
           {
-            "text": "Giấu bớt 30% thu nhập làm 'quỹ đen' để khỏi phải bàn bạc nhiều.",
+            "text": "Âm thầm giấu bớt 30% thu nhập hằng tháng lập 'quỹ đen' riêng ở ngân hàng khác để khỏi phải trình bày hay bàn bạc nhiều với nhau.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Bí mật tài chính là quả bom nổ chậm phá hủy niềm tin hôn nhân khi bị phát hiện.",
@@ -1449,7 +1449,7 @@
             }
           },
           {
-            "text": "Thống nhất chia đôi 50/50 mọi hóa đơn tiền chợ, tiền sữa từng đồng một.",
+            "text": "Thống nhất chia đôi cứng nhắc 50/50 mọi hóa đơn tiền chợ, tiền sữa và tiền điện nước từng đồng một cho rõ ràng sòng phẳng.",
             "score": 5,
             "nextNodeId": "r3_mid",
             "reply": "Chia cứng 50/50 không xét chênh lệch thu nhập và công sức chăm con dễ gây cảm giác lạnh lẽo, tính toán.",
@@ -1466,7 +1466,7 @@
         "situation": "Vợ/chồng bạn bắt đầu khó chịu vì mỗi lần cần rút tiền mua bảo hiểm hay học phí cho con lại phải xin phép ông bà.",
         "choices": [
           {
-            "text": "Hai vợ chồng thống nhất trước, rồi cùng nói lễ phép với mẹ: 'Tụi con cần gom về 1 tài khoản để tiện trả các khoản định kỳ và đóng bảo hiểm cho cháu, mẹ cho tụi con xin lại sổ nhé. Hàng tháng tụi con vẫn biếu mẹ đều ạ'.",
+            "text": "Hai vợ chồng thống nhất trước rồi cùng lễ phép xin lại sổ để gom tài khoản trả bảo hiểm cho cháu, vẫn biếu mẹ đều.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Rất đồng lòng và tôn trọng! Mẹ thấy hai vợ chồng trưởng thành, có kế hoạch rõ ràng nên vui vẻ giao lại.",
@@ -1477,7 +1477,7 @@
             }
           },
           {
-            "text": "Đẩy hết cho người kia đi đòi mẹ, mình đứng ngoài tránh mặt.",
+            "text": "Đẩy hết trách nhiệm cho bạn đời tự sang nói chuyện đòi sổ với mẹ, còn mình cố tình tránh mặt đi ra ngoài cho đỡ ngại.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Đẩy bạn đời ra 'đứng mũi chịu sào' với chính cha mẹ mình làm rạn nứt cả hai mối quan hệ.",
@@ -1488,7 +1488,7 @@
             }
           },
           {
-            "text": "Để nguyên sổ cũ ở chỗ mẹ, từ tháng sau âm thầm lập tài khoản riêng mới không báo.",
+            "text": "Cứ để nguyên sổ tiết kiệm cũ ở chỗ mẹ cho êm nhà, từ tháng sau hai vợ chồng âm thầm mở tài khoản riêng không báo.",
             "score": 6,
             "nextNodeId": "r3_mid",
             "reply": "Giảm va chạm trước mắt nhưng ranh giới gốc vẫn chưa được làm rõ.",
@@ -1505,7 +1505,7 @@
         "situation": "Không khí trong nhà rất nặng nề. Bạn muốn làm hòa với mẹ nhưng vẫn giữ vững ranh giới đã đặt.",
         "choices": [
           {
-            "text": "Mua món mẹ thích, sang xin lỗi về tông giọng gắt hôm trước, đồng thời nhắc lại nhẹ nhàng: 'Con biết mẹ thương cháu nên mới góp ý, tụi con xin phép áp dụng theo đơn bác sĩ và nhờ mẹ phụ giúp phần chơi với cháu nhé'.",
+            "text": "Mua món mẹ thích, sang xin lỗi về tông giọng gắt hôm trước, nhắc nhẹ xin theo đơn bác sĩ nhi và nhờ mẹ phụ chơi với cháu.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Tuyệt vời! Bạn vừa giữ trọn đạo hiếu (xin lỗi về thái độ), vừa giữ vững ranh giới và trao cho mẹ 1 vai trò tích cực phù hợp.",
@@ -1516,7 +1516,7 @@
             }
           },
           {
-            "text": "Tiếp tục chiến tranh lạnh, ai đúng ai sai kệ.",
+            "text": "Tiếp tục giữ chiến tranh lạnh cả tuần, tự nhủ mình có lý của mình nên ai đúng ai sai cứ kệ không xuống nước.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Căng thẳng kéo dài ảnh hưởng trực tiếp tới hạnh phúc vợ chồng và tâm lý con nhỏ.",
@@ -1527,7 +1527,7 @@
             }
           },
           {
-            "text": "Nhờ bạn đời sang nói giúp còn mình tránh mặt.",
+            "text": "Nhờ bạn đời sang nói đỡ vài câu làm dịu tình hình với mẹ còn mình né mặt không trực tiếp sang nói chuyện.",
             "score": 5,
             "nextNodeId": "r3_mid",
             "reply": "Đỡ căng hơn nhưng thiếu sự chủ động từ chính người vừa nặng lời.",
@@ -1544,7 +1544,7 @@
         "situation": "Gia đình đã êm ấm và Mô hình 3 Quỹ đi vào hoạt động. Làm sao duy trì bền vững?",
         "choices": [
           {
-            "text": "Dành 15 phút tối cuối tháng cùng uống trà, rà lại thu chi, quỹ biếu nội ngoại công bằng hai bên và mục tiêu quý tới.",
+            "text": "Dành 15 phút tối cuối tháng uống trà, rà lại thu chi, quỹ biếu nội ngoại công bằng hai bên và mục tiêu quý tới.",
             "score": 10,
             "reply": "Hoàn hảo! Buổi họp 15 phút nhẹ nhàng giúp tiền bạc trở thành công cụ gắn kết thay vì nguồn gốc cãi vã.",
             "metrics": {
@@ -1554,7 +1554,7 @@
             }
           },
           {
-            "text": "Chỉ khi nào hụt tiền mới ngồi lại kiểm tra.",
+            "text": "Thấy tháng nào vẫn đủ chi tiêu thì thôi, chỉ khi nào tài khoản hụt tiền hoặc phát sinh nợ mới ngồi lại kiểm tra sổ sách.",
             "score": 5,
             "reply": "Chờ hụt tiền mới bàn rất dễ biến thành đổ lỗi cho nhau.",
             "metrics": {
@@ -1564,7 +1564,7 @@
             }
           },
           {
-            "text": "Kiểm soát chi tiết từng ly cà phê trong Quỹ Riêng của đối phương.",
+            "text": "Yêu cầu kiểm soát chi tiết từng ly cà phê hay món đồ nhỏ bạn đời mua bằng Quỹ Riêng để bảo đảm không tiêu xài hoang phí.",
             "score": 3,
             "reply": "Vi phạm nguyên tắc tự chủ của Quỹ Riêng sẽ tạo cảm giác ngột ngạt.",
             "metrics": {
@@ -1580,7 +1580,7 @@
         "situation": "Sau 2 tháng, hai vợ chồng thấy cách chia hiện tại còn hơi khập khiễng. Bạn đề xuất gì?",
         "choices": [
           {
-            "text": "Đóng góp vào Quỹ Chung theo tỷ lệ thu nhập (VD: mỗi người góp 60% lương), giữ phần còn lại làm Quỹ Riêng và minh bạch mọi khoản biếu bố mẹ.",
+            "text": "Đóng góp Quỹ Chung theo tỷ lệ thu nhập như 60% lương, giữ phần còn lại làm Quỹ Riêng và minh bạch khoản biếu bố mẹ.",
             "score": 10,
             "reply": "Rất công bằng và văn minh — tôn trọng cả thu nhập lẫn công sức chăm lo gia đình!",
             "metrics": {
@@ -1590,7 +1590,7 @@
             }
           },
           {
-            "text": "Im lặng chịu ấm ức vì ngại nói chuyện tiền bạc.",
+            "text": "Cứ im lặng chịu ấm ức trong lòng suốt nhiều tháng vì ngại mở lời nói chuyện tiền bạc sợ vợ chồng lại cãi nhau to.",
             "score": 3,
             "reply": "Ngại nói chuyện tiền bạc là nguyên nhân hàng đầu gây rạn nứt ngầm trong gia đình.",
             "metrics": {
@@ -1600,7 +1600,7 @@
             }
           },
           {
-            "text": "Giao toàn bộ gánh nặng tiền bạc cho một người lo hết.",
+            "text": "Giao toàn bộ thu nhập lẫn gánh nặng quản lý chi tiêu gia đình cho một người lo hết để mình khỏi phải đau đầu tính toán.",
             "score": 4,
             "reply": "Một người gánh hết dễ tạo áp lực lệch và thiếu minh bạch khi gặp biến cố.",
             "metrics": {
@@ -1616,7 +1616,7 @@
         "situation": "Mâu thuẫn tiền bạc và liên thế hệ đang khiến cả nhà mệt mỏi. Bước đầu tiên để xoay chuyển?",
         "choices": [
           {
-            "text": "Ngồi xuống thẳng thắn với bạn đời: thống nhất nguyên tắc 'vợ chồng đồng nhất quan điểm trước, trao đổi lễ phép với cha mẹ sau' và lập bảng 3 Quỹ minh bạch.",
+            "text": "Ngồi thẳng với bạn đời: thống nhất vợ chồng đồng lòng trước khi thưa lễ phép với cha mẹ và lập bảng 3 quỹ rõ ràng.",
             "score": 9,
             "reply": "Khởi đầu chuẩn xác! Khi hai vợ chồng cùng một đội, mọi bất đồng bên ngoài đều dễ hóa giải hơn nhiều.",
             "metrics": {
@@ -1626,7 +1626,7 @@
             }
           },
           {
-            "text": "Tiếp tục mang chuyện vợ chồng đi kể xấu với bố mẹ đẻ.",
+            "text": "Tiếp tục gọi điện mang mọi chuyện mâu thuẫn tiền bạc của hai vợ chồng đi kể xấu với bố mẹ đẻ để tìm người bênh vực mình.",
             "score": 2,
             "reply": "Kể xấu bạn đời với cha mẹ khiến vết nứt lan rộng sang cả hai bên gia đình.",
             "metrics": {
@@ -1636,7 +1636,7 @@
             }
           },
           {
-            "text": "Mạnh ai nấy tiêu, không bàn chuyện tài chính nữa.",
+            "text": "Chốt phương án mạnh ai nấy giữ lương, mạnh ai nấy tiêu phần mình và thống nhất không bàn chuyện tài chính chung nữa cho yên.",
             "score": 3,
             "reply": "Thiếu quỹ chung và mục tiêu chung khiến gia đình rất mong manh trước rủi ro lớn.",
             "metrics": {
@@ -1663,7 +1663,7 @@
         "situation": "Bạn có đúng 10 phút trình bày trước Ban Giám đốc để xin duyệt ngân sách 400 triệu nâng cấp hệ thống CSKH. Bạn đang cầm file báo cáo 35 trang đầy bảng số liệu.",
         "choices": [
           {
-            "text": "Dựng 7 slide theo khung S-C-Q-A + Kim tự tháp Minto: mở đầu trong 30 giây bằng kết luận ('Đề xuất duyệt 400tr để giảm 35% tỷ lệ rời bỏ, hoàn vốn sau 5 tháng'), mỗi slide chỉ 1 biểu đồ nhấn 1 màu + tiêu đề dạng kết luận.",
+            "text": "Dựng 7 slide mở đầu 30 giây bằng kết luận xin 400tr giảm 35% rời bỏ, hoàn vốn 5 tháng; mỗi trang 1 biểu đồ nhấn 1 màu.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Quá sắc bén! Cả Ban Giám đốc rời điện thoại, tập trung lắng nghe ngay từ phút đầu tiên.",
@@ -1674,7 +1674,7 @@
             }
           },
           {
-            "text": "Copy nguyên 35 bảng số liệu vào 28 slide chữ cỡ 10pt rồi đọc lần lượt từ trang 1 để 'thể hiện sự kỹ lưỡng'.",
+            "text": "Copy nguyên 35 bảng số liệu vào 28 slide chữ cỡ 10pt rồi đọc lần lượt từ trang đầu để thể hiện mình nghiên cứu cực kỳ kỹ lưỡng.",
             "score": 3,
             "nextNodeId": "r2_c",
             "reply": "Mới đến phút thứ 4 ở slide 6, Tổng Giám đốc ngắt lời: 'Em tóm lại đi, rốt cuộc em muốn anh duyệt cái gì?'.",
@@ -1685,7 +1685,7 @@
             }
           },
           {
-            "text": "Nói dài dòng 5 phút về lịch sử hình thành bộ phận CSKH trước khi vào con số chính.",
+            "text": "Dành hẳn 5 phút đầu kể dài dòng về lịch sử hình thành bộ phận CSKH và khó khăn cũ trước khi chuyển sang trình bày con số ngân sách.",
             "score": 4,
             "nextNodeId": "r2_a",
             "reply": "Hết nửa thời gian mà lãnh đạo vẫn chưa thấy con số ROI, khiến phần hỏi đáp bị ép gấp.",
@@ -1702,7 +1702,7 @@
         "situation": "Giám đốc Tài chính hỏi xoáy: 'Nếu tỷ lệ rời bỏ chỉ giảm 15% thay vì 35% như dự kiến thì dự án này lỗ à?'.",
         "choices": [
           {
-            "text": "Bật ngay slide Phụ lục (Appendix) đã chuẩn bị sẵn 3 kịch bản (Tốt – Trung bình – Thận trọng): 'Ở kịch bản thận trọng giảm 15%, thời gian hoàn vốn kéo dài từ 5 lên 11 tháng và vẫn có lãi từ năm thứ 2; ta có thể chạy thử gói 100tr trong 60 ngày đầu để kiểm chứng'.",
+            "text": "Mở slide Phụ lục 3 kịch bản: mức thận trọng 15% hoàn vốn 11 tháng vẫn lãi năm hai, đề nghị thử 100tr trong 60 ngày.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Bùng nổ thuyết phục! Chuẩn bị trước kịch bản thận trọng + phương án thử nghiệm nhỏ xóa sạch lo ngại rủi ro của CFO.",
@@ -1713,7 +1713,7 @@
             }
           },
           {
-            "text": "Khẳng định cảm tính: 'Em chắc chắn 100% sẽ đạt 35% ạ, anh yên tâm!'.",
+            "text": "Khẳng định đầy cảm tính trước phòng họp: 'Em theo sát khách hàng nên chắc chắn 100% sẽ giảm được 35% ạ, anh cứ yên tâm!'.",
             "score": 4,
             "nextNodeId": "r3_mid",
             "reply": "Cam kết 100% không có dữ liệu dự phòng khiến lãnh đạo tài chính càng nghi ngờ tính khả thi.",
@@ -1724,7 +1724,7 @@
             }
           },
           {
-            "text": "Lúng túng lật qua lật lại các slide trước mà không trả lời thẳng vào câu hỏi.",
+            "text": "Lúng túng bấm lật qua lật lại các slide trước tìm số liệu đối phó mà không trả lời thẳng vào câu hỏi của CFO.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Mất nhịp thuyết trình khiến cuộc họp kết thúc bằng câu 'để xem xét sau'.",
@@ -1741,7 +1741,7 @@
         "situation": "Còn đúng 4 phút, bạn mới tới phần chi phí. Bạn điều chỉnh thế nào?",
         "choices": [
           {
-            "text": "Bỏ qua các slide mô tả phụ, nhảy thẳng sang slide So sánh Chi phí vs. Lợi ích và nêu rõ đề xuất hành động cụ thể.",
+            "text": "Bỏ qua toàn bộ các slide mô tả phụ, nhảy thẳng sang slide so sánh Chi phí với Lợi ích và chốt đề xuất hành động cụ thể.",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Xử lý xoay sở rất nhanh! Lãnh đạo nắm được trọng tâm và đồng ý trao đổi thêm phần chi tiết.",
@@ -1752,7 +1752,7 @@
             }
           },
           {
-            "text": "Nói nhanh gấp đôi như đọc rap để cố nhồi hết 15 slide còn lại.",
+            "text": "Nói nhanh gấp đôi như đọc rap để cố gắng nhồi nhét hết 15 slide còn lại trong đúng 4 phút cuối.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Người nghe hoàn toàn quá tải và không nhớ nổi thông điệp lõi nào.",
@@ -1763,7 +1763,7 @@
             }
           },
           {
-            "text": "Xin kéo dài thêm 20 phút lấn sang lịch họp tiếp theo của sếp.",
+            "text": "Ngắt nhịp giữa chừng xin ban giám đốc kéo dài thêm 20 phút, lấn thẳng sang lịch họp kế tiếp của các sếp.",
             "score": 4,
             "nextNodeId": "r3_low",
             "reply": "Lấn giờ họp làm giảm điểm chuyên nghiệp và gây sốt ruột cho cả phòng.",
@@ -1780,7 +1780,7 @@
         "situation": "Tổng Giám đốc vừa yêu cầu bạn đi thẳng vào kết luận vì slide quá nhiều chữ.",
         "choices": [
           {
-            "text": "Bình tĩnh tắt trình chiếu chi tiết, nhìn thẳng vào sếp và nói gọn trong 30 giây theo BLUF: Mục tiêu – 3 con số chứng minh – Đề nghị phê duyệt bước 1.",
+            "text": "Tắt slide chi tiết, nhìn thẳng nói gọn 30 giây theo BLUF: mục tiêu, 3 số liệu chính và đề nghị duyệt bước 1.",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Cứu bàn thua ngoạn mục! Sếp gật đầu: 'Nói thế có phải dễ hiểu không, gửi anh bản tóm tắt 1 trang chiều nay nhé'.",
@@ -1791,7 +1791,7 @@
             }
           },
           {
-            "text": "Phân trần: 'Anh đợi chút, mấy trang sau mới có kết luận ạ'.",
+            "text": "Vội vàng phân trần ngay: 'Anh đợi em thêm mấy phút nữa thôi ạ, sang mấy trang phía sau mới tới phần kết luận chính'.",
             "score": 3,
             "nextNodeId": "r3_low",
             "reply": "Không nắm được yêu cầu đi thẳng vào trọng tâm khiến buổi trình bày bị dừng sớm.",
@@ -1802,7 +1802,7 @@
             }
           },
           {
-            "text": "Rối trí, đọc vấp liên tục các dòng chữ nhỏ trên màn hình.",
+            "text": "Rối trí vì bị cắt ngang, cứ cúi nhìn màn hình đọc vấp liên tục từng dòng chữ nhỏ li ti trong bảng thống kê đã chuẩn bị.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Đề xuất bị hoãn vô thời hạn vì thiếu sức thuyết phục.",
@@ -1819,7 +1819,7 @@
         "situation": "Ban Giám đốc tỏ ra rất hài lòng với đề xuất chạy thử giai đoạn 1 (100 triệu). Bạn kết thúc bài trình bày thế nào?",
         "choices": [
           {
-            "text": "Chốt rõ 3 ý: Quyết định vừa thống nhất (gói thử 100tr), KPI đánh giá sau 60 ngày, và gửi email tóm tắt 1 trang kèm phụ lục số liệu trong 2 giờ tới.",
+            "text": "Chốt 3 ý: gói thử 100tr vừa thống nhất, KPI sau 60 ngày và gửi email tóm tắt 1 trang kèm phụ lục trong 2 giờ.",
             "score": 10,
             "reply": "Hoàn hảo! Một bài thuyết trình dữ liệu xuất sắc luôn kết thúc bằng hành động đo đếm được.",
             "metrics": {
@@ -1829,7 +1829,7 @@
             }
           },
           {
-            "text": "Nói 'Cảm ơn mọi người đã lắng nghe' rồi tắt máy đi ra mà không chốt bước tiếp theo.",
+            "text": "Cảm ơn ban giám đốc rồi vội tắt máy chiếu đi ra ngoài ngay mà quên chốt bước triển khai tiếp theo hay mốc thời gian.",
             "score": 6,
             "reply": "Thiếu bước chốt hành động dễ làm dự án bị trôi sang tháng sau vì ai cũng quên.",
             "metrics": {
@@ -1839,7 +1839,7 @@
             }
           },
           {
-            "text": "Nhân đà được khen, mở thêm 10 slide phụ lục nói lan man thêm 15 phút.",
+            "text": "Nhân đà được lãnh đạo khen, mở thêm 10 slide phụ lục nói lan man thêm 15 phút nữa để khoe công sức chuẩn bị.",
             "score": 4,
             "reply": "Bán được rồi mà vẫn nói tiếp rất dễ tự làm loãng quyết định vừa đạt được.",
             "metrics": {
@@ -1855,7 +1855,7 @@
         "situation": "Sếp đề nghị gửi lại bản tóm tắt rõ ràng hơn vào cuối ngày để duyệt chính thức.",
         "choices": [
           {
-            "text": "Gửi 1 bản tóm tắt BLUF 1 trang gồm 1 biểu đồ so sánh rõ ràng + 3 kịch bản hoàn vốn + lịch triển khai giai đoạn 1.",
+            "text": "Gửi bản tóm tắt BLUF 1 trang gồm 1 biểu đồ so sánh rõ ràng, 3 kịch bản hoàn vốn chi tiết và lịch triển khai giai đoạn 1.",
             "score": 10,
             "reply": "Rất sắc nét! Sếp phê duyệt ngay sáng hôm sau.",
             "metrics": {
@@ -1865,7 +1865,7 @@
             }
           },
           {
-            "text": "Gửi nguyên file 35 trang cũ không chỉnh sửa.",
+            "text": "Đính kèm gửi lại nguyên file báo cáo 35 trang cũ không chỉnh sửa vì nghĩ số liệu trong đó đã quá đầy đủ.",
             "score": 3,
             "reply": "Bỏ qua phản hồi của người ra quyết định khiến đề xuất bị gác lại.",
             "metrics": {
@@ -1875,7 +1875,7 @@
             }
           },
           {
-            "text": "Đợi 1 tuần sau mới gửi vì ngại sửa slide.",
+            "text": "Để mặc tới tận 1 tuần sau mới gửi lại bản tóm tắt vì bận việc khác và ngại phải ngồi rút gọn slide.",
             "score": 3,
             "reply": "Đánh mất hoàn toàn đà chú ý của ban lãnh đạo.",
             "metrics": {
@@ -1891,7 +1891,7 @@
         "situation": "Đề xuất lần này chưa được duyệt vì thiếu trọng tâm. Bạn chuẩn bị lại thế nào?",
         "choices": [
           {
-            "text": "Dựng lại toàn bộ bộ slide theo quy tắc '1 slide = 1 ý chính + tiêu đề kết luận', tập nói 60 giây mở đầu và nhờ 1 đồng nghiệp phản biện trước.",
+            "text": "Sửa bộ slide theo quy tắc mỗi trang 1 ý kèm tiêu đề kết luận, tập nói mở đầu 60 giây và nhờ đồng nghiệp phản biện.",
             "score": 9,
             "reply": "Luyện tập có cấu trúc S-C-Q-A sẽ nâng hẳn đẳng cấp thuyết trình của bạn ở lần tới!",
             "metrics": {
@@ -1901,7 +1901,7 @@
             }
           },
           {
-            "text": "Nghĩ do sếp 'không hiểu chuyên môn' nên không cần sửa cách trình bày.",
+            "text": "Tự nhủ thất bại lần này do sếp không nắm sâu chuyên môn CSKH nên giữ nguyên cách làm cũ chứ chẳng cần sửa lại slide.",
             "score": 2,
             "reply": "Trách nhiệm của người thuyết trình là dịch dữ liệu chuyên môn thành ngôn ngữ quyết định.",
             "metrics": {
@@ -1911,7 +1911,7 @@
             }
           },
           {
-            "text": "Thêm thật nhiều hiệu ứng bay nhảy vào slide cho đẹp mắt hơn.",
+            "text": "Cài thêm thật nhiều hiệu ứng chuyển cảnh bay nhảy bắt mắt vào từng trang slide để lần sau trình chiếu trông ấn tượng hơn.",
             "score": 3,
             "reply": "Hiệu ứng rối mắt không thay thế được cấu trúc lập luận và dữ liệu sắc bén.",
             "metrics": {
@@ -1938,7 +1938,7 @@
         "situation": "Bạn quản lý nhóm 6 người (gồm 2 anh chị 8x làm tại văn phòng và 4 bạn Gen Z làm hybrid). Một bạn Gen Z nhắn cụt ngủn 'Ok anh' rồi tắt máy sớm; anh 8x bức xúc nhắn riêng bạn: 'Mấy bạn trẻ bây giờ thái độ lồi lõm, chẳng tôn trọng ai'.",
         "choices": [
           {
-            "text": "Dịch khác biệt thế hệ từ 'thái độ' sang 'kỳ vọng': trao đổi nhẹ với cả hai bên, rồi thiết lập Quy ước Giao tiếp chung (tin nhắn đủ 3 phần: Bối cảnh – Hành động – Hạn chót; phân tầng kênh chat/gọi/họp).",
+            "text": "Trao đổi nhẹ với cả hai gỡ suy diễn thái độ, rồi chốt quy ước tin nhắn 3 phần (bối cảnh, việc cần làm, hạn chót).",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Quá chuẩn lãnh đạo hiện đại! Hóa ra bạn Gen Z đã làm xong sớm và nhắn 'Ok' theo thói quen gọn, không hề có ý thiếu tôn trọng.",
@@ -1949,7 +1949,7 @@
             }
           },
           {
-            "text": "Mắng ngay bạn Gen Z trên nhóm chat vì 'ăn nói trống không với anh lớn'.",
+            "text": "Mắng thẳng bạn Gen Z ngay trên nhóm chat chung của cả đội vì tội 'ăn nói trống không, thiếu tôn trọng anh lớn trong nhóm'.",
             "score": 3,
             "nextNodeId": "r2_c",
             "reply": "Bạn trẻ cảm thấy bị hiểu lầm và phán xét bất công, mất hẳn động lực đóng góp.",
@@ -1960,7 +1960,7 @@
             }
           },
           {
-            "text": "Bảo anh 8x 'anh khó tính quá, tụi trẻ giờ thế đấy' rồi bỏ qua.",
+            "text": "Nhắn trấn an anh 8x kiểu 'anh khó tính quá, tụi trẻ bây giờ nhắn gọn thế đấy' rồi cho qua không xử lý gì thêm.",
             "score": 3,
             "nextNodeId": "r2_a",
             "reply": "Anh 8x thấy không được lắng nghe, mâu thuẫn ngầm giữa hai nhóm ngày càng lớn.",
@@ -1977,7 +1977,7 @@
         "situation": "Khi làm việc từ xa, ngày nào bạn cũng nhận 15 tin 'Anh ơi em hỏi chút' không có nội dung khiến mạch tập trung bị cắt vụn, còn cuộc họp Zoom thì nhóm ở văn phòng nói nhỏ với nhau làm người online không nghe thấy.",
         "choices": [
           {
-            "text": "Ban hành quy tắc 'No Hello' (nhắn trọn câu hỏi + link + hạn cần trong 1 tin), áp dụng '1 người online = cả nhóm đều bật cam/mic cá nhân' và chốt 3 dòng Action Items (Ai – Làm gì – Khi nào) cuối mỗi buổi họp.",
+            "text": "Áp dụng 'No Hello' nhắn trọn câu hỏi kèm link và hạn, có người online thì cả nhóm bật cam/mic riêng và chốt 3 Action Items.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Hiệu suất tăng vọt! Ai cũng thấy công bằng dù ngồi ở nhà hay văn phòng, thời gian hỏi đáp vụn giảm một nửa.",
@@ -1988,7 +1988,7 @@
             }
           },
           {
-            "text": "Yêu cầu cả nhóm bật Zalo/Teams trực tuyến 100% và trả lời trong vòng 3 phút suốt ngày để kiểm soát.",
+            "text": "Yêu cầu cả nhóm bật Zalo và Teams sáng chấm xanh 100% và trả lời trong vòng 3 phút suốt cả ngày để dễ kiểm soát.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Cả nhóm căng thẳng vì phải canh chấm xanh thay vì tập trung làm việc sâu (Deep Work).",
@@ -1999,7 +1999,7 @@
             }
           },
           {
-            "text": "Bắt buộc hủy chế độ Hybrid, gọi tất cả lên văn phòng 5 ngày/tuần dù công ty cho phép làm linh hoạt.",
+            "text": "Bắt buộc hủy chế độ làm việc Hybrid, gọi toàn bộ nhân sự lên văn phòng đủ 5 ngày/tuần dù công ty cho phép linh hoạt.",
             "score": 4,
             "nextNodeId": "r3_mid",
             "reply": "Giải quyết kiểu hành chính cứng nhắc khiến 2 nhân sự giỏi ở xa bắt đầu tìm việc mới.",
@@ -2016,7 +2016,7 @@
         "situation": "Dự án gặp trục trặc vì nhóm ở văn phòng và nhóm làm từ xa không đồng bộ phiên bản tài liệu.",
         "choices": [
           {
-            "text": "Tổ chức buổi đồng bộ 20 phút công bằng cho cả hai thế hệ, chốt 1 nguồn tài liệu duy nhất (Single Source of Truth) và quy ước phản hồi rõ ràng.",
+            "text": "Họp đồng bộ 20 phút công bằng cho cả hai nhóm, chốt 1 nguồn tài liệu duy nhất và quy ước phản hồi rõ ràng.",
             "score": 10,
             "nextNodeId": "r3_high",
             "reply": "Cả hai bên hiểu rõ cách làm việc của nhau và thôi suy diễn thái độ qua dòng chữ khô khan.",
@@ -2027,7 +2027,7 @@
             }
           },
           {
-            "text": "Đứng về phe nhóm trẻ và gạt ý kiến người lớn tuổi ra ngoài.",
+            "text": "Đứng hẳn về phía nhóm trẻ dùng công cụ mới và gạt phắt toàn bộ góc nhìn kinh nghiệm của các anh chị kỳ cựu ra ngoài cuộc thảo luận.",
             "score": 2,
             "nextNodeId": "r3_low",
             "reply": "Chia rẽ nội bộ làm mất đi kinh nghiệm quý giá của nhân sự kỳ cựu.",
@@ -2038,7 +2038,7 @@
             }
           },
           {
-            "text": "Tự mình làm cầu nối nhắn đi nhắn lại cho từng người mỗi ngày.",
+            "text": "Tự mình nhận vai cầu nối, mỗi ngày cần mẫn sao chép tin nhắn rồi chuyển qua chuyển lại cho từng người hai bên để đỡ va chạm.",
             "score": 4,
             "nextNodeId": "r3_mid",
             "reply": "Bạn biến mình thành 'nút cổ chai' và kiệt sức vì làm trung gian.",
@@ -2055,7 +2055,7 @@
         "situation": "Bạn trẻ nhắn riêng xin chuyển nhóm vì cảm thấy bị quy chụp thái độ khi chưa ai hỏi rõ.",
         "choices": [
           {
-            "text": "Gọi video 1-1 lắng nghe, xin lỗi vì đã vội nhắc trên nhóm chung, giải thích kỳ vọng giao tiếp rõ ràng để tránh hiểu lầm về sau.",
+            "text": "Gọi video 1-1 lắng nghe, xin lỗi vì vội nhắc trên nhóm chung và làm rõ kỳ vọng giao tiếp để tránh hiểu nhầm sau này.",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Sự cầu thị của người quản lý giữ chân được nhân sự và mở đường xây quy ước nhóm minh bạch.",
@@ -2066,7 +2066,7 @@
             }
           },
           {
-            "text": "Giữ cái tôi: 'Anh là quản lý anh nhắc thế để em tốt lên thôi, thích chuyển thì cứ làm đơn'.",
+            "text": "Giữ cái tôi quản lý đáp lại: 'Anh nhắc trên nhóm là muốn em tốt lên thôi, còn nếu tự ái thích chuyển nhóm thì cứ làm đơn'.",
             "score": 1,
             "nextNodeId": "r3_low",
             "reply": "Mất nhân sự giỏi và tạo văn hóa sợ hãi trong cả đội.",
@@ -2077,7 +2077,7 @@
             }
           },
           {
-            "text": "Nhắn tin văn bản dài giải thích mà không gọi trao đổi trực tiếp.",
+            "text": "Gõ một đoạn tin nhắn dài giải thích đủ lý do trên chat chứ ngại gọi video trao đổi trực tiếp cho đỡ căng thẳng.",
             "score": 5,
             "nextNodeId": "r3_mid",
             "reply": "Chuyện nhạy cảm về cảm xúc nên gọi thoại/video để nghe giọng điệu thay vì chat chữ dễ hiểu nhầm thêm.",
@@ -2094,7 +2094,7 @@
         "situation": "Cuối tháng có 1 vấn đề nhạy cảm về đánh giá hiệu suất cần góp ý sâu cho một thành viên đang làm từ xa. Bạn chọn kênh nào?",
         "choices": [
           {
-            "text": "Đặt lịch gọi video 1-1 có bật camera (trao đổi đồng bộ giàu ngữ điệu) và chỉ dùng văn bản để tóm tắt lại cam kết hỗ trợ sau buổi nói chuyện.",
+            "text": "Đặt lịch gọi video 1-1 có bật camera để trao đổi trực tiếp giàu ngữ điệu, sau đó mới gửi văn bản tóm tắt cam kết hỗ trợ.",
             "score": 10,
             "reply": "Chuẩn mực lãnh đạo Hybrid! Việc thông tin dùng bất đồng bộ (Async), còn góp ý nhạy cảm & động não luôn ưu tiên gọi trực tiếp.",
             "metrics": {
@@ -2104,7 +2104,7 @@
             }
           },
           {
-            "text": "Gửi một bức email phê bình dài 2 trang vào tối thứ Sáu.",
+            "text": "Soạn một bức email phê bình hiệu suất dài 2 trang rồi gửi vào tối thứ Sáu cho nhân sự tự đọc cuối tuần.",
             "score": 2,
             "reply": "Email phê bình thiếu ngữ điệu vào cuối tuần dễ gây tổn thương và lo âu suốt 2 ngày nghỉ.",
             "metrics": {
@@ -2114,7 +2114,7 @@
             }
           },
           {
-            "text": "Góp ý luôn trong buổi họp tuần chung cho tiện.",
+            "text": "Tranh thủ góp ý thẳng vấn đề hiệu suất ngay trong buổi họp giao ban chung của cả nhóm cho tiết kiệm thời gian.",
             "score": 2,
             "reply": "Khen công khai, góp ý riêng tư là nguyên tắc bất di bất dịch dù làm online hay offline.",
             "metrics": {
@@ -2130,7 +2130,7 @@
         "situation": "Nhóm đã ổn định hơn. Làm sao để nhân sự mới vào cũng nắm được cách phối hợp Hybrid?",
         "choices": [
           {
-            "text": "Viết 'Bản Quy ước Nhóm 1 trang': Giờ phản hồi kỳ vọng, kênh nào cho việc gấp vs. việc thường, và mẫu tin nhắn 3 phần.",
+            "text": "Viết Bản Quy ước Nhóm 1 trang ghi rõ giờ phản hồi, kênh việc gấp hay thường và mẫu tin nhắn 3 phần.",
             "score": 10,
             "reply": "Tuyệt vời! Kỳ vọng được viết rõ ra giấy sẽ xóa bỏ 90% xung đột thế hệ.",
             "metrics": {
@@ -2140,7 +2140,7 @@
             }
           },
           {
-            "text": "Để mọi người tự quan sát rồi tự hiểu dần.",
+            "text": "Để nhân sự mới tự quan sát cách mọi người nhắn tin hằng ngày rồi tự rút kinh nghiệm và hiểu quy tắc ngầm dần dần.",
             "score": 4,
             "reply": "Trong môi trường từ xa, quy tắc ngầm rất khó quan sát và dễ gây hiểu lầm lặp lại.",
             "metrics": {
@@ -2150,7 +2150,7 @@
             }
           },
           {
-            "text": "Tăng thêm 2 buổi họp điểm danh mỗi ngày để kiểm soát.",
+            "text": "Bổ sung thêm 2 buổi họp điểm danh ngắn vào đầu sáng và cuối chiều mỗi ngày để tiện nhắc nhở và kiểm soát tiến độ.",
             "score": 3,
             "reply": "Họp thừa đốt sạch thời gian làm việc thực chất.",
             "metrics": {
@@ -2166,7 +2166,7 @@
         "situation": "Tinh thần nhóm đang đi xuống rõ rệt do giao tiếp đứt gãy. Bạn chọn bước khởi động lại nào?",
         "choices": [
           {
-            "text": "Tổ chức buổi lắng nghe thẳng thắn 30 phút, thừa nhận hệ thống giao tiếp cũ chưa rõ và cùng cả nhóm đồng sáng tạo Quy ước Hybrid mới.",
+            "text": "Mở buổi lắng nghe thẳng thắn 30 phút, nhận hệ thống cũ chưa rõ ràng và mời cả nhóm cùng xây Quy ước Hybrid mới.",
             "score": 9,
             "reply": "Khi mọi thế hệ cùng tham gia viết luật chơi, họ sẽ tự giác tôn trọng và phối hợp ăn ý hơn hẳn.",
             "metrics": {
@@ -2176,7 +2176,7 @@
             }
           },
           {
-            "text": "Siết kỷ luật phạt tiền cho mọi lỗi nhắn tin.",
+            "text": "Siết kỷ luật bằng cách ban hành quy định phạt tiền vào quỹ nhóm cho mọi lỗi nhắn tin thiếu chủ ngữ hay phản hồi chậm.",
             "score": 2,
             "reply": "Kỷ luật cứng nhắc không tạo ra giao tiếp cởi mở mà chỉ khiến nhóm đối phó.",
             "metrics": {
@@ -2186,7 +2186,7 @@
             }
           },
           {
-            "text": "Mặc kệ, chỉ nhìn KPI cuối tháng.",
+            "text": "Mặc kệ các ma sát giao tiếp trong nhóm vì nghĩ quản lý chỉ cần nhìn kết quả KPI cuối tháng là đủ.",
             "score": 3,
             "reply": "Giao tiếp hỏng sẽ sớm kéo sập cả KPI chung.",
             "metrics": {

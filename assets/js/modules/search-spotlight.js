@@ -1,6 +1,37 @@
-// Cẩm Nang Kỹ Năng Sống v11.0.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) Module
+// Cẩm Nang Kỹ Năng Sống v12.5.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) with Keyboard Nav, Highlighting & Recents
 (function (global) {
   'use strict';
+
+  const RECENTS_KEY = 'cam_nang_kns_recent_searches_v1';
+
+  function loadRecents() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(RECENTS_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()).slice(0, 5) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveRecent(q) {
+    const clean = String(q || '').trim().slice(0, 60);
+    if (!clean) return;
+    try {
+      const cur = loadRecents().filter(x => x.toLowerCase() !== clean.toLowerCase());
+      cur.unshift(clean);
+      localStorage.setItem(RECENTS_KEY, JSON.stringify(cur.slice(0, 5)));
+    } catch (e) {}
+  }
+
+  function highlightMatch(text, query, escapeHtml) {
+    const safe = escapeHtml(text || '');
+    const q = String(query || '').trim();
+    if (!q || q.length < 2) return safe;
+    const escRe = escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      return safe.replace(new RegExp(`(${escRe})`, 'gi'), '<mark class="spotlight-mark">$1</mark>');
+    } catch (e) {
+      return safe;
+    }
+  }
 
   function initUnifiedSearch(opts) {
     const getData = opts && opts.getData;
@@ -11,8 +42,22 @@
     const onSelect = opts && opts.onSelect;
     const onIconsRefresh = opts && opts.onIconsRefresh;
 
+    let activeIdx = -1;
+
+    function syncActiveItem(containerEl) {
+      if (!containerEl) return;
+      const items = Array.from(containerEl.querySelectorAll('[data-qtype]'));
+      items.forEach((el, i) => {
+        const isAct = i === activeIdx;
+        el.classList.toggle('spotlight-active', isAct);
+        el.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        if (isAct && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
     function renderResults(val, containerEl, onPicked) {
       if (!containerEl || typeof getData !== 'function') return;
+      activeIdx = -1;
       const data = getData();
       const lessons = data.lessons || [];
       const pillars = data.pillars || [];
@@ -42,19 +87,19 @@
       const rows = [];
       lessonMatches.forEach(m => {
         const p = pillars.find(x => x.id === m.pillarId);
-        rows.push(`<button type="button" data-qtype="lesson" data-qid="${escapeHtml(m.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(m.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep shrink-0">${escapeHtml(p ? p.shortName : 'Chuyên đề')}</span></button>`);
+        rows.push(`<button type="button" role="option" aria-selected="false" data-qtype="lesson" data-qid="${escapeHtml(m.id)}" class="w-full text-left px-4 py-2.5 min-h-[44px] hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${highlightMatch(m.title, val, escapeHtml)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep shrink-0">${escapeHtml(p ? p.shortName : 'Chuyên đề')}</span></button>`);
       });
       sitMatches.forEach(s => {
-        rows.push(`<button type="button" data-qtype="sit" data-qid="${escapeHtml(s.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${s.icon} ${escapeHtml(s.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Tình huống</span></button>`);
+        rows.push(`<button type="button" role="option" aria-selected="false" data-qtype="sit" data-qid="${escapeHtml(s.id)}" class="w-full text-left px-4 py-2.5 min-h-[44px] hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${s.icon} ${highlightMatch(s.title, val, escapeHtml)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Tình huống</span></button>`);
       });
       tplMatches.forEach(t => {
-        rows.push(`<button type="button" data-qtype="tpl" data-qid="${t.idx}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(t.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 shrink-0">Mẫu văn bản</span></button>`);
+        rows.push(`<button type="button" role="option" aria-selected="false" data-qtype="tpl" data-qid="${t.idx}" class="w-full text-left px-4 py-2.5 min-h-[44px] hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${highlightMatch(t.title, val, escapeHtml)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 shrink-0">Mẫu văn bản</span></button>`);
       });
       scenMatches.forEach(sc => {
-        rows.push(`<button type="button" data-qtype="scenario" data-qid="${escapeHtml(sc.id)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${escapeHtml(sc.title)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 shrink-0">Mô phỏng 3 vòng</span></button>`);
+        rows.push(`<button type="button" role="option" aria-selected="false" data-qtype="scenario" data-qid="${escapeHtml(sc.id)}" class="w-full text-left px-4 py-2.5 min-h-[44px] hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-tealDeep truncate">${highlightMatch(sc.title, val, escapeHtml)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 shrink-0">Mô phỏng 3 vòng</span></button>`);
       });
       glossMatches.forEach(g => {
-        rows.push(`<button type="button" data-qtype="gloss" data-qid="${escapeHtml(g.term)}" class="w-full text-left px-4 py-2.5 hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(g.term)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sand text-slate-700 shrink-0">Thuật ngữ</span></button>`);
+        rows.push(`<button type="button" role="option" aria-selected="false" data-qtype="gloss" data-qid="${escapeHtml(g.term)}" class="w-full text-left px-4 py-2.5 min-h-[44px] hover:bg-cream transition flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${highlightMatch(g.term, val, escapeHtml)}</span><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sand text-slate-700 shrink-0">Thuật ngữ</span></button>`);
       });
 
       if (rows.length === 0) {
@@ -63,11 +108,35 @@
       }
       containerEl.innerHTML = rows.join('');
       containerEl.querySelectorAll('[data-qtype]').forEach(b => b.addEventListener('click', () => {
+        saveRecent(val);
         const qt = b.dataset.qtype;
         const qid = b.dataset.qid;
         if (typeof onPicked === 'function') onPicked();
         if (typeof onSelect === 'function') onSelect(qt, qid);
       }));
+    }
+
+    function renderIdleState(containerEl, inputEl, onPicked) {
+      if (!containerEl) return;
+      const recents = loadRecents();
+      if (!recents.length) {
+        containerEl.innerHTML = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...) · Dùng phím ↑ ↓ và Enter để chọn nhanh</div>';
+        return;
+      }
+      containerEl.innerHTML = `
+        <div class="p-2.5 space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-1.5">Tìm kiếm gần đây</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${recents.map(r => `<button type="button" data-recent-q="${escapeHtml(r)}" class="recent-q-chip px-3 py-1.5 min-h-[36px] rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90">${escapeHtml(r)}</button>`).join('')}
+          </div>
+        </div>`;
+      containerEl.querySelectorAll('.recent-q-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.recentQ || '';
+          if (inputEl) { inputEl.value = q; inputEl.focus(); }
+          renderResults(q, containerEl, onPicked);
+        });
+      });
     }
 
     const quickInput = document.getElementById('home-quick-search');
@@ -90,14 +159,22 @@
         renderResults(val, quickDrop, () => { quickDrop.classList.add('hidden'); quickInput.value = ''; });
         quickDrop.classList.remove('hidden');
       });
+      quickInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { quickDrop.classList.add('hidden'); return; }
+        const items = quickDrop.querySelectorAll('[data-qtype]');
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; syncActiveItem(quickDrop); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; syncActiveItem(quickDrop); }
+        else if (e.key === 'Enter') { e.preventDefault(); (items[activeIdx >= 0 ? activeIdx : 0])?.click(); }
+      });
     }
 
     const gsModal = document.getElementById('global-search-modal');
     const gsInput = document.getElementById('global-search-input');
     const gsResults = document.getElementById('global-search-results');
-    const placeholderHtml = '<div class="p-3 text-xs text-slate-500 text-center">Nhập từ khóa (VD: lương, NVC, hợp đồng, CPR, burnout, BHTN...)</div>';
 
     const closeGlobalSearch = () => {
+      activeIdx = -1;
       if (gsModal) gsModal.classList.add('hidden');
     };
     const openGlobalSearch = () => {
@@ -111,7 +188,7 @@
       }
       gsModal.classList.remove('hidden');
       if (gsInput) { gsInput.value = ''; setTimeout(() => gsInput.focus(), 40); }
-      if (gsResults) gsResults.innerHTML = placeholderHtml;
+      renderIdleState(gsResults, gsInput, closeGlobalSearch);
       if (typeof onIconsRefresh === 'function') onIconsRefresh();
     };
 
@@ -121,13 +198,24 @@
     if (gsInput && gsResults) {
       gsInput.addEventListener('input', () => {
         const val = gsInput.value.trim();
-        if (!val) { gsResults.innerHTML = placeholderHtml; return; }
+        if (!val) { renderIdleState(gsResults, gsInput, closeGlobalSearch); return; }
         renderResults(val, gsResults, closeGlobalSearch);
       });
       gsInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && gsInput.value.trim()) {
-          const first = gsResults.querySelector('[data-qtype]');
-          if (first) first.click();
+        if (e.key === 'Escape') { e.preventDefault(); closeGlobalSearch(); return; }
+        const items = gsResults.querySelectorAll('[data-qtype]');
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % items.length;
+          syncActiveItem(gsResults);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + items.length) % items.length;
+          syncActiveItem(gsResults);
+        } else if (e.key === 'Enter' && gsInput.value.trim()) {
+          e.preventDefault();
+          (items[activeIdx >= 0 ? activeIdx : 0])?.click();
         }
       });
     }

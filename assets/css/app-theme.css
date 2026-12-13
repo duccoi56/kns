@@ -1190,3 +1190,174 @@ html.dark .offer-diff-negative { color: #FDA4AF; }
   background: var(--accent-soft);
   font-size: 12px;
 }
+
+/* ==================== v12.5.0 POLISH: FULL WARM SEPIA PALETTE, SCROLL FADE END, DEBT MOBILE CARDS, SPOTLIGHT ==================== */
+
+/* 1. Complete Warm-Paper Sepia Tints (eliminates jarring cool/icy Light pastels on Sepia paper) */
+html.sepia {
+  --sepia-emerald-bg: #E7E8D8;
+  --sepia-emerald-border: #C4CCA9;
+  --sepia-emerald-text: #2F4F38;
+  --sepia-rose-bg: #F3E1D6;
+  --sepia-rose-border: #DEC0B0;
+  --sepia-rose-text: #7C2D2B;
+  --sepia-amber-bg: #F5E6C4;
+  --sepia-amber-border: #DEC38F;
+  --sepia-amber-text: #734B16;
+  --sepia-orange-bg: #F4E2CB;
+  --sepia-orange-border: #DFBE96;
+  --sepia-orange-text: #7C3F19;
+  --sepia-sky-bg: #E5E7DD;
+  --sepia-sky-border: #C5CDBF;
+  --sepia-sky-text: #1F4E5B;
+  --sepia-indigo-bg: #EAE4D3;
+  --sepia-indigo-border: #CFC5AB;
+  --sepia-indigo-text: #2D4554;
+  --sepia-teal-bg: #E6E8DA;
+  --sepia-teal-border: #C3CCB4;
+  --sepia-teal-text: #1A4B56;
+}
+html.sepia .bg-sageLight,
+html.sepia .bg-sageLight\/60,
+html.sepia .bg-sageLight\/50,
+html.sepia .bg-sageLight\/80 { background-color: var(--sepia-emerald-bg); border-color: var(--sepia-emerald-border); }
+html.sepia .bg-emerald-50, html.sepia .bg-emerald-50\/70, html.sepia .bg-emerald-50\/40, html.sepia .bg-emerald-100 {
+  background-color: var(--sepia-emerald-bg); border-color: var(--sepia-emerald-border);
+}
+html.sepia .text-emerald-700, html.sepia .text-emerald-800, html.sepia .text-emerald-900, html.sepia .text-emerald-950 { color: var(--sepia-emerald-text); }
+html.sepia .bg-rose-50, html.sepia .bg-rose-50\/70, html.sepia .bg-rose-100 {
+  background-color: var(--sepia-rose-bg); border-color: var(--sepia-rose-border);
+}
+html.sepia .border-rose-200, html.sepia .border-rose-300 { border-color: var(--sepia-rose-border); }
+html.sepia .text-rose-700, html.sepia .text-rose-800, html.sepia .text-rose-900, html.sepia .text-rose-950 { color: var(--sepia-rose-text); }
+html.sepia .bg-amber-50, html.sepia .bg-amber-50\/80, html.sepia .bg-amber-50\/70, html.sepia .bg-amber-100 {
+  background-color: var(--sepia-amber-bg); border-color: var(--sepia-amber-border);
+}
+html.sepia .border-amber-200, html.sepia .border-amber-300 { border-color: var(--sepia-amber-border); }
+html.sepia .text-amber-700, html.sepia .text-amber-800, html.sepia .text-amber-900, html.sepia .text-amber-950 { color: var(--sepia-amber-text); }
+html.sepia .bg-orange-50, html.sepia .bg-orange-100 {
+  background-color: var(--sepia-orange-bg); border-color: var(--sepia-orange-border);
+}
+html.sepia .text-orange-700, html.sepia .text-orange-800 { color: var(--sepia-orange-text); }
+html.sepia .bg-blue-50, html.sepia .bg-sky-50, html.sepia .bg-sky-100, html.sepia .bg-cyan-50 {
+  background-color: var(--sepia-sky-bg); border-color: var(--sepia-sky-border);
+}
+html.sepia .border-blue-200, html.sepia .border-blue-200\/80 { border-color: var(--sepia-sky-border); }
+html.sepia .text-blue-700, html.sepia .text-blue-900, html.sepia .text-sky-700 { color: var(--sepia-sky-text); }
+html.sepia .bg-indigo-50, html.sepia .bg-indigo-50\/70 {
+  background-color: var(--sepia-indigo-bg); border-color: var(--sepia-indigo-border);
+}
+html.sepia .border-indigo-200 { border-color: var(--sepia-indigo-border); }
+html.sepia .text-indigo-700, html.sepia .text-indigo-800 { color: var(--sepia-indigo-text); }
+html.sepia .bg-teal-50, html.sepia .bg-teal-50\/70 {
+  background-color: var(--sepia-teal-bg); border-color: var(--sepia-teal-border);
+}
+html.sepia .text-teal-800, html.sepia .text-teal-950 { color: var(--sepia-teal-text); }
+html.sepia .bg-slate-50, html.sepia .bg-slate-100 { background-color: var(--bg-subtle); border-color: var(--border-default); }
+html.sepia .header-sos-btn {
+  background-color: var(--sepia-rose-bg);
+  border-color: var(--sepia-rose-border);
+  color: var(--sepia-rose-text);
+}
+html.sepia .diagram-svg rect[fill="#FFF"],
+html.sepia .diagram-svg rect[fill="#FFFFFF"],
+html.sepia .diagram-svg rect[fill="#FAF7F0"],
+html.sepia .diagram-svg rect[fill="#F8FAFC"] { fill: #FBF6EA; }
+
+/* 2. Dynamic Scroll-Fade End State (never dims last tab when scrolled to end) */
+.h-scroll-wrap::after { transition: opacity 0.18s ease; }
+.h-scroll-wrap.is-scrolled-end::after { opacity: 0; }
+
+/* 3. Spotlight Active Row & Keyword Highlight */
+.spotlight-active {
+  background-color: var(--accent-soft);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.spotlight-mark {
+  background: #FDE68A;
+  color: #1E293B;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+html.dark .spotlight-mark, html.oled .spotlight-mark {
+  background: rgba(251, 191, 36, 0.35);
+  color: #FEF3C7;
+}
+
+/* 4. Eisenhower Mobile Touch Polish */
+@media (max-width: 767px) {
+  .eis-move-btn, .eis-del-btn {
+    min-width: 40px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #eis-quadrant-select, #eis-task-input {
+    min-height: 44px;
+  }
+}
+
+/* 5. Back-to-Top FAB clean positioning so it never overlaps bottom primary buttons */
+#back-to-top-fab {
+  width: 44px;
+  height: 44px;
+  right: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  #back-to-top-fab { bottom: 24px; right: 24px; }
+}
+
+/* 6. Debt Calculator Responsive Mobile Card Rows & Money Readout Nowrap (v12.5) */
+.money-readout-hint {
+  white-space: nowrap;
+}
+.debt-head-row {
+  display: none;
+}
+.debt-row-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+}
+.debt-cell-name { grid-column: 1 / -1; }
+.debt-cell-bal { grid-column: 1 / 2; }
+.debt-cell-rate { grid-column: 2 / 3; }
+.debt-mobile-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.debt-row-card input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--bg-surface);
+}
+@media (min-width: 640px) {
+  .debt-head-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0 0.25rem;
+  }
+  .debt-row-card {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+  .debt-cell-name { grid-column: span 5 / span 5; }
+  .debt-cell-bal { grid-column: span 4 / span 4; }
+  .debt-cell-rate { grid-column: span 3 / span 3; }
+  .debt-mobile-label { display: none; }
+}
+

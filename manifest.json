@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Cẩm Nang Kỹ Năng Sống Toàn Diện",
   "short_name": "Kỹ Năng Sống",
-  "description": "Cẩm nang kỹ năng sống thực hành v12.0.0 gồm 64 chuyên đề chuyên sâu (đồ thị liên kết 64/64), 192 câu trắc nghiệm cân bằng 3 câu/bài, 192 Flashcards SM-2 vuốt chạm, 64 kịch bản mô phỏng 3 vòng xáo ngẫu nhiên, so sánh 2 Offer lương 2026, chế độ đọc Sepia & SOS 1 chạm; chạy mượt ngoại tuyến trên iOS.",
+  "description": "Cẩm nang kỹ năng sống thực hành v12.5.0 gồm 64 chuyên đề chuyên sâu, 192 câu trắc nghiệm cân bằng độ dài không lộ mẹo, 192 Flashcards SM-2 vuốt chạm, 64 kịch bản mô phỏng 3 vòng cân bằng tâm trắc học, 32 mẫu biểu điền nhanh & checklist tương tác, 12 cây quyết định có điều kiện cổng an toàn, bảng giấy ấm Sepia đồng nhất, Spotlight phím tắt & 2 bản in A4 chuẩn 2026; chạy mượt ngoại tuyến trên iOS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

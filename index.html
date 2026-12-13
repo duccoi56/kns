@@ -61,7 +61,7 @@
         </div>
         <div>
           <div class="font-extrabold text-tealDeep text-sm sm:text-base leading-tight tracking-tight">Kỹ Năng Sống</div>
-          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v12.0</div>
+          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v12.5</div>
         </div>
       </button>
 
@@ -133,7 +133,7 @@
             <!-- Instant Search with Live Suggestions -->
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="home-quick-search" type="search" autocomplete="off" placeholder="Tìm chuyên đề, tình huống, mẫu..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30 focus:border-tealMid" />
+              <input id="home-quick-search" type="search" autocomplete="off" aria-label="Tìm nhanh chuyên đề, tình huống hoặc mẫu biểu" placeholder="Tìm chuyên đề, tình huống, mẫu..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30 focus:border-tealMid" />
               <div id="home-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl z-30 max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
             </div>
             <div class="hidden sm:flex flex-wrap gap-3 pt-1">
@@ -265,7 +265,7 @@
 
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="library-search" type="search" placeholder="Tìm tên bài, mô hình, kịch bản..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30 focus:border-tealMid" />
+          <input id="library-search" type="search" aria-label="Tìm kiếm chuyên đề trong thư viện" placeholder="Tìm tên bài, mô hình, kịch bản..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30 focus:border-tealMid" />
         </div>
 
         <!-- Horizontal Scrollable Pill Filter on Mobile -->
@@ -277,7 +277,7 @@
         <div id="lib-advanced-filters" class="hidden md:block space-y-3 pt-2 border-t border-[#E8E2D5]">
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-2.5">
             <div class="md:col-span-4">
-              <select id="library-level-filter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealMid/30">
+              <select id="library-level-filter" aria-label="Lọc chuyên đề theo cấp độ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealMid/30">
                 <option value="all">Tất cả cấp độ</option>
                 <option value="Cơ bản">Cấp độ: Cơ bản</option>
                 <option value="Trung cấp">Cấp độ: Trung cấp</option>
@@ -285,7 +285,7 @@
               </select>
             </div>
             <div class="md:col-span-4">
-              <select id="library-status-filter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealMid/30">
+              <select id="library-status-filter" aria-label="Lọc chuyên đề theo trạng thái hoàn thành" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealMid/30">
                 <option value="all">Tất cả trạng thái</option>
                 <option value="todo">Chưa hoàn thành</option>
                 <option value="done">Đã hoàn thành</option>
@@ -350,7 +350,7 @@
           </div>
           <div class="relative w-full sm:w-72">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="glossary-search" type="text" placeholder="Tra nhanh thuật ngữ (VD: Gross, DCA, CPR...)" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-cream/60 text-xs focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+            <input id="glossary-search" type="text" aria-label="Tra cứu thuật ngữ trong từ điển" placeholder="Tra nhanh thuật ngữ (VD: Gross, DCA, CPR...)" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-cream/60 text-xs focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
           </div>
         </div>
         <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -509,14 +509,14 @@
             </div>
           </div>
           <form id="eisenhower-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <input id="eis-task-input" type="text" required placeholder="Nhập việc cần làm (VD: Hoàn thành báo cáo, Khám sức khỏe định kỳ...)" class="sm:col-span-6 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
-            <select id="eis-quadrant-select" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-              <option value="q1">Q1: Khẩn cấp & Quan trọng (Làm ngay)</option>
-              <option value="q2">Q2: Không khẩn cấp & Quan trọng (Lên lịch)</option>
-              <option value="q3">Q3: Khẩn cấp & Không quan trọng (Ủy thác)</option>
-              <option value="q4">Q4: Không khẩn cấp & Không quan trọng (Loại bỏ)</option>
+            <input id="eis-task-input" type="text" required aria-label="Nhập công việc mới vào Ma trận Eisenhower" placeholder="VD: Hoàn thành báo cáo, Khám định kỳ..." class="sm:col-span-6 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+            <select id="eis-quadrant-select" aria-label="Chọn góc ưu tiên Eisenhower" class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="q1">Q1 · Khẩn cấp &amp; Quan trọng</option>
+              <option value="q2">Q2 · Quan trọng (Lên lịch)</option>
+              <option value="q3">Q3 · Khẩn cấp (Ủy thác)</option>
+              <option value="q4">Q4 · Không quan trọng (Bỏ)</option>
             </select>
-            <button type="submit" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-semibold hover:bg-tealMid transition">
+            <button type="submit" class="sm:col-span-2 v12-btn-44 px-4 py-2.5 rounded-xl bg-tealDeep text-white text-sm font-semibold hover:bg-tealMid transition">
               + Thêm việc
             </button>
           </form>
@@ -571,23 +571,23 @@
 
       <!-- TOOL 2: POMODORO & BREATHING -->
       <div id="tool-panel-focus" class="tool-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col items-center text-center space-y-4">
-          <div class="w-full flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-3 py-1 rounded-full">Hiệu suất tập trung</span>
-            <button type="button" id="sound-toggle-btn" class="px-3 py-1.5 rounded-lg bg-sand text-xs font-bold text-tealDeep hover:opacity-90 flex items-center gap-1.5">
-              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span id="sound-toggle-label">Âm báo: Bật</span>
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="whitespace-nowrap text-[11px] sm:text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-1 rounded-full">Hiệu suất tập trung</span>
+            <button type="button" id="sound-toggle-btn" class="v12-btn-44 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-sand text-xs font-bold text-tealDeep hover:opacity-90 flex items-center gap-1.5">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i> <span id="sound-toggle-label">Âm báo: Bật</span>
             </button>
           </div>
           <div>
             <h2 class="text-xl font-extrabold text-tealDeep">Đồng hồ Pomodoro</h2>
             <p class="text-xs text-slate-500 mt-1">Có âm chuông nhẹ báo hết phiên và chọn nhanh thời lượng linh hoạt.</p>
           </div>
-          <div class="flex flex-wrap justify-center gap-1.5 bg-sand p-1 rounded-xl">
-            <button type="button" data-pomo-mode="quick" class="pomo-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Nhanh (15p)</button>
-            <button type="button" data-pomo-mode="work" class="pomo-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-tealDeep text-white">Chuẩn (25p)</button>
-            <button type="button" data-pomo-mode="deep" class="pomo-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Sâu (45p)</button>
-            <button type="button" data-pomo-mode="short" class="pomo-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Nghỉ (5p)</button>
-            <button type="button" data-pomo-mode="long" class="pomo-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Nghỉ dài (15p)</button>
+          <div class="grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-1.5 bg-sand p-1.5 rounded-xl w-full sm:w-auto">
+            <button type="button" data-pomo-mode="quick" class="pomo-mode-btn min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 whitespace-nowrap">15p Nhanh</button>
+            <button type="button" data-pomo-mode="work" class="pomo-mode-btn min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold bg-tealDeep text-white whitespace-nowrap">25p Chuẩn</button>
+            <button type="button" data-pomo-mode="deep" class="pomo-mode-btn min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 whitespace-nowrap">45p Sâu</button>
+            <button type="button" data-pomo-mode="short" class="pomo-mode-btn min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 whitespace-nowrap">5p Nghỉ</button>
+            <button type="button" data-pomo-mode="long" class="pomo-mode-btn col-span-2 sm:col-span-1 min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 whitespace-nowrap">15p Nghỉ dài</button>
           </div>
           <div class="relative w-48 h-48 flex items-center justify-center">
             <svg class="w-48 h-48 -rotate-90" viewBox="0 0 120 120">
@@ -757,17 +757,17 @@
               </div>
             </div>
 
-            <div class="lg:col-span-7 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5 space-y-3">
-              <div class="flex items-center justify-between border-b border-[#E8E2D5] pb-3">
-                <div>
+            <div class="lg:col-span-7 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E8E2D5] pb-3">
+                <div class="min-w-0">
                   <div id="gn-result-label" class="text-xs font-bold text-slate-500 uppercase">Lương Net thực nhận ước tính</div>
-                  <div id="gn-net-val" class="text-2xl sm:text-3xl font-extrabold text-tealDeep mt-0.5">22.031.250 đ</div>
+                  <div id="gn-net-val" class="text-2xl sm:text-3xl font-extrabold text-tealDeep mt-0.5 whitespace-nowrap">22.031.250 đ</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button id="gn-apply-budget-btn" type="button" class="px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">
+                  <button id="gn-apply-budget-btn" type="button" class="v12-btn-44 whitespace-nowrap px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">
                     Đưa lên Ngân sách ↑
                   </button>
-                  <button id="gn-save-task-btn" type="button" class="px-3 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">
+                  <button id="gn-save-task-btn" type="button" class="v12-btn-44 whitespace-nowrap px-3 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">
                     + Lưu việc Q2
                   </button>
                 </div>
@@ -775,19 +775,19 @@
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                 <div class="bg-white rounded-xl p-3 border border-[#E8E2D5]">
                   <div class="text-slate-500">BHXH (8%)</div>
-                  <div id="gn-bhxh" class="font-extrabold text-slate-800 mt-0.5">2.000.000 đ</div>
+                  <div id="gn-bhxh" class="font-extrabold text-slate-800 mt-0.5 whitespace-nowrap">2.000.000 đ</div>
                 </div>
                 <div class="bg-white rounded-xl p-3 border border-[#E8E2D5]">
                   <div class="text-slate-500">BHYT (1,5%)</div>
-                  <div id="gn-bhyt" class="font-extrabold text-slate-800 mt-0.5">375.000 đ</div>
+                  <div id="gn-bhyt" class="font-extrabold text-slate-800 mt-0.5 whitespace-nowrap">375.000 đ</div>
                 </div>
                 <div class="bg-white rounded-xl p-3 border border-[#E8E2D5]">
                   <div class="text-slate-500">BHTN (1%)</div>
-                  <div id="gn-bhtn" class="font-extrabold text-slate-800 mt-0.5">250.000 đ</div>
+                  <div id="gn-bhtn" class="font-extrabold text-slate-800 mt-0.5 whitespace-nowrap">250.000 đ</div>
                 </div>
                 <div class="bg-white rounded-xl p-3 border border-[#E8E2D5]">
                   <div class="text-slate-500">Thuế TNCN</div>
-                  <div id="gn-pit" class="font-extrabold text-terracotta mt-0.5">343.750 đ</div>
+                  <div id="gn-pit" class="font-extrabold text-terracotta mt-0.5 whitespace-nowrap">343.750 đ</div>
                 </div>
               </div>
               <div class="text-[11px] text-slate-500 leading-relaxed">
@@ -796,11 +796,11 @@
             </div>
           </div>
 
-          <!-- v12.0: Offer A vs Offer B Annual Comparator -->
+          <!-- v12.5: Offer A vs Offer B Annual Comparator -->
           <details id="offer-compare-details" class="mt-5 rounded-2xl border border-[#E8E2D5] bg-cream/50 p-4">
             <summary class="cursor-pointer font-extrabold text-sm text-tealDeep flex items-center justify-between gap-2 list-none">
-              <span class="flex items-center gap-2"><i data-lucide="scale" class="w-4 h-4 text-terracotta"></i> So sánh 2 Offer lương song song (Thu nhập thực nhận cả năm)</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sand text-tealDeep">Mở / Thu gọn</span>
+              <span class="flex items-center gap-2 min-w-0"><i data-lucide="scale" class="w-4 h-4 text-terracotta shrink-0"></i> <span class="leading-snug">So sánh 2 Offer lương song song (Cả năm)</span></span>
+              <span class="shrink-0 whitespace-nowrap text-xs font-bold px-2.5 py-1.5 rounded-lg bg-sand text-tealDeep">Mở / Đóng</span>
             </summary>
             <div class="mt-4 space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -808,15 +808,15 @@
                   <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep">Offer A (Hiện tại / Phương án 1)</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
-                      <label for="cmp-a-gross" class="block text-[11px] font-bold text-slate-500 mb-1">Gross / tháng</label>
-                      <input id="cmp-a-gross" type="number" inputmode="numeric" step="1000000" value="25000000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                      <label for="cmp-a-gross" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Gross / tháng</label>
+                      <input id="cmp-a-gross" type="number" inputmode="numeric" step="1000000" value="25000000" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
                     </div>
                     <div>
-                      <label for="cmp-a-months" class="block text-[11px] font-bold text-slate-500 mb-1">Số tháng lương/năm</label>
-                      <input id="cmp-a-months" type="number" inputmode="decimal" min="12" max="20" step="0.5" value="13" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                      <label for="cmp-a-months" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Tháng lương/năm</label>
+                      <input id="cmp-a-months" type="number" inputmode="decimal" min="12" max="20" step="0.5" value="13" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
                     </div>
                   </div>
-                  <select id="cmp-a-ins" aria-label="Chế độ BH Offer A" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700">
+                  <select id="cmp-a-ins" aria-label="Chế độ BH Offer A" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700">
                     <option value="full">Đóng BH trên toàn bộ Gross</option>
                     <option value="base5">Đóng BH theo lương tối thiểu vùng</option>
                   </select>
@@ -825,15 +825,15 @@
                   <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Offer B (Mới / Phương án 2)</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
-                      <label for="cmp-b-gross" class="block text-[11px] font-bold text-slate-500 mb-1">Gross / tháng</label>
-                      <input id="cmp-b-gross" type="number" inputmode="numeric" step="1000000" value="29000000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                      <label for="cmp-b-gross" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Gross / tháng</label>
+                      <input id="cmp-b-gross" type="number" inputmode="numeric" step="1000000" value="29000000" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
                     </div>
                     <div>
-                      <label for="cmp-b-months" class="block text-[11px] font-bold text-slate-500 mb-1">Số tháng lương/năm</label>
-                      <input id="cmp-b-months" type="number" inputmode="decimal" min="12" max="20" step="0.5" value="12" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                      <label for="cmp-b-months" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Tháng lương/năm</label>
+                      <input id="cmp-b-months" type="number" inputmode="decimal" min="12" max="20" step="0.5" value="12" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
                     </div>
                   </div>
-                  <select id="cmp-b-ins" aria-label="Chế độ BH Offer B" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700">
+                  <select id="cmp-b-ins" aria-label="Chế độ BH Offer B" class="w-full px-3 py-2 min-h-[44px] rounded-xl border border-slate-200 text-xs font-bold bg-white text-slate-700">
                     <option value="full">Đóng BH trên toàn bộ Gross</option>
                     <option value="base5">Đóng BH theo lương tối thiểu vùng</option>
                   </select>
@@ -876,7 +876,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-5 space-y-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Chuẩn Luật Việc làm 2025 (từ 01/01/2026)</span>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Luật Việc làm 74/2025 · Từ 01/01/2026</span>
                 <h2 class="text-xl font-extrabold text-tealDeep mt-1.5">4. Máy tính Trợ cấp Thất nghiệp (BHTN 2026)</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Ước tính mức hưởng 60% lương đóng BHTN (trần 5× lương tối thiểu vùng NĐ 293/2025) và số tháng được hưởng.</p>
               </div>
@@ -925,37 +925,66 @@
         </div>
         <!-- Part E: Debt Payoff Comparison (Snowball vs. Avalanche) -->
         <div data-budget-pane="debt" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Chiến lược thoát nợ khoa học</span>
               <h2 class="text-xl font-extrabold text-tealDeep mt-1">5. So sánh Xóa nợ: Snowball vs. Avalanche</h2>
               <p class="text-xs text-slate-500 mt-0.5">Nhập các khoản nợ hiện tại và số tiền trả nợ hàng tháng để thấy ngay số tháng sạch nợ & tiền lãi tiết kiệm.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <label for="debt-monthly-budget" class="text-xs font-bold text-slate-600">Tiền trả nợ/tháng:</label>
-              <input id="debt-monthly-budget" type="number" inputmode="numeric" min="500000" step="500000" value="6000000" class="w-36 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="debt-monthly-budget" class="text-xs font-bold text-slate-600 whitespace-nowrap shrink-0">Tiền trả nợ/tháng:</label>
+              <div class="flex items-center gap-2">
+                <input id="debt-monthly-budget" type="number" inputmode="numeric" min="500000" step="500000" value="6000000" class="w-36 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep min-h-[44px]" />
+              </div>
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div class="lg:col-span-6 space-y-2.5">
-              <div class="grid grid-cols-12 gap-2 text-[11px] font-bold text-slate-500 px-1">
+              <div class="debt-head-row text-[11px] font-bold text-slate-500">
                 <span class="col-span-5">Tên khoản nợ</span><span class="col-span-4">Dư nợ (VNĐ)</span><span class="col-span-3">Lãi %/năm</span>
               </div>
-              <div id="debt-rows" class="space-y-2">
-                <div class="debt-row grid grid-cols-12 gap-2">
-                  <input type="text" value="Thẻ tín dụng" class="d-name col-span-5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-                  <input type="number" value="25000000" step="1000000" class="d-bal col-span-4 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
-                  <input type="number" value="28" step="1" class="d-rate col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+              <div id="debt-rows" class="space-y-2.5">
+                <div class="debt-row debt-row-card">
+                  <div class="debt-cell-name">
+                    <span class="debt-mobile-label">Khoản nợ #1</span>
+                    <input type="text" value="Thẻ tín dụng" aria-label="Tên khoản nợ 1" class="d-name px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+                  </div>
+                  <div class="debt-cell-bal">
+                    <span class="debt-mobile-label">Dư nợ (VNĐ)</span>
+                    <input type="number" inputmode="numeric" value="25000000" step="1000000" aria-label="Dư nợ khoản 1 (VNĐ)" class="d-bal px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                  </div>
+                  <div class="debt-cell-rate">
+                    <span class="debt-mobile-label">Lãi %/năm</span>
+                    <input type="number" inputmode="decimal" value="28" step="1" aria-label="Lãi suất khoản 1 (%/năm)" class="d-rate px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+                  </div>
                 </div>
-                <div class="debt-row grid grid-cols-12 gap-2">
-                  <input type="text" value="Trả góp điện máy" class="d-name col-span-5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-                  <input type="number" value="12000000" step="1000000" class="d-bal col-span-4 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
-                  <input type="number" value="18" step="1" class="d-rate col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+                <div class="debt-row debt-row-card">
+                  <div class="debt-cell-name">
+                    <span class="debt-mobile-label">Khoản nợ #2</span>
+                    <input type="text" value="Trả góp điện máy" aria-label="Tên khoản nợ 2" class="d-name px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+                  </div>
+                  <div class="debt-cell-bal">
+                    <span class="debt-mobile-label">Dư nợ (VNĐ)</span>
+                    <input type="number" inputmode="numeric" value="12000000" step="1000000" aria-label="Dư nợ khoản 2 (VNĐ)" class="d-bal px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                  </div>
+                  <div class="debt-cell-rate">
+                    <span class="debt-mobile-label">Lãi %/năm</span>
+                    <input type="number" inputmode="decimal" value="18" step="1" aria-label="Lãi suất khoản 2 (%/năm)" class="d-rate px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+                  </div>
                 </div>
-                <div class="debt-row grid grid-cols-12 gap-2">
-                  <input type="text" value="Vay tiêu dùng" class="d-name col-span-5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-                  <input type="number" value="40000000" step="1000000" class="d-bal col-span-4 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
-                  <input type="number" value="14" step="1" class="d-rate col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+                <div class="debt-row debt-row-card">
+                  <div class="debt-cell-name">
+                    <span class="debt-mobile-label">Khoản nợ #3</span>
+                    <input type="text" value="Vay tiêu dùng" aria-label="Tên khoản nợ 3" class="d-name px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+                  </div>
+                  <div class="debt-cell-bal">
+                    <span class="debt-mobile-label">Dư nợ (VNĐ)</span>
+                    <input type="number" inputmode="numeric" value="40000000" step="1000000" aria-label="Dư nợ khoản 3 (VNĐ)" class="d-bal px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-tealDeep" />
+                  </div>
+                  <div class="debt-cell-rate">
+                    <span class="debt-mobile-label">Lãi %/năm</span>
+                    <input type="number" inputmode="decimal" value="14" step="1" aria-label="Lãi suất khoản 3 (%/năm)" class="d-rate px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-terracotta" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1005,22 +1034,22 @@
               <span id="tpl-autofill-status" class="text-[11px] font-semibold text-slate-500">Chưa đặt</span>
             </summary>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3">
-              <input id="af-name" type="text" placeholder="Họ và tên của bạn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
-              <input id="af-phone" type="tel" inputmode="tel" placeholder="Số điện thoại" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
-              <input id="af-email" type="email" inputmode="email" placeholder="Email cá nhân / công việc" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
-              <input id="af-role" type="text" placeholder="Chức danh / Vị trí" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+              <input id="af-name" type="text" aria-label="Họ và tên tự động điền" placeholder="Họ và tên của bạn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs min-h-[44px]" />
+              <input id="af-phone" type="tel" inputmode="tel" aria-label="Số điện thoại tự động điền" placeholder="Số điện thoại" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs min-h-[44px]" />
+              <input id="af-email" type="email" inputmode="email" aria-label="Email tự động điền" placeholder="Email cá nhân / công việc" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs min-h-[44px]" />
+              <input id="af-role" type="text" aria-label="Chức danh hoặc vị trí tự động điền" placeholder="Chức danh / Vị trí" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs min-h-[44px]" />
             </div>
           </details>
         </div>
         <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
-      <!-- TOOL 6: INTERACTIVE FRAMEWORK BUILDER (NVC / STAR / SMART) -->
+      <!-- TOOL 6: INTERACTIVE FRAMEWORK BUILDER (NVC / STAR / SMART / BLUF / 5 WHYS) -->
       <div id="tool-panel-builder" class="tool-panel hidden bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Thực hành điền mẫu</span>
-            <h2 class="text-xl font-extrabold text-tealDeep mt-1">Xưởng Ghép Khung Tương tác (NVC · S.T.A.R · S.M.A.R.T)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Điền ý rời rạc vào từng ô bên trái để tự động tạo đoạn văn hoàn chỉnh, chuyên nghiệp bên phải.</p>
+            <h2 class="text-xl font-extrabold text-tealDeep mt-1">Xưởng Ghép Khung (NVC · S.T.A.R · S.M.A.R.T · BLUF · 5 Whys)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Điền ý rời rạc vào từng ô để tự động tạo đoạn văn hoàn chỉnh, chuyên nghiệp.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-bmode="nvc" class="builder-mode-btn px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold">Góp ý NVC (4 bước)</button>
@@ -1038,14 +1067,14 @@
             <div id="builder-fields" class="space-y-3"></div>
           </div>
           <div class="lg:col-span-6 bg-cream rounded-2xl border border-[#E8E2D5] p-5 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-tealDeep">Thành phẩm hoàn chỉnh</h3>
-              <div class="flex items-center gap-1.5">
-                <button id="builder-share-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
-                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Chia sẻ
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="builder-share-btn" type="button" class="v12-btn-44 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5 shrink-0"></i> Chia sẻ
                 </button>
-                <button id="builder-copy-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1.5">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép
+                <button id="builder-copy-btn" type="button" class="v12-btn-44 shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i> Sao chép
                 </button>
               </div>
             </div>
@@ -1111,7 +1140,7 @@
         </div>
 
         <div id="fc-filter-drawer" class="hidden md:flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E2D5] md:border-t-0 md:pt-0">
-          <select id="fc-pillar-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
+          <select id="fc-pillar-filter" aria-label="Lọc Flashcards theo trụ cột" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
             <option value="all">Mọi trụ cột</option>
           </select>
           <select id="fc-type-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700" aria-label="Loại thẻ SRS">
@@ -1251,7 +1280,7 @@
               <option value="quick15">⚡ 15 câu nhanh (ngẫu nhiên)</option>
               <option value="full">Toàn bộ câu hỏi (xáo trộn)</option>
             </select>
-            <select id="quiz-pillar-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
+            <select id="quiz-pillar-filter" aria-label="Lọc câu hỏi trắc nghiệm theo trụ cột" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
               <option value="all">Tất cả 8 trụ cột (192 câu)</option>
             </select>
             <button type="button" id="quiz-restart-btn" class="px-4 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">Làm lại bài test</button>
@@ -1558,7 +1587,7 @@
                   <button id="modal-audio-btn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center justify-center gap-1.5">
                     <i data-lucide="headphones" class="w-4 h-4"></i> <span id="modal-audio-label">Nghe bài</span>
                   </button>
-                  <select id="modal-audio-rate" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700" title="Tốc độ đọc">
+                  <select id="modal-audio-rate" aria-label="Tốc độ đọc bài học" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700" title="Tốc độ đọc">
                     <option value="0.85">0.85×</option>
                     <option value="1" selected>1×</option>
                     <option value="1.25">1.25×</option>
@@ -1681,22 +1710,22 @@
   <!-- Footer -->
   <footer class="border-t border-[#E8E2D5] bg-white mt-12 pb-20 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v12.0 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
+      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v12.5 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
       <div>Tiến độ, chuỗi ngày học và ghi chú được lưu tự động trên thiết bị và có thể sao lưu iCloud/JSON.</div>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top FAB (v12.0) -->
+  <!-- Floating Back-to-Top FAB (v12.5 Inline SVG) -->
   <button id="back-to-top-fab" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="no-print">
-    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
 
-  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (v9.0) ==================== -->
+  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (v12.5) ==================== -->
   <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-20">
     <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border border-[#E8E2D5] overflow-hidden">
       <div class="p-3.5 sm:p-4 border-b border-[#E8E2D5] flex items-center gap-2.5">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
-        <input id="global-search-input" type="search" autocomplete="off" placeholder="Tìm nhanh 64 bài học, tình huống, mẫu biểu..." class="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none border-0 p-0" />
+        <input id="global-search-input" type="search" autocomplete="off" aria-label="Tìm nhanh 64 bài học, tình huống, mẫu biểu" placeholder="Tìm nhanh 64 bài học, tình huống, mẫu biểu..." class="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none border-0 p-0" />
         <button id="global-search-close" type="button" class="v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold shrink-0">Đóng</button>
       </div>
       <div id="global-search-results" class="max-h-72 overflow-y-auto divide-y divide-slate-100 p-2">
