@@ -1680,3 +1680,32 @@ html.dark.oled .ios-quiet-banner {
   background-color: #0B0E14;
   border-color: var(--ios-hairline);
 }
+
+/* ==================== v13.1.0 FULL 5-TAB QUIET iOS SYNCHRONIZATION ==================== */
+.ios-theme-segmented {
+  background-color: var(--ios-seg-bg);
+  border-radius: 0.75rem;
+  padding: 2.5px;
+}
+.ios-theme-segmented .profile-theme-btn {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 0.625rem;
+  min-height: 36px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.ios-theme-segmented .profile-theme-btn.is-active {
+  background-color: var(--ios-seg-thumb);
+  color: var(--accent-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 0.5px 1px rgba(15, 23, 42, 0.06);
+}
+html.dark .ios-theme-segmented .profile-theme-btn.is-active {
+  background-color: var(--ios-seg-thumb);
+  color: #F8FAFC;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+/* Hide mobile tools large title when inside an open sub-tool */
+#view-tools.is-tool-open #ios-tools-large-title,
+#view-tools.is-subtool-open #ios-tools-large-title {
+  display: none;
+}

@@ -1865,6 +1865,10 @@
       const cpStreak = document.getElementById('cockpit-streak-pill');
       if (cpProg) cpProg.textContent = progStr;
       if (cpStreak) cpStreak.textContent = `🔥 ${streakStr}`;
+      const iosHomeProg = document.getElementById('ios-home-progress');
+      const iosHomeStreak = document.getElementById('ios-home-streak');
+      if (iosHomeProg) iosHomeProg.textContent = `${state.completedLessons.length}/${LESSONS.length}`;
+      if (iosHomeStreak) iosHomeStreak.textContent = `🔥 ${streakStr}`;
     }
 
     function renderSevenDayPlan() {
@@ -1963,10 +1967,7 @@
 
       document.getElementById('home-percent-badge').textContent = `${pct}%`;
       document.getElementById('home-progress-bar').style.width = `${pct}%`;
-      const iosHomeProg = document.getElementById('ios-home-progress');
-      if (iosHomeProg) iosHomeProg.textContent = `${done}/${total}`;
-      const iosHomeStreak = document.getElementById('ios-home-streak');
-      if (iosHomeStreak) iosHomeStreak.textContent = `🔥 ${state.streakDays || 1} ngày`;
+      /* #ios-home-progress & #ios-home-streak synced via updateHeaderProgress() */
       const pwaHint = document.getElementById('ios-pwa-install-hint');
       if (pwaHint) {
         const isStandalone = MOD_GESTURES.isStandalonePwa ? MOD_GESTURES.isStandalonePwa() : false;

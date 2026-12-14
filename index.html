@@ -61,7 +61,7 @@
         </div>
         <div>
           <div class="font-extrabold text-tealDeep text-sm sm:text-base leading-tight tracking-tight">Kỹ Năng Sống</div>
-          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v13.0</div>
+          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v13.1</div>
         </div>
       </button>
 
@@ -134,9 +134,9 @@
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amberWarm shrink-0"></i>
               <span id="hero-meta-badge">8 trụ cột · 64 chuyên đề · 192 trắc nghiệm · dùng ngoại tuyến</span>
             </div>
-            <h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-tealDeep leading-tight tracking-tight">
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-tealDeep leading-tight tracking-tight">
               Làm chủ cuộc sống với <span class="text-terracotta">Cẩm nang Kỹ năng Sống</span>
-            </h1>
+            </h2>
             <p class="hidden md:block text-slate-600 text-sm sm:text-base leading-relaxed">
               Hệ thống hóa khoa học từ cảm xúc, chống kiệt sức, giao tiếp, phỏng vấn STAR, tài chính, thoát nợ, sơ cứu sinh tồn đến học tập suốt đời và pháp lý – công dân số. Kèm Flashcards SM-2 vuốt chạm, mô phỏng đa bước và lộ trình 7 ngày cá nhân hóa.
             </p>
@@ -173,14 +173,14 @@
               <h2 class="text-base sm:text-lg font-extrabold text-tealDeep leading-tight">Nhịp thực hành 10 phút mỗi ngày</h2>
             </div>
           </div>
-          <div class="flex items-center gap-2 text-xs font-bold">
+          <div class="hidden md:flex items-center gap-2 text-xs font-bold">
             <span id="cockpit-streak-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800">🔥 1 ngày</span>
             <span id="cockpit-progress-pill" class="px-2.5 py-1 rounded-full bg-sageLight text-tealDeep">0/64 bài</span>
           </div>
         </div>
 
         <!-- 1. Today's Priority Task -->
-        <div id="home-today-card" class="bg-white rounded-2xl border border-[#E8E2D5] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="home-today-card" class="ios-reader-card is-accent-teal flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="space-y-1 min-w-0 flex-1">
             <div class="text-xs font-semibold text-terracotta" id="home-today-kicker">Việc ưu tiên hôm nay · Lộ trình 7 ngày</div>
             <div class="text-sm sm:text-base font-bold text-tealDeep leading-snug" id="home-today-task">Đang tải nhiệm vụ hôm nay...</div>
@@ -193,7 +193,7 @@
 
         <!-- 2. Compact 2-Column Cockpit Row: SRS Due + Persona Pack -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div id="home-srs-banner" class="hidden rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3.5 flex items-center justify-between gap-3">
+          <div id="home-srs-banner" class="hidden ios-reader-card is-accent-indigo flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-8 h-8 rounded-xl bg-tealDeep text-white flex items-center justify-center shrink-0">
                 <i data-lucide="brain" class="w-4 h-4"></i>
@@ -206,7 +206,7 @@
             <button type="button" id="home-srs-jump-btn" class="px-3 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition shrink-0">Ôn ngay →</button>
           </div>
 
-          <div id="home-persona-banner" class="hidden rounded-2xl bg-sageLight/60 border border-sage/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div id="home-persona-banner" class="hidden ios-reader-card is-accent-emerald flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="text-[10px] font-bold uppercase tracking-wider text-tealDeep" id="home-persona-kicker">Chân dung ưu tiên</div>
               <div class="text-xs font-extrabold text-tealDeep leading-snug" id="home-persona-title"></div>
@@ -245,6 +245,7 @@
 
     <!-- ==================== VIEW 2: SKILL LIBRARY (64 LESSONS) ==================== -->
     <section id="view-library" class="view-section hidden space-y-5">
+      <div class="md:hidden pt-1"><h1 class="ios-large-title">Thư viện</h1></div>
       <!-- iOS Segmented Control for Library -->
       <div id="library-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Thư viện">
         <button type="button" role="tab" data-lib-tab="lessons" aria-selected="true" class="lib-subtab-btn is-active px-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition"><span class="sm:hidden">64 Bài</span><span class="hidden sm:inline">64 Chuyên đề</span></button>
@@ -256,7 +257,7 @@
       <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-tealDeep">Thư viện 64 Chuyên đề</h1>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-tealDeep">Thư viện 64 Chuyên đề</h2>
             <p class="hidden sm:block text-sm text-slate-500 mt-0.5">Đầy đủ sơ đồ trực quan (Sáng/Giấy ấm/Tối/OLED), kịch bản mẫu, ghi chú cá nhân và tài liệu tham khảo.</p>
           </div>
           <div class="flex items-center gap-1.5">
@@ -409,8 +410,9 @@
 
     <!-- ==================== VIEW 3: INTERACTIVE TOOLKIT ==================== -->
     <section id="view-tools" class="view-section hidden space-y-5">
-      <div id="tools-hero-card" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6">
-        <h1 class="text-2xl font-extrabold text-tealDeep">Bộ Công cụ Thực hành Kỹ năng Sống</h1>
+      <div id="ios-tools-large-title" class="md:hidden pt-1"><h1 class="ios-large-title">Công cụ</h1></div>
+      <div id="tools-hero-card" class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6">
+        <h2 class="hidden md:block text-2xl font-extrabold text-tealDeep">Bộ Công cụ Thực hành Kỹ năng Sống</h2>
         <p class="text-sm text-slate-500 mt-1">Áp dụng trực tiếp các mô hình khoa học vào công việc, tài chính (chuẩn thuế 2026) và sơ cứu khẩn cấp.</p>
 
         <!-- Desktop/Tablet quick tabs -->
@@ -1123,6 +1125,7 @@
 
     <!-- ==================== VIEW 4: FLASHCARDS, ASSESSMENT, MULTI-STEP SCENARIOS & QUIZ ==================== -->
     <section id="view-assess" class="view-section hidden space-y-5">
+      <div class="md:hidden pt-1"><h1 class="ios-large-title">Ôn tập</h1></div>
       <!-- iOS Segmented Control for Assess (v12.0 crisp 1-line labels) -->
       <div id="assess-subnav" class="ios-segmented-bar grid grid-cols-4 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Chế độ ôn tập và đánh giá">
         <button type="button" role="tab" data-assess-tab="flashcards" aria-selected="true" class="assess-subtab-btn is-active px-1.5 py-2 rounded-xl text-xs font-bold transition"><span class="sm:hidden">Thẻ SRS</span><span class="hidden sm:inline">Flashcards</span></button>
@@ -1302,13 +1305,14 @@
 
 
     <!-- ==================== VIEW 5: PROFILE, PROGRESS & ROADMAP (P1) ==================== -->
-    <section id="view-profile" class="view-section hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <section id="view-profile" class="view-section hidden space-y-5 sm:space-y-6">
+      <div class="md:hidden pt-1"><h1 class="ios-large-title">Hồ sơ</h1></div>
+      <div class="ios-reader-card sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="hidden sm:block">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-1 rounded-full">
             <i data-lucide="compass" class="w-3.5 h-3.5"></i> Hồ sơ &amp; Lộ trình cá nhân
           </span>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-tealDeep mt-2">Tiến độ, Lộ trình &amp; Minh bạch Nguồn</h1>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-tealDeep mt-2">Tiến độ, Lộ trình &amp; Minh bạch Nguồn</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Theo dõi biểu đồ cân bằng 8 trụ cột, lộ trình 7–30 ngày, sổ tổng kết tuần và huy hiệu thành thạo.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1322,12 +1326,12 @@
         <!-- v12.0: 5-Mode Theme Switcher (Auto / Light / Sepia / Dark / OLED) -->
         <div class="w-full pt-3 mt-1 border-t border-[#E8E2D5] flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold text-slate-600">Giao diện đọc:</span>
-          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Chọn giao diện hiển thị">
-            <button type="button" data-theme-choice="auto" class="profile-theme-btn v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-xs font-bold text-slate-700">Tự động</button>
-            <button type="button" data-theme-choice="light" class="profile-theme-btn v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-xs font-bold text-slate-700">☀ Sáng</button>
-            <button type="button" data-theme-choice="sepia" class="profile-theme-btn v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-xs font-bold text-slate-700">📖 Giấy ấm</button>
-            <button type="button" data-theme-choice="dark" class="profile-theme-btn v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-xs font-bold text-slate-700">🌙 Tối</button>
-            <button type="button" data-theme-choice="oled" class="profile-theme-btn v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-xs font-bold text-slate-700">✦ OLED</button>
+          <div class="ios-theme-segmented flex flex-wrap gap-1 w-full sm:w-auto" role="group" aria-label="Chọn giao diện hiển thị">
+            <button type="button" data-theme-choice="auto" class="profile-theme-btn flex-1 sm:flex-none px-2.5 py-1.5 text-xs font-bold">Tự động</button>
+            <button type="button" data-theme-choice="light" class="profile-theme-btn flex-1 sm:flex-none px-2.5 py-1.5 text-xs font-bold">Sáng</button>
+            <button type="button" data-theme-choice="sepia" class="profile-theme-btn flex-1 sm:flex-none px-2.5 py-1.5 text-xs font-bold">Giấy</button>
+            <button type="button" data-theme-choice="dark" class="profile-theme-btn flex-1 sm:flex-none px-2.5 py-1.5 text-xs font-bold">Tối</button>
+            <button type="button" data-theme-choice="oled" class="profile-theme-btn flex-1 sm:flex-none px-2.5 py-1.5 text-xs font-bold">OLED</button>
           </div>
         </div>
       </div>
@@ -1594,11 +1598,11 @@
             <div id="modal-more-menu" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-3 space-y-2.5 z-30 no-print">
               <div class="space-y-1.5 pb-2 border-b border-[#E8E2D5]">
                 <div class="text-[11px] font-semibold text-slate-500">Giao diện đọc</div>
-                <div class="grid grid-cols-4 gap-1" role="group" aria-label="Chuyển giao diện đọc nhanh">
-                  <button type="button" data-theme-choice="light" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Sáng</button>
-                  <button type="button" data-theme-choice="sepia" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Giấy</button>
-                  <button type="button" data-theme-choice="dark" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Tối</button>
-                  <button type="button" data-theme-choice="oled" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">OLED</button>
+                <div class="ios-theme-segmented grid grid-cols-4 gap-1" role="group" aria-label="Chuyển giao diện đọc nhanh">
+                  <button type="button" data-theme-choice="light" class="profile-theme-btn px-1.5 py-1.5 text-[11px] font-bold">Sáng</button>
+                  <button type="button" data-theme-choice="sepia" class="profile-theme-btn px-1.5 py-1.5 text-[11px] font-bold">Giấy</button>
+                  <button type="button" data-theme-choice="dark" class="profile-theme-btn px-1.5 py-1.5 text-[11px] font-bold">Tối</button>
+                  <button type="button" data-theme-choice="oled" class="profile-theme-btn px-1.5 py-1.5 text-[11px] font-bold">OLED</button>
                 </div>
               </div>
               <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
@@ -1737,7 +1741,7 @@
   <!-- Footer -->
   <footer class="border-t border-[#E8E2D5] bg-white mt-12 pb-20 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v13.0 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
+      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v13.1 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
       <div>Tiến độ, chuỗi ngày học và ghi chú được lưu tự động trên thiết bị và có thể sao lưu iCloud/JSON.</div>
     </div>
   </footer>
