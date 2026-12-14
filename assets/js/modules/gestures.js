@@ -287,6 +287,14 @@
   }
 
   function initMainTabLivePager(opts) {
+    // v13.0 Quiet iOS: Follow Apple HIG — disable full-body horizontal 5-tab swiping by default
+    // to prevent accidental tab switches during vertical/diagonal scroll or horizontal strips.
+    if (!opts || opts.enabled !== true) {
+      return {
+        cancelPendingSwipe: () => {},
+        invalidatePeekCache: () => {}
+      };
+    }
     const mainContentEl = opts && opts.mainContentEl;
     const tabOrder = (opts && opts.tabOrder) || ['home', 'library', 'tools', 'assess', 'profile'];
     const getActiveView = opts && opts.getActiveView;

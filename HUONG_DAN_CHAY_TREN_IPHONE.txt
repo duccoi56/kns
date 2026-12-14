@@ -1,4 +1,4 @@
-HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V12.5.0 TRÊN iPHONE (iOS)
+HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V13.0.0 TRÊN iPHONE (iOS)
 =============================================================
 
 Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (PWA 2 tầng, tích hợp sẵn Tailwind CSS, Chart.js & 64 sơ đồ SVG tải lười, bộ icon Lucide tinh gọn), tối ưu chuyên sâu cho iPhone (Safe-Area, 5 giao diện Sáng / Giấy ấm Sepia đồng nhất / Tối / OLED / Tự động, nút chạm chuẩn Apple HIG ≥ 44px, SOS 1 chạm, Spotlight phím tắt và lưu tiến độ cục bộ + chia sẻ iCloud).
@@ -8,14 +8,14 @@ Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (PWA 2 t
 2. Kéo thả thư mục CamNangKyNangSong_iOS lên dịch vụ lưu trữ tĩnh miễn phí (ví dụ: app.netlify.com/drop, Cloudflare Pages hoặc GitHub Pages) để nhận 1 đường link https:// riêng.
 3. Mở đường link đó bằng trình duyệt Safari trên iPhone.
 4. Bấm nút Chia sẻ (ô vuông có mũi tên lên ở đáy màn hình) → chọn "Thêm vào MH chính" (Add to Home Screen) → bấm "Thêm".
-5. Service Worker 2 tầng (v12.5.0) sẽ cài ngay lớp khung ứng dụng (~500 KB) và tự động nạp nền toàn bộ dữ liệu mô-đun (`assets/data/core.json`, `pillars/*.json`, `scenarios/*.json`, `quizzes.json`), ảnh WebP và 2 tài liệu PDF A4 chuẩn V12.5 để sử dụng hoàn toàn ngoại tuyến.
+5. Service Worker 2 tầng (v13.0.0) sẽ cài ngay lớp khung ứng dụng (~500 KB) và tự động nạp nền toàn bộ dữ liệu mô-đun (`assets/data/core.json`, `pillars/*.json`, `scenarios/*.json`, `quizzes.json`), ảnh WebP và 2 tài liệu PDF A4 chuẩn V12.5 để sử dụng hoàn toàn ngoại tuyến.
 
 --- CÁCH 2 (CHẠY CỤC BỘ TRÊN MÁY TÍNH / MẠNG LAN) ---
 Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy chủ tĩnh cục bộ (tránh mở trực tiếp `file://`):
 - Bằng Python: chạy `python3 -m http.server 8080` trong thư mục `CamNangKyNangSong_iOS` rồi mở `http://localhost:8080`
 - Bằng Node: chạy `npx serve .` trong thư mục `CamNangKyNangSong_iOS`.
 
---- DANH SÁCH TỆP TRONG GÓI V12.5.0 ---
+--- DANH SÁCH TỆP TRONG GÓI V13.0.0 ---
 - index.html                           : Khung giao diện chính (tải lười Chart.js & sơ đồ SVG, 100% form controls đạt nhãn Accessibility).
 - assets/css/app-theme.css             : Chủ đề 5 chế độ (Tự động / Sáng / Giấy ấm Sepia đồng nhất / Tối / OLED) & chuẩn chạm 44px.
 - assets/styles.min.css                : CSS Tailwind biên dịch sẵn (ngoại tuyến 100%).
@@ -24,11 +24,11 @@ Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy ch�
 - assets/data/*                        : `core.json`, 8 tệp `pillars/*.json`, 8 tệp `scenarios/*.json` + `scenarios/index.json`, `quizzes.json` (cân bằng 64 × 3 = 192 câu).
 - assets/img/*.webp                    : 9 hình minh họa WebP tải lười.
 - vendor/                              : Chart.js (tải lười) & Lucide subset (0 icon thiếu).
-- manifest.json, sw.js, icon-*.png     : Cấu hình PWA & Service Worker 2 tầng v12.5.0.
+- manifest.json, sw.js, icon-*.png     : Cấu hình PWA & Service Worker 2 tầng v13.0.0.
 - cam_nang_ky_nang_song_in_an_A4.pdf   : Bản tóm tắt in ấn A4 (V12.5 — 2 trang cân đối, chuẩn pháp lý 2026 & thẻ cắt SOS).
 - bo_the_hanh_dong_theo_persona_A4.pdf : Bộ thẻ hành động A4 theo 6 chân dung Persona (V12.5 — 2 trang cân đối).
 
---- CÁC NÂNG CẤP TRỌN GÓI TRONG V12.5.0 ---
+--- CÁC NÂNG CẤP TRỌN GÓI TRONG V13.0.0 ---
 1. Kiểm định Tâm trắc học & Đại tu Nội dung Kịch bản + Trắc nghiệm:
    - Cân bằng độ dài toàn diện cho 64 kịch bản (448 nút × 3 vòng) và 192 câu trắc nghiệm (64 × 3), loại bỏ hoàn toàn thiên lệch "câu dài nhất là đúng" mà không dùng câu đuôi độn lặp lại.
    - Bổ sung điều kiện cổng an toàn (`requireFalse`) cho cả 6 Cây quyết định đầu tiên (Nhảy việc, Mua nhà, Bảo hiểm, Cho vay, Freelance, Họp) để không bỏ sót rủi ro sống còn.
@@ -40,3 +40,17 @@ Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy ch�
    - Đạt 0 trường nhập liệu thiếu nhãn Accessibility trên toàn bộ `index.html`, bổ sung `role="status"` cho Toast và ẩn vệt mờ mép khi cuộn tới cuối thanh tab.
 3. Tài liệu In ấn A4 V12.5 Chuẩn 2026:
    - Tái tạo mới hoàn toàn 2 tệp PDF A4 với bố cục 2 trang cân đối, cập nhật Luật BVDLCN 2025 (`91/2025/QH15`), Cục Thuế, Luật Thuế TNCN 5 bậc (`109/2025/QH15`), NĐ `293/2025/NĐ-CP`, Luật Việc làm `74/2025/QH15` và 4 thẻ sơ cứu SOS cắt bỏ ví.
+
+--- CÁC NÂNG CẤP QUIET iOS TRONG V13.0.0 (BẢO TOÀN 100% NỘI DUNG) ---
+1. Giao diện Tối giản chuẩn Apple HIG trên iPhone:
+   - Header gọn chỉ còn 2 nút (Tìm kiếm + SOS tinh giản); chuyển Đổi giao diện & Sao lưu vào Hồ sơ (và menu ⋯ khi đọc bài).
+   - Bổ sung iOS Large Title "Hôm nay", gỡ Hero quảng bá thừa & nút FAB nổi trên mobile; chạm Header để cuộn lên đầu trang.
+   - Thanh Bottom Tab Bar chuẩn iOS kính mờ không pill, không nảy lò xo; Segmented Control chuẩn iOS.
+   - Trang chủ dùng Inset Grouped List cho 8 Trụ cột và rút gọn 6 tình huống + nút "Xem tất cả 15 tình huống" xoay ngang/dọc mượt.
+2. Trình đọc bài học tĩnh lặng (0% cắt nội dung):
+   - Thay 9 khung pastel đậm bằng nền trung tính + vạch nhấn ngữ nghĩa 3px và timeline dọc cho quy trình bước.
+   - Tab Chuyên sâu mở sẵn 3 mục cốt lõi (Cơ chế, Tình huống VN, Công thức) và gom các mục bổ trợ vào accordion mở 1 chạm (kèm nút "Mở tất cả" và tự mở toàn bộ khi in PDF).
+3. Sửa lỗi & Tối ưu kỹ thuật iOS Safari:
+   - Tắt cử chỉ vuốt ngang thân trang chuyển 5 tab (tránh chuyển tab nhầm khi cuộn chéo); chỉnh đường cong sheet chuẩn iOS.
+   - Sửa lỗi trình đọc giọng nói (TTS) im lặng lần bấm đầu trên iOS Safari bằng cơ chế pre-warm giọng đọc & gọi đồng bộ.
+   - Sửa lỗi biến CSS --text-muted chưa khai báo, dọn !important thừa, đồng bộ status bar black-translucent & theme_color, bổ sung gợi ý cài PWA bảo vệ dữ liệu 7 ngày của Safari.

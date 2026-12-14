@@ -88,20 +88,26 @@
     }
 
     let activeSituationId = null;
+    let showAllSituations = false;
     function renderSituationHub() {
       const pillsEl = document.getElementById('situation-hub-pills');
       if (!pillsEl) return;
-      pillsEl.innerHTML = SITUATION_HUB.map(sit => {
+      pillsEl.innerHTML = SITUATION_HUB.map((sit, idx) => {
         const active = activeSituationId === sit.id;
+        const mobHide = (!showAllSituations && idx >= 6) ? 'hidden sm:block' : '';
         return `
-          <button data-sit-id="${sit.id}" class="sit-btn text-left p-3.5 rounded-xl border transition ${active ? 'bg-tealDeep text-white border-tealDeep shadow-sm' : 'bg-cream border-[#E8E2D5] hover:border-tealMid'}">
-            <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm ${active ? 'text-white' : 'text-tealDeep'}">
-              <span>${sit.icon}</span><span>${escapeHtml(sit.title)}</span>
+          <button type="button" data-sit-id="${sit.id}" class="${mobHide} sit-btn v12-btn-44 text-left p-3 sm:p-3.5 rounded-xl border transition ${active ? 'bg-tealDeep text-white border-tealDeep shadow-sm' : 'bg-cream/60 border-[#E8E2D5] hover:border-tealMid'}">
+            <div class="flex items-start gap-2 font-bold text-xs sm:text-sm leading-snug ${active ? 'text-white' : 'text-tealDeep'}">
+              <span class="shrink-0">${sit.icon}</span><span>${escapeHtml(sit.title)}</span>
             </div>
-            <p class="text-[11px] mt-1 ${active ? 'text-sky-100' : 'text-slate-500'}">${escapeHtml(sit.desc)}</p>
+            <p class="hidden sm:block text-[11px] mt-1 ${active ? 'text-sky-100' : 'text-slate-500'}">${escapeHtml(sit.desc)}</p>
           </button>
         `;
-      }).join('');
+      }).join('') + (SITUATION_HUB.length > 6 ? `
+        <button type="button" id="sit-toggle-all-btn" class="sm:hidden col-span-2 v12-btn-44 w-full py-2.5 rounded-xl border border-[#E8E2D5] bg-transparent text-tealDeep text-xs font-bold hover:bg-sand transition">
+          ${showAllSituations ? 'Thu gọn danh sách tình huống' : `Xem tất cả ${SITUATION_HUB.length} tình huống`}
+        </button>
+      ` : '');
 
       pillsEl.querySelectorAll('.sit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -109,6 +115,13 @@
           renderSituationHub();
         });
       });
+      const toggleBtn = document.getElementById('sit-toggle-all-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          showAllSituations = !showAllSituations;
+          renderSituationHub();
+        });
+      }
 
       const detailEl = document.getElementById('situation-hub-detail');
       const sit = SITUATION_HUB.find(x => x.id === activeSituationId);
@@ -1950,6 +1963,16 @@
 
       document.getElementById('home-percent-badge').textContent = `${pct}%`;
       document.getElementById('home-progress-bar').style.width = `${pct}%`;
+      const iosHomeProg = document.getElementById('ios-home-progress');
+      if (iosHomeProg) iosHomeProg.textContent = `${done}/${total}`;
+      const iosHomeStreak = document.getElementById('ios-home-streak');
+      if (iosHomeStreak) iosHomeStreak.textContent = `🔥 ${state.streakDays || 1} ngày`;
+      const pwaHint = document.getElementById('ios-pwa-install-hint');
+      if (pwaHint) {
+        const isStandalone = MOD_GESTURES.isStandalonePwa ? MOD_GESTURES.isStandalonePwa() : false;
+        const hasData = done >= 1 || notesCount >= 1 || (state.bookmarkedLessons && state.bookmarkedLessons.length >= 1);
+        pwaHint.classList.toggle('hidden', isStandalone || !hasData);
+      }
       document.getElementById('stat-completed').textContent = done;
       document.getElementById('stat-bookmarked').textContent = state.bookmarkedLessons.length;
       document.getElementById('stat-notes').textContent = notesCount;
@@ -1972,21 +1995,42 @@
 
       const grid = document.getElementById('pillars-grid');
       if (grid && grid.dataset.built !== '1') {
-        grid.innerHTML = PILLARS.map(p => {
+        const mobileListHtml = `
+          <div class="sm:hidden col-span-full ios-grouped-list">
+            ${PILLARS.map(p => {
+              const pLessons = LESSONS.filter(l => l.pillarId === p.id);
+              return `
+                <button type="button" data-open-pillar="${p.id}" class="open-pillar-btn ios-pillar-row">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}" aria-hidden="true"></span>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-bold text-tealDeep text-[15px] leading-snug truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(p.subtitle)}</div>
+                    <div class="w-full h-1 bg-sand rounded-full overflow-hidden mt-2"><div data-pillar-bar="${p.id}" class="h-full rounded-full transition-all duration-300" style="width:0%; background:${p.color}"></div></div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-xs font-semibold tabular-nums text-slate-500" data-pillar-count="${p.id}">0/${pLessons.length}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        const desktopCardsHtml = PILLARS.map(p => {
           const pLessons = LESSONS.filter(l => l.pillarId === p.id);
           return `
-            <article data-pillar-card="${p.id}" class="bg-white rounded-2xl border border-[#E8E2D5] overflow-hidden card-hover flex flex-row sm:flex-col items-center sm:items-stretch p-3 sm:p-0 gap-3 sm:gap-0">
-              <div class="bg-[#FAF3E3] w-16 h-16 sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl sm:rounded-none overflow-hidden relative shrink-0">
+            <article data-pillar-card="${p.id}" class="hidden sm:flex bg-white rounded-2xl border border-[#E8E2D5] overflow-hidden card-hover flex-col items-stretch">
+              <div class="bg-[#FAF3E3] w-full aspect-[4/3] overflow-hidden relative shrink-0">
                 <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover" />
-                <span class="hidden sm:inline-block absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-tealDeep shadow-sm">${pLessons.length} bài</span>
+                <span class="inline-block absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-tealDeep shadow-sm">${pLessons.length} bài</span>
               </div>
-              <div class="sm:p-4 flex-1 min-w-0 flex flex-col justify-between space-y-2 sm:space-y-3">
+              <div class="p-4 flex-1 min-w-0 flex flex-col justify-between space-y-3">
                 <div>
-                  <h3 class="font-bold text-tealDeep text-sm sm:text-base leading-snug">${escapeHtml(p.name)}</h3>
+                  <h3 class="font-bold text-tealDeep text-base leading-snug">${escapeHtml(p.name)}</h3>
                   <p class="text-xs text-slate-600 mt-0.5 leading-relaxed line-clamp-2">${escapeHtml(p.subtitle)}</p>
                 </div>
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500"><span>Tiến độ</span><span class="text-tealDeep" data-pillar-count="${p.id}">0/${pLessons.length}</span></div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500"><span>Tiến độ</span><span class="text-tealDeep tabular-nums" data-pillar-count="${p.id}">0/${pLessons.length}</span></div>
                   <div class="w-full h-1.5 bg-sand rounded-full overflow-hidden"><div data-pillar-bar="${p.id}" class="h-full rounded-full transition-all duration-300" style="width:0%; background:${p.color}"></div></div>
                   <button type="button" data-open-pillar="${p.id}" class="open-pillar-btn v12-btn-44 w-full py-2.5 rounded-xl bg-cream border border-[#E8E2D5] text-tealDeep text-xs font-bold hover:bg-tealDeep hover:text-white transition">Xem chuyên đề →</button>
                 </div>
@@ -1994,6 +2038,7 @@
             </article>
           `;
         }).join('');
+        grid.innerHTML = mobileListHtml + desktopCardsHtml;
         grid.querySelectorAll('.open-pillar-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             filterState.pillar = btn.dataset.openPillar;
@@ -2004,15 +2049,15 @@
         });
         grid.dataset.built = '1';
       }
-      // Targeted in-place progress update (zero image DOM re-insertion)
+      // Targeted in-place progress update for both mobile list & desktop cards
       PILLARS.forEach(p => {
         const pLessons = LESSONS.filter(l => l.pillarId === p.id);
         const pDone = pLessons.filter(l => state.completedLessons.includes(l.id)).length;
         const pPct = pLessons.length ? Math.round((pDone / pLessons.length) * 100) : 0;
-        const cEl = grid && grid.querySelector(`[data-pillar-count="${p.id}"]`);
-        const bEl = grid && grid.querySelector(`[data-pillar-bar="${p.id}"]`);
-        if (cEl) cEl.textContent = `${pDone}/${pLessons.length}`;
-        if (bEl) bEl.style.width = `${pPct}%`;
+        if (grid) {
+          grid.querySelectorAll(`[data-pillar-count="${p.id}"]`).forEach(cEl => { cEl.textContent = `${pDone}/${pLessons.length}`; });
+          grid.querySelectorAll(`[data-pillar-bar="${p.id}"]`).forEach(bEl => { bEl.style.width = `${pPct}%`; });
+        }
       });
 
       if (state.activeView === 'profile') renderRadarChart('homeRadarChart', 'home');
@@ -2337,6 +2382,7 @@
       document.getElementById('modal-pillar-badge').textContent = pillar.shortName;
       const tbTitle = document.getElementById('modal-toolbar-title'); if (tbTitle) tbTitle.textContent = lesson.title;
       stopAudioReader();
+      if (audioReaderCtrl && typeof audioReaderCtrl.prewarmVoices === 'function') audioReaderCtrl.prewarmVoices();
       document.getElementById('modal-level-badge').textContent = `${lesson.level} · ${lesson.readTime}`;
       document.getElementById('modal-freshness-badge').classList.toggle('hidden', !FRESHNESS_2026_IDS.includes(lessonId));
 
@@ -2382,27 +2428,27 @@
           </div>
         </div>
 
-        <!-- Reader 3-Tab Segmented Navigation -->
+        <!-- Reader 3-Tab Segmented Navigation (Quiet iOS UISegmentedControl) -->
         <div class="no-print">
-          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-sand/70" role="tablist" aria-label="Phân tầng bài học">
-            <button type="button" role="tab" data-reader-tab="core" aria-selected="true" class="reader-tab-btn is-active px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+          <div class="ios-reader-segmented grid grid-cols-3 gap-1" role="tablist" aria-label="Phân tầng bài học">
+            <button type="button" role="tab" data-reader-tab="core" aria-selected="true" class="reader-tab-btn is-active px-2.5 py-2 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cốt lõi
             </button>
-            <button type="button" role="tab" data-reader-tab="deep" aria-selected="false" class="reader-tab-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition flex items-center justify-center gap-1.5">
+            <button type="button" role="tab" data-reader-tab="deep" aria-selected="false" class="reader-tab-btn px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-600 transition flex items-center justify-center gap-1.5">
               <i data-lucide="layers" class="w-3.5 h-3.5"></i> Chuyên sâu
             </button>
-            <button type="button" role="tab" data-reader-tab="practice" aria-selected="false" class="reader-tab-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition flex items-center justify-center gap-1.5">
+            <button type="button" role="tab" data-reader-tab="practice" aria-selected="false" class="reader-tab-btn px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-600 transition flex items-center justify-center gap-1.5">
               <i data-lucide="zap" class="w-3.5 h-3.5"></i> Thực hành
             </button>
           </div>
         </div>
 
-        <!-- TAB 1: CỐT LÕI -->
-        <div data-reader-pane="core" class="space-y-6">
+        <!-- TAB 1: CỐT LÕI (Quiet iOS Surface & Vertical Timeline) -->
+        <div data-reader-pane="core" class="space-y-5">
           <div id="sec-diagram" class="space-y-2.5 scroll-mt-28">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-bold uppercase tracking-wider text-tealDeep flex items-center gap-1.5">
-                <i data-lucide="git-branch" class="w-4 h-4 text-terracotta"></i> Sơ đồ Minh họa Trực quan
+              <div class="text-xs font-bold text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="git-branch" class="w-4 h-4 text-tealDeep"></i> Sơ đồ minh họa trực quan
               </div>
               <div class="flex items-center gap-1.5 no-print">
                 <div class="sm:hidden inline-flex items-center bg-sand rounded-lg p-0.5 text-[11px] font-bold">
@@ -2422,16 +2468,16 @@
             <div class="text-xs text-center text-slate-500 italic">${escapeHtml(lesson.diagramCaption)}</div>
           </div>
 
-          <div id="sec-steps" class="space-y-3 scroll-mt-28">
+          <div id="sec-steps" class="ios-reader-card space-y-3 scroll-mt-28">
             <h3 class="text-base font-extrabold text-tealDeep flex items-center gap-2">
-              <i data-lucide="list-ordered" class="w-5 h-5 text-tealMid"></i> Quy trình Thực hành Khoa học
+              <i data-lucide="list-ordered" class="w-4 h-4 text-tealMid"></i> Quy trình thực hành khoa học
             </h3>
-            <div class="space-y-3">
+            <div class="ios-timeline">
               ${lesson.steps.map((s, idx) => `
-                <div class="flex gap-3.5 p-4 rounded-2xl bg-white border border-[#E8E2D5]">
-                  <div class="w-7 h-7 rounded-full bg-tealDeep text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
-                  <div>
-                    <div class="font-bold text-slate-800">${escapeHtml(s.title)}</div>
+                <div class="ios-timeline-item">
+                  <div class="ios-timeline-num">${idx + 1}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-bold text-slate-800 leading-snug">${escapeHtml(s.title)}</div>
                     <p class="text-slate-600 mt-1 leading-relaxed">${escapeHtml(s.desc)}</p>
                   </div>
                 </div>
@@ -2439,194 +2485,238 @@
             </div>
           </div>
 
-          <div id="sec-dodont" class="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-28">
-            <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">✓ Nên làm (Hiệu quả)</div>
-              <ul class="text-emerald-950 space-y-2 list-disc pl-4">${lesson.doList.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+          <div id="sec-dodont" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 scroll-mt-28">
+            <div class="ios-reader-card is-accent-emerald space-y-2">
+              <div class="text-xs font-extrabold text-emerald-700">✓ Nên làm (Hiệu quả)</div>
+              <ul class="text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">${lesson.doList.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
             </div>
-            <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-800">✕ Nên tránh (Sai lầm phổ biến)</div>
-              <ul class="text-rose-950 space-y-2 list-disc pl-4">${lesson.dontList.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+            <div class="ios-reader-card is-accent-rose space-y-2">
+              <div class="text-xs font-extrabold text-rose-700">✕ Nên tránh (Sai lầm phổ biến)</div>
+              <ul class="text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">${lesson.dontList.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
             </div>
           </div>
 
-          <div id="sec-script" class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5 space-y-2 scroll-mt-28">
+          <div id="sec-script" class="ios-reader-card is-accent-amber space-y-2.5 scroll-mt-28">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+              <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
                 <i data-lucide="message-square-quote" class="w-4 h-4"></i> Kịch bản / Mẫu áp dụng thực chiến
               </div>
               <div class="flex items-center gap-1.5 no-print">
-                <button id="modal-share-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-300 text-amber-900 text-[11px] font-bold hover:opacity-90 transition">Chia sẻ</button>
-                <button id="modal-copy-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-300 text-amber-900 text-[11px] font-bold hover:opacity-90 transition">Sao chép mẫu</button>
+                <button id="modal-share-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-sand text-tealDeep text-[11px] font-bold hover:opacity-90 transition">Chia sẻ</button>
+                <button id="modal-copy-script-btn" type="button" class="px-2.5 py-1 rounded-lg bg-tealDeep text-white text-[11px] font-bold hover:opacity-90 transition">Sao chép mẫu</button>
               </div>
             </div>
-            <p class="text-amber-950 leading-relaxed italic">${escapeHtml(lesson.script || '')}</p>
+            <p class="text-slate-700 leading-relaxed italic">${escapeHtml(lesson.script || '')}</p>
           </div>
         </div>
 
-        <!-- TAB 2: CHUYÊN SÂU -->
-        <div data-reader-pane="deep" class="hidden space-y-6">
+        <!-- TAB 2: CHUYÊN SÂU (Quiet iOS + Progressive Disclosure, 100% Content Preserved) -->
+        <div data-reader-pane="deep" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-2 no-print">
+            <span class="text-xs font-semibold text-slate-500">3 mục cốt lõi mở sẵn · chạm mục bên dưới để xem thêm</span>
+            <button type="button" id="deep-toggle-all-btn" class="px-3 py-1.5 rounded-lg bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition shrink-0">Mở tất cả</button>
+          </div>
+
           ${lesson.mechanism ? `
-          <div id="sec-mechanism" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 sm:p-5 space-y-1.5 scroll-mt-28">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5">
-              <i data-lucide="cpu" class="w-4 h-4"></i> Tầng 1 · Bản chất &amp; Cơ chế (Vì sao cách cũ dễ thất bại)
+          <div id="sec-mechanism" class="ios-reader-card is-accent-indigo space-y-1.5 scroll-mt-28">
+            <div class="text-xs font-extrabold text-indigo-700 flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-4 h-4"></i> Bản chất &amp; Cơ chế (Vì sao cách cũ dễ thất bại)
             </div>
-            <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed">${escapeHtml(lesson.mechanism)}</p>
+            <p class="text-slate-700 leading-relaxed">${escapeHtml(lesson.mechanism)}</p>
           </div>
           ` : ''}
-
-          ${lesson.contrast ? `
-          <div id="sec-contrast" class="rounded-2xl bg-white border border-[#E8E2D5] p-4 sm:p-5 space-y-3 scroll-mt-28">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep flex items-center gap-1.5">
-              <i data-lucide="scale" class="w-4 h-4 text-sage"></i> Đối chiếu Thực chiến: Cách làm Yếu vs. Cách làm Chuẩn
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950">
-                <div class="font-extrabold text-[11px] uppercase text-amber-800 mb-1">✕ Cách làm yếu / Phản xạ thường gặp</div>
-                <p class="leading-relaxed">${escapeHtml(lesson.contrast.weak)}</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-teal-950">
-                <div class="font-extrabold text-[11px] uppercase text-teal-800 mb-1">✓ Cách làm chuẩn (Tối ưu)</div>
-                <p class="leading-relaxed">${escapeHtml(lesson.contrast.strong)}</p>
-              </div>
-            </div>
-          </div>
-          ` : ''}
-
-          <div id="sec-case" class="rounded-2xl bg-white border border-[#E8E2D5] p-4 sm:p-5 space-y-3 scroll-mt-28">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep flex items-center gap-1.5">
-              <i data-lucide="arrow-left-right" class="w-4 h-4 text-terracotta"></i> Case Study Đối chiếu: Trước → Sau
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-rose-950">
-                <div class="font-extrabold text-[11px] uppercase text-rose-800 mb-1">Trước (Cách làm dễ lỗi)</div>
-                <p class="leading-relaxed">${escapeHtml(depth.before)}</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
-                <div class="font-extrabold text-[11px] uppercase text-emerald-800 mb-1">Sau (Áp dụng đúng phương pháp)</div>
-                <p class="leading-relaxed">${escapeHtml(depth.after)}</p>
-              </div>
-            </div>
-          </div>
 
           ${depth.vnCase ? `
-          <div id="sec-vncase" class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4 sm:p-5 space-y-2 scroll-mt-28">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-              <i data-lucide="map" class="w-4 h-4 text-tealDeep"></i> Tình huống Thực tế Việt Nam &amp; Cách xử lý
+          <div id="sec-vncase" class="ios-reader-card is-accent-teal space-y-2 scroll-mt-28">
+            <div class="text-xs font-extrabold text-tealDeep flex items-center gap-1.5">
+              <i data-lucide="map" class="w-4 h-4"></i> Tình huống thực tế Việt Nam &amp; Cách xử lý
             </div>
-            <p class="text-xs sm:text-sm text-teal-950 leading-relaxed">${escapeHtml(depth.vnCase)}</p>
+            <p class="text-slate-700 leading-relaxed">${escapeHtml(depth.vnCase)}</p>
           </div>
           ` : ''}
 
           ${depth.quickFormula ? `
-          <div id="sec-formula" class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5 space-y-2 scroll-mt-28">
+          <div id="sec-formula" class="ios-reader-card is-accent-amber space-y-2 scroll-mt-28">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
-                <i data-lucide="lightbulb" class="w-4 h-4 text-terracotta"></i> Công thức Bỏ túi &amp; Chỉ số 7 ngày
+              <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-terracotta"></i> Công thức bỏ túi &amp; Chỉ số 7 ngày
               </div>
-              <button type="button" id="modal-export-formula-btn" class="v12-btn-44 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-cream transition flex items-center gap-1.5 no-print">
+              <button type="button" id="modal-export-formula-btn" class="v12-btn-44 px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-[11px] font-bold hover:opacity-90 transition flex items-center gap-1.5 no-print">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Lưu ảnh thẻ (.png)
               </button>
             </div>
-            <p class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">${escapeHtml(depth.quickFormula)}</p>
+            <p class="text-slate-800 font-medium leading-relaxed">${escapeHtml(depth.quickFormula)}</p>
           </div>
           ` : ''}
 
-          <div id="sec-edge" class="rounded-2xl bg-blue-50 border border-blue-200 p-4 space-y-2 scroll-mt-28 text-xs sm:text-sm text-blue-900">
-            <div>
-              <div class="font-extrabold text-xs uppercase tracking-wider text-blue-700">⚠ Ngoại lệ &amp; Khi nào cần điều chỉnh</div>
-              <p class="leading-relaxed mt-1">${escapeHtml(depth.edge)}</p>
-            </div>
-            ${depth.whenNotToUse ? `<div class="pt-2 border-t border-blue-200/80"><div class="font-extrabold text-xs uppercase tracking-wider text-rose-700">⛔ Khi nào KHÔNG áp dụng / Ngưỡng chuyên môn</div><p class="leading-relaxed mt-1 text-slate-800">${escapeHtml(depth.whenNotToUse)}</p></div>` : ''}
-          </div>
-
-          ${(lesson.prerequisites && lesson.prerequisites.length) || (lesson.related && lesson.related.length) ? `
-          <div class="rounded-2xl bg-sand/60 border border-[#E8E2D5] p-4 space-y-3 no-print">
-            ${lesson.prerequisites && lesson.prerequisites.length ? `
-              <div class="space-y-1.5">
-                <div class="text-xs font-bold text-tealDeep">Nên đọc trước</div>
-                <div class="flex flex-wrap gap-2">
-                  ${lesson.prerequisites.map(pid => {
-                    const pl = LESSONS.find(x => x.id === pid);
-                    return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-sageLight border border-sage/30 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
-                  }).join('')}
-                </div>
+          ${lesson.contrast ? `
+          <details id="sec-contrast" class="ios-disclosure scroll-mt-28">
+            <summary>
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="scale" class="w-4 h-4 text-sage shrink-0"></i>
+                <span class="text-sm font-bold text-tealDeep">Đối chiếu thực chiến: Cách làm yếu vs. Cách làm chuẩn</span>
               </div>
-            ` : ''}
-            ${lesson.related && lesson.related.length ? `
-              <div class="space-y-1.5">
-                <div class="text-xs font-bold text-tealDeep">Chuyên đề liên quan nên kết hợp</div>
-                <div class="flex flex-wrap gap-2">
-                  ${lesson.related.map(pid => {
-                    const pl = LESSONS.find(x => x.id === pid);
-                    return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
-                  }).join('')}
-                </div>
+              <svg class="ios-disclosure-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="ios-disclosure-body grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="ios-reader-card is-accent-amber">
+                <div class="font-bold text-xs text-amber-800 mb-1">✕ Cách làm yếu / Phản xạ thường gặp</div>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(lesson.contrast.weak)}</p>
               </div>
-            ` : ''}
-          </div>
-          ` : ''}
-
-          ${lesson.meta ? `
-          <div class="rounded-xl p-3.5 text-xs border ${(lesson.meta.riskTier || '').startsWith('high-') ? 'bg-amber-50/80 border-amber-200 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-700'} space-y-1">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-tealDeep">${escapeHtml(lesson.meta.qaLabel || "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập")}</span>
-              <span class="text-[11px] font-semibold text-slate-500">Rà soát: ${escapeHtml(lesson.meta.lastVerifiedDate)} · Chu kỳ: ${lesson.meta.reviewCycle === 'annual-jan' ? 'Tháng 1 hàng năm' : 'Định kỳ 2 năm'}</span>
+              <div class="ios-reader-card is-accent-teal">
+                <div class="font-bold text-xs text-tealDeep mb-1">✓ Cách làm chuẩn (Tối ưu)</div>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(lesson.contrast.strong)}</p>
+              </div>
             </div>
-            <p class="leading-relaxed">${escapeHtml(lesson.meta.qaNote)}</p>
-          </div>
+          </details>
           ` : ''}
 
-          ${lesson.refs && lesson.refs.length ? `<div class="text-xs text-slate-500 pt-2 border-t border-[#E8E2D5] space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-slate-600">Nguồn kiểm chứng &amp; Tài liệu đọc thêm:</span>${lesson.meta && typeof lesson.meta.riskTier === 'string' && lesson.meta.riskTier.startsWith('high-') ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Đã đối chiếu 2026</span>' : ''}</div><ul class="list-disc pl-5 space-y-1">${lesson.refs.map(r => { const info = resolveRefLink(r); return `<li><span>${escapeHtml(r)}</span> <a href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-tealDeep underline hover:opacity-80 ml-1">${escapeHtml(info.label)} ↗</a></li>`; }).join('')}</ul></div>` : ''}
+          <details id="sec-case" class="ios-disclosure scroll-mt-28">
+            <summary>
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="arrow-left-right" class="w-4 h-4 text-terracotta shrink-0"></i>
+                <span class="text-sm font-bold text-tealDeep">Case Study đối chiếu: Trước → Sau</span>
+              </div>
+              <svg class="ios-disclosure-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="ios-disclosure-body grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="ios-reader-card is-accent-rose">
+                <div class="font-bold text-xs text-rose-700 mb-1">Trước (Cách làm dễ lỗi)</div>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(depth.before)}</p>
+              </div>
+              <div class="ios-reader-card is-accent-emerald">
+                <div class="font-bold text-xs text-emerald-700 mb-1">Sau (Áp dụng đúng phương pháp)</div>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(depth.after)}</p>
+              </div>
+            </div>
+          </details>
+
+          <details id="sec-edge" class="ios-disclosure scroll-mt-28">
+            <summary>
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-700 shrink-0"></i>
+                <span class="text-sm font-bold text-tealDeep">Ngoại lệ &amp; Khi nào KHÔNG áp dụng</span>
+              </div>
+              <svg class="ios-disclosure-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="ios-disclosure-body space-y-3 text-sm">
+              <div class="ios-reader-card is-accent-blue">
+                <div class="font-bold text-xs text-blue-700">⚠ Ngoại lệ &amp; Khi nào cần điều chỉnh</div>
+                <p class="text-slate-700 leading-relaxed mt-1">${escapeHtml(depth.edge)}</p>
+              </div>
+              ${depth.whenNotToUse ? `<div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5"><div class="font-bold text-xs text-rose-700">⛔ Khi nào KHÔNG áp dụng / Ngưỡng chuyên môn</div><p class="leading-relaxed mt-1 text-slate-800">${escapeHtml(depth.whenNotToUse)}</p></div>` : ''}
+            </div>
+          </details>
+
+          <details class="ios-disclosure">
+            <summary>
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="book-open" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                <span class="text-sm font-bold text-tealDeep">Bài liên quan, Kiểm định &amp; Nguồn tham khảo</span>
+              </div>
+              <svg class="ios-disclosure-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="ios-disclosure-body space-y-4">
+              ${(lesson.prerequisites && lesson.prerequisites.length) || (lesson.related && lesson.related.length) ? `
+              <div class="space-y-3 no-print">
+                ${lesson.prerequisites && lesson.prerequisites.length ? `
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-tealDeep">Nên đọc trước</div>
+                    <div class="flex flex-wrap gap-2">
+                      ${lesson.prerequisites.map(pid => {
+                        const pl = LESSONS.find(x => x.id === pid);
+                        return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-sageLight border border-sage/30 hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+                ${lesson.related && lesson.related.length ? `
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-bold text-tealDeep">Chuyên đề liên quan nên kết hợp</div>
+                    <div class="flex flex-wrap gap-2">
+                      ${lesson.related.map(pid => {
+                        const pl = LESSONS.find(x => x.id === pid);
+                        return pl ? `<button type="button" data-jump-lesson="${pl.id}" class="modal-prereq-btn px-3 py-1.5 rounded-xl bg-sand hover:border-tealMid text-xs font-bold text-tealDeep transition">${escapeHtml(pl.title)} →</button>` : '';
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+              ` : ''}
+
+              ${lesson.meta ? `
+              <div class="ios-reader-card text-xs space-y-1 ${(lesson.meta.riskTier || '').startsWith('high-') ? 'is-accent-amber' : ''}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-tealDeep">${escapeHtml(lesson.meta.qaLabel || "Rà soát nội bộ · Chưa kiểm định chuyên môn độc lập")}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Rà soát: ${escapeHtml(lesson.meta.lastVerifiedDate)} · Chu kỳ: ${lesson.meta.reviewCycle === 'annual-jan' ? 'Tháng 1 hàng năm' : 'Định kỳ 2 năm'}</span>
+                </div>
+                <p class="text-slate-600 leading-relaxed">${escapeHtml(lesson.meta.qaNote)}</p>
+              </div>
+              ` : ''}
+
+              ${lesson.refs && lesson.refs.length ? `<div class="text-xs text-slate-500 space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-slate-600">Nguồn kiểm chứng &amp; Tài liệu đọc thêm:</span>${lesson.meta && typeof lesson.meta.riskTier === 'string' && lesson.meta.riskTier.startsWith('high-') ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep">Đã đối chiếu 2026</span>' : ''}</div><ul class="list-disc pl-5 space-y-1">${lesson.refs.map(r => { const info = resolveRefLink(r); return `<li><span>${escapeHtml(r)}</span> <a href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-tealDeep underline hover:opacity-80 ml-1">${escapeHtml(info.label)} ↗</a></li>`; }).join('')}</ul></div>` : ''}
+            </div>
+          </details>
         </div>
 
-        <!-- TAB 3: THỰC HÀNH -->
-        <div data-reader-pane="practice" class="hidden space-y-6">
+        <!-- TAB 3: THỰC HÀNH (Quiet iOS Grouped Surfaces) -->
+        <div data-reader-pane="practice" class="hidden space-y-4">
           ${lesson.microAction ? `
-          <div id="sec-micro-action" class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4 sm:p-5 space-y-3">
+          <div id="sec-micro-action" class="ios-reader-card is-accent-teal space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                <i data-lucide="zap" class="w-4 h-4 text-terracotta"></i> Bài tập Vi mô (${escapeHtml(lesson.microAction.duration || '2 phút')})
+              <div class="text-xs font-extrabold text-tealDeep flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-4 h-4 text-terracotta"></i> Bài tập vi mô (${escapeHtml(lesson.microAction.duration || '2 phút')})
               </div>
-              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-900 cursor-pointer">
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-tealDeep cursor-pointer">
                 <input id="micro-action-done" type="checkbox" ${microSaved.done ? 'checked' : ''} class="w-4 h-4 accent-tealDeep rounded" />
                 Đã làm xong
               </label>
             </div>
-            <p class="text-xs sm:text-sm text-teal-950 leading-relaxed font-medium">${escapeHtml(lesson.microAction.prompt)}</p>
-            <input id="micro-action-log" type="text" value="${escapeHtml(microSaved.log || '')}" placeholder="Đầu ra cần chốt: ${escapeHtml(lesson.microAction.deliverable)}" class="w-full px-3 py-2 rounded-xl bg-white border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+            <p class="text-slate-700 leading-relaxed font-medium">${escapeHtml(lesson.microAction.prompt)}</p>
+            <input id="micro-action-log" type="text" value="${escapeHtml(microSaved.log || '')}" placeholder="Đầu ra cần chốt: ${escapeHtml(lesson.microAction.deliverable)}" class="w-full px-3 py-2 rounded-xl bg-cream/60 border border-[#E8E2D5] text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
           </div>
           ` : ''}
 
           ${lesson.relatedTool && lesson.relatedTool !== 'none' ? `
-          <div class="rounded-2xl bg-white border border-[#E8E2D5] p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="ios-reader-card flex flex-wrap items-center justify-between gap-3 no-print">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep">🛠 Công cụ đi kèm chuyên đề này</div>
-              <div class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(toolLabelMap[lesson.relatedTool] || lesson.relatedTool)}</div>
+              <div class="text-xs font-semibold text-slate-500">Công cụ đi kèm chuyên đề này</div>
+              <div class="text-sm font-bold text-tealDeep mt-0.5">${escapeHtml(toolLabelMap[lesson.relatedTool] || lesson.relatedTool)}</div>
             </div>
-            <button type="button" id="practice-tool-jump-btn" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Mở công cụ ngay →</button>
+            <button type="button" id="practice-tool-jump-btn" class="px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Mở công cụ →</button>
           </div>
           ` : ''}
 
-          <div id="sec-checklist" class="rounded-2xl bg-cream border border-[#E8E2D5] p-5 space-y-3 scroll-mt-28">
-            <h3 class="text-sm font-extrabold text-tealDeep flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-sage"></i> Checklist 3 Mốc Chuyển hóa</h3>
+          <div id="sec-checklist" class="ios-reader-card space-y-3 scroll-mt-28">
+            <h3 class="text-sm font-extrabold text-tealDeep flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-sage"></i> Checklist 3 mốc chuyển hóa</h3>
             <div class="space-y-2">
               ${lesson.checklist.map((item, i) => {
                 const checked = checkedIndices.includes(i);
-                return `<label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-tealMid transition"><input type="checkbox" data-chk-idx="${i}" ${checked ? 'checked' : ''} class="lesson-chk mt-0.5 w-4 h-4 accent-tealDeep rounded" /><span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(item)}</span></label>`;
+                return `<label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-cream/50 border border-[#E8E2D5] cursor-pointer hover:border-tealMid transition"><input type="checkbox" data-chk-idx="${i}" ${checked ? 'checked' : ''} class="lesson-chk mt-0.5 w-4 h-4 accent-tealDeep rounded" /><span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(item)}</span></label>`;
               }).join('')}
             </div>
           </div>
 
-          <div id="sec-note" class="rounded-2xl bg-white border border-[#E8E2D5] p-5 space-y-2 no-print scroll-mt-28">
+          <div id="sec-note" class="ios-reader-card space-y-2 no-print scroll-mt-28">
             <div class="flex items-center justify-between">
               <label for="lesson-note-input" class="text-sm font-extrabold text-tealDeep flex items-center gap-1.5"><i data-lucide="notebook-pen" class="w-4 h-4 text-terracotta"></i> Ghi chú cá nhân của bạn</label>
               <span id="note-saved-badge" class="text-[11px] font-semibold text-sage">Tự động lưu</span>
             </div>
-            <textarea id="lesson-note-input" rows="3" placeholder="Viết lại bài học tâm đắc hoặc cách bạn sẽ áp dụng..." class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30">${escapeHtml(savedNote)}</textarea>
+            <textarea id="lesson-note-input" rows="3" placeholder="Viết lại bài học tâm đắc hoặc cách bạn sẽ áp dụng..." class="w-full p-3 rounded-xl border border-[#E8E2D5] bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30">${escapeHtml(savedNote)}</textarea>
           </div>
         </div>
       `;
+
+      // v13.0 Deep tab Expand/Collapse All toggle (0% content hidden from users who want full view)
+      const deepToggleAllBtn = document.getElementById('deep-toggle-all-btn');
+      if (deepToggleAllBtn) {
+        deepToggleAllBtn.addEventListener('click', () => {
+          const disclosures = Array.from(document.querySelectorAll('[data-reader-pane="deep"] details.ios-disclosure'));
+          const allOpen = disclosures.length > 0 && disclosures.every(d => d.open);
+          disclosures.forEach(d => { d.open = !allOpen; });
+          deepToggleAllBtn.textContent = allOpen ? 'Mở tất cả' : 'Thu gọn';
+        });
+      }
 
       // Reader 3-tab switching
       function setReaderTab(tabName) {
@@ -3733,7 +3823,8 @@
 
       // Nav
       document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.nav)));
-      document.getElementById('brand-btn').addEventListener('click', () => switchView('home'));
+      document.getElementById('brand-btn').addEventListener('click', () => { if (state.activeView === 'home') window.scrollTo({ top: 0, behavior: 'smooth' }); else switchView('home'); });
+      document.querySelector('header.sticky')?.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('button, a, input, nav')) return; window.scrollTo({ top: 0, behavior: 'smooth' }); });
       document.getElementById('header-progress-btn').addEventListener('click', () => switchView('library'));
       document.getElementById('header-sos-btn')?.addEventListener('click', () => {
         state.activeToolTab = 'sos';
@@ -4062,6 +4153,7 @@
         renderPersonaPack();
       }));
       document.getElementById('modal-print-btn').addEventListener('click', () => {
+        document.querySelectorAll('#modal-body details.ios-disclosure').forEach(d => { d.open = true; });
         const moreMenu = document.getElementById('modal-more-menu');
         if (moreMenu) moreMenu.classList.add('hidden');
         document.body.classList.add('printing-lesson');

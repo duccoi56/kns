@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kỹ Năng Sống" />
   <meta id="meta-theme-color" name="theme-color" content="#FAF7F0" />
   <script>
@@ -61,7 +61,7 @@
         </div>
         <div>
           <div class="font-extrabold text-tealDeep text-sm sm:text-base leading-tight tracking-tight">Kỹ Năng Sống</div>
-          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v12.5</div>
+          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v13.0</div>
         </div>
       </button>
 
@@ -93,16 +93,16 @@
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sage shrink-0"></i>
           <span id="header-progress-text">0/64 bài</span>
         </button>
+        <button id="header-search-btn" type="button" class="v12-icon-btn ios-hdr-btn p-2 rounded-xl text-tealDeep hover:bg-sand transition" title="Tìm kiếm nhanh mọi nội dung (⌘K)" aria-label="Tìm kiếm nhanh">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
         <button id="header-sos-btn" type="button" class="header-sos-btn" title="Mở nhanh Cấp cứu & Sơ cứu SOS (115/114/113/111)" aria-label="Cấp cứu SOS khẩn cấp">
           <i data-lucide="shield-alert" class="w-4 h-4"></i><span>SOS</span>
         </button>
-        <button id="header-search-btn" type="button" class="v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Tìm kiếm nhanh mọi nội dung (⌘K)" aria-label="Tìm kiếm nhanh">
-          <i data-lucide="search" class="w-4 h-4"></i>
-        </button>
-        <button id="theme-toggle-btn" type="button" class="v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Chuyển chế độ Sáng / Giấy ấm / Tối / OLED" aria-label="Chuyển giao diện hiển thị">
+        <button id="theme-toggle-btn" type="button" class="hidden md:inline-flex v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Chuyển chế độ Sáng / Giấy ấm / Tối / OLED" aria-label="Chuyển giao diện hiển thị">
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
-        <button type="button" id="backup-open-btn" class="v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Sao lưu & Khôi phục dữ liệu" aria-label="Sao lưu dữ liệu">
+        <button type="button" id="backup-open-btn" class="hidden md:inline-flex v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Sao lưu & Khôi phục dữ liệu" aria-label="Sao lưu dữ liệu">
           <i data-lucide="database" class="w-4 h-4"></i>
         </button>
 
@@ -115,9 +115,19 @@
   <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-8">
 
     <!-- ==================== VIEW 1: HOME / OVERVIEW ==================== -->
-    <section id="view-home" class="view-section space-y-4 sm:space-y-6">
-      <!-- Hero Banner (Compact Above-the-Fold on iPhone, Full 2-Col on Desktop) -->
-      <div class="bg-white rounded-3xl border border-[#E8E2D5] shadow-sm">
+    <section id="view-home" class="view-section space-y-5 sm:space-y-6">
+      <!-- iOS Large Title Header (Mobile Only) -->
+      <div id="ios-home-large-title" class="md:hidden flex items-baseline justify-between gap-3 pt-1">
+        <h1 class="ios-large-title">Hôm nay</h1>
+        <div class="flex items-center gap-2 text-xs font-semibold tabular-nums text-slate-500">
+          <span id="ios-home-streak">🔥 1 ngày</span>
+          <span aria-hidden="true">·</span>
+          <span id="ios-home-progress" class="text-tealDeep font-bold">0/64</span>
+        </div>
+      </div>
+
+      <!-- Hero Banner (Desktop/Tablet Only — Mobile goes straight to Daily Cockpit) -->
+      <div id="home-hero-banner" class="hidden md:block bg-white rounded-3xl border border-[#E8E2D5] shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
           <div class="lg:col-span-6 p-4 sm:p-6 lg:p-10 space-y-3 sm:space-y-5">
             <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sageLight text-tealDeep text-xs font-semibold">
@@ -1336,6 +1346,14 @@
         </div>
       </div>
 
+      <!-- v13.0 iOS Safari 7-Day Storage Protection Hint (shown only when not installed as Standalone PWA) -->
+      <div id="ios-pwa-install-hint" class="hidden ios-quiet-banner rounded-2xl p-3.5 flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-tealDeep shrink-0 mt-0.5" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        <div class="text-xs text-slate-600 leading-relaxed flex-1">
+          <span class="font-bold text-tealDeep">Mẹo bảo vệ dữ liệu trên iPhone:</span> Safari có thể tự xóa dữ liệu trình duyệt sau 7 ngày không truy cập. Hãy bấm nút <strong>Chia sẻ</strong> ở đáy màn hình → <strong>Thêm vào MH chính</strong> để chạy toàn màn hình và giữ tiến độ an toàn.
+        </div>
+      </div>
+
       <!-- iOS Segmented Control for Profile (v12.0 crisp 1-line labels) -->
       <div id="profile-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Hồ sơ">
         <button type="button" role="tab" data-profile-tab="roadmap" aria-selected="true" class="profile-subtab-btn is-active px-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Lộ trình</button>
@@ -1531,7 +1549,7 @@
             <div class="font-extrabold text-tealDeep">5 Thông số cần rà soát vào Tháng 1 hàng năm</div>
             <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
               <li>Mức lương cơ sở / mức tham chiếu tính trần BHXH – BHYT (hiện 20 × 2,34tr = 46,8tr).</li>
-              <li>Mức lương tối thiểu 4 vùng (Vùng I hiện 5,31tr → trần BHTN 26,55tr/tháng).</li>
+              <li>Mức lương tối thiểu 4 vùng (Vùng I hiện 5,31tr → trần đóng BHTN 20×; trần hưởng trợ cấp 5× = 26,55tr/tháng).</li>
               <li>Mức giảm trừ gia cảnh &amp; thời hạn đăng ký người phụ thuộc (trước 31/12).</li>
               <li>Cập nhật thủ đoạn lừa đảo trực tuyến mới từ Cục An toàn Thông tin.</li>
               <li>Hạn sử dụng thuốc/gạc trong tủ y tế gia đình và thông tin liên hệ khẩn cấp.</li>
@@ -1574,6 +1592,15 @@
               <i data-lucide="more-horizontal" class="w-5 h-5"></i>
             </button>
             <div id="modal-more-menu" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-3 space-y-2.5 z-30 no-print">
+              <div class="space-y-1.5 pb-2 border-b border-[#E8E2D5]">
+                <div class="text-[11px] font-semibold text-slate-500">Giao diện đọc</div>
+                <div class="grid grid-cols-4 gap-1" role="group" aria-label="Chuyển giao diện đọc nhanh">
+                  <button type="button" data-theme-choice="light" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Sáng</button>
+                  <button type="button" data-theme-choice="sepia" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Giấy</button>
+                  <button type="button" data-theme-choice="dark" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">Tối</button>
+                  <button type="button" data-theme-choice="oled" class="profile-theme-btn px-1.5 py-1.5 rounded-lg bg-sand text-[11px] font-bold text-slate-700">OLED</button>
+                </div>
+              </div>
               <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
                 <span>Cỡ chữ</span>
                 <div class="flex items-center bg-sand rounded-lg p-0.5 text-[11px] font-bold">
@@ -1710,13 +1737,13 @@
   <!-- Footer -->
   <footer class="border-t border-[#E8E2D5] bg-white mt-12 pb-20 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v12.5 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
+      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v13.0 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
       <div>Tiến độ, chuỗi ngày học và ghi chú được lưu tự động trên thiết bị và có thể sao lưu iCloud/JSON.</div>
     </div>
   </footer>
 
   <!-- Floating Back-to-Top FAB (v12.5 Inline SVG) -->
-  <button id="back-to-top-fab" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="no-print">
+  <button id="back-to-top-fab" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="hidden md:flex no-print">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
 

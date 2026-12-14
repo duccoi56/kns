@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v12.0.0 — Vietnamese SpeechSynthesis Audio Reader + Media Session API
+// Cẩm Nang Kỹ Năng Sống v13.0.0 — Vietnamese SpeechSynthesis Audio Reader (iOS Safari Sync-Safe)
 (function (global) {
   'use strict';
 
@@ -15,6 +15,15 @@
     let audioChunks = [];
     let audioChunkIdx = 0;
 
+    // Pre-warm iOS Safari voice list on modal open so click-to-speak stays synchronous
+    function prewarmVoices() {
+      try {
+        if (global.speechSynthesis && typeof global.speechSynthesis.getVoices === 'function') {
+          global.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    }
+
     function updateMediaSession(lesson, playing) {
       try {
         if (!global.navigator || !('mediaSession' in global.navigator)) return;
@@ -22,7 +31,7 @@
         if (playing && lesson && typeof global.MediaMetadata === 'function') {
           ms.metadata = new global.MediaMetadata({
             title: lesson.title || 'Chuyên đề Kỹ năng Sống',
-            artist: 'Cẩm Nang Kỹ Năng Sống v12.0',
+            artist: 'Cẩm Nang Kỹ Năng Sống',
             album: `Đoạn ${audioChunkIdx + 1} / ${Math.max(1, audioChunks.length)}`,
             artwork: [
               { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -150,25 +159,17 @@
       }
       if (nav && audioChunks.length > 1) nav.classList.remove('hidden');
 
-      const voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
-      if (!voices.length && 'onvoiceschanged' in global.speechSynthesis) {
-        let started = false;
-        const startOnce = () => {
-          if (started || myToken !== audioSessionToken) return;
-          started = true;
-          speakChunkAt(0, myToken);
-        };
-        global.speechSynthesis.onvoiceschanged = startOnce;
-        setTimeout(startOnce, 250);
-      } else {
-        speakChunkAt(0, myToken);
-      }
+      // v13.0 iOS Safari fix: ALWAYS invoke speechSynthesis.speak() synchronously
+      // inside the user gesture call stack (never defer behind setTimeout/onvoiceschanged)
+      prewarmVoices();
+      speakChunkAt(0, myToken);
     }
 
     return {
       stop,
       toggle,
       jump,
+      prewarmVoices,
       isSpeaking: () => isSpeakingLesson
     };
   }

@@ -1,5 +1,5 @@
-// Service Worker v12.5.0 — Resilient 2-Tier Offline-First PWA Bundle
-const CACHE_NAME = 'cam-nang-kns-v12.5.0-20261212';
+// Service Worker v13.0.0 — Resilient 2-Tier Offline-First PWA Bundle (Quiet iOS)
+const CACHE_NAME = 'cam-nang-kns-v13.0.0-20261214';
 
 // Tier 1: Critical App Shell (~500 KB) — atomic install so flaky mobile 4G never breaks offline install
 const CRITICAL_ASSETS = [

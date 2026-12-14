@@ -8,6 +8,7 @@
   --border-default: #E8E2D5;
   --text-primary: #1E293B;
   --text-secondary: #475569;
+  --text-muted: #64748B;
   --accent-primary: #114B5F;
   --accent-hover: #0D3B4B;
   --accent-soft: #E8F1EC;
@@ -49,6 +50,7 @@ html.dark {
   --border-default: #2B3B52;
   --text-primary: #E2E8F0;
   --text-secondary: #94A3B8;
+  --text-muted: #94A3B8;
   --accent-primary: #7DD3FC;
   --accent-hover: #BAE6FD;
   --accent-soft: rgba(56, 189, 248, 0.16);
@@ -276,9 +278,6 @@ html.dark .diagram-svg path[stroke="#CBD5E1"],
 html.dark .diagram-svg rect[stroke="#CBD5E1"] { stroke: #475569; }
 
 /* Reader Font Scales & Flashcard 3D Flip */
-.reader-scale-sm { font-size: 0.92rem; }
-.reader-scale-md { font-size: 1rem; }
-.reader-scale-lg { font-size: 1.12rem; }
 .fc-scene { perspective: 1000px; }
 .fc-card { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; }
 .fc-card.is-flipped { transform: rotateY(180deg); }
@@ -622,38 +621,38 @@ html.dark #view-home .bg-cream {
   .sm\:p-6 { padding: 1.5rem; }
 }
 
-/* ==================== v10.0 TRUE OLED & CONTROLS POLISH ==================== */
-html.oled, html.oled body {
-  background-color: #000000 !important;
+/* ==================== v10.0 / v13.0 TRUE OLED & CONTROLS POLISH (Zero !important) ==================== */
+html.dark.oled, html.dark.oled body {
+  background-color: #000000;
 }
-html.oled header,
-html.oled #ios-bottom-tab-bar {
-  background-color: rgba(0, 0, 0, 0.94) !important;
-  border-color: #1F2937 !important;
+html.dark.oled header,
+html.dark.oled #ios-bottom-tab-bar {
+  background-color: rgba(0, 0, 0, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
 }
-html.oled .bg-white,
-html.oled .bg-cream,
-html.oled .bg-cream\/60,
-html.oled .bg-cream\/70,
-html.oled .bg-cream\/95 {
-  background-color: #0A0D10 !important;
-  border-color: #1F2937 !important;
+html.dark.oled .bg-white,
+html.dark.oled .bg-cream,
+html.dark.oled .bg-cream\/60,
+html.dark.oled .bg-cream\/70,
+html.dark.oled .bg-cream\/95 {
+  background-color: #0B0E14;
+  border-color: rgba(255, 255, 255, 0.1);
 }
-html.oled #global-search-modal > div,
-html.oled #lesson-modal > div,
-html.oled #backup-modal > div {
-  background-color: #050709 !important;
-  border-color: #1F2937 !important;
+html.dark.oled #global-search-modal > div,
+html.dark.oled #lesson-modal > div,
+html.dark.oled #backup-modal > div {
+  background-color: #07090E;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 html.dark #backup-nudge-banner {
-  background-color: rgba(120, 53, 15, 0.25) !important;
-  border-color: rgba(217, 119, 6, 0.45) !important;
+  background-color: rgba(120, 53, 15, 0.24);
+  border-color: rgba(217, 119, 6, 0.42);
 }
 html.dark #backup-nudge-banner .text-amber-800 {
-  color: #FCD34D !important;
+  color: #FCD34D;
 }
 html.dark #backup-nudge-banner .text-slate-700 {
-  color: #E2E8F0 !important;
+  color: #E2E8F0;
 }
 
 .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
@@ -883,6 +882,7 @@ html.sepia {
   --border-default: #DDD0B4;
   --text-primary: #3B2F23;
   --text-secondary: #6B5845;
+  --text-muted: #7C6853;
   --accent-primary: #114B5F;
   --accent-hover: #0D3B4B;
   --accent-soft: #E5ECE2;
@@ -1333,7 +1333,7 @@ html.dark .spotlight-mark, html.oled .spotlight-mark {
   display: block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
 .debt-row-card input {
@@ -1361,3 +1361,322 @@ html.dark .spotlight-mark, html.oled .spotlight-mark {
   .debt-mobile-label { display: none; }
 }
 
+
+
+/* ==================== v13.0 QUIET iOS DESIGN SYSTEM (Apple HIG Minimalist Layer) ==================== */
+
+:root {
+  --ios-hairline: rgba(15, 23, 42, 0.1);
+  --ios-sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-seg-bg: rgba(118, 118, 128, 0.12);
+  --ios-seg-thumb: #FFFFFF;
+}
+html.sepia {
+  --ios-hairline: rgba(59, 47, 35, 0.14);
+  --ios-seg-bg: rgba(107, 88, 69, 0.13);
+  --ios-seg-thumb: #FBF6EA;
+}
+html.dark {
+  --ios-hairline: rgba(226, 232, 240, 0.12);
+  --ios-seg-bg: rgba(148, 163, 184, 0.16);
+  --ios-seg-thumb: #243247;
+}
+html.dark.oled {
+  --ios-hairline: rgba(255, 255, 255, 0.13);
+  --ios-seg-bg: rgba(255, 255, 255, 0.12);
+  --ios-seg-thumb: #1C212B;
+}
+
+/* 1. iOS Large Title, Tabular Numbers & Calmer Reader Scale (17px default on iPhone) */
+.ios-large-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--accent-primary);
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.reader-scale-sm { font-size: 0.96rem; line-height: 1.62; }
+.reader-scale-md { font-size: 1.0625rem; line-height: 1.68; }
+.reader-scale-lg { font-size: 1.18rem; line-height: 1.72; }
+
+/* 2. Quiet Translucent Top Header & Subtle SOS Button */
+header.sticky {
+  background-color: rgba(250, 247, 240, 0.84);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--ios-hairline);
+}
+html.sepia header.sticky {
+  background-color: rgba(244, 236, 216, 0.88);
+}
+html.dark header.sticky {
+  background-color: rgba(11, 18, 32, 0.84);
+}
+html.dark.oled header.sticky {
+  background-color: rgba(0, 0, 0, 0.86);
+}
+header .ios-hdr-btn {
+  border: none;
+  background: transparent;
+}
+.header-sos-btn {
+  min-height: 38px;
+  padding: 0 0.65rem;
+  border-radius: 9999px;
+  background-color: transparent;
+  border: 1px solid rgba(190, 18, 60, 0.34);
+  color: #BE123C;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+.header-sos-btn:hover { background-color: rgba(190, 18, 60, 0.07); }
+html.dark .header-sos-btn, html.dark.oled .header-sos-btn {
+  background-color: transparent;
+  border-color: rgba(253, 164, 175, 0.42);
+  color: #FDA4AF;
+}
+html.sepia .header-sos-btn {
+  background-color: transparent;
+  border-color: rgba(124, 45, 43, 0.36);
+  color: #7C2D2B;
+}
+
+/* 3. Native iOS Bottom Tab Bar (No Material Pill, No Bounce, Translucent Glass) */
+#ios-bottom-tab-bar {
+  background-color: rgba(250, 247, 240, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--ios-hairline);
+  box-shadow: none;
+}
+html.sepia #ios-bottom-tab-bar { background-color: rgba(244, 236, 216, 0.9); }
+html.dark #ios-bottom-tab-bar { background-color: rgba(11, 18, 32, 0.86); }
+html.dark.oled #ios-bottom-tab-bar { background-color: rgba(0, 0, 0, 0.88); }
+
+.bottom-tab-btn .tab-pill {
+  padding: 0.15rem 0.25rem;
+  border-radius: 0;
+  background-color: transparent;
+}
+.bottom-tab-btn.is-active .tab-pill,
+html.dark .bottom-tab-btn.is-active .tab-pill {
+  background-color: transparent;
+}
+.bottom-tab-btn.is-active .tab-pill svg {
+  animation: none;
+  stroke-width: 2.35;
+}
+
+/* 4. Native UISegmentedControl Style (White Elevated Thumb instead of Heavy Solid Fill) */
+.ios-segmented-bar,
+.ios-reader-segmented {
+  background-color: var(--ios-seg-bg);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 2.5px;
+}
+.ios-segmented-bar .is-active,
+.ios-reader-segmented .reader-tab-btn.is-active {
+  background-color: var(--ios-seg-thumb);
+  color: var(--accent-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 0.5px 1px rgba(15, 23, 42, 0.06);
+  border-radius: 0.625rem;
+}
+html.dark .ios-segmented-bar .is-active,
+html.dark .ios-reader-segmented .reader-tab-btn.is-active {
+  background-color: var(--ios-seg-thumb);
+  color: #F8FAFC;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* 5. Inset Grouped List & Quiet Pillar Rows (Mobile) */
+.ios-grouped-list {
+  background-color: var(--bg-surface);
+  border-radius: 1rem;
+  border: 0.5px solid var(--ios-hairline);
+  overflow: hidden;
+}
+.ios-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  background: transparent;
+  min-height: 60px;
+  transition: background-color 0.15s ease;
+}
+.ios-pillar-row + .ios-pillar-row {
+  border-top: 0.5px solid var(--ios-hairline);
+}
+.ios-pillar-row:active {
+  background-color: var(--bg-subtle);
+}
+.ios-quiet-banner {
+  background-color: var(--bg-surface);
+  border: 0.5px solid var(--ios-hairline);
+}
+
+/* 6. Quiet iOS Reader Surfaces (Neutral Card + Subtle 3px Left Semantic Bar) */
+.ios-reader-card {
+  background-color: var(--bg-surface);
+  border: 0.5px solid var(--ios-hairline);
+  border-radius: 1rem;
+  padding: 1rem 1.125rem;
+}
+.ios-reader-card.is-accent-teal { border-left: 3px solid #114B5F; }
+.ios-reader-card.is-accent-emerald { border-left: 3px solid #059669; }
+.ios-reader-card.is-accent-rose { border-left: 3px solid #E11D48; }
+.ios-reader-card.is-accent-amber { border-left: 3px solid #D97706; }
+.ios-reader-card.is-accent-indigo { border-left: 3px solid #4F46E5; }
+.ios-reader-card.is-accent-blue { border-left: 3px solid #0284C7; }
+html.dark .ios-reader-card.is-accent-teal { border-left-color: #38BDF8; }
+html.dark .ios-reader-card.is-accent-emerald { border-left-color: #34D399; }
+html.dark .ios-reader-card.is-accent-rose { border-left-color: #FB7185; }
+html.dark .ios-reader-card.is-accent-amber { border-left-color: #FBBF24; }
+html.dark .ios-reader-card.is-accent-indigo { border-left-color: #818CF8; }
+html.dark .ios-reader-card.is-accent-blue { border-left-color: #38BDF8; }
+
+/* Minimalist Vertical Step Timeline */
+.ios-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.ios-timeline-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+}
+.ios-timeline-item + .ios-timeline-item {
+  border-top: 0.5px solid var(--ios-hairline);
+  padding-top: 0.9rem;
+}
+.ios-timeline-num {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 9999px;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Progressive Disclosure Accordions in Tab Chuyên sâu (0% Content Removed) */
+.ios-disclosure {
+  background-color: var(--bg-surface);
+  border: 0.5px solid var(--ios-hairline);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.ios-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ios-disclosure > summary::-webkit-details-marker { display: none; }
+.ios-disclosure-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ios-sheet-ease);
+}
+.ios-disclosure[open] > summary .ios-disclosure-chevron {
+  transform: rotate(180deg);
+}
+.ios-disclosure-body {
+  padding: 0 1rem 1rem 1rem;
+  border-top: 0.5px solid var(--ios-hairline);
+  padding-top: 0.9rem;
+}
+
+/* Native iOS Sheet Motion Curve */
+#lesson-modal-sheet {
+  transition: transform 0.32s var(--ios-sheet-ease);
+}
+
+/* Ensure Situation Hub pills stay clean on mobile */
+@media (max-width: 639px) {
+  .situation-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    overflow-x: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-right: 0;
+  }
+  .situation-strip > button {
+    flex: unset;
+    min-width: 0;
+    scroll-snap-align: unset;
+  }
+  #home-daily-cockpit {
+    padding: 0.95rem;
+    border-radius: 1.25rem;
+    border: 0.5px solid var(--ios-hairline);
+    background: var(--bg-surface);
+    box-shadow: none;
+  }
+}
+
+/* Print safety: always expand all <details> when printing a lesson */
+@media print {
+  body.printing-lesson .ios-disclosure > .ios-disclosure-body { display: block !important; }
+}
+
+/* v13.0.1 QA Bugfixes: Compiled Tailwind Supplement & Mobile FAB Hide */
+.col-span-2 { grid-column: span 2 / span 2; }
+.text-\[15px\] { font-size: 0.9375rem; line-height: 1.35rem; }
+.w-2\.5 { width: 0.625rem; }
+.h-2\.5 { height: 0.625rem; }
+@media (min-width: 768px) {
+  .md\:inline-flex { display: inline-flex; }
+}
+@media (max-width: 767px) {
+  #back-to-top-fab { display: none; }
+}
+/* Ensure #modal-more-menu quick theme buttons highlight cleanly when active */
+.profile-theme-btn.is-active {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+html.dark .profile-theme-btn.is-active {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+/* Ensure ios-reader-card dark/oled border & bg stay crisp */
+html.dark .ios-reader-card,
+html.dark .ios-disclosure,
+html.dark .ios-grouped-list,
+html.dark .ios-quiet-banner {
+  background-color: var(--bg-surface);
+  border-color: var(--ios-hairline);
+}
+html.dark.oled .ios-reader-card,
+html.dark.oled .ios-disclosure,
+html.dark.oled .ios-grouped-list,
+html.dark.oled .ios-quiet-banner {
+  background-color: #0B0E14;
+  border-color: var(--ios-hairline);
+}
