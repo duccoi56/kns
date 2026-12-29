@@ -154,7 +154,6 @@
     const MOD_SCEN = (window.KNSModules && window.KNSModules.scenarios) || {};
     const MOD_DIAG_MOB = (window.KNSModules && window.KNSModules.mobileDiagrams) || {};
     const MOD_GESTURES = (window.KNSModules && window.KNSModules.gestures) || {};
-    const MOD_AUDIO = (window.KNSModules && window.KNSModules.audioReader) || {};
     const MOD_BKTHEME = (window.KNSModules && window.KNSModules.backupTheme) || {};
     const MOD_SEARCH = (window.KNSModules && window.KNSModules.searchSpotlight) || {};
 
@@ -196,6 +195,14 @@
     }
     function renderTemplatesTool() {
       const grid = document.getElementById('templates-grid');
+      if (!grid) return;
+      if (!templatesLoaded) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 py-6 text-center">Đang tải kho 32 mẫu biểu...</div>';
+        ensureTemplatesLoaded().then(() => renderTemplatesTool()).catch(() => {
+          grid.innerHTML = '<div class="col-span-full text-xs text-rose-600 py-6 text-center">Không thể tải kho mẫu biểu. Hãy kiểm tra kết nối.</div>';
+        });
+        return;
+      }
       const filterBar = document.getElementById('templates-group-filters');
       const countBadge = document.getElementById('templates-count-badge');
       if (!grid) return;
@@ -205,7 +212,7 @@
       const groups = TEMPLATE_GROUPS.length ? TEMPLATE_GROUPS : [...new Set(TEMPLATES_DATA.map(t => t.group || t.tag).filter(Boolean))];
       if (filterBar) {
         const allGroups = [{ key: 'all', label: `Tất cả (${TEMPLATES_DATA.length})` }].concat(
-          pinnedSet.size ? [{ key: '__pinned__', label: `★ Đã ghim (${pinnedSet.size})` }] : [],
+          pinnedSet.size ? [{ key: '__pinned__', label: `Đã ghim (${pinnedSet.size})` }] : [],
           groups.map(g => ({
             key: g,
             label: `${g} (${TEMPLATES_DATA.filter(t => (t.group || t.tag) === g).length})`
@@ -239,12 +246,12 @@
         const renderedBody = applyTemplateVars(tpl.body, vals);
         const groupLabel = tpl.group || tpl.tag;
         return `
-        <div data-tpl-idx="${idx}" class="bg-white rounded-2xl border ${pinned ? 'border-amber-300' : 'border-[#E8E2D5]'} p-5 flex flex-col justify-between space-y-3">
+        <div data-tpl-idx="${idx}" class="bg-white rounded-lg border ${pinned ? 'border-amber-300' : 'border-[#E8E2D5]'} p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(groupLabel)}</span>
-                ${pinned ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">★ Đã ghim</span>' : ''}
+                <span class="text-[10px] font-bold tracking-normal px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(groupLabel)}</span>
+                ${pinned ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">Đã ghim</span>' : ''}
                 ${tpl.tag && tpl.tag !== groupLabel ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-sand text-slate-600">${escapeHtml(tpl.tag)}</span>` : ''}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -276,7 +283,7 @@
               if (!checkLines.length) return '';
               return `
                 <div class="rounded-xl bg-sageLight/50 border border-sage/30 p-3 space-y-1.5">
-                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-tealDeep">✓ Đánh dấu kiểm tra trực tiếp (${checkLines.length} mục)</div>
+                  <div class="text-[11px] font-extrabold tracking-normal text-tealDeep">✓ Đánh dấu kiểm tra trực tiếp (${checkLines.length} mục)</div>
                   ${checkLines.map((ln, ci) => {
                     const cleanText = ln.trim().replace(/^(\[ \]|☐)\s*/, '');
                     return `
@@ -355,89 +362,8 @@
     // ==================== TIER 1, 2, 3 DATA: CASE STUDIES, EDGE CASES, LIFE-STAGES, BUILDER & DIAGNOSTIC ====================
     // LESSON_DEPTH populated from assets/content.json
 
-    const PILLAR_DEFAULT_DEPTH = {
-      eq: { before: 'Phản ứng theo bản năng cảm xúc tức thời rồi hối hận về sau.', after: 'Tạo khoảng dừng có ý thức, gọi tên cảm xúc và hành động theo giá trị cốt lõi.', edge: 'Kỹ năng cảm xúc cần luyện từng chút qua tình huống nhỏ hàng ngày, không thể thay đổi ngay chỉ sau một lần đọc.' },
-      comm: { before: 'Nói vòng vo, ngại va chạm hoặc ngược lại chỉ trích trực diện gây căng thẳng.', after: 'Trình bày thẳng thắn dựa trên sự thật, tôn trọng đối phương và chốt bước hành động rõ ràng.', edge: 'Luôn điều chỉnh tông giọng theo bối cảnh văn hóa và mức độ thân thiết — giữ vững nguyên tắc nhưng linh hoạt cách diễn đạt.' },
-      think: { before: 'Tin ngay cảm tính ban đầu hoặc xử lý triệu chứng bề nổi khiến lỗi lặp lại.', after: 'Đặt câu hỏi phản biện, truy tìm nguyên nhân gốc rễ và so sánh ít nhất 3 phương án khách quan.', edge: 'Tránh "tê liệt vì phân tích quá kỹ" (analysis paralysis): với quyết định nhỏ có thể sửa sai, hãy quyết nhanh và học từ thực tế.' },
-      time: { before: 'Làm việc đa nhiệm theo cảm hứng, bị cuốn vào thông báo và việc khẩn cấp của người khác.', after: 'Bảo vệ khung giờ tập trung sâu cho 1–3 việc quan trọng nhất trong ngày.', edge: 'Năng lượng sinh học mỗi người khác nhau — hãy điều chỉnh độ dài phiên làm việc (25p hay 45p) khớp với nhịp tỉnh táo của riêng bạn.' },
-      finance: { before: 'Chi tiêu không kế hoạch, đầu tư theo đám đông FOMO mà chưa có tấm đệm dự phòng.', after: 'Ưu tiên lá chắn an toàn trước, tích lũy tự động đều đặn và kiểm soát rủi ro bằng số liệu.', edge: 'Mọi tỷ lệ tài chính (50/30/20 hay 28/36) đều là khung chuẩn tham chiếu — cần linh hoạt điều chỉnh theo quy mô gia đình và giai đoạn thu nhập.' },
-      health: { before: 'Bỏ bê giấc ngủ, xử lý sự cố theo mẹo truyền miệng thiếu căn cứ y khoa.', after: 'Duy trì nền tảng ăn–ngủ–vận động khoa học và nắm vững quy trình sơ cứu/an toàn chuẩn.', edge: 'Mọi tình huống khẩn cấp y tế đều cần gọi 115 sớm nhất có thể; kiến thức trong cẩm nang không thay thế chỉ định của bác sĩ.' },
-      learn: { before: 'Đọc lướt thụ động, chép nguyên văn và học dồn một đêm rồi quên sạch sau 1 tuần.', after: 'Học chủ động có mục tiêu, tự diễn đạt lại bằng lời của mình và ôn ngắt quãng 1–3–7–21 ngày.', edge: 'Hiệu quả nhất là chọn đúng 1 kỹ năng ưu tiên áp dụng ngay trong tháng thay vì ôm đồm học cùng lúc quá nhiều mảng.' },
-      legal: { before: 'Ký giấy tờ theo niềm tin miệng, bỏ qua kiểm tra bảo hiểm/thuế và chia sẻ dữ liệu thiếu kiểm soát.', after: 'Luôn kiểm tra văn bản, lưu chứng cứ số minh bạch và xác minh qua kênh chính thức.', edge: 'Các quy định pháp luật, mức lương tối thiểu vùng và biểu thuế có thể cập nhật theo từng năm — luôn đối chiếu văn bản mới nhất khi xử lý vụ việc lớn.' }
-    };
+    const { PILLAR_DEFAULT_DEPTH, getLessonStages, BUILDER_CONFIG, DIAGNOSTIC_QUESTIONS } = window.KNS_FRAMEWORK_DATA;
 
-    function getLessonStages(l) {
-      if (l.stages && l.stages.length) return l.stages;
-      const map = {
-        'eq-1': ['early', 'growth'], 'eq-2': ['early', 'growth', 'family'], 'eq-3': ['early', 'growth'], 'eq-4': ['growth', 'family'],
-        'comm-1': ['early', 'growth', 'family'], 'comm-2': ['growth', 'family'], 'comm-3': ['early', 'growth'], 'comm-4': ['early', 'growth'],
-        'think-1': ['early', 'growth'], 'think-2': ['early', 'growth'], 'think-3': ['growth', 'family'], 'think-4': ['growth', 'family'],
-        'time-1': ['early', 'growth'], 'time-2': ['early', 'growth'], 'time-3': ['early', 'growth'], 'time-4': ['early', 'growth'],
-        'fin-1': ['early', 'growth'], 'fin-2': ['early', 'growth', 'family'], 'fin-3': ['growth', 'family'], 'fin-4': ['early', 'growth', 'family'],
-        'health-1': ['early', 'growth', 'family'], 'health-2': ['early', 'growth', 'family'], 'health-3': ['early', 'growth', 'family'], 'health-4': ['early', 'growth', 'family'],
-        'learn-1': ['early', 'growth'], 'learn-2': ['early', 'growth'], 'learn-3': ['early', 'growth'], 'learn-4': ['early', 'growth'],
-        'legal-1': ['early', 'growth', 'family'], 'legal-2': ['early', 'growth', 'family'], 'legal-3': ['early', 'growth'], 'legal-4': ['early', 'growth', 'family']
-      };
-      return map[l.id] || ['early', 'growth'];
-    }
-
-    // Interactive Framework Builder Config (Tier 3)
-    const BUILDER_CONFIG = {
-      nvc: {
-        fields: [
-          { id: 'f1', label: '1. Quan sát khách quan (Sự việc cụ thể, không phán xét)', ph: 'VD: Hai tuần nay bản báo cáo số liệu thường được gửi vào chiều thứ Hai' },
-          { id: 'f2', label: '2. Cảm xúc của bạn', ph: 'VD: khá lo lắng và bị động' },
-          { id: 'f3', label: '3. Nhu cầu cốt lõi', ph: 'VD: đủ 3 tiếng kiểm tra chéo trước cuộc họp sáng thứ Ba' },
-          { id: 'f4', label: '4. Đề nghị cụ thể, khả thi', ph: 'VD: gửi bản nháp trước 16h thứ Sáu hàng tuần được không?' }
-        ],
-        sample: ['Hai tuần gần đây file số liệu thường được gửi sau 14h thứ Hai', 'khá lo lắng và bị động về thời gian', 'có ít nhất 3 tiếng đối chiếu số liệu trước buổi họp sáng thứ Ba', 'chúng ta thống nhất gửi bản nháp trước 16h thứ Sáu hàng tuần được không?'],
-        compose: (v) => `Chào bạn, mình muốn trao đổi thẳng thắn một chút để hai bên phối hợp mượt hơn:\n\nKhi thấy ${v[0] || '[sự việc cụ thể]'}, mình cảm thấy ${v[1] || '[cảm xúc của bạn]'} vì mình rất cần ${v[2] || '[nhu cầu cốt lõi]'}.\n\nVì vậy, ${v[3] || '[đề nghị cụ thể của bạn]'} Cảm ơn bạn nhiều nhé!`
-      },
-      star: {
-        fields: [
-          { id: 'f1', label: 'S — Bối cảnh (Situation)', ph: 'VD: Quý 3 năm ngoái, tỷ lệ khách hàng quay lại của nhóm giảm 12%' },
-          { id: 'f2', label: 'T — Nhiệm vụ được giao (Task)', ph: 'VD: Tôi được giao tìm nguyên nhân và cải thiện chỉ số này trong 90 ngày' },
-          { id: 'f3', label: 'A — Hành động cụ thể CỦA BẠN (Action)', ph: 'VD: Tôi trực tiếp phỏng vấn 30 khách hàng, sửa quy trình onboarding và tự động hóa nhắc lịch' },
-          { id: 'f4', label: 'R — Kết quả đo bằng số liệu (Result)', ph: 'VD: Tỷ lệ quay lại tăng 18% sau 4 tháng và tiết kiệm 5 giờ thao tác mỗi tuần' }
-        ],
-        sample: ['Quý 3 năm ngoái, tỷ lệ khách hàng quay lại của sản phẩm giảm 12% so với mục tiêu', 'Tôi được giao phân tích nguyên nhân gốc rễ và cải thiện chỉ số này trong 1 quý', 'Tôi trực tiếp khảo sát 30 khách hàng rời bỏ, rút gọn 5 bước hướng dẫn ban đầu xuống còn 2 bước và thiết lập chuỗi email hỗ trợ tự động', 'Sau 4 tháng, tỷ lệ giữ chân tăng thêm 18% và đội CSKH giảm được 25% số yêu cầu hỗ trợ lặp lại'],
-        compose: (v) => `• Bối cảnh (S): ${v[0] || '[Bối cảnh]'}.\n• Nhiệm vụ (T): ${v[1] || '[Nhiệm vụ]'}.\n• Hành động của tôi (A): ${v[2] || '[Hành động cụ thể bạn đã làm]'}.\n• Kết quả đạt được (R): ${v[3] || '[Kết quả đo đếm bằng số liệu]'}.`
-      },
-      smart: {
-        fields: [
-          { id: 'f1', label: 'S — Mục tiêu cụ thể (Specific)', ph: 'VD: Đạt chứng chỉ tiếng Anh giao tiếp công việc (IELTS 6.5)' },
-          { id: 'f2', label: 'M — Chỉ số đo lường (Measurable)', ph: 'VD: Hoàn thành 20 từ vựng, 2 bài nghe và 1 bài viết mỗi tuần' },
-          { id: 'f3', label: 'A — Hành động khả thi hàng ngày (Achievable)', ph: 'VD: Dành cố định 45 phút mỗi tối từ 20h00–20h45' },
-          { id: 'f4', label: 'R — Lý do phù hợp (Relevant)', ph: 'VD: Phục vụ trực tiếp mục tiêu ứng tuyển vị trí quản lý dự án quốc tế' },
-          { id: 'f5', label: 'T — Thời hạn hoàn thành (Time-bound)', ph: 'VD: Ngày 30/09/2027' }
-        ],
-        sample: ['Đạt IELTS 6.5 và tự tin thuyết trình báo cáo công việc bằng tiếng Anh', 'Học 20 từ vựng chuyên ngành, luyện 2 bài nghe và viết 1 email/báo cáo mỗi tuần', 'Duy trì đều đặn 45 phút mỗi tối từ 20h00–20h45 (nghỉ Chủ nhật)', 'Phục vụ trực tiếp lộ trình thăng tiến lên vị trí Trưởng nhóm dự án trong năm tới', 'Ngày 30/09/2027'],
-        compose: (v) => `BẢN CAM KẾT MỤC TIÊU S.M.A.R.T\nĐến hạn ${v[4] || '[Ngày hoàn thành]'}, tôi cam kết hoàn thành mục tiêu: ${v[0] || '[Mục tiêu cụ thể]'}.\n• Cách đo lường: ${v[1] || '[Chỉ số cụ thể]'}.\n• Nhịp hành động khả thi: ${v[2] || '[Thói quen hàng ngày]'}.\n• Ý nghĩa cốt lõi: ${v[3] || '[Vì sao mục tiêu này quan trọng]'}.`
-      }
-    };
-
-    Object.assign(BUILDER_CONFIG, {
-      bluf: {
-        fields: [
-          { id: 'f1', label: '1. Tiêu đề ngắn gọn (Mục đích + Hạn chót)', ph: 'VD: [Cần duyệt trước 16h thứ Năm] Đề xuất chọn nhà cung cấp B' },
-          { id: 'f2', label: '2. Kết luận / Yêu cầu chính (2 dòng đầu - BLUF)', ph: 'VD: Em đề xuất chọn nhà cung cấp B (tiết kiệm 15% chi phí, giao sớm hơn 3 ngày) và kính nhờ anh/chị phê duyệt.' },
-          { id: 'f3', label: '3. 2–3 luận điểm / số liệu chứng minh', ph: 'VD: (1) Giá thấp hơn 15%; (2) Đã kiểm chứng mẫu thử đạt chuẩn; (3) Bảo hành 12 tháng.' },
-          { id: 'f4', label: '4. Bước tiếp theo (Ai làm gì, khi nào)', ph: 'VD: Nếu anh/chị đồng ý, em sẽ ký đơn đặt hàng vào sáng thứ Sáu.' }
-        ],
-        sample: ['[Cần duyệt trước 16h thứ Năm] Đề xuất chọn nhà cung cấp B cho sự kiện Q4', 'Em kính đề xuất chọn nhà cung cấp B (tiết kiệm 15% ngân sách và giao hàng sớm hơn 3 ngày) và nhờ anh/chị phê duyệt trước 16h thứ Năm.', '- Chi phí: 85 triệu (thấp hơn nhà cung cấp A 15 triệu)\n- Tiến độ: Giao trước sự kiện 5 ngày\n- Chất lượng: Mẫu thử đã được bộ phận vận hành nghiệm thu đạt chuẩn', 'Ngay sau khi nhận phê duyệt của anh/chị, em sẽ tiến hành ký hợp đồng vào 9h sáng thứ Sáu.'],
-        compose: (v) => `Tiêu đề: ${v[0] || '[Tiêu đề rõ mục đích + Hạn chót]'}\n\nKính gửi anh/chị,\n\n${v[1] || '[Kết luận / Yêu cầu hành động ngay 2 dòng đầu]'}\n\nCăn cứ chính:\n${v[2] || '[2–3 gạch đầu dòng số liệu ngắn gọn]'}\n\nBước tiếp theo: ${v[3] || '[Ai làm gì, khi nào]'}\n\nTrân trọng cảm ơn!`
-      },
-      whys: {
-        fields: [
-          { id: 'f1', label: 'Vấn đề bề nổi đang lặp lại', ph: 'VD: Tôi thường xuyên đi làm muộn vào sáng thứ Hai' },
-          { id: 'f2', label: 'Tại sao 1 & Tại sao 2?', ph: 'VD: Dậy trễ 30 phút vì đêm Chủ nhật khó ngủ đến tận 1h sáng' },
-          { id: 'f3', label: 'Tại sao 3 & Nguyên nhân gốc rễ', ph: 'VD: Cầm điện thoại trên giường lướt mạng vì lo âu chưa lên lịch tuần mới' },
-          { id: 'f4', label: 'Hành động sửa hệ thống ở tầng gốc rễ', ph: 'VD: Dành 15 phút chiều Chủ nhật lên lịch tuần và sạc điện thoại ngoài phòng ngủ' }
-        ],
-        sample: ['Thường xuyên đi làm muộn vào sáng thứ Hai', 'Tắt báo thức ngủ tiếp 30 phút vì đêm Chủ nhật trằn trọc đến 1h sáng mới ngủ được', 'Cầm điện thoại lướt mạng trên giường do lo lắng chưa chuẩn bị danh sách công việc tuần mới', 'Cố định 15 phút lúc 17h Chủ nhật lập Ma trận Eisenhower cho tuần mới và đặt bộ sạc điện thoại ở bàn làm việc ngoài phòng ngủ'],
-        compose: (v) => `PHÂN TÍCH NGUYÊN NHÂN GỐC RỄ (5 WHYS)\n• Vấn đề bề nổi: ${v[0] || '[Mô tả sự cố]'}\n• Chuỗi nguyên nhân (Tại sao 1–2): ${v[1] || '[Tầng nguyên nhân trung gian]'}\n• Nguyên nhân gốc rễ (Tại sao 3–5): ${v[2] || '[Nút thắt cốt lõi]'}\n→ HÀNH ĐỘNG SỬA HỆ THỐNG: ${v[3] || '[Giải pháp triệt để ở tầng gốc]'}`
-      }
-    });
     let activeBuilderMode = 'nvc';
     function renderBuilder() {
       const cfg = BUILDER_CONFIG[activeBuilderMode];
@@ -466,24 +392,7 @@
     }
 
     // 16-Question Objective Behavioral Diagnostic (2 per Pillar) (Tier 3)
-    const DIAGNOSTIC_QUESTIONS = [
-      { p: 'eq', q: 'Khi gặp tình huống gây tức giận/áp lực, tôi thường dừng lại bình tĩnh trước khi phản ứng.' },
-      { p: 'eq', q: 'Tôi nhận biết sớm dấu hiệu quá tải/kiệt sức và chủ động nghỉ ngơi hợp lý.' },
-      { p: 'comm', q: 'Tôi lắng nghe trọn vẹn không ngắt lời và biết góp ý thẳng thắn mà không công kích.' },
-      { p: 'comm', q: 'Tôi biết từ chối lịch sự khi quá tải và tự tin trình bày thành tựu bản thân.' },
-      { p: 'think', q: 'Tôi luôn kiểm chứng nguồn tin trước khi tin hoặc chia sẻ thông tin quan trọng.' },
-      { p: 'think', q: 'Khi sự cố lặp lại, tôi tìm nguyên nhân gốc rễ hệ thống thay vì chỉ xử lý bề nổi.' },
-      { p: 'time', q: 'Tôi chủ động dành khung giờ cố định mỗi tuần cho các việc Quan trọng nhưng chưa khẩn (Góc 2).' },
-      { p: 'time', q: 'Tôi giữ được mạch tập trung sâu (ít bị cuốn vào thông báo điện thoại) khi làm việc chính.' },
-      { p: 'finance', q: 'Tôi luôn trích tiết kiệm/đầu tư trước khi chi tiêu và có kế hoạch Quỹ khẩn cấp 3–6 tháng.' },
-      { p: 'finance', q: 'Tôi kiểm soát tốt thẻ tín dụng/khoản vay, không chi vượt khả năng thanh toán.' },
-      { p: 'health', q: 'Tôi duy trì giấc ngủ 7–8h, ăn uống cân bằng và vận động đều đặn hàng tuần.' },
-      { p: 'health', q: 'Tôi nắm rõ quy trình sơ cứu cơ bản (F.A.S.T, bỏng, CPR) và cảnh giác tốt với lừa đảo số.' },
-      { p: 'learn', q: 'Khi học điều mới, tôi ghi chép tóm tắt bằng lời của mình và ôn lại ngắt quãng thay vì đọc lướt.' },
-      { p: 'learn', q: 'Tôi có phương pháp chia nhỏ kỹ năng mới để tự học và thực hành hiệu quả.' },
-      { p: 'legal', q: 'Tôi đọc kỹ điều khoản hợp đồng (lao động/thuê nhà) và luôn lưu bằng chứng văn bản/ảnh chụp.' },
-      { p: 'legal', q: 'Tôi chủ động kiểm tra BHXH (VssID), hiểu thuế TNCN và bảo mật dữ liệu khi dùng AI.' }
-    ];
+    // DIAGNOSTIC_QUESTIONS loaded from ./assets/js/modules/framework-data.js
 
     function renderDiagnosticBox() {
       const box = document.getElementById('diagnostic-box');
@@ -527,6 +436,13 @@
     function renderGlossary(query = '') {
       const grid = document.getElementById('glossary-grid');
       if (!grid) return;
+      if (!glossaryLoaded) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 py-4 text-center">Đang tải từ điển thuật ngữ...</div>';
+        ensureGlossaryLoaded().then(() => renderGlossary(query)).catch(() => {
+          grid.innerHTML = '<div class="col-span-full text-xs text-rose-600 py-4 text-center">Không thể tải từ điển thuật ngữ.</div>';
+        });
+        return;
+      }
       const q = query.trim();
       const list = q ? GLOSSARY_TERMS.filter(g => matchesViQuery(g.term + ' ' + g.cat + ' ' + g.def, q)) : GLOSSARY_TERMS;
       if (list.length === 0) {
@@ -567,6 +483,14 @@
     let activeDTree = 'job';
     let dTreeAnswers = {};
     function renderDecisionTree() {
+      if (!decisionTreesLoaded) {
+        const stage = document.getElementById('decision-stage');
+        if (stage) stage.innerHTML = '<div class="text-xs text-slate-500 py-6 text-center">Đang tải 12 cây quyết định...</div>';
+        ensureDecisionTreesLoaded().then(() => renderDecisionTree()).catch(() => {
+          if (stage) stage.innerHTML = '<div class="text-xs text-rose-600 py-6 text-center">Không thể tải cây quyết định.</div>';
+        });
+        return;
+      }
       const tree = DECISION_TREES[activeDTree];
       if (!tree) return;
       if (!dTreeAnswers[activeDTree]) dTreeAnswers[activeDTree] = tree.questions.map(() => null);
@@ -600,7 +524,7 @@
           `).join('')}
         </div>
         ${allAnswered ? `
-          <div class="p-4 rounded-2xl border-2 ${colorMap[res.color] || colorMap.blue} space-y-2">
+          <div class="p-4 rounded-lg border-2 ${colorMap[res.color] || colorMap.blue} space-y-2">
             <div class="text-sm sm:text-base font-extrabold">${escapeHtml(res.verdict)}</div>
             <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(res.msg)}</p>
             ${activeDTree === 'mental' ? `
@@ -613,7 +537,7 @@
             <button id="dt-open-lesson" type="button" class="text-xs font-bold underline pt-1">Đọc chuyên đề nền tảng liên quan →</button>
           </div>
         ` : `
-          <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-xs sm:text-sm text-slate-600 text-center">
+          <div class="p-4 rounded-lg border border-dashed border-slate-300 bg-white/70 text-xs sm:text-sm text-slate-600 text-center">
             Hãy chọn <strong>Có</strong> hoặc <strong>Không</strong> cho đủ cả ${tree.questions.length} câu hỏi trên để xem khuyến nghị phù hợp.
           </div>
         `}
@@ -665,7 +589,7 @@
         document.getElementById('debt-av-int').textContent = '—';
         document.getElementById('debt-sb-months').textContent = 'Quá hạn (>30 năm)';
         document.getElementById('debt-sb-int').textContent = '—';
-        document.getElementById('debt-summary-note').textContent = '⚠ Tiền trả nợ hàng tháng đang quá thấp so với lãi phát sinh — cần tăng ngân sách trả nợ hoặc đàm phán giảm lãi suất ngay.';
+        document.getElementById('debt-summary-note').textContent = 'Tiền trả nợ hàng tháng đang quá thấp so với lãi phát sinh — cần tăng ngân sách trả nợ hoặc đàm phán giảm lãi suất ngay.';
         return;
       }
       document.getElementById('debt-av-months').textContent = av.impossible ? 'Quá hạn (>30 năm)' : `${av.months} tháng`;
@@ -673,16 +597,16 @@
       document.getElementById('debt-sb-months').textContent = sb.impossible ? 'Quá hạn (>30 năm)' : `${sb.months} tháng`;
       document.getElementById('debt-sb-int').textContent = sb.impossible ? '—' : formatVND(sb.interest);
       if (sb.impossible && !av.impossible) {
-        document.getElementById('debt-summary-note').textContent = '⚠ Với mức trả này, Snowball vượt quá 30 năm trong khi Avalanche vẫn xóa được nợ. Hãy ưu tiên Avalanche hoặc tăng tiền trả hàng tháng.';
+        document.getElementById('debt-summary-note').textContent = 'Với mức trả này, Snowball vượt quá 30 năm trong khi Avalanche vẫn xóa được nợ. Hãy ưu tiên Avalanche hoặc tăng tiền trả hàng tháng.';
         return;
       }
       if (av.impossible && !sb.impossible) {
-        document.getElementById('debt-summary-note').textContent = '⚠ Với mức trả này, Avalanche vượt quá 30 năm trong khi Snowball xóa được nợ trước. Hãy cân nhắc tăng tiền trả hàng tháng.';
+        document.getElementById('debt-summary-note').textContent = 'Với mức trả này, Avalanche vượt quá 30 năm trong khi Snowball xóa được nợ trước. Hãy cân nhắc tăng tiền trả hàng tháng.';
         return;
       }
       const saved = Math.max(0, sb.interest - av.interest);
       document.getElementById('debt-summary-note').textContent = saved > 0
-        ? `💡 Chiến lược Avalanche giúp bạn tiết kiệm được ${formatVND(saved)} tiền lãi so với Snowball. Nếu cần động lực xóa nhanh từng khoản nhỏ, chọn Snowball. (Mô hình minh họa chưa tách khoản trả tối thiểu từng thẻ.)`
+        ? `Chiến lược Avalanche giúp bạn tiết kiệm được ${formatVND(saved)} tiền lãi so với Snowball. Nếu cần động lực xóa nhanh từng khoản nhỏ, chọn Snowball. (Mô hình minh họa chưa tách khoản trả tối thiểu từng thẻ.)`
         : 'Cả hai chiến lược cho kết quả tương đương với cấu trúc nợ hiện tại — hãy duy trì đều đặn mức trả hàng tháng!';
     }
 
@@ -713,7 +637,7 @@
             <button type="button" data-journal-open="${escapeHtml(e.lesson.id)}" class="shrink-0 text-xs font-bold text-terracotta hover:underline">Mở bài →</button>
           </div>
           ${e.maDone || e.maLog ? `<div class="text-xs text-emerald-800"><strong>${e.maDone ? '✓ Bài tập 2 phút:' : '• Nháp bài tập:'}</strong> ${escapeHtml(e.maLog || 'Đã hoàn thành')}</div>` : ''}
-          ${e.note ? `<div class="text-xs text-slate-700 leading-relaxed"><strong>📝 Ghi chú:</strong> ${escapeHtml(e.note)}</div>` : ''}
+          ${e.note ? `<div class="text-xs text-slate-700 leading-relaxed"><strong>Ghi chú:</strong> ${escapeHtml(e.note)}</div>` : ''}
         </div>
       `).join('');
       listEl.querySelectorAll('[data-journal-open]').forEach(btn => {
@@ -802,9 +726,18 @@
     function checkAnnualLegalFreshness() {
       const alertEl = document.getElementById('legal-freshness-alert');
       if (!alertEl || !APP_MANIFEST || !APP_MANIFEST.nextAnnualReviewDate) return;
-      if (getTodayISO() > APP_MANIFEST.nextAnnualReviewDate) {
-        alertEl.innerHTML = `<strong>Lưu ý đối chiếu định kỳ:</strong> Thông số Thuế TNCN, lương tối thiểu vùng &amp; BHTN hiện đang theo mốc 2026 (đến hạn rà soát từ ${escapeHtml(APP_MANIFEST.nextAnnualReviewDate)}). Hãy kiểm tra văn bản mới nhất khi áp dụng thực tế.`;
+      const today = getTodayISO();
+      const reviewDate = APP_MANIFEST.nextAnnualReviewDate;
+      if (today > reviewDate) {
+        alertEl.innerHTML = `<strong>Lưu ý đối chiếu định kỳ:</strong> Thông số Thuế TNCN, lương tối thiểu vùng &amp; BHTN hiện đang theo mốc 2026 (đã quá hạn rà soát từ ${escapeHtml(reviewDate)}). Hãy kiểm tra văn bản 2027 mới nhất khi áp dụng thực tế.`;
         alertEl.classList.remove('hidden');
+      } else {
+        const msPerDay = 86400000;
+        const diffDays = Math.ceil((new Date(reviewDate + 'T00:00:00') - new Date(today + 'T00:00:00')) / msPerDay);
+        if (diffDays >= 0 && diffDays <= 30) {
+          alertEl.innerHTML = `<strong>Sắp đến kỳ rà soát pháp lý (${escapeHtml(reviewDate)}):</strong> Thông số Thuế TNCN, lương tối thiểu vùng &amp; BHTN hiện theo mốc 2026 (còn ${diffDays} ngày tới lịch cập nhật định kỳ năm 2027).`;
+          alertEl.classList.remove('hidden');
+        }
       }
     }
 
@@ -821,7 +754,7 @@
       }
       box.innerHTML = list.slice(0, 8).map(item => `
         <div class="p-3.5 rounded-xl bg-cream border border-[#E8E2D5] text-xs space-y-1">
-          <div class="font-extrabold text-tealDeep">📅 Tuần lưu ngày ${escapeHtml(item.date)}</div>
+          <div class="font-extrabold text-tealDeep">Tuần lưu ngày ${escapeHtml(item.date)}</div>
           ${item.win ? `<div><strong>Điểm sáng:</strong> ${escapeHtml(item.win)}</div>` : ''}
           ${item.trap ? `<div><strong>Cần điều chỉnh:</strong> ${escapeHtml(item.trap)}</div>` : ''}
           ${item.lesson ? `<div><strong>Kỹ năng áp dụng:</strong> ${escapeHtml(item.lesson)}</div>` : ''}
@@ -833,19 +766,7 @@
     // ==================== NEXT-GEN JS: AUDIO READER, MASTERY BADGES, FRESHNESS & PERSONA PACKS ====================
     const FRESHNESS_2026_IDS = ['legal-1', 'legal-2', 'legal-4', 'legal-5', 'legal-6', 'legal-7', 'legal-8', 'health-2', 'health-4', 'health-5', 'health-6', 'health-7', 'health-8', 'fin-5', 'fin-6', 'fin-7', 'fin-8', 'eq-8', 'comm-8', 'think-8', 'time-8', 'learn-8'];
 
-    const audioReaderCtrl = MOD_AUDIO.createAudioReader
-      ? MOD_AUDIO.createAudioReader({
-          getLesson: () => LESSONS.find(l => l.id === currentModalLessonId),
-          getRate: () => state.ttsRate || 1,
-          getPreferredViVoice,
-          buildAudioChunks,
-          onToast: showToast
-        })
-      : { stop: () => {}, toggle: () => {}, jump: () => {}, isSpeaking: () => false };
-
-    function stopAudioReader() { audioReaderCtrl.stop(); }
-    function jumpAudioChunk(delta) { audioReaderCtrl.jump(delta); }
-    function toggleAudioReader() { audioReaderCtrl.toggle(); }
+    // TTS Audio Reader removed in v15.1.0
 
     // v7.1: Fullscreen Diagram Lightbox Zoom/Pan Viewer for iPhone readability
     let diagramZoomPct = 175;
@@ -932,7 +853,7 @@
           <div class="p-3.5 rounded-xl border ${isMaster ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-cream border-[#E8E2D5]'} space-y-2">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-extrabold text-tealDeep truncate">${escapeHtml(p.shortName)}</span>
-              <span class="text-sm">${isMaster ? '🏆' : '🔒'}</span>
+              <span class="text-sm">${isMaster ? 'Đạt' : 'Khóa'}</span>
             </div>
             <div class="space-y-1 text-[11px] text-slate-600">
               <div class="flex justify-between"><span>Bài học</span><strong class="${lDone>=pTotal?'text-emerald-700':''}">${lDone}/${pTotal}</strong></div>
@@ -940,7 +861,7 @@
               <div class="flex justify-between"><span>Trắc nghiệm</span><strong class="${qBest>=qNeed?'text-emerald-700':''}">${qBest}/${qTotal}</strong></div>
             </div>
             ${isMaster
-              ? '<div class="text-[10px] font-extrabold text-amber-800 uppercase tracking-wider pt-0.5">✓ Đã đạt Thành thạo</div>'
+              ? '<div class="text-[10px] font-extrabold text-amber-800 tracking-normal pt-0.5">✓ Đã đạt Thành thạo</div>'
               : `<button data-mb-quiz="${p.id}" class="mb-quiz-btn text-[11px] font-bold text-terracotta hover:underline pt-0.5">Thi trắc nghiệm trụ cột →</button>`
             }
           </div>
@@ -1201,267 +1122,17 @@
     }
 
     // ==================== STATE MANAGEMENT & STREAK ====================
-    const STORAGE_KEY = 'cam_nang_kns_state_v3';
-    const DEFAULT_STATE = {
-      activeView: 'home',
-      activeToolTab: 'eisenhower',
-      homeMode: 'today',
-      onboardingDone: false,
-      userPersona: '',
-      theme: 'auto',
-      fontScale: 'md',
-      soundEnabled: true,
-      ttsRate: 1,
-      lastBackupAt: '',
-      backupNudgeSnoozedUntil: '',
-      completedLessons: [],
-      bookmarkedLessons: [],
-      lessonChecklists: {},
-      lessonNotes: {},
-      flashStatus: {},
-      flashSchedule: {},
-      microActions: {},
-      planDoneDays: [],
-      planWeekKey: '',
-      trackProgress: {},
-      weeklyReviews: [],
-      streak: { count: 1, lastDate: '' },
-      wheelScores: { eq: 6, comm: 6, think: 6, time: 5, finance: 5, health: 6, learn: 6, legal: 5 },
-      budgetRatios: [50, 30, 20],
-      quizBestScore: null,
-      quizQuickBest: null,
-      pillarQuizBest: {},
-      quizSession: null,
-      scenarioBest: {},
-      pinnedTemplates: [],
-      userAutoFill: { name: '', phone: '', email: '', role: '' },
-      eisenhowerTasks: [
-        { id: 't1', text: 'Hoàn thành công việc có hạn chót hôm nay', quad: 'q1', done: false },
-        { id: 't2', text: 'Tập thể dục 30 phút & lập kế hoạch tuần', quad: 'q2', done: false },
-        { id: 't3', text: 'Trả lời email / tin nhắn không khẩn cấp', quad: 'q3', done: false },
-        { id: 't4', text: 'Hạn chế lướt mạng xã hội vô định', quad: 'q4', done: false }
-      ],
-      pomoSessions: 0
-    };
-
-    function isPlainObject(v) { return typeof v === 'object' && v !== null && !Array.isArray(v); }
-    function clampInt(v, min, max, fallback) {
-      const n = Number(v);
-      return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fallback;
-    }
-
-    function sanitizeState(raw) {
-      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      if (!isPlainObject(raw)) return base;
-
-      const validViews = new Set(['home', 'library', 'tools', 'assess', 'profile']);
-      const validTools = new Set(['eisenhower', 'focus', 'budget', 'sos', 'templates', 'builder', 'decision']);
-      const validFScales = new Set(['sm', 'md', 'lg']);
-      const validThemes = new Set(['light', 'sepia', 'dark', 'oled', 'auto']);
-      const validLessonIds = LESSONS.length ? new Set(LESSONS.map(l => l.id)) : null;
-      const keepLessonId = (id) => typeof id === 'string' && /^[a-z0-9-]+$/i.test(id) && (!validLessonIds || validLessonIds.has(id));
-
-      base.activeView = validViews.has(raw.activeView) ? raw.activeView : 'home';
-      base.activeToolTab = validTools.has(raw.activeToolTab) ? raw.activeToolTab : 'eisenhower';
-      base.homeMode = raw.homeMode === 'deep' ? 'deep' : 'today';
-      base.theme = validThemes.has(raw.theme) ? raw.theme : 'auto';
-      base.onboardingDone = Boolean(raw.onboardingDone);
-      const validPersonas = Object.keys(PERSONA_PACKS).length ? new Set(Object.keys(PERSONA_PACKS)) : null;
-      base.userPersona = typeof raw.userPersona === 'string' && /^[a-z0-9_-]{1,30}$/i.test(raw.userPersona) && (!validPersonas || validPersonas.has(raw.userPersona)) ? raw.userPersona : '';
-      base.fontScale = validFScales.has(raw.fontScale) ? raw.fontScale : 'md';
-      base.soundEnabled = typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true;
-      const validTtsRates = new Set([0.85, 1, 1.25, 1.5]);
-      const parsedRate = Number(raw.ttsRate);
-      base.ttsRate = validTtsRates.has(parsedRate) ? parsedRate : 1;
-      base.lastBackupAt = typeof raw.lastBackupAt === 'string' && raw.lastBackupAt.length <= 40 ? raw.lastBackupAt : '';
-      base.backupNudgeSnoozedUntil = typeof raw.backupNudgeSnoozedUntil === 'string' && raw.backupNudgeSnoozedUntil.length <= 40 ? raw.backupNudgeSnoozedUntil : '';
-
-      if (Array.isArray(raw.completedLessons)) {
-        base.completedLessons = Array.from(new Set(raw.completedLessons.filter(keepLessonId)));
-      }
-      if (Array.isArray(raw.bookmarkedLessons)) {
-        base.bookmarkedLessons = Array.from(new Set(raw.bookmarkedLessons.filter(keepLessonId)));
-      }
-      if (isPlainObject(raw.lessonChecklists)) {
-        for (const [k, v] of Object.entries(raw.lessonChecklists)) {
-          if (keepLessonId(k) && Array.isArray(v)) {
-            base.lessonChecklists[k] = Array.from(new Set(v.map(x => Number(x)).filter(n => Number.isInteger(n) && n >= 0 && n < 50)));
-          }
-        }
-      }
-      if (isPlainObject(raw.lessonNotes)) {
-        for (const [k, v] of Object.entries(raw.lessonNotes)) {
-          if (keepLessonId(k) && typeof v === 'string') base.lessonNotes[k] = v.slice(0, 5000);
-        }
-      }
-      const keepCardId = (k) => {
-        if (typeof k !== 'string') return false;
-        const baseId = (k.endsWith('::limit') || k.endsWith('::apply')) ? k.slice(0, -7) : k;
-        return keepLessonId(baseId);
-      };
-      if (isPlainObject(raw.flashStatus)) {
-        for (const [k, v] of Object.entries(raw.flashStatus)) {
-          if (keepCardId(k) && (v === 'known' || v === 'review')) base.flashStatus[k] = v;
-        }
-      }
-      if (isPlainObject(raw.flashSchedule)) {
-        for (const [k, v] of Object.entries(raw.flashSchedule)) {
-          if (keepCardId(k) && isPlainObject(v)) {
-            const nextDate = typeof v.nextDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.nextDate) ? v.nextDate : '';
-            const ef = Number(v.ef);
-            base.flashSchedule[k] = {
-              level: clampInt(v.level, 0, 4, 0),
-              reps: clampInt(v.reps !== undefined ? v.reps : v.level, 0, 100, 0),
-              interval: clampInt(v.interval, 1, 365, 1),
-              ef: Number.isFinite(ef) ? Math.max(1.3, Math.min(2.8, Math.round(ef * 100) / 100)) : 2.5,
-              nextDate
-            };
-          }
-        }
-      }
-      base.wheelSnapshots = [];
-      if (Array.isArray(raw.wheelSnapshots)) {
-        base.wheelSnapshots = raw.wheelSnapshots.slice(-12).filter(isPlainObject).map(snap => {
-          const scores = {};
-          PILLARS.forEach(p => { scores[p.id] = clampInt(snap.scores && snap.scores[p.id], 1, 10, 5); });
-          return { date: typeof snap.date === 'string' ? snap.date.slice(0, 20) : '', scores };
-        }).filter(s => s.date);
-      }
-      if (isPlainObject(raw.microActions)) {
-        for (const [k, v] of Object.entries(raw.microActions)) {
-          if (keepLessonId(k) && isPlainObject(v)) {
-            base.microActions[k] = { done: Boolean(v.done), log: typeof v.log === 'string' ? v.log.slice(0, 2000) : '' };
-          }
-        }
-      }
-      if (Array.isArray(raw.planDoneDays)) {
-        base.planDoneDays = Array.from(new Set(raw.planDoneDays.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6)));
-      }
-      base.planWeekKey = typeof raw.planWeekKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.planWeekKey) ? raw.planWeekKey : '';
-
-      if (isPlainObject(raw.trackProgress)) {
-        for (const [tid, tv] of Object.entries(raw.trackProgress)) {
-          if (typeof tid === 'string' && /^[a-z0-9-]+$/i.test(tid) && isPlainObject(tv)) {
-            base.trackProgress[tid] = {
-              preScore: clampInt(tv.preScore, 1, 10, 5),
-              postScore: clampInt(tv.postScore, 1, 10, 5),
-              doneIndices: Array.isArray(tv.doneIndices) ? Array.from(new Set(tv.doneIndices.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < 30))) : []
-            };
-          }
-        }
-      }
-      if (Array.isArray(raw.weeklyReviews)) {
-        base.weeklyReviews = raw.weeklyReviews.filter(isPlainObject).slice(0, 100).map(r => ({
-          date: typeof r.date === 'string' ? r.date.slice(0, 30) : '',
-          win: typeof r.win === 'string' ? r.win.slice(0, 1000) : '',
-          trap: typeof r.trap === 'string' ? r.trap.slice(0, 1000) : '',
-          lesson: typeof r.lesson === 'string' ? r.lesson.slice(0, 1000) : '',
-          next: typeof r.next === 'string' ? r.next.slice(0, 1000) : ''
-        }));
-      }
-      if (isPlainObject(raw.streak)) {
-        base.streak = {
-          count: clampInt(raw.streak.count, 1, 10000, 1),
-          lastDate: typeof raw.streak.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.streak.lastDate) ? raw.streak.lastDate : ''
-        };
-      }
-      if (isPlainObject(raw.wheelScores)) {
-        for (const pid of Object.keys(DEFAULT_STATE.wheelScores)) {
-          base.wheelScores[pid] = clampInt(raw.wheelScores[pid], 1, 10, DEFAULT_STATE.wheelScores[pid]);
-        }
-      }
-      if (Array.isArray(raw.budgetRatios) && raw.budgetRatios.length === 3) {
-        const nums = raw.budgetRatios.map(x => clampInt(x, 0, 100, 0));
-        if (nums[0] + nums[1] + nums[2] === 100) base.budgetRatios = nums;
-      }
-      base.quizBestScore = raw.quizBestScore === null || raw.quizBestScore === undefined
-        ? null
-        : clampInt(raw.quizBestScore, 0, 200, 0);
-      base.quizQuickBest = raw.quizQuickBest === null || raw.quizQuickBest === undefined
-        ? null
-        : clampInt(raw.quizQuickBest, 0, 15, 0);
-      if (isPlainObject(raw.pillarQuizBest)) {
-        for (const pid of Object.keys(DEFAULT_STATE.wheelScores)) {
-          if (raw.pillarQuizBest[pid] !== undefined) {
-            base.pillarQuizBest[pid] = clampInt(raw.pillarQuizBest[pid], 0, 50, 0);
-          }
-        }
-      }
-      if (isPlainObject(raw.quizSession) && Array.isArray(raw.quizSession.items)) {
-        const validQuizPillars = new Set(['all', ...PILLARS.map(p => p.id)]);
-        const cleanItems = raw.quizSession.items
-          .filter(x => isPlainObject(x)
-            && Number.isInteger(x.qIdx) && x.qIdx >= 0 && x.qIdx < 200
-            && Array.isArray(x.optOrder) && x.optOrder.length === 4
-            && [0, 1, 2, 3].every(v => x.optOrder.includes(v)))
-          .slice(0, 200);
-        if (cleanItems.length > 0) {
-          base.quizSession = {
-            mode: ['full', 'quick15', 'missed'].includes(raw.quizSession.mode) ? raw.quizSession.mode : 'quick15',
-            pillarFilter: validQuizPillars.has(raw.quizSession.pillarFilter) ? raw.quizSession.pillarFilter : 'all',
-            items: cleanItems,
-            idx: clampInt(raw.quizSession.idx, 0, cleanItems.length - 1, 0),
-            score: clampInt(raw.quizSession.score, 0, cleanItems.length, 0),
-            answered: Boolean(raw.quizSession.answered),
-            selected: raw.quizSession.selected === null || raw.quizSession.selected === undefined ? null : clampInt(raw.quizSession.selected, 0, 3, 0),
-            finished: Boolean(raw.quizSession.finished),
-            missedLessonIds: Array.isArray(raw.quizSession.missedLessonIds)
-              ? raw.quizSession.missedLessonIds.filter(x => typeof x === 'string' && /^[a-z0-9-]{1,30}$/i.test(x)).slice(0, 120)
-              : [],
-            missedQIndices: Array.isArray(raw.quizSession.missedQIndices)
-              ? raw.quizSession.missedQIndices.filter(x => Number.isInteger(x) && x >= 0 && x < 500).slice(0, 120)
-              : []
-          };
-        }
-      }
-      if (Array.isArray(raw.eisenhowerTasks)) {
-        const validQuads = new Set(['q1', 'q2', 'q3', 'q4']);
-        base.eisenhowerTasks = raw.eisenhowerTasks.filter(isPlainObject).slice(0, 200).map((t, idx) => ({
-          id: typeof t.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(t.id) ? t.id : ('t_' + idx + '_' + Date.now()),
-          text: typeof t.text === 'string' ? t.text.slice(0, 300) : '',
-          quad: validQuads.has(t.quad) ? t.quad : 'q2',
-          done: Boolean(t.done)
-        })).filter(t => t.text.length > 0);
-      }
-      if (isPlainObject(raw.scenarioBest)) {
-        for (const [sid, sv] of Object.entries(raw.scenarioBest)) {
-          if (typeof sid === 'string' && /^[a-z0-9_-]{1,40}$/i.test(sid) && isPlainObject(sv)) {
-            const maxS = clampInt(sv.maxScore, 1, 100, 30);
-            const scV = clampInt(sv.score, 0, maxS, 0);
-            base.scenarioBest[sid] = { score: scV, maxScore: maxS, pct: clampInt(sv.pct, 0, 100, Math.round((scV / maxS) * 100)) };
-          }
-        }
-      }
-      if (Array.isArray(raw.pinnedTemplates)) {
-        base.pinnedTemplates = Array.from(new Set(raw.pinnedTemplates.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < 100))).slice(0, 50);
-      }
-      if (isPlainObject(raw.userAutoFill)) {
-        base.userAutoFill = {
-          name: typeof raw.userAutoFill.name === 'string' ? raw.userAutoFill.name.slice(0, 120) : '',
-          phone: typeof raw.userAutoFill.phone === 'string' ? raw.userAutoFill.phone.slice(0, 30) : '',
-          email: typeof raw.userAutoFill.email === 'string' ? raw.userAutoFill.email.slice(0, 120) : '',
-          role: typeof raw.userAutoFill.role === 'string' ? raw.userAutoFill.role.slice(0, 120) : ''
-        };
-      }
-      base.pomoSessions = clampInt(raw.pomoSessions, 0, 100000, 0);
-      return base;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cam_nang_kns_state_v2') || localStorage.getItem('cam_nang_kns_state_v1');
-        if (!raw) return sanitizeState(null);
-        return sanitizeState(JSON.parse(raw));
-      } catch (e) {
-        return sanitizeState(null);
-      }
-    }
+    const { STORAGE_KEY, DEFAULT_STATE, isPlainObject, clampInt } = window.KNS_STATE_STORE;
+    function sanitizeState(raw) { return window.KNS_STATE_STORE.sanitizeState(raw, { lessons: LESSONS, personaPacks: PERSONA_PACKS }); }
+    function loadState() { return window.KNS_STATE_STORE.loadState({ lessons: LESSONS, personaPacks: PERSONA_PACKS }); }
 
     let storageWarnedThisSession = false;
     let tabPagerController = null;
     let modalPullController = null;
     let modalSwipeController = null;
     let lastModalScrollTop = 0;
+    let multiTabSyncCtrl = null;
+    let isApplyingExternalSync = false;
     function saveState() {
       if (tabPagerController && typeof tabPagerController.invalidatePeekCache === 'function') {
         tabPagerController.invalidatePeekCache();
@@ -1473,6 +1144,12 @@
           storageWarnedThisSession = true;
           try { showToast('Không thể lưu tiến độ (Chế độ riêng tư hoặc bộ nhớ đầy). Hãy sao lưu JSON trong mục Sao lưu.'); } catch (_) {}
         }
+      }
+      if (window.KNS_IDB_SYNC && typeof window.KNS_IDB_SYNC.saveStateToIDB === 'function') {
+        window.KNS_IDB_SYNC.saveStateToIDB(state);
+      }
+      if (!isApplyingExternalSync && multiTabSyncCtrl && typeof multiTabSyncCtrl.notifyStateUpdated === 'function') {
+        multiTabSyncCtrl.notifyStateUpdated();
       }
     }
 
@@ -1638,6 +1315,54 @@
     // ==================== NAVIGATION ====================
 
     // ==================== P1: LAZY DATA LOADERS (PILLARS + ASSESS) ====================
+
+    // ==================== v14.0: LAZY DATA LOADERS (TEMPLATES, DECISION TREES, GLOSSARY) ====================
+    let templatesLoaded = false;
+    let templatesPromise = null;
+    async function ensureTemplatesLoaded() {
+      if (templatesLoaded) return;
+      if (templatesPromise) return templatesPromise;
+      templatesPromise = (async () => {
+        const res = await fetch('./assets/data/templates.json');
+        if (!res.ok) throw new Error('Không thể tải kho mẫu biểu');
+        const doc = await res.json();
+        TEMPLATES_DATA = Array.isArray(doc.templates) ? doc.templates : [];
+        TEMPLATE_GROUPS = Array.isArray(doc.templateGroups) ? doc.templateGroups : [];
+        templatesLoaded = true;
+      })().finally(() => { templatesPromise = null; });
+      return templatesPromise;
+    }
+
+    let decisionTreesLoaded = false;
+    let decisionTreesPromise = null;
+    async function ensureDecisionTreesLoaded() {
+      if (decisionTreesLoaded) return;
+      if (decisionTreesPromise) return decisionTreesPromise;
+      decisionTreesPromise = (async () => {
+        const res = await fetch('./assets/data/decision-trees.json');
+        if (!res.ok) throw new Error('Không thể tải cây quyết định');
+        const doc = await res.json();
+        if (doc && typeof doc === 'object') DECISION_TREES = doc;
+        decisionTreesLoaded = true;
+      })().finally(() => { decisionTreesPromise = null; });
+      return decisionTreesPromise;
+    }
+
+    let glossaryLoaded = false;
+    let glossaryPromise = null;
+    async function ensureGlossaryLoaded() {
+      if (glossaryLoaded) return;
+      if (glossaryPromise) return glossaryPromise;
+      glossaryPromise = (async () => {
+        const res = await fetch('./assets/data/glossary.json');
+        if (!res.ok) throw new Error('Không thể tải từ điển thuật ngữ');
+        const doc = await res.json();
+        GLOSSARY_TERMS = Array.isArray(doc) ? doc : [];
+        glossaryLoaded = true;
+      })().finally(() => { glossaryPromise = null; });
+      return glossaryPromise;
+    }
+
     const loadedPillars = new Set();
     const pendingPillarPromises = new Map();
     let assessDataLoaded = false;
@@ -1864,11 +1589,11 @@
       const cpProg = document.getElementById('cockpit-progress-pill');
       const cpStreak = document.getElementById('cockpit-streak-pill');
       if (cpProg) cpProg.textContent = progStr;
-      if (cpStreak) cpStreak.textContent = `🔥 ${streakStr}`;
+      if (cpStreak) cpStreak.textContent = `${streakStr}`;
       const iosHomeProg = document.getElementById('ios-home-progress');
       const iosHomeStreak = document.getElementById('ios-home-streak');
       if (iosHomeProg) iosHomeProg.textContent = `${state.completedLessons.length}/${LESSONS.length}`;
-      if (iosHomeStreak) iosHomeStreak.textContent = `🔥 ${streakStr}`;
+      if (iosHomeStreak) iosHomeStreak.textContent = `${streakStr}`;
     }
 
     function renderSevenDayPlan() {
@@ -1993,6 +1718,23 @@
       renderWeeklyReviewHistory();
       renderProfileJournal();
       renderMasteryBadges();
+      if (window.KNS_PROGRESS_INSIGHTS && typeof window.KNS_PROGRESS_INSIGHTS.renderPillarInsights === 'function') {
+        const insEl = document.getElementById('profile-insights-card');
+        if (insEl) {
+          window.KNS_PROGRESS_INSIGHTS.renderPillarInsights(insEl, {
+            pillars: PILLARS,
+            lessons: LESSONS,
+            state,
+            todayISO: getTodayISO(),
+            escapeHtml,
+            onSelectPillar: (pid) => {
+              filterState.pillar = pid;
+              switchView('library');
+              renderLibrary();
+            }
+          });
+        }
+      }
 
       const grid = document.getElementById('pillars-grid');
       if (grid && grid.dataset.built !== '1') {
@@ -2020,7 +1762,7 @@
         const desktopCardsHtml = PILLARS.map(p => {
           const pLessons = LESSONS.filter(l => l.pillarId === p.id);
           return `
-            <article data-pillar-card="${p.id}" class="hidden sm:flex bg-white rounded-2xl border border-[#E8E2D5] overflow-hidden card-hover flex-col items-stretch">
+            <article data-pillar-card="${p.id}" class="hidden sm:flex bg-white rounded-lg border border-[#E8E2D5] overflow-hidden card-hover flex-col items-stretch">
               <div class="bg-[#FAF3E3] w-full aspect-[4/3] overflow-hidden relative shrink-0">
                 <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover" />
                 <span class="inline-block absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-tealDeep shadow-sm">${pLessons.length} bài</span>
@@ -2186,7 +1928,7 @@
       document.getElementById('library-count-label').textContent = `Hiển thị ${filtered.length} / ${LESSONS.length} chuyên đề`;
       const grid = document.getElementById('lessons-grid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E8E2D5] p-10 text-center space-y-2"><div class="text-base font-bold text-tealDeep">Không tìm thấy chuyên đề phù hợp</div><p class="text-xs text-slate-500">Thử xóa từ khóa hoặc đặt lại bộ lọc để xem toàn bộ ${LESSONS.length} chuyên đề.</p></div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-lg border border-[#E8E2D5] p-10 text-center space-y-2"><div class="text-base font-bold text-tealDeep">Không tìm thấy chuyên đề phù hợp</div><p class="text-xs text-slate-500">Thử xóa từ khóa hoặc đặt lại bộ lọc để xem toàn bộ ${LESSONS.length} chuyên đề.</p></div>`;
         return;
       }
 
@@ -2198,7 +1940,7 @@
         const isPriority = personaPrioritySet.has(l.id);
         const hasNote = !!(state.lessonNotes[l.id] && state.lessonNotes[l.id].trim());
         return `
-          <article class="bg-white rounded-2xl border ${isDone ? 'border-sage/60' : 'border-[#E8E2D5]'} p-4 sm:p-5 card-hover flex flex-col justify-between space-y-3.5">
+          <article class="bg-white rounded-lg border ${isDone ? 'border-sage/60' : 'border-[#E8E2D5]'} p-4 sm:p-5 card-hover flex flex-col justify-between space-y-3.5">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -2291,7 +2033,7 @@
             const rem = Math.max(0, pLessons.length - pDone);
             const pName = pInfo ? pInfo.shortName : lesson.pillarId;
             badgeProgEl.textContent = rem === 0
-              ? `🏆 Tuyệt đỉnh! Bạn đã mở khóa Huy hiệu trụ cột ${pName} (${pDone}/${pLessons.length} bài)!`
+              ? `Đạt Tuyệt đỉnh! Bạn đã mở khóa Huy hiệu trụ cột ${pName} (${pDone}/${pLessons.length} bài)!`
               : `🏅 Huy hiệu ${pName}: ${pDone}/${pLessons.length} bài — còn ${rem} bài để mở khóa.`;
             badgeProgEl.classList.remove('hidden');
           }
@@ -2382,8 +2124,6 @@
       const pillar = PILLARS.find(p => p.id === lesson.pillarId);
       document.getElementById('modal-pillar-badge').textContent = pillar.shortName;
       const tbTitle = document.getElementById('modal-toolbar-title'); if (tbTitle) tbTitle.textContent = lesson.title;
-      stopAudioReader();
-      if (audioReaderCtrl && typeof audioReaderCtrl.prewarmVoices === 'function') audioReaderCtrl.prewarmVoices();
       document.getElementById('modal-level-badge').textContent = `${lesson.level} · ${lesson.readTime}`;
       document.getElementById('modal-freshness-badge').classList.toggle('hidden', !FRESHNESS_2026_IDS.includes(lessonId));
 
@@ -2414,9 +2154,9 @@
       document.getElementById('modal-body').innerHTML = `
         <div class="space-y-3">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-tealDeep leading-tight">${escapeHtml(lesson.title)}</h2>
-          <div class="quick-read-60s rounded-2xl border border-[#E8E2D5] p-4 space-y-2.5">
+          <div class="quick-read-60s rounded-lg border border-[#E8E2D5] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-tealDeep flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold tracking-normal text-tealDeep flex items-center gap-1.5">
                 <i data-lucide="zap" class="w-3.5 h-3.5 text-terracotta"></i> Đọc nhanh 60 giây
               </span>
               <span class="text-[11px] font-semibold text-slate-500">3 điểm nắm ngay</span>
@@ -2602,7 +2342,7 @@
             </summary>
             <div class="ios-disclosure-body space-y-3 text-sm">
               <div class="ios-reader-card is-accent-blue">
-                <div class="font-bold text-xs text-blue-700">⚠ Ngoại lệ &amp; Khi nào cần điều chỉnh</div>
+                <div class="font-bold text-xs text-blue-700">Ngoại lệ &amp; Khi nào cần điều chỉnh</div>
                 <p class="text-slate-700 leading-relaxed mt-1">${escapeHtml(depth.edge)}</p>
               </div>
               ${depth.whenNotToUse ? `<div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5"><div class="font-bold text-xs text-rose-700">⛔ Khi nào KHÔNG áp dụng / Ngưỡng chuyên môn</div><p class="leading-relaxed mt-1 text-slate-800">${escapeHtml(depth.whenNotToUse)}</p></div>` : ''}
@@ -2862,7 +2602,6 @@
       if (modalSwipeController && typeof modalSwipeController.cancelPending === 'function') modalSwipeController.cancelPending();
       openModalRequestSeq += 1;
       const mm = document.getElementById('modal-more-menu'); if (mm) mm.classList.add('hidden');
-      stopAudioReader();
       lastModalScrollTop = 0;
       const topbarEl = document.getElementById('lesson-modal-drag-handle');
       if (topbarEl) topbarEl.classList.remove('is-topbar-hidden');
@@ -3495,7 +3234,7 @@
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(sc.tag)}</span>
+              <span class="text-[11px] font-bold tracking-normal px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep">${escapeHtml(sc.tag)}</span>
               <span class="text-xs font-bold text-slate-500">${escapeHtml(node.roundLabel || ('Vòng ' + roundNum + ' / ' + sc.totalRounds))}</span>
             </div>
             <button id="sc-reset-btn" class="v12-btn-44 px-2 text-xs font-bold text-terracotta underline">Chơi lại / Thử nhánh khác</button>
@@ -3526,9 +3265,9 @@
             const totalScore = prevScore + chosen.score;
             const maxScore = sc.totalRounds * 10;
             return `
-              <div class="p-4 rounded-2xl ${chosen.score >= 8 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} space-y-3 text-xs sm:text-sm">
+              <div class="p-4 rounded-lg ${chosen.score >= 8 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} space-y-3 text-xs sm:text-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-extrabold">${chosen.score >= 8 ? '🌟 Phản xạ rất tốt!' : '💡 Hệ quả nhánh này'}</span>
+                  <span class="font-extrabold">${chosen.score >= 8 ? '🌟 Phản xạ rất tốt!' : 'Hệ quả nhánh này'}</span>
                   <span class="shrink-0 whitespace-nowrap font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-800">${chosen.score}/10 điểm</span>
                 </div>
                 <p class="leading-relaxed">${escapeHtml(chosen.reply)}</p>
@@ -3770,20 +3509,44 @@
     function resetQuiz() { ensureQuizSession(true); renderQuiz(); }
 
     // ==================== BACKUP / RESTORE ====================
-    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); document.getElementById('backup-import-text').value = ''; refreshIcons(); }
-    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
-    function exportBackupFile() {
-      if (MOD_BKTHEME.downloadJsonFile) {
-        MOD_BKTHEME.downloadJsonFile(state, 'cam_nang_ky_nang_song_backup.json');
-      }
-      state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
-      showToast('Đã tải tệp sao lưu JSON');
+    function openBackupModal() {
+      document.getElementById('backup-modal').classList.remove('hidden');
+      document.getElementById('backup-import-text').value = '';
+      const passEl = document.getElementById('backup-passphrase');
+      if (passEl) passEl.value = '';
+      refreshIcons();
     }
-    function copyBackupJSON() {
-      const json = JSON.stringify(state);
-      state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(() => showToast('Đã sao chép mã JSON')).catch(() => fallbackCopy(json));
-      else fallbackCopy(json);
+    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
+    async function buildBackupPayload() {
+      const pass = (document.getElementById('backup-passphrase')?.value || '').trim();
+      if (pass && window.KNS_CRYPTO_BACKUP && window.KNS_CRYPTO_BACKUP.isSupported()) {
+        const enc = await window.KNS_CRYPTO_BACKUP.encryptBackupPayload(state, pass);
+        return { payload: enc, encrypted: true };
+      }
+      return { payload: state, encrypted: false };
+    }
+    async function exportBackupFile() {
+      try {
+        const { payload, encrypted } = await buildBackupPayload();
+        const fname = encrypted ? 'cam_nang_ky_nang_song_backup_encrypted.json' : 'cam_nang_ky_nang_song_backup.json';
+        if (MOD_BKTHEME.downloadJsonFile) MOD_BKTHEME.downloadJsonFile(payload, fname);
+        state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
+        showToast(encrypted ? 'Đã tải tệp sao lưu mã hóa AES-256-GCM' : 'Đã tải tệp sao lưu JSON');
+      } catch (e) {
+        showToast(e && e.message ? e.message : 'Không thể xuất tệp sao lưu');
+      }
+    }
+    async function copyBackupJSON() {
+      try {
+        const { payload, encrypted } = await buildBackupPayload();
+        const json = JSON.stringify(payload);
+        state.lastBackupAt = new Date().toISOString(); saveState(); renderBackupNudge();
+        const msg = encrypted ? 'Đã sao chép mã JSON mã hóa AES-256-GCM' : 'Đã sao chép mã JSON';
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(() => showToast(msg)).catch(() => fallbackCopy(json, msg));
+        else fallbackCopy(json, msg);
+      } catch (e) {
+        showToast(e && e.message ? e.message : 'Không thể sao chép mã sao lưu');
+      }
     }
     function fallbackCopy(text, toastMsg = 'Đã sao chép mã JSON') {
       const ta = document.createElement('textarea');
@@ -3798,22 +3561,30 @@
       ta.remove();
       showToast(ok ? toastMsg : 'Không thể tự sao chép — hãy chọn và sao chép thủ công');
     }
-    function importBackupJSON() {
-      const raw = document.getElementById('backup-import-text').value.trim();
-      if (!raw) { showToast('Vui lòng dán chuỗi JSON vào ô trước'); return; }
+    async function restoreFromRawJsonText(rawText) {
+      const raw = String(rawText || '').trim();
+      if (!raw) { showToast('Vui lòng dán chuỗi JSON hoặc chọn tệp .json trước'); return; }
       try {
-        const parsed = JSON.parse(raw);
-        if (!isPlainObject(parsed)) throw new Error('Invalid root type');
+        let parsed = JSON.parse(raw);
+        if (window.KNS_CRYPTO_BACKUP && window.KNS_CRYPTO_BACKUP.isEncryptedEnvelope(parsed)) {
+          const pass = (document.getElementById('backup-passphrase')?.value || '').trim();
+          parsed = await window.KNS_CRYPTO_BACKUP.decryptBackupPayload(parsed, pass);
+        }
+        if (!isPlainObject(parsed)) throw new Error('Định dạng gốc JSON không hợp lệ.');
         state = sanitizeState(parsed);
         saveState();
-        const rateEl = document.getElementById('modal-audio-rate');
-        if (rateEl) rateEl.value = String(state.ttsRate || 1);
         applyTheme();
         renderBackupNudge();
         closeBackupModal();
         switchView(state.activeView || 'home');
         showToast('Đã khôi phục và kiểm định dữ liệu thành công!');
-      } catch (e) { showToast('Mã JSON không hợp lệ hoặc sai định dạng — vui lòng kiểm tra lại'); }
+      } catch (e) {
+        showToast(e && e.message && /mật khẩu|mã hóa|giải mã/i.test(e.message) ? e.message : 'Mã JSON không hợp lệ hoặc sai định dạng — vui lòng kiểm tra lại');
+      }
+    }
+    async function importBackupJSON() {
+      const raw = document.getElementById('backup-import-text').value.trim();
+      await restoreFromRawJsonText(raw);
     }
 
     // ==================== EVENT WIRING & INIT ====================
@@ -3859,9 +3630,6 @@
       });
 
       // v12.0: Live Audio Bar controls
-      document.getElementById('modal-audio-bar-prev')?.addEventListener('click', () => jumpAudioChunk(-1));
-      document.getElementById('modal-audio-bar-next')?.addEventListener('click', () => jumpAudioChunk(1));
-      document.getElementById('modal-audio-bar-stop')?.addEventListener('click', () => stopAudioReader());
 
       // v12.0: Library View Mode Toggle (Grouped 8 Pillars Accordion vs Flat List)
       document.getElementById('lib-view-mode-btn')?.addEventListener('click', () => {
@@ -3922,16 +3690,6 @@
       // v12.0: Request persistent storage where supported (helps prevent Safari/browser storage eviction)
       try { if (navigator.storage && typeof navigator.storage.persist === 'function') navigator.storage.persist().catch(() => {}); } catch (e) {}
 
-      const audioRateSel = document.getElementById('modal-audio-rate');
-      if (audioRateSel) {
-        audioRateSel.value = String(state.ttsRate || 1);
-        audioRateSel.addEventListener('change', () => {
-          const nextRate = Number(audioRateSel.value) || 1;
-          state.ttsRate = nextRate;
-          saveState();
-          if (audioReaderCtrl.isSpeaking()) jumpAudioChunk(0);
-        });
-      }
       document.getElementById('backup-nudge-now-btn')?.addEventListener('click', exportBackupFile);
       document.getElementById('backup-nudge-snooze-btn')?.addEventListener('click', () => {
         state.backupNudgeSnoozedUntil = new Date(Date.now() + 3 * 86400000).toISOString();
@@ -3949,6 +3707,38 @@
       document.getElementById('backup-export-btn').addEventListener('click', exportBackupFile);
       document.getElementById('backup-copy-btn').addEventListener('click', copyBackupJSON);
       document.getElementById('backup-import-btn').addEventListener('click', importBackupJSON);
+      const bkFileInp = document.getElementById('backup-import-file');
+      if (bkFileInp) {
+        bkFileInp.addEventListener('change', async (ev) => {
+          const file = ev.target && ev.target.files && ev.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            document.getElementById('backup-import-text').value = text;
+            await restoreFromRawJsonText(text);
+          } catch (e) {
+            showToast('Không thể đọc tệp sao lưu — vui lòng thử lại');
+          } finally {
+            ev.target.value = '';
+          }
+        });
+      }
+      if (window.KNS_IDB_SYNC && typeof window.KNS_IDB_SYNC.initMultiTabSync === 'function') {
+        multiTabSyncCtrl = window.KNS_IDB_SYNC.initMultiTabSync({
+          storageKey: STORAGE_KEY,
+          onExternalUpdate: () => {
+            isApplyingExternalSync = true;
+            try {
+              state = loadState();
+              applyTheme();
+              renderBackupNudge();
+              switchView(state.activeView || 'home', { skipHashSync: true });
+            } finally {
+              isApplyingExternalSync = false;
+            }
+          }
+        });
+      }
 
       // Home CTAs & Instant Search Dropdown
       document.getElementById('hero-start-btn').addEventListener('click', () => switchView('library'));
@@ -4009,8 +3799,12 @@
             matchesViQuery,
             scoreLessonMatch,
             preloadScenarios: (onLoaded) => {
-              if (scenarioIndexLoaded) return;
-              ensureScenarioIndexLoaded().then(() => { if (typeof onLoaded === 'function') onLoaded(); }).catch(() => {});
+              const jobs = [];
+              if (!scenarioIndexLoaded) jobs.push(ensureScenarioIndexLoaded());
+              if (!templatesLoaded) jobs.push(ensureTemplatesLoaded());
+              if (!glossaryLoaded) jobs.push(ensureGlossaryLoaded());
+              if (!jobs.length) return;
+              Promise.allSettled(jobs).then(() => { if (typeof onLoaded === 'function') onLoaded(); });
             },
             onIconsRefresh: refreshIcons,
             onSelect: (qt, qid) => {
@@ -4141,9 +3935,6 @@
       modalEl.addEventListener('click', (e) => { if (e.target.id === 'lesson-modal') closeLessonModal(); });
       document.getElementById('modal-bookmark-btn').addEventListener('click', () => { if (currentModalLessonId) toggleBookmark(currentModalLessonId); });
       document.getElementById('modal-complete-btn').addEventListener('click', () => { if (currentModalLessonId) toggleCompleteLesson(currentModalLessonId); });
-      document.getElementById('modal-audio-btn').addEventListener('click', toggleAudioReader);
-      document.getElementById('modal-audio-prev')?.addEventListener('click', () => jumpAudioChunk(-1));
-      document.getElementById('modal-audio-next')?.addEventListener('click', () => jumpAudioChunk(1));
       document.querySelectorAll('.persona-btn').forEach(btn => btn.addEventListener('click', () => {
         activePersona = btn.dataset.persona;
         document.querySelectorAll('.persona-btn').forEach(b => {
@@ -4473,8 +4264,18 @@
       const shareBackupBtn = document.getElementById('backup-share-btn');
       if (shareBackupBtn) {
         shareBackupBtn.addEventListener('click', async () => {
-          const jsonStr = JSON.stringify(state, null, 2);
-          const fileName = `cam-nang-kns-backup-${localDateISO(0)}.json`;
+          let backupObj = state;
+          let isEnc = false;
+          try {
+            const built = await buildBackupPayload();
+            backupObj = built.payload;
+            isEnc = built.encrypted;
+          } catch (e) {
+            showToast(e && e.message ? e.message : 'Không thể mã hóa bản sao lưu');
+            return;
+          }
+          const jsonStr = JSON.stringify(backupObj, null, 2);
+          const fileName = isEnc ? `cam-nang-kns-backup-encrypted-${localDateISO(0)}.json` : `cam-nang-kns-backup-${localDateISO(0)}.json`;
           try {
             const file = new File([jsonStr], fileName, { type: 'application/json' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -4633,7 +4434,7 @@
           const active = state.userPersona === key;
           const info = PERSONA_SHORT[key] || { icon: '✨', name: (pack.title || key).replace(/^Bộ Cẩm nang Bỏ túi:\s*/i, ''), tag: (pack.summary || '').slice(0, 42) };
           return `
-            <button type="button" data-pick-persona="${escapeHtml(key)}" class="text-left p-3 rounded-2xl border-2 transition ${active ? 'border-tealDeep bg-sageLight' : 'border-[#E8E2D5] bg-cream/60 hover:border-tealMid'} space-y-1 flex flex-col justify-between">
+            <button type="button" data-pick-persona="${escapeHtml(key)}" class="text-left p-3 rounded-lg border-2 transition ${active ? 'border-tealDeep bg-sageLight' : 'border-[#E8E2D5] bg-cream/60 hover:border-tealMid'} space-y-1 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-lg leading-none">${info.icon}</span>
                 ${active ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-tealDeep text-white">Đang chọn</span>' : ''}
@@ -4767,11 +4568,74 @@
         });
       }
 
-      // v7.5.0: Hash / History routing for iPhone back-swipe & deep linking
+      // v13.2.0: Query-string deep linking (?lesson=, ?tool=, ?sos=, ?view=, ?q=) for PWA Shortcuts & direct shares
+      function applyRouteFromQuery() {
+        if (!window.location.search) return false;
+        let params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return false; }
+        const lessonParam = (params.get('lesson') || '').trim();
+        const toolParam = (params.get('tool') || '').trim();
+        const sosParam = (params.get('sos') || '').trim();
+        const viewParam = (params.get('view') || '').trim();
+        const queryParam = (params.get('q') || '').trim();
+        if (!lessonParam && !toolParam && !sosParam && !viewParam && !queryParam) return false;
+
+        const cleanBase = window.location.pathname;
+        const validViews = ['home', 'library', 'tools', 'assess', 'profile'];
+        let targetHash = `#${state.activeView || 'home'}`;
+
+        isApplyingHashRoute = true;
+        try {
+          if (lessonParam && LESSONS.some(l => l.id === lessonParam)) {
+            switchView('library', { skipHashSync: true });
+            openLessonModal(lessonParam, { skipHashSync: true });
+            targetHash = `#library/${encodeURIComponent(lessonParam)}`;
+          } else if (sosParam) {
+            switchView('tools', { skipHashSync: true, openToolOnMobile: true });
+            switchToolTab('sos', { skipHashSync: true, openToolOnMobile: true });
+            targetHash = '#tools/sos';
+            setTimeout(() => {
+              const card = document.querySelector(`[data-sos-id="${CSS.escape ? CSS.escape(sosParam) : sosParam}"]`);
+              if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 180);
+          } else if (toolParam && document.getElementById(`tool-panel-${toolParam}`)) {
+            switchView('tools', { skipHashSync: true, openToolOnMobile: true });
+            switchToolTab(toolParam, { skipHashSync: true, openToolOnMobile: true });
+            targetHash = `#tools/${encodeURIComponent(toolParam)}`;
+          } else if (viewParam && validViews.includes(viewParam)) {
+            switchView(viewParam, { skipHashSync: true });
+            targetHash = `#${viewParam}`;
+          } else {
+            switchView(state.activeView || 'home', { skipHashSync: true });
+          }
+        } finally {
+          isApplyingHashRoute = false;
+        }
+
+        lastAppliedHash = targetHash;
+        try { history.replaceState(null, '', cleanBase + targetHash); } catch (e) {}
+
+        if (queryParam) {
+          setTimeout(() => {
+            const spotBtn = document.getElementById('header-search-btn');
+            if (spotBtn) spotBtn.click();
+            const spotInput = document.getElementById('global-search-input') || document.getElementById('home-quick-search');
+            if (spotInput) {
+              spotInput.value = queryParam;
+              spotInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }, 150);
+        }
+        return true;
+      }
+
+      // v7.5.0 + v13.2.0: Query & Hash / History routing for iPhone back-swipe & deep linking
       window.addEventListener('hashchange', applyRouteFromHash);
       window.addEventListener('popstate', applyRouteFromHash);
 
-      if (window.location.hash && window.location.hash.length > 1) {
+      if (applyRouteFromQuery()) {
+        // Deep-link query handled and normalized to canonical hash
+      } else if (window.location.hash && window.location.hash.length > 1) {
         applyRouteFromHash();
       } else {
         switchView(state.activeView || 'home', { skipHashSync: true });
@@ -4792,11 +4656,11 @@
         scenarioPillarLoaded.clear();
         QUIZ_QUESTIONS = [];
         SITUATION_HUB = Array.isArray(data.situationHub) ? data.situationHub : [];
-        TEMPLATES_DATA = Array.isArray(data.templates) ? data.templates : [];
-        TEMPLATE_GROUPS = Array.isArray(data.templateGroups) ? data.templateGroups : [];
-        if (data.decisionTrees && typeof data.decisionTrees === 'object') DECISION_TREES = data.decisionTrees;
+        if (Array.isArray(data.templates)) { TEMPLATES_DATA = data.templates; templatesLoaded = true; }
+        if (Array.isArray(data.templateGroups)) TEMPLATE_GROUPS = data.templateGroups;
+        if (data.decisionTrees && typeof data.decisionTrees === 'object') { DECISION_TREES = data.decisionTrees; decisionTreesLoaded = true; }
         if (data.sosData && typeof data.sosData === 'object') SOS_DATA = data.sosData;
-        GLOSSARY_TERMS = Array.isArray(data.glossary) ? data.glossary : [];
+        if (Array.isArray(data.glossary)) { GLOSSARY_TERMS = data.glossary; glossaryLoaded = true; }
         PERSONA_PACKS = data.personaPacks || {};
         GUIDED_TRACKS = Array.isArray(data.guidedTracks) ? data.guidedTracks : [];
         if (data.legal2026) LEGAL_2026 = data.legal2026;
@@ -4807,6 +4671,17 @@
         activeScenarioStatus = 'all';
         activeScenarioQuery = '';
         fcState.deck = getAllSRSCardIds(LESSONS, 'all');
+        // v14.5.0: Automatic recovery from IndexedDB if Safari cleared localStorage
+        let hasLocalProgress = false;
+        try { hasLocalProgress = Boolean(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+        if (!hasLocalProgress && window.KNS_IDB_SYNC && typeof window.KNS_IDB_SYNC.loadStateFromIDB === 'function') {
+          try {
+            const snap = await window.KNS_IDB_SYNC.loadStateFromIDB();
+            if (snap && snap.state && isPlainObject(snap.state)) {
+              state = snap.state;
+            }
+          } catch (e) {}
+        }
         // Re-sanitize state now that valid LESSONS IDs are known
         state = sanitizeState(state);
         saveState();
@@ -4816,7 +4691,7 @@
         const main = document.getElementById('main-content');
         if (main) {
           main.innerHTML = `
-            <div class="max-w-lg mx-auto my-12 bg-white rounded-3xl border border-[#E8E2D5] p-6 sm:p-8 text-center space-y-4 shadow-sm">
+            <div class="max-w-lg mx-auto my-12 bg-white rounded-xl border border-[#E8E2D5] p-6 sm:p-8 text-center space-y-4 shadow-sm">
               <h2 class="text-xl font-extrabold text-tealDeep">Không thể khởi động ứng dụng</h2>
               <p class="text-sm text-slate-600">${escapeHtml(err && err.message ? err.message : 'Dữ liệu cục bộ có thể bị lỗi hoặc thiếu tệp assets/data/core.json.')}</p>
               <div class="flex flex-wrap justify-center gap-3 pt-2">

@@ -26,7 +26,7 @@
       document.documentElement.classList.toggle('dark', isDark);
       document.documentElement.classList.toggle('oled', isOled);
       document.documentElement.classList.toggle('sepia', isSepia);
-      const bg = isOled ? '#000000' : (isDark ? '#0B1220' : (isSepia ? '#F4ECD8' : '#FAF7F0'));
+      const bg = isOled ? '#000000' : (isDark ? '#0B1220' : (isSepia ? '#F4ECD8' : '#F7F7F5'));
       document.documentElement.style.backgroundColor = bg;
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', bg);

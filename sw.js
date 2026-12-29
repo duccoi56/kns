@@ -1,5 +1,5 @@
-// Service Worker v13.1.0 — Resilient 2-Tier Offline-First PWA Bundle (Quiet iOS)
-const CACHE_NAME = 'cam-nang-kns-v13.1.0-20261214';
+// Service Worker v16.2.0 — Production WebApp PWA with Content-Hashed Cache (Quiet iOS)
+const CACHE_NAME = 'cam-nang-kns-v16.2.0-0458d843';
 
 // Tier 1: Critical App Shell (~500 KB) — atomic install so flaky mobile 4G never breaks offline install
 const CRITICAL_ASSETS = [
@@ -13,14 +13,19 @@ const CRITICAL_ASSETS = [
   './assets/styles.min.css',
   './assets/css/app-theme.css',
   './vendor/lucide.min.js',
+  './assets/js/theme-init.js',
   './assets/js/utils.js',
+  './assets/js/modules/framework-data.js',
+  './assets/js/modules/state-store.js',
+  './assets/js/modules/idb-sync.js',
+  './assets/js/modules/crypto-backup.js',
+  './assets/js/modules/progress-insights.js',
   './assets/js/modules/calculators.js',
   './assets/js/modules/decision-trees.js',
   './assets/js/modules/templates-sos.js',
   './assets/js/modules/scenarios.js',
   './assets/js/modules/mobile-diagrams.js',
   './assets/js/modules/gestures.js',
-  './assets/js/modules/audio-reader.js',
   './assets/js/modules/backup-theme.js',
   './assets/js/modules/search-spotlight.js',
   './assets/js/modules/v12-enhancements.js',
@@ -32,6 +37,9 @@ const CRITICAL_ASSETS = [
 const OPTIONAL_ASSETS = [
   './vendor/chart.umd.min.js',
   './assets/js/diagrams.js',
+  './assets/data/templates.json',
+  './assets/data/decision-trees.json',
+  './assets/data/glossary.json',
   './assets/data/quizzes.json',
   './assets/data/scenarios/index.json',
   './assets/data/scenarios/eq.json',

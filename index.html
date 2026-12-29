@@ -2,43 +2,20 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kỹ Năng Sống" />
-  <meta id="meta-theme-color" name="theme-color" content="#FAF7F0" />
-  <script>
-    (function(){
-      try {
-        var raw = localStorage.getItem('cam_nang_kns_state_v3') || localStorage.getItem('cam_nang_kns_state_v2') || localStorage.getItem('cam_nang_kns_state_v1');
-        var st = raw ? JSON.parse(raw) : null;
-        var t = st && st.theme ? st.theme : 'auto';
-        var isOled = t === 'oled';
-        var isSepia = t === 'sepia';
-        var dark = isOled || t === 'dark' || (t !== 'light' && !isSepia && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var m = document.getElementById('meta-theme-color');
-        if (dark) {
-          document.documentElement.classList.add('dark');
-          if (isOled) document.documentElement.classList.add('oled');
-          var bg = isOled ? '#000000' : '#0B1220';
-          document.documentElement.style.backgroundColor = bg;
-          if (m) m.setAttribute('content', bg);
-        } else if (isSepia) {
-          document.documentElement.classList.add('sepia');
-          document.documentElement.style.backgroundColor = '#F4ECD8';
-          if (m) m.setAttribute('content', '#F4ECD8');
-        }
-      } catch(e) {}
-    })();
-  </script>
+  <meta id="meta-theme-color" name="theme-color" content="#F7F7F5" />
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <title>Cẩm Nang Kỹ Năng Sống Toàn Diện — 8 Trụ cột · 64 Chuyên đề</title>
   <link rel="stylesheet" href="./assets/styles.min.css" />
-  <script src="./vendor/lucide.min.js"></script>
-  <script src="./assets/js/utils.js"></script>
+  <script defer src="./vendor/lucide.min.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
   <link rel="stylesheet" href="./assets/css/app-theme.css" />
 </head>
 <body class="min-h-screen flex flex-col">
@@ -47,7 +24,7 @@
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-24 md:bottom-5 right-4 md:right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
   <!-- SW Update Banner -->
-  <div id="sw-update-banner" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 bg-tealDeep text-white px-4 py-3 rounded-2xl shadow-xl flex items-center justify-between gap-3 max-w-sm">
+  <div id="sw-update-banner" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 bg-tealDeep text-white px-4 py-3 rounded-lg shadow-xl flex items-center justify-between gap-3 max-w-sm">
     <span class="text-xs sm:text-sm font-semibold">Đã có phiên bản cập nhật mới</span>
     <button id="sw-update-reload-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white text-tealDeep text-xs font-bold shrink-0">Cập nhật ngay</button>
   </div>
@@ -56,12 +33,12 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E8E2D5]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <button type="button" id="brand-btn" class="flex items-center gap-2 text-left group shrink-0 min-h-[44px]">
-        <div class="w-9 h-9 rounded-xl bg-tealDeep text-white flex items-center justify-center shadow-sm group-hover:bg-tealMid transition">
+        <div class="w-9 h-9 rounded-xl bg-tealDeep text-white flex items-center justify-center group-hover:bg-tealMid transition">
           <i data-lucide="compass" class="w-5 h-5"></i>
         </div>
         <div>
           <div class="font-extrabold text-tealDeep text-sm sm:text-base leading-tight tracking-tight">Kỹ Năng Sống</div>
-          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v13.1</div>
+          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v16.2</div>
         </div>
       </button>
 
@@ -86,10 +63,10 @@
 
       <!-- Right Utility Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <div id="header-streak-pill" class="hidden xl:flex items-center gap-1 whitespace-nowrap bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-full text-xs font-bold text-amber-800" title="Chuỗi ngày học liên tiếp">
-          <span>🔥</span><span id="header-streak-text">1 ngày</span>
+        <div id="header-streak-pill" class="hidden xl:flex items-center gap-1 whitespace-nowrap bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-md text-xs font-bold text-amber-800" title="Chuỗi ngày học liên tiếp">
+          <span id="header-streak-text">Chuỗi 1 ngày</span>
         </div>
-        <button type="button" id="header-progress-btn" class="hidden sm:flex items-center gap-1.5 whitespace-nowrap bg-sageLight border border-sage/30 px-2.5 py-1.5 rounded-full text-xs font-semibold text-tealDeep hover:opacity-90 transition" title="Tiến độ học tập">
+        <button type="button" id="header-progress-btn" class="hidden sm:flex items-center gap-1.5 whitespace-nowrap bg-sageLight border border-sage/30 px-2.5 py-1.5 rounded-md text-xs font-semibold text-tealDeep hover:opacity-90 transition" title="Tiến độ học tập">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sage shrink-0"></i>
           <span id="header-progress-text">0/64 bài</span>
         </button>
@@ -120,17 +97,17 @@
       <div id="ios-home-large-title" class="md:hidden flex items-baseline justify-between gap-3 pt-1">
         <h1 class="ios-large-title">Hôm nay</h1>
         <div class="flex items-center gap-2 text-xs font-semibold tabular-nums text-slate-500">
-          <span id="ios-home-streak">🔥 1 ngày</span>
+          <span id="ios-home-streak">Chuỗi 1 ngày</span>
           <span aria-hidden="true">·</span>
           <span id="ios-home-progress" class="text-tealDeep font-bold">0/64</span>
         </div>
       </div>
 
       <!-- Hero Banner (Desktop/Tablet Only — Mobile goes straight to Daily Cockpit) -->
-      <div id="home-hero-banner" class="hidden md:block bg-white rounded-3xl border border-[#E8E2D5] shadow-sm">
+      <div id="home-hero-banner" class="hidden md:block bg-white rounded-xl border border-[#E8E2D5]">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
           <div class="lg:col-span-6 p-4 sm:p-6 lg:p-10 space-y-3 sm:space-y-5">
-            <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sageLight text-tealDeep text-xs font-semibold">
+            <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sageLight text-tealDeep text-xs font-semibold">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amberWarm shrink-0"></i>
               <span id="hero-meta-badge">8 trụ cột · 64 chuyên đề · 192 trắc nghiệm · dùng ngoại tuyến</span>
             </div>
@@ -144,10 +121,10 @@
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="home-quick-search" type="search" autocomplete="off" aria-label="Tìm nhanh chuyên đề, tình huống hoặc mẫu biểu" placeholder="Tìm chuyên đề, tình huống, mẫu..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-tealMid/30 focus:border-tealMid" />
-              <div id="home-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl z-30 max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+              <div id="home-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-lg border border-[#E8E2D5] shadow-xl z-30 max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
             </div>
             <div class="hidden sm:flex flex-wrap gap-3 pt-1">
-              <button type="button" id="hero-start-btn" class="px-5 py-3 rounded-xl bg-tealDeep text-white font-semibold text-sm hover:bg-tealMid transition shadow-sm flex items-center gap-2">
+              <button type="button" id="hero-start-btn" class="px-5 py-3 rounded-xl bg-tealDeep text-white font-semibold text-sm hover:bg-tealMid transition flex items-center gap-2">
                 <i data-lucide="book-open-check" class="w-4 h-4"></i> Khám phá 64 chuyên đề
               </button>
               <button type="button" id="hero-assess-btn" class="px-5 py-3 rounded-xl bg-sand text-tealDeep font-semibold text-sm hover:opacity-90 transition flex items-center gap-2">
@@ -156,26 +133,26 @@
             </div>
           </div>
           <div class="hidden lg:flex lg:col-span-6 bg-[#FAF3E3] h-full items-center justify-center p-6 rounded-r-3xl overflow-hidden">
-            <img src="./assets/img/hero.webp" width="960" height="535" loading="eager" alt="Minh họa tổng quan Cẩm nang Kỹ năng Sống" class="w-full h-auto max-w-full rounded-2xl object-cover shadow-sm" />
+            <img src="./assets/img/hero.webp" width="960" height="535" loading="eager" alt="Minh họa tổng quan Cẩm nang Kỹ năng Sống" class="w-full h-auto max-w-full rounded-lg object-cover" />
           </div>
         </div>
       </div>
 
       <!-- DAILY COCKPIT (v7.5.0 Unified Today Hub) -->
-      <div id="home-daily-cockpit" class="daily-cockpit-shell rounded-3xl border border-[#E8E2D5] p-4 sm:p-6 shadow-sm space-y-3">
+      <div id="home-daily-cockpit" class="daily-cockpit-shell rounded-xl border border-[#E8E2D5] p-4 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-tealDeep text-white shrink-0">
               <i data-lucide="compass" class="w-4 h-4"></i>
             </span>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Bảng điều khiển Hôm nay</div>
+              <div class="text-[11px] font-bold tracking-normal text-terracotta">Bảng điều khiển Hôm nay</div>
               <h2 class="text-base sm:text-lg font-extrabold text-tealDeep leading-tight">Nhịp thực hành 10 phút mỗi ngày</h2>
             </div>
           </div>
           <div class="hidden md:flex items-center gap-2 text-xs font-bold">
-            <span id="cockpit-streak-pill" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800">🔥 1 ngày</span>
-            <span id="cockpit-progress-pill" class="px-2.5 py-1 rounded-full bg-sageLight text-tealDeep">0/64 bài</span>
+            <span id="cockpit-streak-pill" class="px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800">Chuỗi 1 ngày</span>
+            <span id="cockpit-progress-pill" class="px-2.5 py-1 rounded-md bg-sageLight text-tealDeep">0/64 bài</span>
           </div>
         </div>
 
@@ -208,7 +185,7 @@
 
           <div id="home-persona-banner" class="hidden ios-reader-card is-accent-emerald flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="min-w-0 flex-1 space-y-0.5">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-tealDeep" id="home-persona-kicker">Chân dung ưu tiên</div>
+              <div class="text-[10px] font-bold tracking-normal text-tealDeep" id="home-persona-kicker">Chân dung ưu tiên</div>
               <div class="text-xs font-extrabold text-tealDeep leading-snug" id="home-persona-title"></div>
               <div class="text-[11px] text-slate-600 leading-snug" id="home-persona-desc"></div>
             </div>
@@ -221,16 +198,16 @@
       </div>
 
       <!-- Situation-based Quick Hub (NEW IN CONTENT UPGRADE) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6 space-y-3">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-4 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Tra cứu theo nỗi đau thực tế</span>
+            <span class="text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Tra cứu theo nỗi đau thực tế</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Bạn đang cần xử lý tình huống nào lúc này?</h2>
             <p class="text-xs text-slate-500 mt-0.5">Chọn nhanh tình huống thực tế để mở ngay bộ chuyên đề và công cụ liên quan nhất.</p>
           </div>
         </div>
         <div id="situation-hub-pills" class="situation-strip no-scrollbar grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        <div id="situation-hub-detail" class="hidden rounded-2xl bg-cream border border-[#E8E2D5] p-4 sm:p-5 space-y-3"></div>
+        <div id="situation-hub-detail" class="hidden rounded-lg bg-cream border border-[#E8E2D5] p-4 sm:p-5 space-y-3"></div>
       </div>
 
       <!-- 8 Pillars Grid -->
@@ -247,14 +224,14 @@
     <section id="view-library" class="view-section hidden space-y-5">
       <div class="md:hidden pt-1"><h1 class="ios-large-title">Thư viện</h1></div>
       <!-- iOS Segmented Control for Library -->
-      <div id="library-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Thư viện">
+      <div id="library-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-lg bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Thư viện">
         <button type="button" role="tab" data-lib-tab="lessons" aria-selected="true" class="lib-subtab-btn is-active px-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition"><span class="sm:hidden">64 Bài</span><span class="hidden sm:inline">64 Chuyên đề</span></button>
         <button type="button" role="tab" data-lib-tab="personas" aria-selected="false" class="lib-subtab-btn px-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition"><span class="sm:hidden">6 Nhóm</span><span class="hidden sm:inline">6 Chân dung</span></button>
         <button type="button" role="tab" data-lib-tab="glossary" aria-selected="false" class="lib-subtab-btn px-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition"><span class="sm:hidden">Từ điển</span><span class="hidden sm:inline">Từ điển &amp; PDF</span></button>
       </div>
 
       <div data-lib-pane="lessons" class="space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6 space-y-3.5">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-4 sm:p-6 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-2xl font-extrabold text-tealDeep">Thư viện 64 Chuyên đề</h2>
@@ -266,7 +243,7 @@
             </button>
             <button id="lib-filter-toggle-btn" type="button" class="md:hidden px-3 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold flex items-center gap-1.5" aria-expanded="false">
               <span>Bộ lọc</span>
-              <span id="lib-active-filter-badge" class="hidden px-1.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-extrabold">0</span>
+              <span id="lib-active-filter-badge" class="hidden px-1.5 py-0.5 rounded-md bg-terracotta text-white text-[10px] font-extrabold">0</span>
             </button>
             <button id="filter-reset-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-sand transition">
               Đặt lại
@@ -316,9 +293,9 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-slate-500">Giai đoạn sống:</span>
             <button type="button" data-fstage="all" class="fstage-btn px-3 py-1.5 rounded-lg bg-tealDeep text-white text-xs font-bold transition">Tất cả</button>
-            <button type="button" data-fstage="early" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">🎓 Sinh viên &amp; Mới đi làm</button>
-            <button type="button" data-fstage="growth" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">🚀 Thăng tiến &amp; Tự chủ</button>
-            <button type="button" data-fstage="family" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">🏡 Gia đình &amp; An cư</button>
+            <button type="button" data-fstage="early" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">Sinh viên &amp; Mới đi làm</button>
+            <button type="button" data-fstage="growth" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">Thăng tiến &amp; Tự chủ</button>
+            <button type="button" data-fstage="family" class="fstage-btn px-3 py-1.5 rounded-lg bg-sand text-slate-700 text-xs font-bold transition">Gia đình &amp; An cư</button>
           </div>
         </div>
       </div>
@@ -331,31 +308,31 @@
       </div>
 
       <!-- 6 ROLE-BASED PERSONA PACKS -->
-      <div data-lib-pane="personas" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div data-lib-pane="personas" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Chuyên sâu theo Vai trò đặc thù</span>
+            <span class="text-[11px] font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-md">Chuyên sâu theo Vai trò đặc thù</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">6 Bộ Cẩm nang Bỏ túi theo Hoàn cảnh Sống</h2>
             <p class="text-xs text-slate-500 mt-0.5">Chọn vai trò phù hợp để xem ngay quy trình, rủi ro riêng và danh sách bài học trọng tâm.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-persona="freelancer" class="persona-btn px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold">💻 Freelancer / Tự do</button>
-            <button type="button" data-persona="manager" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">👥 Quản lý mới</button>
-            <button type="button" data-persona="parent" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">👶 Phụ huynh có con nhỏ</button>
-            <button type="button" data-persona="student" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">🎓 Sinh viên / Fresher</button>
-            <button type="button" data-persona="midcareer" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">🚀 Chuyên viên 25–35</button>
-            <button type="button" data-persona="preretire" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">🏡 Gia đình &amp; Tiền hưu trí</button>
+            <button type="button" data-persona="freelancer" class="persona-btn px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold">Freelancer / Tự do</button>
+            <button type="button" data-persona="manager" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">Quản lý mới</button>
+            <button type="button" data-persona="parent" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">Phụ huynh có con nhỏ</button>
+            <button type="button" data-persona="student" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">Sinh viên / Fresher</button>
+            <button type="button" data-persona="midcareer" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">Chuyên viên 25–35</button>
+            <button type="button" data-persona="preretire" class="persona-btn px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold">Gia đình &amp; Tiền hưu trí</button>
           </div>
         </div>
-        <div id="persona-stage" class="rounded-2xl bg-cream border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
+        <div id="persona-stage" class="rounded-lg bg-cream border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
       </div>
 
       <!-- GLOSSARY & PRINTABLE PDFs -->
       <div data-lib-pane="glossary" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Tra cứu nhanh cho người mới</span>
+            <span class="text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Tra cứu nhanh cho người mới</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Từ điển 30 Thuật ngữ Cốt lõi</h2>
             <p class="text-xs text-slate-500 mt-0.5">Giải thích ngắn gọn, dễ hiểu mọi khái niệm xuất hiện trong 64 chuyên đề.</p>
           </div>
@@ -368,10 +345,10 @@
       </div>
 
       <!-- Offline Printable A4 PDFs (P0.4) -->
-      <div id="printable-pdf-hub" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div id="printable-pdf-hub" class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-1 rounded-full">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-1 rounded-md">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Bản in A4 ngoại tuyến (PDF)
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-2">Tài liệu In ấn & Thẻ Hành động A4</h2>
@@ -411,7 +388,7 @@
     <!-- ==================== VIEW 3: INTERACTIVE TOOLKIT ==================== -->
     <section id="view-tools" class="view-section hidden space-y-5">
       <div id="ios-tools-large-title" class="md:hidden pt-1"><h1 class="ios-large-title">Công cụ</h1></div>
-      <div id="tools-hero-card" class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6">
+      <div id="tools-hero-card" class="bg-white rounded-lg border border-[#E8E2D5] p-4 sm:p-6">
         <h2 class="hidden md:block text-2xl font-extrabold text-tealDeep">Bộ Công cụ Thực hành Kỹ năng Sống</h2>
         <p class="text-sm text-slate-500 mt-1">Áp dụng trực tiếp các mô hình khoa học vào công việc, tài chính (chuẩn thuế 2026) và sơ cứu khẩn cấp.</p>
 
@@ -442,7 +419,7 @@
       </div>
 
       <!-- Mobile Sticky Back Bar when inside a specific tool (v12.0 compact 1-line) -->
-      <div id="tool-mobile-back-bar" class="md:hidden sticky top-16 z-20 bg-white/95 backdrop-blur rounded-2xl border border-[#E8E2D5] px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+      <div id="tool-mobile-back-bar" class="md:hidden sticky top-16 z-20 bg-white/95 backdrop-blur rounded-lg border border-[#E8E2D5] px-3 py-2 flex items-center justify-between gap-2">
         <button id="tool-back-to-hub-btn" type="button" class="v12-btn-44 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold flex items-center gap-1.5">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Công cụ
         </button>
@@ -452,10 +429,10 @@
       <!-- Mobile-first Launcher Hub (3 Clusters, 2-col grid on iPhone) -->
       <div id="tools-launcher-hub" class="md:hidden space-y-5">
         <div class="space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep px-1">Tài chính & Pháp lý 2026</div>
+          <div class="text-[11px] font-bold tracking-normal text-tealDeep px-1">Tài chính & Pháp lý 2026</div>
           <div class="grid grid-cols-1 gap-2.5">
-            <button type="button" data-launch-tool="budget" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 flex items-center gap-3.5 shadow-sm">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+            <button type="button" data-launch-tool="budget" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="wallet" class="w-5 h-5"></i></div>
               <div class="min-w-0 flex-1">
                 <div class="text-sm font-extrabold text-tealDeep">Ngân sách, Gross/Net, Lãi kép & BHTN 2026</div>
                 <div class="text-xs text-slate-500 mt-0.5">5 máy tính tài chính chuẩn biểu thuế 5 bậc & xóa nợ Snowball/Avalanche</div>
@@ -466,24 +443,24 @@
         </div>
 
         <div class="space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep px-1">Tập trung, Ưu tiên & Quyết định</div>
+          <div class="text-[11px] font-bold tracking-normal text-tealDeep px-1">Tập trung, Ưu tiên & Quyết định</div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-launch-tool="eisenhower" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="eisenhower" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-sageLight text-tealDeep flex items-center justify-center"><i data-lucide="grid-2x2" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-tealDeep leading-snug">Ma trận Eisenhower</div>
               <div class="text-[11px] text-slate-500 leading-snug">Phân loại Q1–Q4 một chạm</div>
             </button>
-            <button type="button" data-launch-tool="focus" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="focus" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center"><i data-lucide="timer" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-tealDeep leading-snug">Pomodoro & Thở 4-7-8</div>
               <div class="text-[11px] text-slate-500 leading-snug">Tập trung sâu & hạ nhịp tim</div>
             </button>
-            <button type="button" data-launch-tool="decision" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="decision" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"><i data-lucide="git-fork" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-tealDeep leading-snug">12 Cây Quyết định</div>
               <div class="text-[11px] text-slate-500 leading-snug">Nhảy việc, mua nhà, bảo hiểm…</div>
             </button>
-            <button type="button" data-launch-tool="builder" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="builder" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center"><i data-lucide="wand-2" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-tealDeep leading-snug">Xưởng Ghép Khung</div>
               <div class="text-[11px] text-slate-500 leading-snug">NVC, S.T.A.R, S.M.A.R.T, BLUF</div>
@@ -492,14 +469,14 @@
         </div>
 
         <div class="space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep px-1">Khẩn cấp SOS & Kho Mẫu biểu</div>
+          <div class="text-[11px] font-bold tracking-normal text-tealDeep px-1">Khẩn cấp SOS & Kho Mẫu biểu</div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-launch-tool="sos" class="tool-hub-card bg-rose-50/70 rounded-2xl border border-rose-200 p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="sos" class="tool-hub-card bg-rose-50/70 rounded-lg border border-rose-200 p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-rose-900 leading-snug">Sơ cứu & Gọi SOS</div>
               <div class="text-[11px] text-rose-800/80 leading-snug">115/114/113/111 & 6 quy trình</div>
             </button>
-            <button type="button" data-launch-tool="templates" class="tool-hub-card bg-white rounded-2xl border border-[#E8E2D5] p-4 space-y-2 shadow-sm">
+            <button type="button" data-launch-tool="templates" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-tealDeep leading-snug">Kho 32 Mẫu biểu</div>
               <div class="text-[11px] text-slate-500 leading-snug">Điền nhanh biến số & copy 1 chạm</div>
@@ -510,7 +487,7 @@
 
       <!-- TOOL 1: EISENHOWER MATRIX -->
       <div id="tool-panel-eisenhower" class="tool-panel space-y-5">
-        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 space-y-4">
+        <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-bold text-tealDeep text-base"><span class="hidden md:inline">Thêm & Kéo-thả công việc giữa 4 góc phần tư</span><span class="md:hidden">Sắp xếp công việc theo 4 góc ưu tiên</span></h2>
@@ -535,10 +512,10 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div data-drop-quad="q1" class="eis-dropzone bg-white rounded-2xl border-2 border-rose-200 p-5 flex flex-col transition">
+          <div data-drop-quad="q1" class="eis-dropzone bg-white rounded-lg border-2 border-rose-200 p-5 flex flex-col transition">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Góc 1 · Làm ngay</span>
+                <span class="text-[11px] font-bold tracking-normal text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Góc 1 · Làm ngay</span>
                 <h3 class="font-bold text-slate-800 mt-1">Khẩn cấp & Quan trọng</h3>
               </div>
               <span id="eis-count-q1" class="text-xs font-bold bg-rose-100 text-rose-700 w-7 h-7 rounded-full flex items-center justify-center">0</span>
@@ -546,10 +523,10 @@
             <ul id="eis-list-q1" class="space-y-2 flex-1 min-h-[72px]"></ul>
           </div>
 
-          <div data-drop-quad="q2" class="eis-dropzone bg-white rounded-2xl border-2 border-emerald-200 p-5 flex flex-col transition">
+          <div data-drop-quad="q2" class="eis-dropzone bg-white rounded-lg border-2 border-emerald-200 p-5 flex flex-col transition">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Góc 2 · Lên lịch ★</span>
+                <span class="text-[11px] font-bold tracking-normal text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Góc 2 · Lên lịch</span>
                 <h3 class="font-bold text-slate-800 mt-1">Không khẩn cấp & Quan trọng</h3>
               </div>
               <span id="eis-count-q2" class="text-xs font-bold bg-emerald-100 text-emerald-700 w-7 h-7 rounded-full flex items-center justify-center">0</span>
@@ -557,10 +534,10 @@
             <ul id="eis-list-q2" class="space-y-2 flex-1 min-h-[72px]"></ul>
           </div>
 
-          <div data-drop-quad="q3" class="eis-dropzone bg-white rounded-2xl border-2 border-amber-200 p-5 flex flex-col transition">
+          <div data-drop-quad="q3" class="eis-dropzone bg-white rounded-lg border-2 border-amber-200 p-5 flex flex-col transition">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Góc 3 · Ủy thác / Rút gọn</span>
+                <span class="text-[11px] font-bold tracking-normal text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Góc 3 · Ủy thác / Rút gọn</span>
                 <h3 class="font-bold text-slate-800 mt-1">Khẩn cấp & Không quan trọng</h3>
               </div>
               <span id="eis-count-q3" class="text-xs font-bold bg-amber-100 text-amber-700 w-7 h-7 rounded-full flex items-center justify-center">0</span>
@@ -568,10 +545,10 @@
             <ul id="eis-list-q3" class="space-y-2 flex-1 min-h-[72px]"></ul>
           </div>
 
-          <div data-drop-quad="q4" class="eis-dropzone bg-white rounded-2xl border-2 border-slate-200 p-5 flex flex-col transition">
+          <div data-drop-quad="q4" class="eis-dropzone bg-white rounded-lg border-2 border-slate-200 p-5 flex flex-col transition">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Góc 4 · Loại bỏ / Hạn chế</span>
+                <span class="text-[11px] font-bold tracking-normal text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Góc 4 · Loại bỏ / Hạn chế</span>
                 <h3 class="font-bold text-slate-800 mt-1">Không khẩn cấp & Không quan trọng</h3>
               </div>
               <span id="eis-count-q4" class="text-xs font-bold bg-slate-200 text-slate-700 w-7 h-7 rounded-full flex items-center justify-center">0</span>
@@ -583,9 +560,9 @@
 
       <!-- TOOL 2: POMODORO & BREATHING -->
       <div id="tool-panel-focus" class="tool-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
+        <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
           <div class="w-full flex items-center justify-between gap-2">
-            <span class="whitespace-nowrap text-[11px] sm:text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-1 rounded-full">Hiệu suất tập trung</span>
+            <span class="whitespace-nowrap text-[11px] sm:text-xs font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-1 rounded-md">Hiệu suất tập trung</span>
             <button type="button" id="sound-toggle-btn" class="v12-btn-44 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-sand text-xs font-bold text-tealDeep hover:opacity-90 flex items-center gap-1.5">
               <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i> <span id="sound-toggle-label">Âm báo: Bật</span>
             </button>
@@ -620,14 +597,14 @@
           <div class="text-xs text-slate-500">Số phiên tập trung đã hoàn thành: <strong id="pomo-sessions-count" class="text-tealDeep">0</strong></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col items-center text-center space-y-5">
+        <div class="bg-white rounded-lg border border-[#E8E2D5] p-6 flex flex-col items-center text-center space-y-5">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sage bg-sageLight px-3 py-1 rounded-full">Điều hòa cảm xúc</span>
+            <span class="text-xs font-bold tracking-normal text-sage bg-sageLight px-3 py-1 rounded-md">Điều hòa cảm xúc</span>
             <h2 class="text-xl font-extrabold text-tealDeep mt-2">Bài tập Thở 4-7-8</h2>
             <p class="text-xs text-slate-500 mt-1">Có tiếng chuông chuyển nhịp êm dịu giúp hạ nhịp tim và giảm lo âu sau 4 chu kỳ.</p>
           </div>
           <div class="w-48 h-48 flex items-center justify-center relative">
-            <div id="breath-outer" class="w-40 h-40 rounded-full bg-sageLight/80 flex items-center justify-center breath-circle">
+            <div id="breath-outer" class="w-40 h-40 rounded-md bg-sageLight/80 flex items-center justify-center breath-circle">
               <div id="breath-inner" class="w-28 h-28 rounded-full bg-tealDeep text-white flex flex-col items-center justify-center shadow-md breath-circle">
                 <div id="breath-phase" class="text-sm font-bold">Sẵn sàng</div>
                 <div id="breath-timer" class="text-2xl font-extrabold tabular-nums mt-0.5">—</div>
@@ -657,9 +634,9 @@
             <button type="button" role="tab" data-budget-sub="debt" aria-selected="false" class="budget-sub-btn shrink-0 px-3.5 py-2 rounded-xl bg-sand text-slate-700 text-xs font-bold transition">5. Xóa nợ</button>
           </div>
         </div>
-        <div id="legal-freshness-alert" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed"></div>
+        <div id="legal-freshness-alert" class="hidden rounded-lg bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed"></div>
         <!-- Part A: Budget -->
-        <div data-budget-pane="alloc" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6">
+        <div data-budget-pane="alloc" class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 space-y-4">
               <div>
@@ -699,14 +676,14 @@
                 </div>
               </div>
               <div class="p-3.5 rounded-xl bg-cream border border-[#E8E2D5] space-y-1">
-                <div class="text-xs font-bold text-terracotta uppercase tracking-wider">Mục tiêu Quỹ Khẩn Cấp (6 tháng thiết yếu)</div>
+                <div class="text-xs font-bold text-terracotta tracking-normal">Mục tiêu Quỹ Khẩn Cấp (6 tháng thiết yếu)</div>
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <span id="budget-emergency-val" class="text-lg font-extrabold text-tealDeep">45.000.000 đ</span>
                   <span id="budget-emergency-months" class="text-xs font-semibold text-slate-600">Đạt được sau 15 tháng</span>
                 </div>
               </div>
             </div>
-            <div class="lg:col-span-6 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5">
+            <div class="lg:col-span-6 bg-cream/60 rounded-lg border border-[#E8E2D5] p-5">
               <h3 class="font-bold text-tealDeep text-sm mb-3 text-center">Biểu đồ Phân bổ Ngân sách Hàng tháng</h3>
               <div class="relative h-72"><canvas id="budgetChart"></canvas></div>
             </div>
@@ -714,11 +691,11 @@
         </div>
 
         <!-- Part B: Gross to Net Vietnam 2026 -->
-        <div data-budget-pane="grossnet" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6">
+        <div data-budget-pane="grossnet" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-5 space-y-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Chuẩn Luật Thuế TNCN 2026 (5 bậc)</span>
+                <span class="text-xs font-bold tracking-normal text-indigo-700 bg-blue-50 px-2.5 py-0.5 rounded-md">Chuẩn Luật Thuế TNCN 2026 (5 bậc)</span>
                 <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
                   <h2 class="text-xl font-extrabold text-tealDeep">2. Quy đổi Lương Gross ↔ Net (2026)</h2>
                   <div class="flex bg-sand p-0.5 rounded-lg text-[11px] font-bold">
@@ -769,7 +746,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-7 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-4 sm:p-5 space-y-3">
+            <div class="lg:col-span-7 bg-cream/60 rounded-lg border border-[#E8E2D5] p-4 sm:p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E8E2D5] pb-3">
                 <div class="min-w-0">
                   <div id="gn-result-label" class="text-xs font-bold text-slate-500 uppercase">Lương Net thực nhận ước tính</div>
@@ -809,7 +786,7 @@
           </div>
 
           <!-- v12.5: Offer A vs Offer B Annual Comparator -->
-          <details id="offer-compare-details" class="mt-5 rounded-2xl border border-[#E8E2D5] bg-cream/50 p-4">
+          <details id="offer-compare-details" class="mt-5 rounded-lg border border-[#E8E2D5] bg-cream/50 p-4">
             <summary class="cursor-pointer font-extrabold text-sm text-tealDeep flex items-center justify-between gap-2 list-none">
               <span class="flex items-center gap-2 min-w-0"><i data-lucide="scale" class="w-4 h-4 text-terracotta shrink-0"></i> <span class="leading-snug">So sánh 2 Offer lương song song (Cả năm)</span></span>
               <span class="shrink-0 whitespace-nowrap text-xs font-bold px-2.5 py-1.5 rounded-lg bg-sand text-tealDeep">Mở / Đóng</span>
@@ -817,7 +794,7 @@
             <div class="mt-4 space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="bg-white rounded-xl border border-[#E8E2D5] p-3.5 space-y-2.5">
-                  <div class="text-xs font-extrabold uppercase tracking-wider text-tealDeep">Offer A (Hiện tại / Phương án 1)</div>
+                  <div class="text-xs font-extrabold tracking-normal text-tealDeep">Offer A (Hiện tại / Phương án 1)</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label for="cmp-a-gross" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Gross / tháng</label>
@@ -834,7 +811,7 @@
                   </select>
                 </div>
                 <div class="bg-white rounded-xl border border-[#E8E2D5] p-3.5 space-y-2.5">
-                  <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Offer B (Mới / Phương án 2)</div>
+                  <div class="text-xs font-extrabold tracking-normal text-terracotta">Offer B (Mới / Phương án 2)</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label for="cmp-b-gross" class="block text-[11px] font-bold text-slate-500 mb-1 whitespace-nowrap">Gross / tháng</label>
@@ -857,11 +834,11 @@
         </div>
 
         <!-- Part C: Compound Interest Calculator -->
-        <div data-budget-pane="compound" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6">
+        <div data-budget-pane="compound" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-5 space-y-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-sage bg-sageLight px-2.5 py-0.5 rounded-full">Đầu tư dài hạn</span>
+                <span class="text-xs font-bold tracking-normal text-sage bg-sageLight px-2.5 py-0.5 rounded-md">Đầu tư dài hạn</span>
                 <h2 class="text-xl font-extrabold text-tealDeep mt-1.5">3. Máy tính Lãi suất Kép</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Mô phỏng sức mạnh tích lũy đều đặn hàng tháng theo thời gian.</p>
               </div>
@@ -877,18 +854,18 @@
                 <div class="flex justify-between text-sm pt-2 border-t border-[#E8E2D5]"><span class="font-bold text-tealDeep">Tổng tài sản cuối kỳ:</span><strong id="ci-final-val" class="text-base font-extrabold text-terracotta">1.104.500.000 đ</strong></div>
               </div>
             </div>
-            <div class="lg:col-span-7 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5">
+            <div class="lg:col-span-7 bg-cream/60 rounded-lg border border-[#E8E2D5] p-5">
               <h3 class="font-bold text-tealDeep text-sm mb-3 text-center">Biểu đồ Tăng trưởng Tài sản qua các năm (Triệu VNĐ)</h3>
               <div class="relative h-72"><canvas id="compoundChart"></canvas></div>
             </div>
           </div>
         </div>
         <!-- Part D: Unemployment Insurance (BHTN 2026) Calculator -->
-        <div data-budget-pane="bhtn" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6">
+        <div data-budget-pane="bhtn" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-5 space-y-4">
               <div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Luật Việc làm 74/2025 · Từ 01/01/2026</span>
+                <span class="inline-block text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Luật Việc làm 74/2025 · Từ 01/01/2026</span>
                 <h2 class="text-xl font-extrabold text-tealDeep mt-1.5">4. Máy tính Trợ cấp Thất nghiệp (BHTN 2026)</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Ước tính mức hưởng 60% lương đóng BHTN (trần 5× lương tối thiểu vùng NĐ 293/2025) và số tháng được hưởng.</p>
               </div>
@@ -914,7 +891,7 @@
                 </div>
               </div>
             </div>
-            <div class="lg:col-span-7 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5 space-y-3">
+            <div class="lg:col-span-7 bg-cream/60 rounded-lg border border-[#E8E2D5] p-5 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="bg-white rounded-xl p-3.5 border border-[#E8E2D5]">
                   <div class="text-[11px] text-slate-500 font-semibold">Mức hưởng mỗi tháng</div>
@@ -936,10 +913,10 @@
           </div>
         </div>
         <!-- Part E: Debt Payoff Comparison (Snowball vs. Avalanche) -->
-        <div data-budget-pane="debt" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
+        <div data-budget-pane="debt" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Chiến lược thoát nợ khoa học</span>
+              <span class="text-xs font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-md">Chiến lược thoát nợ khoa học</span>
               <h2 class="text-xl font-extrabold text-tealDeep mt-1">5. So sánh Xóa nợ: Snowball vs. Avalanche</h2>
               <p class="text-xs text-slate-500 mt-0.5">Nhập các khoản nợ hiện tại và số tiền trả nợ hàng tháng để thấy ngay số tháng sạch nợ & tiền lãi tiết kiệm.</p>
             </div>
@@ -1000,15 +977,15 @@
                 </div>
               </div>
             </div>
-            <div class="lg:col-span-6 bg-cream/60 rounded-2xl border border-[#E8E2D5] p-4 space-y-3">
+            <div class="lg:col-span-6 bg-cream/60 rounded-lg border border-[#E8E2D5] p-4 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="bg-white rounded-xl p-3.5 border border-tealDeep/25 space-y-1">
-                  <div class="text-[11px] font-extrabold text-tealDeep uppercase">🏔 Avalanche (Lãi cao trước)</div>
+                  <div class="text-[11px] font-extrabold text-tealDeep uppercase">Avalanche (Lãi cao trước)</div>
                   <div id="debt-av-months" class="text-lg font-extrabold text-tealDeep">16 tháng</div>
                   <div class="text-xs text-slate-600">Tổng lãi: <strong id="debt-av-int">11.200.000 đ</strong></div>
                 </div>
                 <div class="bg-white rounded-xl p-3.5 border border-sage/40 space-y-1">
-                  <div class="text-[11px] font-extrabold text-emerald-800 uppercase">⛄ Snowball (Nhỏ nhất trước)</div>
+                  <div class="text-[11px] font-extrabold text-emerald-800 uppercase">Snowball (Nhỏ nhất trước)</div>
                   <div id="debt-sb-months" class="text-lg font-extrabold text-emerald-800">16 tháng</div>
                   <div class="text-xs text-slate-600">Tổng lãi: <strong id="debt-sb-int">12.400.000 đ</strong></div>
                 </div>
@@ -1021,7 +998,7 @@
 
       <!-- TOOL 4: EMERGENCY & FIRST AID QUICK GUIDE (RENDERED FROM CORE.JSON) -->
       <div id="tool-panel-sos" class="tool-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-[#E8E2D5] p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-lg border border-[#E8E2D5] p-4">
           <div class="text-xs text-slate-600"><strong class="text-tealDeep">Thẻ SOS nhanh:</strong> Chạm trực tiếp vào số tổng đài để gọi nhanh trên iPhone, hoặc in thẻ bỏ ví.</div>
           <button type="button" id="sos-print-btn" class="px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1.5 no-print">
             <i data-lucide="printer" class="w-3.5 h-3.5"></i> In Thẻ SOS bỏ túi
@@ -1031,18 +1008,18 @@
       </div>
       <!-- TOOL 5: READY-TO-USE TEMPLATES (1-CLICK COPY) -->
       <div id="tool-panel-templates" class="tool-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 space-y-3">
+        <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-extrabold text-tealDeep">Kho 32 Mẫu biểu Thực chiến (Điền nhanh & Copy 1 chạm)</h2>
               <p class="text-xs text-slate-500 mt-1">Lọc theo 6 nhóm nhu cầu, điền nhanh các trường <code>[...]</code> ngay trên thẻ rồi bấm <strong>Sao chép</strong> để gửi liền.</p>
             </div>
-            <span id="templates-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sageLight text-tealDeep">32 mẫu</span>
+            <span id="templates-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-sageLight text-tealDeep">32 mẫu</span>
           </div>
           <div id="templates-group-filters" class="flex flex-nowrap md:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <details id="tpl-autofill-bar" class="rounded-xl bg-cream border border-[#E8E2D5] px-3.5 py-2.5">
             <summary class="text-xs font-bold text-tealDeep cursor-pointer select-none flex items-center justify-between gap-2">
-              <span>⚡ Tự động điền thông tin cá nhân vào 32 mẫu (lưu cục bộ trên máy)</span>
+              <span>Tự động điền thông tin cá nhân vào 32 mẫu (lưu cục bộ trên máy)</span>
               <span id="tpl-autofill-status" class="text-[11px] font-semibold text-slate-500">Chưa đặt</span>
             </summary>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3">
@@ -1056,10 +1033,10 @@
         <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
       <!-- TOOL 6: INTERACTIVE FRAMEWORK BUILDER (NVC / STAR / SMART / BLUF / 5 WHYS) -->
-      <div id="tool-panel-builder" class="tool-panel hidden bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-5">
+      <div id="tool-panel-builder" class="tool-panel hidden bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Thực hành điền mẫu</span>
+            <span class="text-xs font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-md">Thực hành điền mẫu</span>
             <h2 class="text-xl font-extrabold text-tealDeep mt-1">Xưởng Ghép Khung (NVC · S.T.A.R · S.M.A.R.T · BLUF · 5 Whys)</h2>
             <p class="text-xs text-slate-500 mt-0.5">Điền ý rời rạc vào từng ô để tự động tạo đoạn văn hoàn chỉnh, chuyên nghiệp.</p>
           </div>
@@ -1078,7 +1055,7 @@
             </div>
             <div id="builder-fields" class="space-y-3"></div>
           </div>
-          <div class="lg:col-span-6 bg-cream rounded-2xl border border-[#E8E2D5] p-5 space-y-3">
+          <div class="lg:col-span-6 bg-cream rounded-lg border border-[#E8E2D5] p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-tealDeep">Thành phẩm hoàn chỉnh</h3>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -1095,10 +1072,10 @@
         </div>
       </div>
       <!-- TOOL 7: INTERACTIVE DECISION TREES (3 MAJOR LIFE CHOICES) -->
-      <div id="tool-panel-decision" class="tool-panel hidden bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-5">
+      <div id="tool-panel-decision" class="tool-panel hidden bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Trợ lý ra quyết định nhanh</span>
+            <span class="text-xs font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Trợ lý ra quyết định nhanh</span>
             <h2 class="text-xl font-extrabold text-tealDeep mt-1">12 Cây Quyết định Tương tác cho Ngã rẽ Lớn</h2>
             <p class="text-xs text-slate-500 mt-0.5">Trả lời 4 câu Có/Không khách quan để nhận khuyến nghị hành động rõ ràng kèm bài học liên quan.</p>
           </div>
@@ -1119,7 +1096,7 @@
             </div>
           </div>
         </div>
-        <div id="decision-stage" class="bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5 space-y-4"></div>
+        <div id="decision-stage" class="bg-cream/60 rounded-lg border border-[#E8E2D5] p-5 space-y-4"></div>
       </div>
     </section>
 
@@ -1127,7 +1104,7 @@
     <section id="view-assess" class="view-section hidden space-y-5">
       <div class="md:hidden pt-1"><h1 class="ios-large-title">Ôn tập</h1></div>
       <!-- iOS Segmented Control for Assess (v12.0 crisp 1-line labels) -->
-      <div id="assess-subnav" class="ios-segmented-bar grid grid-cols-4 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Chế độ ôn tập và đánh giá">
+      <div id="assess-subnav" class="ios-segmented-bar grid grid-cols-4 gap-1 p-1 rounded-lg bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Chế độ ôn tập và đánh giá">
         <button type="button" role="tab" data-assess-tab="flashcards" aria-selected="true" class="assess-subtab-btn is-active px-1.5 py-2 rounded-xl text-xs font-bold transition"><span class="sm:hidden">Thẻ SRS</span><span class="hidden sm:inline">Flashcards</span></button>
         <button type="button" role="tab" data-assess-tab="scenarios" aria-selected="false" class="assess-subtab-btn px-1.5 py-2 rounded-xl text-xs font-bold text-slate-600 transition"><span class="sm:hidden">Kịch bản</span><span class="hidden sm:inline">Mô phỏng</span></button>
         <button type="button" role="tab" data-assess-tab="quiz" aria-selected="false" class="assess-subtab-btn px-1.5 py-2 rounded-xl text-xs font-bold text-slate-600 transition"><span class="sm:hidden">Quiz</span><span class="hidden sm:inline">Trắc nghiệm</span></button>
@@ -1135,10 +1112,10 @@
       </div>
 
       <!-- Part 0: 192-Card Active Recall Flashcards Deck (v12.0 SM-2 + Swipe + Mobile Drawer) -->
-      <div data-assess-pane="flashcards" class="bg-white rounded-2xl border border-[#E8E2D5] p-4 sm:p-6 space-y-4">
+      <div data-assess-pane="flashcards" class="bg-white rounded-lg border border-[#E8E2D5] p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">SM-2 Thông minh · 192 Thẻ</span>
+            <span class="text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">SM-2 Thông minh · 192 Thẻ</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1 leading-tight">Kho Flashcards Ôn nhanh</h2>
             <p class="hidden sm:block text-xs text-slate-500 mt-0.5">Chạm để lật, vuốt phải (Đã nhớ) / vuốt trái (Ôn lại) hoặc chọn 4 mức SM-2 bên dưới.</p>
           </div>
@@ -1178,14 +1155,14 @@
           <div id="fc-click-area" class="fc-scene cursor-pointer select-none">
             <div id="fc-card-inner" class="fc-card w-full min-h-[192px] sm:min-h-[216px]">
               <!-- Front -->
-              <div class="fc-face absolute inset-0 bg-cream border-2 border-tealDeep/25 rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-sm">
-                <span id="fc-front-pillar" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sageLight text-tealDeep mb-2.5">Trụ cột</span>
+              <div class="fc-face absolute inset-0 bg-cream border-2 border-tealDeep/25 rounded-lg p-5 sm:p-6 flex flex-col items-center justify-center text-center">
+                <span id="fc-front-pillar" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-sageLight text-tealDeep mb-2.5">Trụ cột</span>
                 <h3 id="fc-front-title" class="text-base sm:text-xl font-extrabold text-tealDeep leading-snug">Tên mô hình</h3>
-                <p class="text-[11px] text-slate-500 mt-3">👆 Chạm lật · ← Vuốt ôn lại · Vuốt nhớ →</p>
+                <p class="text-[11px] text-slate-500 mt-3">Chạm lật · ← Vuốt ôn lại · Vuốt nhớ →</p>
               </div>
               <!-- Back -->
-              <div class="fc-face fc-back absolute inset-0 bg-tealDeep text-white rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-md">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-2">Công thức / Cốt lõi áp dụng</div>
+              <div class="fc-face fc-back absolute inset-0 bg-tealDeep text-white rounded-lg p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-md">
+                <div class="text-[11px] font-bold tracking-normal text-sky-200 mb-2">Công thức / Cốt lõi áp dụng</div>
                 <p id="fc-back-answer" class="text-sm sm:text-base leading-relaxed font-medium"></p>
                 <p id="fc-back-tip" class="text-xs text-amber-200 mt-2.5 italic"></p>
               </div>
@@ -1198,13 +1175,13 @@
               <span>↻ Quên</span><span id="fc-int-0" class="sm2-sub">1 ngày</span>
             </button>
             <button type="button" id="fc-mark-hard" data-sm2-q="1" class="fc-sm2-btn bg-amber-50 border border-amber-200 text-amber-800 hover:opacity-90">
-              <span>⚡ Khó</span><span id="fc-int-1" class="sm2-sub">2 ngày</span>
+              <span>Khó</span><span id="fc-int-1" class="sm2-sub">2 ngày</span>
             </button>
             <button type="button" id="fc-mark-known" data-sm2-q="2" class="fc-sm2-btn bg-emerald-600 text-white hover:bg-emerald-700">
-              <span>✓ Tốt</span><span id="fc-int-2" class="sm2-sub">3 ngày</span>
+              <span>Tốt</span><span id="fc-int-2" class="sm2-sub">3 ngày</span>
             </button>
             <button type="button" id="fc-mark-easy" data-sm2-q="3" class="fc-sm2-btn bg-tealDeep text-white hover:bg-tealMid">
-              <span>★ Dễ</span><span id="fc-int-3" class="sm2-sub">4 ngày</span>
+              <span>Dễ</span><span id="fc-int-3" class="sm2-sub">4 ngày</span>
             </button>
           </div>
 
@@ -1217,10 +1194,10 @@
 
       <!-- Part 1: 8-Pillar Wheel -->
       <div data-assess-pane="radar" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+        <div class="lg:col-span-6 bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-3 py-1 rounded-full">Bánh xe Kỹ năng Sống (8 Trụ cột)</span>
+              <span class="text-xs font-bold tracking-normal text-tealDeep bg-sageLight px-3 py-1 rounded-md">Bánh xe Kỹ năng Sống (8 Trụ cột)</span>
               <h2 class="text-xl font-extrabold text-tealDeep mt-2">Đánh giá Năng lực (1–10 điểm)</h2>
               <p class="text-xs text-slate-500 mt-1">Kéo thanh trượt hoặc làm Bài chẩn đoán hành vi 16 câu để chấm điểm Radar khách quan.</p>
             </div>
@@ -1228,19 +1205,19 @@
               Chẩn đoán khách quan (16 câu)
             </button>
           </div>
-          <div id="diagnostic-box" class="hidden rounded-2xl bg-cream border border-[#E8E2D5] p-4 space-y-3"></div>
+          <div id="diagnostic-box" class="hidden rounded-lg bg-cream border border-[#E8E2D5] p-4 space-y-3"></div>
           <div id="wheel-sliders" class="space-y-3"></div>
           <div id="wheel-recommendation" class="p-4 rounded-xl bg-cream border border-[#E8E2D5] text-xs text-slate-700 space-y-1.5"></div>
         </div>
 
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-3">
+        <div class="lg:col-span-6 bg-white rounded-lg border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h3 class="font-bold text-tealDeep text-lg">Biểu đồ Radar 8 Trụ cột</h3>
               <p id="wheel-snapshot-label" class="text-xs text-slate-500">Lưu mốc định kỳ để so sánh sự tiến bộ (nét đứt vs nét liền).</p>
             </div>
             <button type="button" id="wheel-save-snapshot-btn" class="v12-btn-44 px-3 py-1.5 rounded-xl bg-sageLight text-tealDeep text-xs font-bold hover:opacity-90 transition shrink-0">
-              📌 Lưu mốc hôm nay
+              Lưu mốc hôm nay
             </button>
           </div>
           <div class="relative h-72 my-2"><canvas id="assessRadarChart"></canvas></div>
@@ -1252,12 +1229,12 @@
       </div>
 
       <!-- Part 2: Multi-Step Branching Scenarios -->
-      <div data-assess-pane="scenarios" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
+      <div data-assess-pane="scenarios" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-3 py-1 rounded-full">Thực chiến 8/8 trụ cột · 64 kịch bản</span>
-              <span id="scenario-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800">Đã chinh phục: 0/64</span>
+              <span class="text-xs font-bold tracking-normal text-tealDeep bg-sageLight px-3 py-1 rounded-md">Thực chiến 8/8 trụ cột · 64 kịch bản</span>
+              <span id="scenario-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800">Đã chinh phục: 0/64</span>
             </div>
             <h2 class="text-xl font-extrabold text-tealDeep mt-2">Trình Mô phỏng Xử lý Tình huống Đời thực</h2>
             <p class="text-xs text-slate-500 mt-1">Phủ đủ 64/64 chuyên đề — xáo ngẫu nhiên lựa chọn mỗi phiên, xử lý 3 vòng phân nhánh liên tiếp.</p>
@@ -1277,20 +1254,20 @@
         <div class="h-scroll-wrap md-no-fade">
           <div id="scenario-selector" class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 pr-6 sm:pr-0 max-w-full"></div>
         </div>
-        <div id="scenario-stage" class="bg-cream/60 rounded-2xl border border-[#E8E2D5] p-4 sm:p-6"></div>
+        <div id="scenario-stage" class="bg-cream/60 rounded-lg border border-[#E8E2D5] p-4 sm:p-6"></div>
       </div>
 
       <!-- Part 3: 192-Question Situational Quiz -->
-      <div data-assess-pane="quiz" class="hidden bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
+      <div data-assess-pane="quiz" class="hidden bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-3 py-1 rounded-full">Trắc nghiệm Phản xạ · 192 Câu</span>
+            <span class="text-xs font-bold tracking-normal text-terracotta bg-orange-50 px-3 py-1 rounded-md">Trắc nghiệm Phản xạ · 192 Câu</span>
             <h2 class="text-xl font-extrabold text-tealDeep mt-2">Thử thách Phản xạ Kỹ năng Sống</h2>
             <p class="text-xs text-slate-500 mt-1">Phủ kín 100% 8 trụ cột (24 câu/trụ cột · 4 đáp án vùng xám) — thi toàn bộ 192 câu hoặc lọc riêng từng trụ cột.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="quiz-mode-select" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-tealDeep" aria-label="Chế độ trắc nghiệm">
-              <option value="quick15">⚡ 15 câu nhanh (ngẫu nhiên)</option>
+              <option value="quick15">15 câu nhanh (ngẫu nhiên)</option>
               <option value="full">Toàn bộ câu hỏi (xáo trộn)</option>
             </select>
             <select id="quiz-pillar-filter" aria-label="Lọc câu hỏi trắc nghiệm theo trụ cột" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700">
@@ -1299,7 +1276,7 @@
             <button type="button" id="quiz-restart-btn" class="px-4 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition">Làm lại bài test</button>
           </div>
         </div>
-        <div id="quiz-container" class="bg-cream/60 rounded-2xl border border-[#E8E2D5] p-5 sm:p-6"></div>
+        <div id="quiz-container" class="bg-cream/60 rounded-lg border border-[#E8E2D5] p-5 sm:p-6"></div>
       </div>
     </section>
 
@@ -1309,7 +1286,7 @@
       <div class="md:hidden pt-1"><h1 class="ios-large-title">Hồ sơ</h1></div>
       <div class="ios-reader-card sm:p-6 flex flex-wrap items-center justify-between gap-3">
         <div class="hidden sm:block">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-1 rounded-full">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-1 rounded-md">
             <i data-lucide="compass" class="w-3.5 h-3.5"></i> Hồ sơ &amp; Lộ trình cá nhân
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-tealDeep mt-2">Tiến độ, Lộ trình &amp; Minh bạch Nguồn</h2>
@@ -1337,7 +1314,7 @@
       </div>
 
       <!-- Backup Nudge Banner (v10.0) -->
-      <div id="backup-nudge-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="backup-nudge-banner" class="hidden rounded-lg bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-0.5 min-w-0 flex-1">
           <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
             <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i> Nhắc sao lưu tiến độ học tập
@@ -1351,7 +1328,7 @@
       </div>
 
       <!-- v13.0 iOS Safari 7-Day Storage Protection Hint (shown only when not installed as Standalone PWA) -->
-      <div id="ios-pwa-install-hint" class="hidden ios-quiet-banner rounded-2xl p-3.5 flex items-start gap-3">
+      <div id="ios-pwa-install-hint" class="hidden ios-quiet-banner rounded-lg p-3.5 flex items-start gap-3">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-tealDeep shrink-0 mt-0.5" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
         <div class="text-xs text-slate-600 leading-relaxed flex-1">
           <span class="font-bold text-tealDeep">Mẹo bảo vệ dữ liệu trên iPhone:</span> Safari có thể tự xóa dữ liệu trình duyệt sau 7 ngày không truy cập. Hãy bấm nút <strong>Chia sẻ</strong> ở đáy màn hình → <strong>Thêm vào MH chính</strong> để chạy toàn màn hình và giữ tiến độ an toàn.
@@ -1359,7 +1336,7 @@
       </div>
 
       <!-- iOS Segmented Control for Profile (v12.0 crisp 1-line labels) -->
-      <div id="profile-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-2xl bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Hồ sơ">
+      <div id="profile-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-lg bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Hồ sơ">
         <button type="button" role="tab" data-profile-tab="roadmap" aria-selected="true" class="profile-subtab-btn is-active px-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Lộ trình</button>
         <button type="button" role="tab" data-profile-tab="journal" aria-selected="false" class="profile-subtab-btn px-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition">Sổ tay</button>
         <button type="button" role="tab" data-profile-tab="badges" aria-selected="false" class="profile-subtab-btn px-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition">Huy hiệu<span class="hidden sm:inline"> &amp; Nguồn</span></button>
@@ -1367,9 +1344,12 @@
 
       <!-- PROFILE PANE 1: ROADMAP -->
       <div data-profile-pane="roadmap" class="space-y-6">
+      <!-- v15.0: Pillar Mastery & SM-2 Weak-Spot Insights -->
+      <div id="profile-insights-card" class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6"></div>
+
       <!-- Dashboard Summary Strip -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-5">
+        <div class="lg:col-span-5 bg-white rounded-lg border border-[#E8E2D5] p-6 flex flex-col justify-between space-y-5">
           <div>
             <div class="flex items-center justify-between mb-2">
               <h2 class="font-bold text-tealDeep text-lg flex items-center gap-2">
@@ -1379,7 +1359,7 @@
             </div>
             <p class="text-xs text-slate-500">Duy trì chuỗi ngày học và đánh dấu hoàn thành từng chuyên đề để xây dựng năng lực bền vững.</p>
             <div class="w-full h-3 bg-sand rounded-full overflow-hidden mt-4">
-              <div id="home-progress-bar" class="h-full bg-gradient-to-r from-tealDeep to-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="home-progress-bar" class="h-full bg-gradient-to-r from-tealDeep to-sage rounded-md transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
 
@@ -1413,7 +1393,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E8E2D5] p-6">
+        <div class="lg:col-span-7 bg-white rounded-lg border border-[#E8E2D5] p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="font-bold text-tealDeep text-lg">Bản đồ Cân bằng 8 Trụ cột</h2>
@@ -1431,10 +1411,10 @@
 
 
       <!-- Personalized 7-Day Action Plan (NEW IN PHASE 3) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Cá nhân hóa theo biểu đồ Radar</span>
+            <span class="text-[11px] font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-md">Cá nhân hóa theo biểu đồ Radar</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thử thách 7 Ngày Ưu tiên</h2>
             <p id="plan-subtitle" class="text-xs text-slate-500 mt-0.5">Tự động thiết kế dựa trên 2 trụ cột có điểm thấp nhất của bạn (15 phút thực hành mỗi ngày).</p>
           </div>
@@ -1451,17 +1431,17 @@
       </div>
 
       <!-- Phase 3 : Guided Practice Tracks (14-30 Days with Pre/Post KPI) -->
-      <div id="guided-tracks-section" class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+      <div id="guided-tracks-section" class="bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-full">Chương trình Thực hành 14–30 Ngày</span>
+            <span class="text-[11px] font-semibold text-terracotta bg-terracotta/10 px-2.5 py-0.5 rounded-md">Chương trình Thực hành 14–30 Ngày</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Lộ trình Thực chiến có Điểm đo Đầu vào – Đầu ra</h2>
             <p class="text-xs text-slate-500 mt-0.5">Chọn 1 mục tiêu trọng tâm, tự chấm điểm trước khi bắt đầu và theo dõi tiến bộ đo được sau 14–30 ngày.</p>
           </div>
           <div id="track-overall-badge" class="text-xs font-bold text-tealDeep bg-sageLight px-3 py-1.5 rounded-lg">4 chương trình chuyên sâu</div>
         </div>
         <div id="guided-tracks-tabs" class="flex flex-wrap gap-2"></div>
-        <div id="guided-track-stage" class="rounded-2xl bg-cream/70 border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
+        <div id="guided-track-stage" class="rounded-lg bg-cream/70 border border-[#E8E2D5] p-4 sm:p-5 space-y-4"></div>
       </div>
 
       </div>
@@ -1469,10 +1449,10 @@
       <!-- PROFILE PANE 2: JOURNAL -->
       <div data-profile-pane="journal" class="hidden space-y-6">
       <!-- Guided Weekly Review -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Phản chiếu 5 phút cuối tuần</span>
+            <span class="text-[11px] font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Phản chiếu 5 phút cuối tuần</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Sổ Tổng kết Tuần (Weekly Review)</h2>
             <p class="text-xs text-slate-500 mt-0.5">Lưu lại tiến bộ mỗi tuần để biến 64 chuyên đề thành thay đổi hành vi thực sự.</p>
           </div>
@@ -1498,10 +1478,10 @@
       </div>
 
       <!-- Centralized Notes & Micro-Action Journal (v8.1) -->
-      <div id="profile-journal-section" class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div id="profile-journal-section" class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-full">Kho đúc kết cá nhân</span>
+            <span class="text-xs font-bold tracking-normal text-tealDeep bg-sageLight px-2.5 py-0.5 rounded-md">Kho đúc kết cá nhân</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Sổ tay Ghi chú &amp; Bài tập Vi mô đã làm</h2>
             <p class="text-xs text-slate-500 mt-0.5">Tập hợp toàn bộ ghi chú và bài tập 2 phút bạn đã hoàn thành trong 64 chuyên đề.</p>
           </div>
@@ -1515,10 +1495,10 @@
       <!-- PROFILE PANE 3: BADGES & SOURCES -->
       <div data-profile-pane="badges" class="hidden space-y-6">
       <!-- 8-Pillar Mastery Badges -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Chứng nhận năng lực thực chất</span>
+            <span class="text-[11px] font-bold tracking-normal text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-md">Chứng nhận năng lực thực chất</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Huy hiệu Thành thạo 8 Trụ cột</h2>
             <p class="text-xs text-slate-500 mt-0.5">Mở khóa Huy hiệu từng trụ cột khi hoàn thành đủ: <strong>8/8 bài học</strong> + <strong>8/8 Flashcards đã thuộc</strong> + <strong>≥80% trắc nghiệm trụ cột</strong>.</p>
           </div>
@@ -1530,14 +1510,14 @@
       </div>
 
       <!-- Official Sources & Annual Verification Log (PRODUCTION UPGRADE) -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D5] p-6 space-y-4">
+      <div class="bg-white rounded-lg border border-[#E8E2D5] p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Kiểm định & Bảo trì dài hạn</span>
+            <span class="text-[11px] font-bold tracking-normal text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">Kiểm định & Bảo trì dài hạn</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-tealDeep mt-1">Nguồn Văn bản Chính thống & Lịch Rà soát Hàng năm</h2>
             <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ kiến thức kỹ năng bền vững và các thông số pháp lý – y khoa cần đối chiếu định kỳ vào tháng 1 mỗi năm.</p>
           </div>
-          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">✓ Mốc rà soát: 12/2026</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-md">Mốc rà soát: 12/2026</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
@@ -1568,7 +1548,7 @@
 
   <!-- ==================== ENHANCED LESSON READER MODAL (iOS SHEET + THUMB-ZONE FOOTER) ==================== -->
   <div id="lesson-modal" role="dialog" aria-modal="true" aria-label="Chi tiết chuyên đề" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm overflow-y-auto p-0 sm:p-5">
-    <div id="lesson-modal-sheet" class="max-w-4xl mx-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#E8E2D5] overflow-clip mt-2 sm:my-3 min-h-screen sm:min-h-0 flex flex-col">
+    <div id="lesson-modal-sheet" class="max-w-4xl mx-auto bg-white rounded-t-3xl sm:rounded-xl shadow-2xl border border-[#E8E2D5] overflow-clip mt-2 sm:my-3 min-h-screen sm:min-h-0 flex flex-col">
       <div id="lesson-modal-drag-handle" class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#E8E2D5] rounded-t-3xl">
         <div class="sm:hidden flex justify-center pt-2 pb-1"><div class="w-10 h-1 rounded-full bg-slate-300"></div></div>
         <div class="w-full h-1 bg-sand">
@@ -1582,9 +1562,9 @@
             <div class="min-w-0 flex-1">
               <div id="modal-toolbar-title" class="text-xs sm:text-sm font-bold text-tealDeep truncate">Chuyên đề</div>
               <div class="flex items-center gap-1.5 mt-0.5">
-                <span id="modal-pillar-badge" class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sageLight text-tealDeep">Trụ cột</span>
-                <span id="modal-level-badge" class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-sand text-slate-700">Cơ bản</span>
-                <span id="modal-freshness-badge" class="hidden shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">2026</span>
+                <span id="modal-pillar-badge" class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sageLight text-tealDeep">Trụ cột</span>
+                <span id="modal-level-badge" class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-md bg-sand text-slate-700">Cơ bản</span>
+                <span id="modal-freshness-badge" class="hidden shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">2026</span>
               </div>
             </div>
           </div>
@@ -1595,7 +1575,7 @@
             <button id="modal-more-btn" type="button" class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 text-tealDeep hover:bg-sand transition" aria-label="Tùy chọn bài học" aria-expanded="false" aria-controls="modal-more-menu">
               <i data-lucide="more-horizontal" class="w-5 h-5"></i>
             </button>
-            <div id="modal-more-menu" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-3 space-y-2.5 z-30 no-print">
+            <div id="modal-more-menu" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-lg border border-[#E8E2D5] shadow-xl p-3 space-y-2.5 z-30 no-print">
               <div class="space-y-1.5 pb-2 border-b border-[#E8E2D5]">
                 <div class="text-[11px] font-semibold text-slate-500">Giao diện đọc</div>
                 <div class="ios-theme-segmented grid grid-cols-4 gap-1" role="group" aria-label="Chuyển giao diện đọc nhanh">
@@ -1609,25 +1589,8 @@
                 <span>Cỡ chữ</span>
                 <div class="flex items-center bg-sand rounded-lg p-0.5 text-[11px] font-bold">
                   <button type="button" data-fscale="sm" class="fscale-btn px-2.5 py-1 rounded-md text-slate-600">A-</button>
-                  <button type="button" data-fscale="md" class="fscale-btn px-2.5 py-1 rounded-md bg-white text-tealDeep shadow-sm">A</button>
+                  <button type="button" data-fscale="md" class="fscale-btn px-2.5 py-1 rounded-md bg-white text-tealDeep">A</button>
                   <button type="button" data-fscale="lg" class="fscale-btn px-2.5 py-1 rounded-md text-slate-600">A+</button>
-                </div>
-              </div>
-              <div class="space-y-2">
-                <div class="flex items-center gap-1.5">
-                  <button id="modal-audio-btn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold hover:opacity-90 transition flex items-center justify-center gap-1.5">
-                    <i data-lucide="headphones" class="w-4 h-4"></i> <span id="modal-audio-label">Nghe bài</span>
-                  </button>
-                  <select id="modal-audio-rate" aria-label="Tốc độ đọc bài học" class="px-2 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700" title="Tốc độ đọc">
-                    <option value="0.85">0.85×</option>
-                    <option value="1" selected>1×</option>
-                    <option value="1.25">1.25×</option>
-                    <option value="1.5">1.5×</option>
-                  </select>
-                </div>
-                <div id="modal-audio-nav" class="hidden grid grid-cols-2 gap-1.5">
-                  <button id="modal-audio-prev" type="button" class="px-2.5 py-1.5 rounded-lg bg-cream border border-[#E8E2D5] text-tealDeep text-xs font-bold hover:bg-sand transition">← Đoạn trước</button>
-                  <button id="modal-audio-next" type="button" class="px-2.5 py-1.5 rounded-lg bg-cream border border-[#E8E2D5] text-tealDeep text-xs font-bold hover:bg-sand transition">Đoạn sau →</button>
                 </div>
               </div>
               <button id="modal-tool-jump-btn" type="button" class="hidden w-full px-3 py-2 rounded-xl bg-sageLight text-tealDeep text-xs font-bold hover:opacity-90 transition items-center justify-center gap-1.5">
@@ -1639,23 +1602,14 @@
             </div>
           </div>
         </div>
-        <!-- v12.0 Live Audio Playback Bar -->
-        <div id="modal-audio-live-bar" class="hidden audio-live-bar no-print">
-          <span id="modal-audio-live-status" class="font-bold text-tealDeep truncate flex-1">Đang đọc...</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="modal-audio-bar-prev" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-tealDeep font-bold text-xs" aria-label="Đoạn trước">⏮</button>
-            <button id="modal-audio-bar-stop" type="button" class="px-2.5 py-1 rounded-lg bg-terracotta text-white font-bold text-xs">Dừng</button>
-            <button id="modal-audio-bar-next" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-tealDeep font-bold text-xs" aria-label="Đoạn sau">⏭</button>
-          </div>
-        </div>
       </div>
 
       <!-- Reader Body -->
       <div id="modal-body" class="p-5 sm:p-8 space-y-7 reader-scale-md"></div>
 
       <!-- Closed-Loop Next-Step Banner (shown after completing a lesson) -->
-      <div id="modal-completed-next-step" class="hidden mx-4 sm:mx-7 mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5 no-print">
-        <div class="text-xs font-extrabold text-emerald-900">🎉 Tuyệt vời! Bước tiếp theo để biến kiến thức thành phản xạ:</div>
+      <div id="modal-completed-next-step" class="hidden mx-4 sm:mx-7 mb-4 p-4 rounded-lg bg-emerald-50 border border-emerald-200 space-y-2.5 no-print">
+        <div class="text-xs font-extrabold text-emerald-900">Tuyệt vời! Bước tiếp theo để biến kiến thức thành phản xạ:</div>
         <div id="modal-pillar-mastery-progress" class="hidden text-xs font-semibold text-emerald-800 bg-white/80 border border-emerald-200 rounded-xl px-3 py-2"></div>
         <div class="flex flex-wrap gap-2">
           <button id="modal-next-flashcard-btn" type="button" class="px-3.5 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition">Ôn thẻ Flashcard bài này →</button>
@@ -1669,7 +1623,7 @@
         <button id="modal-prev-btn" type="button" class="v12-btn-44 px-3 sm:px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-sand transition flex items-center gap-1 shrink-0">
           <i data-lucide="arrow-left" class="w-4 h-4"></i> <span class="hidden sm:inline">Bài trước</span>
         </button>
-        <button id="modal-complete-btn" type="button" class="v12-btn-44 flex-1 sm:flex-none justify-center whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-xl bg-tealDeep text-white text-xs sm:text-sm font-bold hover:bg-tealMid transition flex items-center gap-1.5 shadow-sm">
+        <button id="modal-complete-btn" type="button" class="v12-btn-44 flex-1 sm:flex-none justify-center whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-xl bg-tealDeep text-white text-xs sm:text-sm font-bold hover:bg-tealMid transition flex items-center gap-1.5">
           <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i> <span><span class="sm:hidden">Hoàn thành bài</span><span class="hidden sm:inline">Đánh dấu đã hoàn thành</span></span>
         </button>
         <button id="modal-next-btn" type="button" class="v12-btn-44 px-3 sm:px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-sand transition flex items-center gap-1 shrink-0">
@@ -1681,7 +1635,7 @@
 
   <!-- ==================== DIAGRAM LIGHTBOX ZOOM MODAL (v7.1 iOS READABILITY) ==================== -->
   <div id="diagram-lightbox" role="dialog" aria-modal="true" aria-label="Phóng to sơ đồ minh họa" class="fixed inset-0 hidden backdrop-blur-md flex flex-col p-3 sm:p-5">
-    <div class="diagram-lightbox-inner flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 border border-[#E8E2D5] shadow-lg shrink-0">
+    <div class="diagram-lightbox-inner flex items-center justify-between gap-2 bg-white rounded-lg px-3.5 py-2.5 border border-[#E8E2D5] shadow-lg shrink-0">
       <div class="min-w-0 flex-1">
         <div id="diagram-lightbox-title" class="text-xs sm:text-sm font-extrabold text-tealDeep truncate">Sơ đồ minh họa</div>
         <div class="text-[11px] text-slate-500">Kéo ngang để xem chi tiết trên điện thoại</div>
@@ -1696,7 +1650,7 @@
         </button>
       </div>
     </div>
-    <div id="diagram-lightbox-viewport" class="diagram-lightbox-inner diagram-zoom-viewport flex-1 mt-3 rounded-2xl p-3 sm:p-5">
+    <div id="diagram-lightbox-viewport" class="diagram-lightbox-inner diagram-zoom-viewport flex-1 mt-3 rounded-lg p-3 sm:p-5">
       <div id="diagram-lightbox-canvas" class="mx-auto"></div>
     </div>
     <div id="diagram-lightbox-caption" class="diagram-lightbox-inner text-center text-xs italic mt-2.5 px-2 shrink-0"></div>
@@ -1704,7 +1658,7 @@
 
   <!-- ==================== BACKUP / RESTORE MODAL ==================== -->
   <div id="backup-modal" role="dialog" aria-modal="true" aria-label="Sao lưu và khôi phục dữ liệu" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-lg w-full bg-white rounded-3xl shadow-2xl border border-[#E8E2D5] p-6 space-y-5">
+    <div class="max-w-lg w-full bg-white rounded-xl shadow-2xl border border-[#E8E2D5] p-6 space-y-5">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-tealDeep flex items-center gap-2">
           <i data-lucide="database" class="w-5 h-5 text-terracotta"></i> Sao lưu & Khôi phục Dữ liệu
@@ -1712,8 +1666,12 @@
         <button type="button" id="backup-close-btn" class="v12-icon-btn p-1.5 rounded-lg bg-sand text-tealDeep" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        Xuất toàn bộ tiến độ 64 bài học, thẻ Flashcards SM-2, lộ trình 7 ngày, mốc Radar, ghi chú cá nhân và danh sách công việc ra tệp JSON để sao lưu an toàn.
+        Xuất toàn bộ tiến độ 64 bài học, thẻ Flashcards SM-2, lộ trình 7 ngày, mốc Radar, ghi chú cá nhân và danh sách công việc ra tệp JSON. Dữ liệu còn được sao chép dự phòng tự động vào IndexedDB &amp; đồng bộ nhiều tab.
       </p>
+      <div class="space-y-1.5">
+        <label for="backup-passphrase" class="block text-xs font-bold text-slate-700">Mật khẩu mã hóa AES-256-GCM (tùy chọn):</label>
+        <input id="backup-passphrase" type="password" autocomplete="off" placeholder="Để trống nếu xuất JSON thường · Nhập mật khẩu để mã hóa/giải mã" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-tealMid/30" />
+      </div>
       <div class="flex flex-wrap gap-2.5">
         <button type="button" id="backup-export-btn" class="v12-btn-44 px-4 py-2 rounded-xl bg-tealDeep text-white text-xs font-bold hover:bg-tealMid transition flex items-center gap-1.5">
           <i data-lucide="download" class="w-4 h-4"></i> Tải tệp sao lưu (.json)
@@ -1731,7 +1689,11 @@
       <div class="space-y-2 pt-2 border-t border-[#E8E2D5]">
         <label for="backup-import-text" class="block text-xs font-bold text-slate-700">Khôi phục từ mã JSON đã sao lưu:</label>
         <textarea id="backup-import-text" rows="4" placeholder="Dán chuỗi JSON sao lưu vào đây..." class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono"></textarea>
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="backup-import-file" class="v12-btn-44 px-3.5 py-2 rounded-xl bg-sand text-tealDeep text-xs font-bold cursor-pointer hover:opacity-90 transition inline-flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Chọn tệp .json từ máy / iCloud
+            <input id="backup-import-file" type="file" accept=".json,application/json" class="sr-only" />
+          </label>
           <button type="button" id="backup-import-btn" class="v12-btn-44 px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-bold hover:opacity-90 transition">Khôi phục dữ liệu</button>
         </div>
       </div>
@@ -1741,7 +1703,7 @@
   <!-- Footer -->
   <footer class="border-t border-[#E8E2D5] bg-white mt-12 pb-20 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v13.1 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
+      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v16.2 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
       <div>Tiến độ, chuỗi ngày học và ghi chú được lưu tự động trên thiết bị và có thể sao lưu iCloud/JSON.</div>
     </div>
   </footer>
@@ -1753,7 +1715,7 @@
 
   <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (v12.5) ==================== -->
   <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-20">
-    <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border border-[#E8E2D5] overflow-hidden">
+    <div class="max-w-xl w-full bg-white rounded-xl shadow-2xl border border-[#E8E2D5] overflow-hidden">
       <div class="p-3.5 sm:p-4 border-b border-[#E8E2D5] flex items-center gap-2.5">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
         <input id="global-search-input" type="search" autocomplete="off" aria-label="Tìm nhanh 64 bài học, tình huống, mẫu biểu" placeholder="Tìm nhanh 64 bài học, tình huống, mẫu biểu..." class="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none border-0 p-0" />
@@ -1767,10 +1729,10 @@
 
   <!-- ==================== ONBOARDING 1-STEP PERSONA MODAL (v12.0 Compact 2x3 Above-the-Fold) ==================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-modal-title">
-    <div class="bg-white rounded-3xl border border-[#E8E2D5] shadow-2xl max-w-2xl w-full overflow-y-auto p-4 sm:p-6 space-y-3.5" style="max-height:90vh">
+    <div class="bg-white rounded-xl border border-[#E8E2D5] shadow-2xl max-w-2xl w-full overflow-y-auto p-4 sm:p-6 space-y-3.5" style="max-height:90vh">
       <div class="flex items-start justify-between gap-2">
         <div class="space-y-0.5">
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-normal text-terracotta bg-orange-50 px-2.5 py-0.5 rounded-md">
             <i data-lucide="sparkles" class="w-3 h-3"></i> Cá nhân hóa 1 chạm
           </span>
           <h2 id="onboarding-modal-title" class="text-lg sm:text-2xl font-extrabold text-tealDeep leading-tight">Bạn đang ở giai đoạn nào?</h2>
@@ -1791,38 +1753,42 @@
   <nav id="ios-bottom-tab-bar" aria-label="Điều hướng chính trên điện thoại" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#E8E2D5] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] no-print">
     <div class="bottom-tab-grid max-w-lg mx-auto px-1.5 pt-1.5">
       <button type="button" data-nav="home" aria-label="Hôm nay" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
+        <span class="tab-pill px-2.5 py-1 rounded-md transition"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
         <span class="text-[10px] font-semibold leading-tight">Hôm nay</span>
       </button>
       <button type="button" data-nav="library" aria-label="Thư viện 64 chuyên đề" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+        <span class="tab-pill px-2.5 py-1 rounded-md transition"><i data-lucide="book-open" class="w-5 h-5"></i></span>
         <span class="text-[10px] font-semibold leading-tight">Thư viện</span>
       </button>
       <button type="button" data-nav="tools" aria-label="Công cụ thực hành" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="wrench" class="w-5 h-5"></i></span>
+        <span class="tab-pill px-2.5 py-1 rounded-md transition"><i data-lucide="wrench" class="w-5 h-5"></i></span>
         <span class="text-[10px] font-semibold leading-tight">Công cụ</span>
       </button>
       <button type="button" data-nav="assess" aria-label="Ôn tập và đánh giá" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="award" class="w-5 h-5"></i></span>
+        <span class="tab-pill px-2.5 py-1 rounded-md transition"><i data-lucide="award" class="w-5 h-5"></i></span>
         <span class="text-[10px] font-semibold leading-tight">Ôn tập</span>
       </button>
       <button type="button" data-nav="profile" aria-label="Hồ sơ và lộ trình" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 transition">
-        <span class="tab-pill px-2.5 py-1 rounded-full transition"><i data-lucide="compass" class="w-5 h-5"></i></span>
+        <span class="tab-pill px-2.5 py-1 rounded-md transition"><i data-lucide="compass" class="w-5 h-5"></i></span>
         <span class="text-[10px] font-semibold leading-tight">Hồ sơ</span>
       </button>
     </div>
   </nav>
 
-  <script src="./assets/js/modules/calculators.js"></script>
-  <script src="./assets/js/modules/decision-trees.js"></script>
-  <script src="./assets/js/modules/templates-sos.js"></script>
-  <script src="./assets/js/modules/scenarios.js"></script>
-  <script src="./assets/js/modules/mobile-diagrams.js"></script>
-  <script src="./assets/js/modules/gestures.js"></script>
-  <script src="./assets/js/modules/audio-reader.js"></script>
-  <script src="./assets/js/modules/backup-theme.js"></script>
-  <script src="./assets/js/modules/search-spotlight.js"></script>
-  <script src="./assets/js/modules/v12-enhancements.js"></script>
-  <script src="./assets/js/app.js"></script>
+  <script defer src="./assets/js/modules/calculators.js"></script>
+  <script defer src="./assets/js/modules/decision-trees.js"></script>
+  <script defer src="./assets/js/modules/templates-sos.js"></script>
+  <script defer src="./assets/js/modules/scenarios.js"></script>
+  <script defer src="./assets/js/modules/mobile-diagrams.js"></script>
+  <script defer src="./assets/js/modules/gestures.js"></script>
+  <script defer src="./assets/js/modules/backup-theme.js"></script>
+  <script defer src="./assets/js/modules/search-spotlight.js"></script>
+  <script defer src="./assets/js/modules/v12-enhancements.js"></script>
+  <script defer src="./assets/js/modules/framework-data.js"></script>
+  <script defer src="./assets/js/modules/state-store.js"></script>
+  <script defer src="./assets/js/modules/idb-sync.js"></script>
+  <script defer src="./assets/js/modules/crypto-backup.js"></script>
+  <script defer src="./assets/js/modules/progress-insights.js"></script>
+  <script defer src="./assets/js/app.js"></script>
 </body>
 </html>

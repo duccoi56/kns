@@ -6,8 +6,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#FAF7F0",
+  "background_color": "#F7F7F5",
+  "theme_color": "#F7F7F5",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -30,6 +30,67 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "lang": "vi",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "lifestyle",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Sơ cứu SOS",
+      "short_name": "SOS",
+      "description": "Mở nhanh sổ tay sơ cứu khẩn cấp và số hotline 1 chạm",
+      "url": "./index.html?tool=sos",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ôn Flashcards hôm nay",
+      "short_name": "Flashcards",
+      "description": "Ôn tập nhanh bộ thẻ ghi nhớ SM-2 đến hạn",
+      "url": "./index.html?view=assess",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Pomodoro 25 phút",
+      "short_name": "Pomodoro",
+      "description": "Khởi động phiên tập trung sâu không gián đoạn",
+      "url": "./index.html?tool=focus",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Thư viện 64 chuyên đề",
+      "short_name": "Thư viện",
+      "description": "Tra cứu nhanh 8 trụ cột và 64 chuyên đề kỹ năng sống",
+      "url": "./index.html?view=library",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

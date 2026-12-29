@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v12.5.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) with Keyboard Nav, Highlighting & Recents
+// Cẩm Nang Kỹ Năng Sống v13.2.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) with Keyboard Nav, Highlighting & Recents
 (function (global) {
   'use strict';
 
@@ -21,16 +21,76 @@
     } catch (e) {}
   }
 
+  function foldViChar(ch) {
+    return ch.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   function highlightMatch(text, query, escapeHtml) {
-    const safe = escapeHtml(text || '');
-    const q = String(query || '').trim();
-    if (!q || q.length < 2) return safe;
-    const escRe = escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    try {
-      return safe.replace(new RegExp(`(${escRe})`, 'gi'), '<mark class="spotlight-mark">$1</mark>');
-    } catch (e) {
-      return safe;
+    const raw = String(text || '');
+    const qRaw = String(query || '').trim();
+    if (!raw || !qRaw || qRaw.length < 2) return escapeHtml(raw);
+
+    // Map each folded character back to its original UTF-16 span in `raw`
+    let folded = '';
+    const mapStart = [];
+    const mapEnd = [];
+    for (let i = 0; i < raw.length; i++) {
+      const f = foldViChar(raw[i]);
+      for (let k = 0; k < f.length; k++) {
+        folded += f[k];
+        mapStart.push(i);
+        mapEnd.push(i + 1);
+      }
     }
+
+    const qFolded = foldViChar(qRaw).replace(/\s+/g, ' ').trim();
+    if (!qFolded || qFolded.length < 2) return escapeHtml(raw);
+
+    const terms = [qFolded];
+    const tokens = qFolded.split(' ').filter(t => t.length >= 2);
+    if (tokens.length > 1) {
+      tokens.forEach(t => { if (!terms.includes(t)) terms.push(t); });
+    }
+
+    const ranges = [];
+    terms.forEach(term => {
+      let pos = 0;
+      while (pos <= folded.length - term.length) {
+        const idx = folded.indexOf(term, pos);
+        if (idx === -1) break;
+        const origStart = mapStart[idx];
+        const origEnd = mapEnd[idx + term.length - 1];
+        if (origStart !== undefined && origEnd !== undefined) {
+          ranges.push([origStart, origEnd]);
+        }
+        pos = idx + term.length;
+      }
+    });
+
+    if (!ranges.length) return escapeHtml(raw);
+
+    // Merge overlapping or adjacent highlight intervals
+    ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const merged = [ranges[0]];
+    for (let i = 1; i < ranges.length; i++) {
+      const prev = merged[merged.length - 1];
+      const cur = ranges[i];
+      if (cur[0] <= prev[1] || /^\s+$/.test(raw.slice(prev[1], cur[0]))) {
+        if (cur[1] > prev[1]) prev[1] = cur[1];
+      } else {
+        merged.push(cur);
+      }
+    }
+
+    let out = '';
+    let cursor = 0;
+    merged.forEach(([s, e]) => {
+      if (s > cursor) out += escapeHtml(raw.slice(cursor, s));
+      out += '<mark class="spotlight-mark">' + escapeHtml(raw.slice(s, e)) + '</mark>';
+      cursor = e;
+    });
+    if (cursor < raw.length) out += escapeHtml(raw.slice(cursor));
+    return out;
   }
 
   function initUnifiedSearch(opts) {

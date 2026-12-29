@@ -1,0 +1,152 @@
+[
+  {
+    "term": "Ikigai",
+    "cat": "Cảm xúc",
+    "def": "Triết lý Nhật Bản tìm lẽ sống tại giao điểm 4 yếu tố: Điều bạn thích, Điều bạn giỏi, Điều thế giới cần và Điều tạo thu nhập."
+  },
+  {
+    "term": "Kỹ thuật S.T.O.P",
+    "cat": "Cảm xúc",
+    "def": "4 bước tạo khoảng dừng khi nóng giận: Stop (Dừng) – Take a breath (Thở sâu) – Observe (Quan sát) – Proceed (Hành động có chủ đích)."
+  },
+  {
+    "term": "Burnout (Kiệt sức)",
+    "cat": "Cảm xúc",
+    "def": "Trạng thái cạn kiệt thể chất và tinh thần kéo dài do căng thẳng công việc mãn tính không được giải tỏa, khác với mệt mỏi tạm thời."
+  },
+  {
+    "term": "Imposter Syndrome",
+    "cat": "Cảm xúc",
+    "def": "Hội chứng Kẻ mạo danh — tâm lý tự nghi ngờ năng lực bản thân và sợ bị phát hiện \"không đủ giỏi\" dù đã có thành tựu thực tế."
+  },
+  {
+    "term": "NVC (Giao tiếp Phi bạo lực)",
+    "cat": "Giao tiếp",
+    "def": "Mô hình 4 bước (Quan sát – Cảm xúc – Nhu cầu – Đề nghị) giúp góp ý thẳng thắn mà không phán xét hay gây phòng thủ."
+  },
+  {
+    "term": "Mô hình S.T.A.R",
+    "cat": "Giao tiếp",
+    "def": "Khung trả lời phỏng vấn bằng câu chuyện thực tế: Situation (Bối cảnh) – Task (Nhiệm vụ) – Action (Hành động của bạn) – Result (Kết quả số liệu)."
+  },
+  {
+    "term": "Thiên kiến Xác nhận",
+    "cat": "Tư duy",
+    "def": "Xu hướng não bộ chỉ tìm và tin thông tin ủng hộ định kiến sẵn có, bỏ qua bằng chứng trái chiều."
+  },
+  {
+    "term": "Sunk Cost (Chi phí chìm)",
+    "cat": "Tư duy",
+    "def": "Bẫy tâm lý cố theo đuổi một lựa chọn sai lầm chỉ vì tiếc thời gian, công sức hoặc tiền bạc đã lỡ bỏ ra trước đó."
+  },
+  {
+    "term": "5 Whys",
+    "cat": "Tư duy",
+    "def": "Kỹ thuật hỏi \"Tại sao?\" liên tiếp 3–5 tầng để đi từ triệu chứng bề nổi xuống nguyên nhân gốc rễ hệ thống."
+  },
+  {
+    "term": "Ruin Risk (Rủi ro phá sản)",
+    "cat": "Tư duy",
+    "def": "Loại rủi ro nếu xảy ra sẽ khiến bạn mất toàn bộ khả năng gượng dậy (không bao giờ được đánh cược)."
+  },
+  {
+    "term": "Ma trận Eisenhower",
+    "cat": "Thời gian",
+    "def": "Khung phân loại công việc theo 2 trục Khẩn cấp và Quan trọng thành 4 góc: Làm ngay – Lên lịch – Ủy thác – Loại bỏ."
+  },
+  {
+    "term": "Deep Work (Tập trung sâu)",
+    "cat": "Thời gian",
+    "def": "Trạng thái làm việc cường độ cao không bị gián đoạn giúp tạo ra giá trị chất lượng lớn trong thời gian ngắn."
+  },
+  {
+    "term": "Pomodoro",
+    "cat": "Thời gian",
+    "def": "Kỹ thuật quản lý sự tập trung theo chu kỳ 25 phút làm việc sâu xen kẽ 5 phút nghỉ hồi phục."
+  },
+  {
+    "term": "BLUF",
+    "cat": "Thời gian",
+    "def": "Bottom Line Up Front — nguyên tắc viết email/báo cáo đưa Kết luận hoặc Yêu cầu hành động lên ngay 2 dòng đầu tiên."
+  },
+  {
+    "term": "Quy tắc 50/30/20",
+    "cat": "Tài chính",
+    "def": "Phân bổ thu nhập thực nhận: 50% Nhu cầu thiết yếu, 30% Mong muốn cá nhân và 20% Tiết kiệm & Đầu tư."
+  },
+  {
+    "term": "Quỹ Khẩn Cấp",
+    "cat": "Tài chính",
+    "def": "Khoản tiền dự phòng thanh khoản cao tương đương 3–6 tháng chi tiêu thiết yếu để ứng phó biến cố mất việc hoặc ốm đau."
+  },
+  {
+    "term": "Quy tắc 72",
+    "cat": "Tài chính",
+    "def": "Công thức nhẩm nhanh số năm tài sản nhân đôi nhờ lãi suất kép: Lấy 72 chia cho tỷ suất sinh lời (%/năm)."
+  },
+  {
+    "term": "DCA (Trung bình giá)",
+    "cat": "Tài chính",
+    "def": "Chiến lược đầu tư một số tiền cố định đều đặn hàng tháng bất kể thị trường lên xuống để giảm rủi ro sai thời điểm."
+  },
+  {
+    "term": "Snowball vs. Avalanche",
+    "cat": "Tài chính",
+    "def": "Hai phương pháp xóa nợ: Snowball trả khoản nhỏ nhất trước lấy động lực; Avalanche trả khoản lãi suất cao nhất trước để tiết kiệm lãi tối đa."
+  },
+  {
+    "term": "Quy tắc 28/36",
+    "cat": "Tài chính",
+    "def": "Trần an toàn khi vay mua nhà: Trả nợ nhà tối đa 28% thu nhập tháng; tổng mọi khoản trả nợ tối đa 36% thu nhập tháng."
+  },
+  {
+    "term": "F.A.S.T (Đột quỵ)",
+    "cat": "Sức khỏe",
+    "def": "4 dấu hiệu nhận diện đột quỵ: Face (Méo mặt) – Arms (Yếu tay) – Speech (Nói ngọng) – Time (Gọi 115 ngay lập tức)."
+  },
+  {
+    "term": "D.R.S.A.B.C & CPR 30:2",
+    "cat": "Sức khỏe",
+    "def": "Quy trình sơ cứu chuẩn và tỷ lệ hồi sinh tim phổi: 30 lần ép tim (sâu 5–6cm, 100–120 lần/phút) xen kẽ 2 lần thổi ngạt (hoặc Hands-only CPR)."
+  },
+  {
+    "term": "Heimlich",
+    "cat": "Sức khỏe",
+    "def": "Thủ thuật ép bụng hướng vào trong và lên trên (ngay trên rốn) để đẩy dị vật khỏi đường thở khi nạn nhân bị hóc nghẹn."
+  },
+  {
+    "term": "2FA (Xác thực 2 lớp)",
+    "cat": "An toàn số",
+    "def": "Lớp bảo vệ thứ hai ngoài mật khẩu (mã OTP qua ứng dụng xác thực/sinh trắc học) giúp chống chiếm đoạt tài khoản."
+  },
+  {
+    "term": "SQ3R",
+    "cat": "Học tập",
+    "def": "5 bước đọc chủ động: Survey (Khảo sát) – Question (Đặt câu hỏi) – Read (Đọc) – Recite (Diễn đạt lại) – Review (Ôn tập)."
+  },
+  {
+    "term": "Active Recall & Spaced Rep.",
+    "cat": "Học tập",
+    "def": "Tự lục tìm câu trả lời trong trí nhớ (Gợi nhớ chủ động) kết hợp ôn lại theo chu kỳ 1–3–7–21 ngày (Lặp lại ngắt quãng)."
+  },
+  {
+    "term": "Hệ thống P.A.R.A",
+    "cat": "Học tập",
+    "def": "4 thư mục tổ chức tri thức số (Second Brain): Projects (Dự án) – Areas (Lĩnh vực) – Resources (Tài nguyên) – Archives (Lưu trữ)."
+  },
+  {
+    "term": "Lương Gross vs. Net",
+    "cat": "Pháp lý",
+    "def": "Gross là tổng thu nhập trước khi trừ bảo hiểm (10,5%) và thuế TNCN; Net là số tiền thực nhận về tài khoản hàng tháng."
+  },
+  {
+    "term": "Giảm trừ gia cảnh 2026",
+    "cat": "Pháp lý",
+    "def": "Theo Luật Thuế TNCN 109/2025/QH15 từ 2026: Bản thân được giảm trừ 15,5 triệu/tháng và mỗi người phụ thuộc 6,2 triệu/tháng (biểu 5 bậc)."
+  },
+  {
+    "term": "BHTN 2026 (Luật Việc làm 2025)",
+    "cat": "Pháp lý",
+    "def": "Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
+  }
+]

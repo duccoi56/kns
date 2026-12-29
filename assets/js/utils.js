@@ -77,17 +77,6 @@ function getCurrentWeekKey() {
   return localDateISO(d);
 }
 
-function getPreferredViVoice() {
-  try {
-    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-    if (!voices || !voices.length) return null;
-    return voices.find(v => /^vi[-_]VN$/i.test(v.lang))
-      || voices.find(v => /^vi/i.test(v.lang))
-      || null;
-  } catch (e) {
-    return null;
-  }
-}
 
 function buildAudioChunks(lesson) {
   const rawParts = [

@@ -1,21 +1,21 @@
 /* Cẩm Nang Kỹ Năng Sống v8.0.0 — Semantic CSS Variables, Zero-Spam Dark Mode & iOS PWA Styles */
 :root {
-  --bg-page: #FAF7F0;
+  --bg-page: #F7F7F5;
   --bg-surface: #FFFFFF;
   --bg-surface-alpha: rgba(255, 255, 255, 0.95);
-  --bg-subtle: #F2ECE1;
-  --bg-elevated: #FAF3E3;
-  --border-default: #E8E2D5;
-  --text-primary: #1E293B;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --accent-primary: #114B5F;
-  --accent-hover: #0D3B4B;
-  --accent-soft: #E8F1EC;
+  --bg-subtle: #EFEFEA;
+  --bg-elevated: #F2F2EE;
+  --border-default: #E2E2DC;
+  --text-primary: #14181F;
+  --text-secondary: #525B66;
+  --text-muted: #68707A;
+  --accent-primary: #0F4C5C;
+  --accent-hover: #0B3A47;
+  --accent-soft: #E6EFF1;
   --focus-ring: #0284C7;
-  --svg-bg: #FAF7F0;
+  --svg-bg: #F7F7F5;
   --svg-card: #FFFFFF;
-  --svg-text: #1E293B;
+  --svg-text: #14181F;
   --svg-muted: #64748B;
   --svg-border: #CBD5E1;
   --tint-emerald-bg: rgba(16, 185, 129, 0.16);
@@ -320,9 +320,8 @@ body input, body select, body textarea { font-size: 16px; }
 /* iOS Bottom Tab Bar */
 #ios-bottom-tab-bar {
   padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
-  background-color: rgba(250, 247, 240, 0.92);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background-color: rgba(247, 247, 245, 0.92);
+  /* backdrop-filter consolidated in Quiet iOS #ios-bottom-tab-bar rule */
 }
 html.dark #ios-bottom-tab-bar {
   background-color: rgba(11, 18, 32, 0.92);
@@ -883,8 +882,8 @@ html.sepia {
   --text-primary: #3B2F23;
   --text-secondary: #6B5845;
   --text-muted: #7C6853;
-  --accent-primary: #114B5F;
-  --accent-hover: #0D3B4B;
+  --accent-primary: #0F4C5C;
+  --accent-hover: #0B3A47;
   --accent-soft: #E5ECE2;
   --svg-bg: #F4ECD8;
   --svg-card: #FBF6EA;
@@ -1017,11 +1016,7 @@ html.sepia input, html.sepia select, html.sepia textarea { background-color: var
   #modal-more-menu .fscale-btn {
     min-width: 40px;
     min-height: 40px;
-  }
-  #modal-audio-rate {
-    min-height: 44px;
-  }
-  #onboarding-close-btn {
+  }#onboarding-close-btn {
     min-width: 44px;
     min-height: 44px;
   }
@@ -1179,19 +1174,7 @@ html.dark #back-to-top-fab, html.oled #back-to-top-fab {
 .offer-diff-positive { color: #059669; }
 .offer-diff-negative { color: #E11D48; }
 html.dark .offer-diff-positive { color: #6EE7B7; }
-html.dark .offer-diff-negative { color: #FDA4AF; }
-.audio-live-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  border-bottom: 1px solid var(--border-default);
-  background: var(--accent-soft);
-  font-size: 12px;
-}
-
-/* ==================== v12.5.0 POLISH: FULL WARM SEPIA PALETTE, SCROLL FADE END, DEBT MOBILE CARDS, SPOTLIGHT ==================== */
+html.dark .offer-diff-negative { color: #FDA4AF; }/* ==================== v12.5.0 POLISH: FULL WARM SEPIA PALETTE, SCROLL FADE END, DEBT MOBILE CARDS, SPOTLIGHT ==================== */
 
 /* 1. Complete Warm-Paper Sepia Tints (eliminates jarring cool/icy Light pastels on Sepia paper) */
 html.sepia {
@@ -1403,7 +1386,7 @@ html.dark.oled {
 
 /* 2. Quiet Translucent Top Header & Subtle SOS Button */
 header.sticky {
-  background-color: rgba(250, 247, 240, 0.84);
+  background-color: rgba(247, 247, 245, 0.86);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 0.5px solid var(--ios-hairline);
@@ -1446,7 +1429,7 @@ html.sepia .header-sos-btn {
 
 /* 3. Native iOS Bottom Tab Bar (No Material Pill, No Bounce, Translucent Glass) */
 #ios-bottom-tab-bar {
-  background-color: rgba(250, 247, 240, 0.86);
+  background-color: rgba(247, 247, 245, 0.88);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-top: 0.5px solid var(--ios-hairline);
@@ -1708,4 +1691,203 @@ html.dark .ios-theme-segmented .profile-theme-btn.is-active {
 #view-tools.is-tool-open #ios-tools-large-title,
 #view-tools.is-subtool-open #ios-tools-large-title {
   display: none;
+}
+
+/* ==================== v16.0: CONTEMPORARY FIELD MANUAL TOKENS & TYPOGRAPHY ==================== */
+:root {
+  --font-serif: ui-serif, 'New York', 'Iowan Old Style', 'Noto Serif', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Be Vietnam Pro', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --accent-signal: #B42318;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial serif voice for primary headings & lesson titles */
+h1, .ios-large-title, #modal-title, #view-home h2, #view-library h2, #view-tools h2, #view-assess h2, #view-profile h2 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+}
+
+/* Tabular figures for calculators, timers, SM-2 stats & scores */
+input[type="number"],
+#pomo-display,
+#breath-countdown,
+#stat-quiz-best,
+#home-percent-badge,
+#profile-insights-card,
+#tool-panel-budget {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optimal 65-72ch editorial measure in the Lesson Reader */
+#modal-body p,
+#modal-body li {
+  max-width: 68ch;
+  line-height: 1.72;
+}
+
+/* Neutralize default terracotta/cream AI-tell surfaces into crisp Prussian Teal & Alabaster */
+html:not(.dark):not(.sepia) .bg-cream {
+  background-color: var(--bg-page);
+}
+html:not(.dark):not(.sepia) .bg-sand {
+  background-color: var(--bg-subtle);
+}
+html:not(.dark):not(.sepia) .border-\[\#E8E2D5\] {
+  border-color: var(--border-default);
+}
+html:not(.dark):not(.sepia) .bg-terracotta {
+  background-color: var(--accent-primary);
+}
+html:not(.dark):not(.sepia) .text-terracotta {
+  color: var(--accent-primary);
+}
+html:not(.dark):not(.sepia) .bg-sageLight {
+  background-color: var(--accent-soft);
+}
+html:not(.dark):not(.sepia) .text-tealDeep {
+  color: var(--accent-primary);
+}
+html:not(.dark):not(.sepia) .bg-tealDeep {
+  background-color: var(--accent-primary);
+}
+
+/* ==================== v16.1: FIELD MANUAL LAYOUT ARCHITECTURE (ANTI-SAAS-BOX) ==================== */
+.ios-reader-card,
+.ios-grouped-list {
+  border-radius: 10px;
+  box-shadow: none;
+  border-color: var(--border-default);
+}
+
+/* Editorial hairline separation on tool cards & home sections instead of heavy drop shadows */
+.tool-hub-card,
+.view-section > .bg-white,
+.view-section [data-profile-pane] .bg-white {
+  box-shadow: none;
+}
+
+/* Crisp structural border hierarchy for modals vs inline surfaces */
+#lesson-modal-sheet,
+#backup-modal > div,
+#global-search-modal > div {
+  border-radius: 14px;
+  border: 1px solid var(--border-default);
+}
+
+/* Suppress generic SaaS card lift/bounce on hover; keep calm border-color feedback */
+.tool-hub-card:hover,
+.ios-grouped-row:hover {
+  transform: none;
+  border-color: var(--accent-primary);
+}
+
+/* ==================== v16.3: EDITORIAL SCHEMATIC SVG TOKENS (ALL 5 THEMES · WCAG AA) ==================== */
+:root {
+  --svg-grid-dot: rgba(20, 24, 31, 0.07);
+  --svg-primary: #0F4C5C;
+  --svg-primary-mid: #1A6B7C;
+  --svg-sage: #2D6A4F;
+  --svg-amber: #B45309;
+  --svg-warn: #9A3412;
+  --svg-danger: #B42318;
+  --svg-slate: #64748B;
+  --svg-tint-primary: #E6EFF1;
+  --svg-tint-sage: #E7F2EC;
+  --svg-tint-amber: #FAF3E0;
+  --svg-tint-rose: #FBEAE8;
+  --svg-tint-neutral: #EFEFEA;
+  --svg-ink-primary: #0F4C5C;
+  --svg-ink-sage: #1B4332;
+  --svg-ink-amber: #78350F;
+  --svg-ink-rose: #7F1D1D;
+  --svg-ink-neutral: #334155;
+}
+
+html.sepia {
+  --svg-bg: #F4ECD8;
+  --svg-card: #FAF5E8;
+  --svg-border: #D9CCA8;
+  --svg-grid-dot: rgba(74, 58, 36, 0.08);
+  --svg-tint-primary: #E7E4D1;
+  --svg-tint-sage: #E6EAD9;
+  --svg-tint-amber: #F2E5C6;
+  --svg-tint-rose: #F1DFD6;
+  --svg-tint-neutral: #EAE0C8;
+}
+
+html.dark {
+  --svg-grid-dot: rgba(226, 232, 240, 0.08);
+  --svg-primary: #38BDF8;
+  --svg-primary-mid: #0EA5E9;
+  --svg-sage: #34D399;
+  --svg-amber: #FBBF24;
+  --svg-warn: #FB923C;
+  --svg-danger: #F87171;
+  --svg-slate: #94A3B8;
+  --svg-tint-primary: rgba(56, 189, 248, 0.14);
+  --svg-tint-sage: rgba(52, 211, 153, 0.14);
+  --svg-tint-amber: rgba(251, 191, 36, 0.14);
+  --svg-tint-rose: rgba(248, 113, 113, 0.15);
+  --svg-tint-neutral: #1E293B;
+  --svg-ink-primary: #BAE6FD;
+  --svg-ink-sage: #A7F3D0;
+  --svg-ink-amber: #FDE68A;
+  --svg-ink-rose: #FECACA;
+  --svg-ink-neutral: #CBD5E1;
+}
+
+html.dark.oled {
+  --svg-bg: #000000;
+  --svg-card: #0D1117;
+  --svg-border: #262E3D;
+  --svg-tint-neutral: #11161F;
+}
+
+svg.diagram-svg {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  border-radius: 10px;
+}
+svg.diagram-svg text {
+  font-family: var(--font-sans);
+}
+
+/* v16.3: WCAG AA Solid Badge Fills (always >= 4.5:1 with #FFFFFF text across all 5 themes) & Diagram Typography */
+:root {
+  --svg-solid-primary: #0F4C5C;
+  --svg-solid-mid: #165B6D;
+  --svg-solid-sage: #2D6A4F;
+  --svg-solid-amber: #9A5B13;
+  --svg-solid-warn: #9A3412;
+  --svg-solid-danger: #B42318;
+}
+html.dark {
+  --svg-solid-primary: #135D70;
+  --svg-solid-mid: #1B6E84;
+  --svg-solid-sage: #266349;
+  --svg-solid-amber: #9A5B13;
+  --svg-solid-warn: #A33B17;
+  --svg-solid-danger: #B42318;
+}
+.diagram-svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== v16.3: EDITORIAL SCHEMATIC DIAGRAM SYSTEM (64 SVGs) ==================== */
+:root {
+  --svg-on-solid-sub: rgba(255, 255, 255, 0.88);
+}
+.diagram-svg {
+  shape-rendering: geometricPrecision;
+}
+.diagram-svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
