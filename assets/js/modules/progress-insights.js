@@ -1,4 +1,4 @@
-// Pillar Mastery & SM-2 Weak-Spot Insights Module — Cẩm Nang Kỹ Năng Sống v15.0.0
+// Pillar Mastery & SM-2 Weak-Spot Insights Module — Cẩm Nang Kỹ Năng Sống v16.4.0
 (function (global) {
   'use strict';
 

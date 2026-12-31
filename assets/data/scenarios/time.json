@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Bảo vệ Góc 2: Dành ít nhất 90 phút đầu ngày cho việc 'Quan trọng – Chưa khẩn cấp' trước khi mở hộp thư"
   },
   {
     "id": "sc-time-2",
@@ -547,7 +548,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Khối Tập trung Sâu: 1 mục tiêu duy nhất + Tắt mọi thông báo + 2–3 phiên Pomodoro liền mạch"
   },
   {
     "id": "sc-time-3",
@@ -822,7 +824,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "SMART → Lịch tuần: Biến mục tiêu quý thành 3 ưu tiên tuần và khóa thẳng vào khung giờ cụ thể trên lịch"
   },
   {
     "id": "sc-time-4",
@@ -1373,7 +1376,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Quản trị Năng lượng > Thời gian: Ghép việc khó nhất vào đỉnh sinh học + Phá băng trì hoãn bằng bước khởi đầu 5 phút"
   },
   {
     "id": "sc-time-6",
@@ -1648,7 +1652,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Họp gọn + Giao 5-Rõ: Mọi cuộc họp phải kết thúc bằng bảng W-W-W (Ai – Làm gì – Khi nào xong)"
   },
   {
     "id": "sc-time-7",
@@ -1923,7 +1928,8 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Quy tắc 3 lần (Eliminate → Simplify → Automate): Xóa việc thừa trước, chuẩn hóa bước lặp, rồi mới tự động hóa"
   },
   {
     "id": "sc-time-8",
@@ -2198,6 +2204,7 @@
         ]
       }
     },
-    "pillarId": "time"
+    "pillarId": "time",
+    "frameworkHint": "Kiến trúc Chú ý: Tắt thông báo không do người gửi trực tiếp + Khung giờ không màn hình 45–60 phút trước ngủ"
   }
 ]

@@ -27,7 +27,7 @@
         },
         {
           "title": "Bù nước chủ động & Kiểm tra sức khỏe định kỳ",
-          "desc": "Uống đều 1,8–2,2 lít nước/ngày (ưu tiên nước lọc, hạn chế trà sữa/nước ngọt đóng chai). Khám sức khỏe tổng quát 1 lần/năm để theo dõi huyết áp, đường huyết đói, mỡ máu và men gan."
+          "desc": "Uống đều 1,5–2 lít nước/ngày (tăng thêm khi vận động hoặc trời nóng) (ưu tiên nước lọc, hạn chế trà sữa/nước ngọt đóng chai). Khám sức khỏe tổng quát 1 lần/năm để theo dõi huyết áp, đường huyết đói, mỡ máu và men gan."
         }
       ],
       "doList": [
@@ -68,19 +68,19 @@
         "strong": "Ngủ 23h00 – 6h30 đều đặn; ăn sáng đủ đạm (2 quả trứng + bánh mì nguyên cám), trưa gọi thêm 1 phần rau luộc và ăn rau trước; đứng dậy đi lại 3 phút mỗi 60 phút ngồi và đi bộ nhanh 30 phút sau giờ làm."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"Nền tảng Sức khỏe: Giấc ngủ, Dinh dưỡng & Vận động\" — bắt đầu ngay từ bước: Khóa mỏ neo Giấc ngủ 7–8 tiếng theo nhịp sinh học.",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Đặt báo thức 'Chuẩn bị ngủ' cố định trước giờ đi ngủ 45 phút trên điện thoại và rót sẵn 1 ly nước lọc cho sáng mai.",
+        "deliverable": "1 khung giờ ngủ cố định 7–8 tiếng được cài nhắc tự động"
       },
       "related": [
         "time-5",
@@ -113,7 +113,7 @@
         },
         {
           "title": "Bước 3 — Sơ cứu Hóc dị vật ĐÚNG ĐỘ TUỔI (Cực kỳ quan trọng)",
-          "desc": "• Người lớn & Trẻ từ 1 tuổi trở lên (Heimlich): Khi nạn nhân không thể ho/nói/thở → Đứng sau ôm eo, đặt nắm tay ngay trên rốn dưới xương ức, giật mạnh vào trong & lên trên (chữ J) đến khi dị vật bật ra.\n• TRẺ DƯỚI 1 TUỔI (Vỗ lưng – Ấn ngực · TUYỆT ĐỐI KHÔNG dùng Heimlich): Đặt trẻ nằm sấp dọc theo cẳng tay bạn, đầu thấp hơn thân, đỡ chắc đầu–cằm → Dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai xương bả vai → Lật trẻ nằm ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng 2 ngón tay ấn ngực 5 cái (dưới đường nối hai núm vú, sâu ~4 cm). Lặp lại chu kỳ 5–5 đến khi dị vật bật ra hoặc trẻ khóc được."
+          "desc": "• Người lớn & Trẻ từ 1 tuổi trở lên (chuẩn AHA 2025 — luân phiên 5 vỗ lưng & 5 ép bụng Heimlich): Khi nạn nhân không thể ho/nói/thở → Cho nạn nhân cúi người về trước, dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai bả vai; nếu dị vật chưa ra thì đứng sau ôm eo, đặt nắm tay ngay trên rốn dưới xương ức, giật mạnh vào trong & lên trên (chữ J) 5 lần. Lặp lại chu kỳ 5–5 cho đến khi dị vật bật ra.\n• TRẺ DƯỚI 1 TUỔI (Vỗ lưng – Ấn ngực · TUYỆT ĐỐI KHÔNG dùng Heimlich): Đặt trẻ nằm sấp dọc theo cẳng tay bạn, đầu thấp hơn thân, đỡ chắc đầu–cằm → Dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai xương bả vai → Lật trẻ nằm ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng gốc 1 bàn tay ấn ngực 5 cái (chuẩn AHA 2025) (dưới đường nối hai núm vú, sâu ~4 cm). Lặp lại chu kỳ 5–5 đến khi dị vật bật ra hoặc trẻ khóc được."
         },
         {
           "title": "Bước 4 — Sơ cứu Bỏng nhiệt & Tư thế nằm nghiêng an toàn",
@@ -154,19 +154,19 @@
         "strong": "Đột quỵ: Gọi ngay 115, ghi chính xác giờ khởi phát triệu chứng, nới lỏng cổ áo và không cho uống bất cứ thứ gì. Trẻ <1 tuổi hóc dị vật: Lập tức thực hiện chu kỳ 5 lần vỗ lưng – 5 lần ấn ngực đúng tư thế đầu thấp hơn thân."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"Sơ cứu cơ bản & Quy trình D.R.S.A.B.C\" — bắt đầu ngay từ bước: Bước 1 — Quy trình đánh giá hiện trường D.R.S.A.B.C.",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Nhẩm nhanh 6 chữ D.R.S.A.B.C và kiểm tra vị trí hộp sơ cứu tại nhà (gạc vô trùng, băng cuộn, dung dịch sát khuẩn, nhiệt kế).",
+        "deliverable": "1 món đồ sơ cứu còn thiếu cần mua bổ sung ngay tuần này"
       },
       "related": [
         "health-4",
@@ -217,7 +217,7 @@
       ],
       "script": "Câu phản xạ vàng 5 giây khi bị hối thúc chuyển tiền/xác minh: \"Mình không bao giờ xử lý giao dịch hay cài ứng dụng qua cuộc gọi gấp. Mình sẽ cúp máy và tự gọi lại qua số tổng đài chính thức / số di động gốc để xác minh.\"",
       "refs": [
-        "Cục An toàn thông tin (Bộ TT&TT / Bộ KH&CN) — Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.khonggianmang.vn)",
+        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.khonggianmang.vn)",
         "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 - Bộ Công an) — Khuyến cáo phòng chống lừa đảo trực tuyến"
       ],
       "checklist": [
@@ -239,19 +239,19 @@
         "strong": "Cúp máy ngay khi nghe yêu cầu cài app ngoài kho chính thức hoặc gửi OTP; nhớ nguyên tắc cơ quan công an/nhà nước KHÔNG làm việc, không yêu cầu chuyển tiền xác minh qua điện thoại/Zalo; tự ra Công an phường hoặc kiểm tra trực tiếp trên ứng dụng VNeID tải từ App Store/Google Play."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"An toàn số & Phòng tránh Lừa đảo Trực tuyến\" — bắt đầu ngay từ bước: Khắc sâu Quy tắc 3 KHÔNG bất biến.",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Thống nhất ngay 1 'mật khẩu gia đình' bí mật với người thân để xác minh mỗi khi có cuộc gọi video/giọng nói mượn tiền khẩn cấp.",
+        "deliverable": "1 mật khẩu xác minh nội bộ chống lừa đảo Deepfake"
       },
       "related": [
         "health-8",
@@ -314,14 +314,14 @@
         "health-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Trong 3 tai nạn sinh hoạt gây tử vong nhanh nhất (chảy máu động mạch, điện giật, đuối nước), \"thời gian vàng\" chỉ tính bằng phút và nguyên tắc bất biến là Bảo vệ người cứu trước (Scene Safety) → Cắt nguyên nhân → Duy trì oxy & tuần hoàn theo chuẩn AHA/Chữ thập đỏ. Các mẹo truyền miệng (đắp thuốc lá cầm máu, vác dốc ngược chạy khi đuối nước) trực tiếp làm mất thời gian vàng và tăng tỷ lệ tử vong.",
       "contrast": {
@@ -330,8 +330,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"Sơ cứu Chảy máu nặng, Điện giật & Đuối nước\" — bắt đầu ngay từ bước: Chảy máu nặng: Băng ép trực tiếp liên tục.",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Xác định chính xác vị trí cầu dao tổng (CB) điện trong nhà và hướng dẫn tất cả thành viên cách ngắt nguồn an toàn khi có sự cố.",
+        "deliverable": "Cả nhà biết vị trí cầu dao tổng và nguyên tắc không chạm trực tiếp nạn nhân điện giật"
       },
       "related": [
         "health-2",
@@ -362,7 +362,7 @@
       "steps": [
         {
           "title": "Chuẩn bị Túi khẩn cấp 72 giờ (khi có cảnh báo bão)",
-          "desc": "Nước uống (2L/người/ngày), lương khô/đồ hộp, đèn pin + pin dự phòng sạc đầy, thuốc cá nhân + hộp sơ cứu, còi báo hiệu và túi chống nước đựng giấy tờ quan trọng."
+          "desc": "Nước uống (2–3 lít/người/ngày), lương khô/đồ hộp, đèn pin + pin dự phòng sạc đầy, thuốc cá nhân + hộp sơ cứu, còi báo hiệu và túi chống nước đựng giấy tờ quan trọng."
         },
         {
           "title": "An toàn khi mưa bão & ngập lụt đô thị",
@@ -370,7 +370,7 @@
         },
         {
           "title": "Lái xe phòng thủ: Quy tắc 3 giây & Điểm mù",
-          "desc": "Luôn giữ khoảng cách tối thiểu 3 giây với xe trước (tăng lên 4–5 giây khi trời mưa); tuyệt đối không đi song song hoặc tạt đầu xe tải/container (vùng điểm mù chết người)."
+          "desc": "Luôn giữ khoảng cách tối thiểu 3 giây với xe trước (tăng lên 5–6 giây — tối thiểu gấp đôi — khi trời mưa/đường trơn); tuyệt đối không đi song song hoặc tạt đầu xe tải/container (vùng điểm mù chết người)."
         },
         {
           "title": "Quy tắc vàng khi tham gia giao thông",
@@ -379,7 +379,7 @@
       ],
       "doList": [
         "Theo dõi cảnh báo thời tiết từ nguồn chính thống (Trung tâm Dự báo KTTV Quốc gia) trước chuyến đi xa.",
-        "Lưu sẵn số cứu hộ 114, 115 và số cứu hộ giao thông trên điện thoại."
+        "Lưu sẵn số khẩn cấp 112 (Tìm kiếm Cứu nạn Quốc gia), 114, 115 và số cứu hộ giao thông trên điện thoại."
       ],
       "dontList": [
         "Cố phóng xe máy/ô tô vượt qua đoạn đường ngập sâu quá nửa bánh xe hoặc nước chảy xiết.",
@@ -400,14 +400,14 @@
         "health-4"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Khi thiên tai (bão lớn, ngập lụt đô thị) hoặc tình huống giao thông bất ngờ xảy ra, phản ứng hoảng loạn làm thu hẹp tầm nhìn và khiến con người đưa ra quyết định theo đám đông. Chuẩn bị sẵn \"Túi khẩn cấp 72 giờ\" và thuộc lòng nguyên tắc Lái xe phòng thủ (quy tắc 3 giây, điểm mù xe tải/container, tuyệt đối không đi qua vùng nước ngập chảy xiết) biến phản ứng sinh tồn thành quy trình có sẵn.",
       "contrast": {
@@ -416,8 +416,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"Ứng phó Thiên tai (Bão lũ) & An toàn Giao thông\" — bắt đầu ngay từ bước: Chuẩn bị Túi khẩn cấp 72 giờ (khi có cảnh báo bão).",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Kiểm tra trong nhà đã có sẵn đèn pin, sạc dự phòng đầy pin và túi chống nước đựng bản sao giấy tờ quan trọng cho kịch bản 72 giờ chưa.",
+        "deliverable": "Danh sách 2–3 vật dụng còn thiếu cho túi sinh tồn 72 giờ"
       },
       "related": [
         "health-6",
@@ -493,19 +493,19 @@
         "[Duy trì hệ thống] Thực hành Kịch bản mô phỏng 11 (Báo cháy chung cư lúc 2h sáng) và hướng dẫn trẻ em/người lớn tuổi trong nhà cách cúi thấp khi có khói."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
+        "qaNote": "Nhóm rủi ro cao An toàn PCCC & Thoát nạn · Biên tập & đối chiếu nội bộ theo khuyến cáo Cục Cảnh sát PCCC và CNCH (114) & NFPA. Không thay thế lực lượng cứu hộ 114.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"An toàn Cháy nổ Chung cư – Nhà ống & Thoát nạn Khói độc\" — bắt đầu ngay từ bước: Bước 1 — Phòng ngừa tại gốc (Đặc biệt với nhà trọ & nhà ống).",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Đi bộ kiểm tra nhanh lối thang bộ thoát hiểm gần nhất ở chung cư/nhà ở và đảm bảo cửa thoát hiểm không bị chèn đồ cản trở.",
+        "deliverable": "1 lộ trình thoát nạn khói độc đã khảo sát thực tế cho cả gia đình"
       },
       "related": [
         "health-2",
@@ -538,7 +538,7 @@
       "steps": [
         {
           "title": "Trẻ < 1 tuổi Hóc dị vật — Chu kỳ 5 Vỗ lưng : 5 Ấn ngực",
-          "desc": "Khi trẻ tím tái, không khóc/ho được: Đặt trẻ nằm sấp dọc cẳng tay, đầu thấp hơn thân, tay đỡ chắc xương hàm (không bóp cổ) → Dùng gốc bàn tay vỗ 5 cái dứt khoát giữa hai xương bả vai → Lật ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng 2 ngón tay ấn ngực 5 cái (dưới đường nối hai núm vú, sâu ~4 cm). Lặp lại đến khi dị vật bật ra; nếu trẻ bất tỉnh, gọi 115 và ép tim CPR bằng 2 ngón tay."
+          "desc": "Khi trẻ tím tái, không khóc/ho được: Đặt trẻ nằm sấp dọc cẳng tay, đầu thấp hơn thân, tay đỡ chắc xương hàm (không bóp cổ) → Dùng gốc bàn tay vỗ 5 cái dứt khoát giữa hai xương bả vai → Lật ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng gốc 1 bàn tay ấn ngực 5 cái (dưới đường nối hai núm vú, sâu ~4 cm — chuẩn AHA 2025). Lặp lại đến khi dị vật bật ra; nếu trẻ bất tỉnh, gọi 115 và ép tim CPR nhũ nhi bằng gốc 1 bàn tay hoặc 2 ngón cái ôm ngực (chuẩn AHA 2025)."
         },
         {
           "title": "Trẻ Sốt cao Co giật — Bảo vệ đường thở, KHÔNG can thiệp thô bạo",
@@ -560,7 +560,8 @@
       "doList": [
         "Cắt nhỏ thực phẩm hình tròn/trơn (nho, cà chua bi, xúc xích, thạch rau câu, các loại hạt) theo chiều dọc cho trẻ dưới 4 tuổi.",
         "Lắp thanh vịn chống trượt trong nhà vệ sinh và đèn cảm ứng ban đêm dọc hành lang cho người cao tuổi (ngăn 70% tai nạn té ngã tại nhà).",
-        "Dán danh sách thuốc đang uống (đặc biệt thuốc chống đông, huyết áp, tiểu đường) của bố mẹ lớn tuổi ngay cánh tủ lạnh để đưa nhanh cho bác sĩ 115 khi cần."
+        "Dán danh sách thuốc đang uống (đặc biệt thuốc chống đông, huyết áp, tiểu đường) của bố mẹ lớn tuổi ngay cánh tủ lạnh để đưa nhanh cho bác sĩ 115 khi cần.",
+        "Cảnh giác Sốt xuất huyết (đặc biệt ngày 3–7 khi hạ sốt): nếu có dấu hiệu cảnh báo (đau bụng nhiều, nôn liên tục, chảy máu cam/chân răng, lừ đừ) đưa viện ngay — tuyệt đối KHÔNG dùng Aspirin, Ibuprofen hay nhóm NSAID vì tăng nguy cơ xuất huyết nặng."
       ],
       "dontList": [
         "TUYỆT ĐỐI KHÔNG làm thủ thuật ép bụng Heimlich cho trẻ dưới 1 tuổi.",
@@ -579,19 +580,19 @@
         "[Duy trì hệ thống] Rà soát 3 điểm nguy cơ trong nhà: thảm chống trượt nhà tắm, nắp che ổ điện/tủ thuốc xa tầm tay trẻ và kích thước đồ ăn của bé."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Y khoa · Biên tập & đối chiếu nội bộ theo khuyến cáo AHA, WHO & Hội Chữ thập đỏ. Không thay thế cấp cứu 115/bác sĩ.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Kiểm tra ngay trong 2 phút mức độ sẵn sàng của bản thân về \"Sơ cứu Đặc thù cho Trẻ nhỏ & Người cao tuổi\" — bắt đầu ngay từ bước: Trẻ < 1 tuổi Hóc dị vật — Chu kỳ 5 Vỗ lưng : 5 Ấn ngực.",
-        "deliverable": "1 hạng mục cụ thể bạn cần bổ sung hoặc điều chỉnh ngay hôm nay"
+        "prompt": "Ôn nhanh thao tác sơ cứu hóc dị vật chuẩn AHA 2025 (trẻ <1 tuổi: 5 vỗ lưng + 5 ấn ngực bằng gốc 1 bàn tay; ≥1 tuổi: 5 vỗ lưng + 5 ép bụng) và dán số 115 ở tủ lạnh.",
+        "deliverable": "Số cấp cứu 115 hiển thị rõ trong nhà và nắm chắc thao tác theo độ tuổi"
       },
       "related": [
         "health-2",
@@ -641,8 +642,8 @@
       ],
       "script": "Câu hỏi kiểm chứng khi nghi ngờ Deepfake: \"Mạng hơi giật, để mình tắt máy gọi lại số di động của bạn nhé. Trước khi chuyển khoản, đọc giúp mình mật khẩu nhà mình hôm Tết vừa rồi là gì?\"",
       "refs": [
-        "Cục An toàn thông tin (Bộ TT&TT) — Cẩm nang Phòng chống Lừa đảo Trực tuyến & Deepfake",
-        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05)"
+        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cẩm nang Phòng chống Lừa đảo Trực tuyến & Deepfake",
+        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 - Bộ Công an)"
       ],
       "checklist": [
         "[5 phút ngay] Nhắn hoặc gọi trực tiếp thống nhất 1 \"Mật khẩu Gia đình\" với cha mẹ và bạn đời.",
@@ -663,14 +664,14 @@
         "strong": "Hít sâu giữ bình tĩnh, cúp máy gọi thẳng vào số di động của con và gọi thêm cho giáo viên/đồng nghiệp của con, đồng thời yêu cầu xác nhận Mật khẩu Gia đình."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
-        "qaNote": "Nhóm an toàn số & phòng chống lừa đảo · Biên tập & đối chiếu nội bộ theo khuyến cáo Cục An toàn thông tin & A05 2026.",
+        "qaNote": "Nhóm an toàn số & phòng chống lừa đảo · Biên tập & đối chiếu nội bộ theo khuyến cáo Cục A05 (Bộ Công an) 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -722,9 +723,9 @@
     "health-5": {
       "before": "Trời mưa lớn ngập quá nửa bánh xe vẫn cố phóng xe máy chạy sát xe tải để qua nhanh.",
       "after": "Dừng lại tìm lộ trình cao hơn chờ nước rút, luôn giữ khoảng cách 3 giây và tránh tuyệt đối điểm mù xe tải lớn.",
-      "edge": "Khi có cảnh báo siêu bão/lũ quét, luôn tuân thủ lệnh sơ tán của chính quyền địa phương thay vì cố ở lại giữ tài sản.",
+      "edge": "Khi có cảnh báo siêu bão/lũ quét, luôn tuân thủ lệnh sơ tán của chính quyền địa phương thay vì cố ở lại giữ tài sản. Mùa mưa lũ cũng tăng nguy cơ rắn cắn (xử trí: giữ yên bất động chi bị cắn thấp hơn tim, trấn an và đưa tới viện ngay — tuyệt đối KHÔNG garô siết chặt, KHÔNG rạch hút nọc hay đắp lá) và sốt xuất huyết.",
       "whenNotToUse": "Không cố ở lại nhà để bảo vệ tài sản khi chính quyền đã phát lệnh sơ tán bắt buộc vùng ngập lụt/sạt lở; và không áp dụng kỹ năng tự cứu hộ nước xiết nếu bạn không có áo phao, dây neo và kỹ năng cứu hộ chuyên nghiệp.",
-      "vnCase": "Trước khi siêu bão đổ bộ miền Bắc, gia đình anh Phong chủ động chuẩn bị 'Túi khẩn cấp 72 giờ' (nước đóng chai 3 lít/người/ngày, pin sạc dự phòng đầy 100%, đèn pin, thuốc thiết yếu, bản sao giấy tờ bọc túi chống nước), gia cố cửa kính bằng băng keo chữ X, ngắt cầu dao nếu nước dâng gần ổ điện và tuyệt đối không chạy xe ra đường khi gió giật cấp 8 trở lên.",
+      "vnCase": "Trước khi siêu bão đổ bộ miền Bắc, gia đình anh Phong chủ động chuẩn bị 'Túi khẩn cấp 72 giờ' (nước đóng chai 2–3 lít/người/ngày, pin sạc dự phòng đầy 100%, đèn pin, thuốc thiết yếu, bản sao giấy tờ bọc túi chống nước), gia cố cửa kính bằng băng keo chữ X, ngắt cầu dao nếu nước dâng gần ổ điện và tuyệt đối không chạy xe ra đường khi gió giật cấp 8 trở lên.",
       "quickFormula": "Chuẩn bị 72 giờ trước bão + Quy tắc 3 giây khi lái xe: Không đi qua dòng nước chảy xiết ngập quá nửa bánh xe · KPI 7 ngày: kiểm tra đèn pin, sạc dự phòng và áo mưa phản quang trong cốp xe."
     },
     "health-6": {
@@ -740,8 +741,8 @@
       "after": "Sau sự cố, gia đình lắp thanh vịn + thảm chống trượt nhà tắm, đèn cảm biến tự bật khi xuống giường và ghi nhớ nguyên tắc \"bất động tại chỗ – gọi 115\" với mọi cú ngã đau háng hoặc đập đầu ở người cao tuổi.",
       "edge": "Với người cao tuổi đang uống thuốc chống đông máu (như Aspirin, Clopidogrel, Warfarin, Rivaroxaban), kể cả sau cú đập đầu trông có vẻ nhẹ và cụ vẫn tỉnh táo bình thường, vẫn NÊN đưa đi bác sĩ kiểm tra vì xuất huyết nội sọ có thể xuất hiện muộn sau 12–48 giờ.",
       "whenNotToUse": "Mọi tình huống trẻ sơ sinh dưới 3 tháng tuổi sốt từ 38°C trở lên, trẻ khó thở rút lõm lồng ngực, hoặc người cao tuổi đau ngực lan vai/vã mồ hôi đều là cấp cứu y khoa — cần đưa thẳng tới bệnh viện hoặc gọi 115 ngay.",
-      "vnCase": "Bé 2 tuổi ăn thạch bị hóc đột ngột, tím tái và không khóc thành tiếng được. Người mẹ nhớ ngay kỹ thuật Heimlich cho trẻ nhỏ: không móc họng mù (dễ đẩy dị vật sâu hơn), đặt trẻ nằm sấp dọc cẳng tay đầu thấp hơn thân, vỗ mạnh 5 cái dứt khoát vào giữa hai xương bả vai rồi lật ngửa ấn ngực 5 cái. Dị vật bật ra ở nhịp thứ 2 và bé khóc to trở lại.",
-      "quickFormula": "Sơ cứu Trẻ nhỏ & Người già: Dị vật đường thở → Vỗ lưng/Heimlich (không móc mù) · Đột quỵ người già → Nhận diện F.A.S.T và gọi 115 ngay (không cạo gió/chích máu ngón tay) · KPI 7 ngày: dán tờ hướng dẫn F.A.S.T & Heimlich trên tủ lạnh."
+      "vnCase": "Bé 9 tháng tuổi ăn dặm bị hóc đột ngột, tím tái và không khóc thành tiếng được. Người mẹ nhớ ngay quy trình sơ cứu hóc dị vật cho trẻ dưới 1 tuổi (tuyệt đối không dùng Heimlich): không móc họng mù (dễ đẩy dị vật sâu hơn), đặt trẻ nằm sấp dọc cẳng tay đầu thấp hơn thân, vỗ mạnh 5 cái dứt khoát vào giữa hai xương bả vai rồi lật ngửa ấn ngực 5 cái bằng gốc 1 bàn tay (chuẩn AHA 2025). Dị vật bật ra ở nhịp thứ 2 và bé khóc to trở lại.",
+      "quickFormula": "Sơ cứu Trẻ nhỏ & Người già: Hóc dị vật → Trẻ <1 tuổi: 5 vỗ lưng + 5 ấn ngực bằng gốc 1 bàn tay (KHÔNG Heimlich); ≥1 tuổi/người lớn: 5 vỗ lưng + 5 ép bụng (không móc mù) · Đột quỵ người già → Nhận diện F.A.S.T và gọi 115 ngay (không cạo gió/chích máu ngón tay) · KPI 7 ngày: dán tờ hướng dẫn F.A.S.T & sơ cứu hóc dị vật trên tủ lạnh."
     },
     "health-8": {
       "before": "Bác Minh (64 tuổi) nhận cuộc gọi video giả mặt cháu trai bị mất ví cần chuyển gấp 15 triệu, bác chuyển ngay vì thấy \"đúng mặt đúng giọng\" và mất toàn bộ số tiền.",

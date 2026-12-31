@@ -129,7 +129,7 @@
         "situation": "Không khí giữa bạn và sếp đang rất căng thẳng sau tin nhắn từ chối gay gắt. Bạn xử lý thế nào ngay lúc này để hạ nhiệt mà vẫn giữ được ranh giới hợp lý?",
         "choices": [
           {
-            "text": "Hạ giọng xin lỗi vì vừa nhắn vội, hẹn gửi 3 slide cốt lõi lúc 7h30 sáng mai và đủ 12 slide chi tiết lúc 11h.",
+            "text": "Hạ giọng xin lỗi vì vừa nhắn vội, hẹn gửi 3 slide cốt lõi lúc 7h30 sáng mai và 12 slide chi tiết còn lại lúc 11h.",
             "score": 9,
             "reply": "Xử lý xoay chuyển tình thế rất bản lĩnh! Bạn vừa thừa nhận lỗi giao tiếp nóng vội, vừa bảo vệ được buổi tối mà vẫn giải cứu được cuộc họp sáng mai.",
             "metrics": {
@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "Từ chối 3 phần: Ghi nhận nhu cầu + Nói 'Không' ngắn gọn không bịa lý do + Đề xuất hỗ trợ trong giới hạn (nếu có)"
   },
   {
     "id": "sc-salary",
@@ -547,7 +548,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "STAR + Số liệu: 30% Bối cảnh/Nhiệm vụ + 45% Hành động cá nhân + 25% Kết quả đo bằng %, tiền hoặc giờ"
   },
   {
     "id": "sc-managingup",
@@ -1098,7 +1100,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "Lắng nghe 3 bước: Ngắt sao nhãng → Diễn đạt lại cảm xúc & ý chính → Hỏi 'Bạn cần nghe hay cần giải pháp?'"
   },
   {
     "id": "sc-comm-2",
@@ -1373,7 +1376,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "Khung O-F-N-R (NVC): Quan sát không phán xét + Cảm xúc thật + Nhu cầu cốt lõi + Đề nghị cụ thể có mốc giờ"
   },
   {
     "id": "sc-comm-5",
@@ -1648,7 +1652,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "Tài chính chung minh bạch: 1 buổi họp 30 phút/tháng + Ngưỡng chi phải bàn trước + Tôn trọng quỹ riêng"
   },
   {
     "id": "sc-comm-7",
@@ -1923,7 +1928,8 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "1 Slide = 1 Thông điệp hành động: Tiêu đề nói luôn kết luận + Tối đa 1 biểu đồ tô màu điểm nhấn"
   },
   {
     "id": "sc-comm-8",
@@ -2198,6 +2204,7 @@
         ]
       }
     },
-    "pillarId": "comm"
+    "pillarId": "comm",
+    "frameworkHint": "Hybrid chuẩn mực: Tài liệu hóa thay vì truyền miệng + 1 đầu mối chịu trách nhiệm (DRI) + SLA phản hồi rõ ràng"
   }
 ]

@@ -15,7 +15,7 @@
       "steps": [
         {
           "title": "Kiểm tra 5 điểm chốt của Hợp đồng Lao động (BLLĐ 2019)",
-          "desc": "(1) Loại hợp đồng (xác định thời hạn tối đa 36 tháng hay không xác định thời hạn); (2) Thời gian thử việc (tối đa 60 ngày với trình độ CĐ trở lên, lương thử việc ≥ 85% lương chính); (3) Tổng lương Gross/Net và mức lương làm căn cứ đóng BHXH; (4) Thời gian làm việc & cách tính OT; (5) Điều khoản báo trước khi nghỉ (30 ngày với HĐ xác định thời hạn, 45 ngày với HĐ không xác định thời hạn)."
+          "desc": "(1) Loại hợp đồng (xác định thời hạn tối đa 36 tháng hay không xác định thời hạn); (2) Thời gian thử việc (tối đa 60 ngày với trình độ CĐ trở lên, lương thử việc ≥ 85% lương chính); (3) Tổng lương Gross/Net và mức lương làm căn cứ đóng BHXH; (4) Thời gian làm việc & cách tính OT; (5) Điều khoản báo trước khi nghỉ (3 ngày làm việc với HĐ xác định thời hạn dưới 12 tháng, 30 ngày với HĐ xác định thời hạn từ 12–36 tháng, 45 ngày với HĐ không xác định thời hạn)."
         },
         {
           "title": "Rà soát 6 điểm chốt của Hợp đồng Thuê nhà",
@@ -37,7 +37,7 @@
       ],
       "dontList": [
         "Ký vào hợp đồng còn để trống các mục số tiền, ngày tháng hoặc loại hợp đồng.",
-        "Giao bản gốc CCCD/Hộ chiếu/Bằng đại học cho người sử dụng lao động hoặc chủ nhà giữ (trái Điều 17 BLLĐ 2019).",
+        "Giao bản gốc CCCD/Hộ chiếu/Bằng đại học cho người sử dụng lao động giữ (trái Điều 17 BLLĐ 2019), hoặc giao bản gốc cho chủ nhà giữ (chỉ cho đối chiếu/chụp bản sao để đăng ký tạm trú).",
         "Đơn phương bỏ việc ngang không báo trước đúng luật (làm mất quyền hưởng Trợ cấp thất nghiệp BHTN)."
       ],
       "script": "Câu đề nghị chuyên nghiệp trước khi ký hợp đồng: \"Em rất mong muốn hợp tác/thuê phòng lâu dài. Cho em xin bản mềm/bản nháp hợp đồng đọc kỹ trong 24 giờ để thống nhất rõ các điều khoản [mức đóng BHXH / điều kiện hoàn cọc & đơn giá điện nước] rồi mình ký chính thức nhé!\"",
@@ -64,19 +64,19 @@
         "strong": "Kiểm tra CCCD chủ nhà, chuyển khoản cọc ghi rõ nội dung, ký hợp đồng ghi rõ đơn giá điện/nước + điều kiện hoàn cọc trong 3 ngày sau bàn giao, và gửi video hiện trạng phòng qua Zalo ngay ngày dọn vào."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Đọc hiểu Hợp đồng Lao động & Thuê nhà\" — bắt đầu ngay từ bước: Kiểm tra 5 điểm chốt của Hợp đồng Lao động (BLLĐ 2019).",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Mở lại bản mềm Hợp đồng lao động hoặc Hợp đồng thuê nhà hiện tại và kiểm tra ngay 2 mục: mức lương đóng BHXH và điều khoản báo trước/đặt cọc.",
+        "deliverable": "2 điều khoản trọng yếu đã được xác minh hoặc đánh dấu cần làm rõ"
       },
       "related": [
         "legal-2",
@@ -101,11 +101,11 @@
       "steps": [
         {
           "title": "Phân biệt Lương Gross và Lương Net",
-          "desc": "Gross là tổng thu nhập trước khi trừ 10,5% bảo hiểm bắt buộc (8% BHXH, 1,5% BHYT, 1% BHTN) và thuế TNCN."
+          "desc": "Gross là tổng thu nhập trước khi trừ 10,5% bảo hiểm bắt buộc (8% BHXH, 1,5% BHYT có trần 20× lương cơ sở 50,6 triệu; 1% BHTN có trần 20× lương tối thiểu vùng) và thuế TNCN."
         },
         {
           "title": "Giảm trừ gia cảnh mới từ năm 2026",
-          "desc": "Theo Luật Thuế TNCN 109/2025/QH15: Bản thân được giảm trừ 15,5 triệu/tháng (186 triệu/năm) và mỗi người phụ thuộc 6,2 triệu/tháng."
+          "desc": "Theo Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP: Bản thân được giảm trừ 15,5 triệu/tháng (186 triệu/năm), mỗi người phụ thuộc 6,2 triệu/tháng, và bổ sung giảm trừ chi phí y tế, giáo dục có hóa đơn chứng từ hợp lệ tối đa 47 triệu/năm."
         },
         {
           "title": "Biểu thuế lũy tiến 5 bậc (2026)",
@@ -118,7 +118,7 @@
       ],
       "doList": [
         "Dùng công cụ Quy đổi Gross → Net 2026 ngay trong mục Công cụ để kiểm tra phiếu lương.",
-        "Đăng ký người phụ thuộc hợp lệ trước ngày 31/12 hàng năm."
+        "Đăng ký người phụ thuộc hợp lệ trước ngày 31/12 hàng năm để tính giảm trừ qua công ty (hoặc bổ sung khi tự quyết toán thuế năm trước 30/04 (kỳ tính thuế 2026 lùi sang 04/05/2027 do nghỉ lễ))."
       ],
       "dontList": [
         "Nhận lương Net mà không kiểm tra mức đóng BHXH thực tế trên VssID.",
@@ -126,8 +126,9 @@
       ],
       "script": "Câu hỏi cho HR khi nhận offer: \"Mức lương đề nghị là Gross hay Net ạ? Mức lương đóng BHXH hàng tháng là toàn bộ lương hay mức cơ bản ạ?\"",
       "refs": [
-        "Luật Thuế TNCN số 109/2025/QH15 (Biểu 5 bậc & Giảm trừ 15,5tr/6,2tr)",
-        "Luật BHXH 2024 · Ứng dụng VssID & eTax Mobile"
+        "Luật Thuế TNCN số 109/2025/QH15 & Nghị định 253/2026/NĐ-CP (Biểu 5 bậc, Giảm trừ 15,5tr/6,2tr & Y tế/Giáo dục tối đa 47tr/năm)",
+        "Luật BHXH 2024 · Ứng dụng VssID & eTax Mobile",
+        "Nghị định 161/2026/NĐ-CP (mức lương cơ sở/tham chiếu 2,53 triệu từ 01/07/2026 → trần BHXH-BHYT 50,6 triệu)"
       ],
       "checklist": [
         "[5 phút ngay] Dùng Công cụ Gross ↔ Net 2026 (đã hỗ trợ chọn Vùng I–IV, mức đóng BH tùy chỉnh & phụ cấp miễn thuế) để kiểm tra lại phiếu lương tháng này.",
@@ -144,14 +145,14 @@
         "fin-1"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Nhiều người lao động mất hàng chục triệu đồng mỗi năm vì chỉ nhìn vào con số lương Net hoặc bỏ qua cơ chế tính lũy tiến từng phần. Từ kỳ tính thuế 2026 (Luật Thuế TNCN 109/2025/QH15), mức giảm trừ bản thân tăng lên 15,5 triệu/tháng, người phụ thuộc 6,2 triệu/tháng và biểu thuế rút còn 5 bậc; hiểu rõ mức đóng BHXH bắt buộc (10,5% NLĐ) giúp bạn kiểm soát đồng thời cả thu nhập hiện tại lẫn quyền lợi thai sản, ốm đau, hưu trí về sau.",
       "contrast": {
@@ -160,8 +161,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Hiểu đúng BHXH, BHYT & Thuế TNCN 2026\" — bắt đầu ngay từ bước: Phân biệt Lương Gross và Lương Net.",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Mở ứng dụng VssID đối chiếu quá trình đóng BHXH/BHTN 6 tháng gần nhất và kiểm tra số người phụ thuộc đã đăng ký trên eTax Mobile.",
+        "deliverable": "1 ảnh chụp xác nhận thời gian đóng BHXH và tình trạng người phụ thuộc"
       },
       "related": [
         "legal-1",
@@ -212,7 +213,7 @@
       ],
       "script": "Mẫu câu lệnh R.C.T.F an toàn: \"Đóng vai [chuyên gia X]. Bối cảnh: Tôi cần [mục tiêu] cho [đối tượng]. Nhiệm vụ: Hãy [hành động cụ thể] dựa trên dữ liệu đã ẩn danh sau: [...]. Định dạng: Bảng so sánh tối đa 4 cột, ngắn gọn, tiếng Việt chuẩn. Nếu thiếu dữ kiện, hãy hỏi lại tôi trước.\"",
       "refs": [
-        "Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) của Chính phủ về Bảo vệ dữ liệu cá nhân (Việt Nam)",
+        "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Quốc hội ban hành, hiệu lực 01/01/2026)",
         "UNESCO (2023) — Guidance for Generative AI in Education and Research",
         "NIST — AI Risk Management Framework (Khung quản trị rủi ro AI)"
       ],
@@ -237,19 +238,19 @@
         "strong": "Xóa sạch tên công ty/giá trị thật, dùng khung R.C.T.F nhờ AI chỉ ra 5 điểm rủi ro thường gặp cần lưu ý ở điều khoản phạt vi phạm, sau đó tự đối chiếu lại với Bộ luật Dân sự 2015 hoặc gửi bộ phận pháp chế xác nhận."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Ứng dụng AI hiệu quả, Đạo đức & Bảo mật\" — bắt đầu ngay từ bước: Ẩn danh dữ liệu tuyệt đối trước khi đưa vào AI (Privacy First).",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Kiểm tra phần Cài đặt dữ liệu (Data Controls) trên công cụ AI bạn hay dùng để tắt tùy chọn dùng lịch sử chat huấn luyện mô hình.",
+        "deliverable": "Cấu hình quyền riêng tư AI đã bật và quy tắc ẩn danh dữ liệu nhạy cảm"
       },
       "related": [
         "legal-8",
@@ -316,14 +317,14 @@
         "health-3"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Hệ sinh thái dịch vụ công số (VNeID mức độ 2, Cổng Dịch vụ công Quốc gia) giúp thay thế giấy tờ bản cứng và rút ngắn thời gian thủ tục, nhưng đi kèm rủi ro mạo danh cán bộ công an/thuế gọi điện yêu cầu cài ứng dụng giả mạo. Hiểu đúng quy trình xác thực chính thống kết hợp quyền khiếu nại theo Luật Bảo vệ quyền lợi người tiêu dùng giúp bạn vừa tiết kiệm thời gian vừa tự bảo vệ trước tranh chấp giao dịch.",
       "contrast": {
@@ -333,8 +334,8 @@
       "relatedTool": "sos",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Dịch vụ Công số (VNeID) & Quyền Người tiêu dùng\" — bắt đầu ngay từ bước: Tích hợp giấy tờ trên VNeID mức 2 an toàn.",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Mở VNeID kiểm tra mức định danh điện tử (Mức 2) và xác minh giấy tờ tích hợp (CCCD, BHYT, GPLX) đã hiển thị đầy đủ chưa.",
+        "deliverable": "Trạng thái tài khoản VNeID Mức 2 sẵn sàng dùng cho dịch vụ công trực tuyến"
       },
       "related": [
         "legal-8",
@@ -356,7 +357,7 @@
         "family"
       ],
       "flashQ": "Mức hưởng, thời hạn nộp hồ sơ và thời điểm nhận Trợ cấp thất nghiệp 2026 là gì?",
-      "flashA": "Nộp trong 3 tháng sau khi nghỉ · Hưởng 60% lương bình quân BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng, tối đa 26,55tr ở Vùng I) · Tính hưởng từ ngày làm việc thứ 11.",
+      "flashA": "Nộp trong 3 tháng sau khi nghỉ · Hưởng 60% lương bình quân BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng, tối đa 26,55tr ở Vùng I năm 2026; 28,5tr từ 01/01/2027) · Tính hưởng từ ngày làm việc thứ 11.",
       "summary": "Nắm trọn quyền lợi Bảo hiểm thất nghiệp mới nhất theo Luật Việc làm 2025 (hiệu lực 01/01/2026) và kế hoạch 60 ngày chuyển việc vững vàng.",
       "diagramType": "bhtn2026",
       "diagramCaption": "Quy trình & Quyền lợi Trợ cấp Thất nghiệp theo Luật Việc làm 2025 (từ 01/01/2026)",
@@ -367,7 +368,7 @@
         },
         {
           "title": "Nắm rõ mức hưởng & quyền lợi mới 2026",
-          "desc": "Bằng 60% bình quân lương đóng BHTN 6 tháng gần nhất (trần 5 lần lương tối thiểu vùng — tối đa 26,55 triệu/tháng ở Vùng I). Thời điểm hưởng rút ngắn còn từ ngày làm việc thứ 11 sau khi nộp đủ hồ sơ."
+          "desc": "Bằng 60% bình quân lương đóng BHTN 6 tháng gần nhất (trần 5 lần lương tối thiểu vùng — tối đa 26,55 triệu/tháng ở Vùng I năm 2026; từ 01/01/2027 tăng lên 28,5 triệu/tháng theo NĐ 399/2026/NĐ-CP). Thời điểm hưởng rút ngắn còn từ ngày làm việc thứ 11 sau khi nộp đủ hồ sơ."
         },
         {
           "title": "Tận dụng hỗ trợ học nghề + tiền ăn (Điểm mới 2026)",
@@ -402,14 +403,14 @@
         "fin-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Bảo hiểm thất nghiệp (BHTN) theo Luật Việc làm 2025 (hiệu lực 01/01/2026) là tấm đệm tài chính hợp pháp giúp bạn tránh phải nhận vội một công việc kém chất lượng khi mất việc. Tuy nhiên quyền lợi này gắn chặt với các mốc thời hạn cứng (nộp hồ sơ trong vòng 3 tháng kể từ ngày chấm dứt HĐLĐ, thông báo tìm kiếm việc làm hàng tháng) — chỉ cần trễ hạn hoặc thiếu quyết định nghỉ việc hợp lệ là mất quyền hưởng.",
       "contrast": {
@@ -419,8 +420,8 @@
       "relatedTool": "budget",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Trợ cấp Thất nghiệp (BHTN 2026) & Chuyển nghề An toàn\" — bắt đầu ngay từ bước: Kiểm tra 4 điều kiện hưởng (Luật Việc làm 2025).",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Kiểm tra tổng số tháng đóng BHTN chưa hưởng trên VssID và ước tính nhanh mức trợ cấp (60% lương BQ, trần 5× lương tối thiểu vùng) trong công cụ BHTN.",
+        "deliverable": "Con số dự phòng BHTN thực tế và mốc thời hạn 3 tháng nộp hồ sơ nếu nghỉ việc"
       },
       "related": [
         "legal-2",
@@ -447,7 +448,7 @@
         "fin-2"
       ],
       "flashQ": "Trần lãi suất cho vay dân sự theo Bộ luật Dân sự 2015 là bao nhiêu và 4 yếu tố bắt buộc của Giấy vay tiền hợp pháp là gì?",
-      "flashA": "Trần lãi suất vay dân sự tối đa là 20%/năm (khoảng 1,66%/tháng) theo Điều 468 BLDS 2015. Giấy vay tiền an toàn cần: (1) Đầy đủ họ tên, số CCCD, địa chỉ hai bên; (2) Số tiền bằng số & chữ + mục đích/lãi suất rõ ràng; (3) Thời hạn trả nợ cụ thể; (4) Chữ ký tươi/điểm chỉ kèm sao kê chuyển khoản ghi rõ nội dung \"Cho vay\".",
+      "flashA": "Trần lãi suất vay dân sự tối đa là 20%/năm (khoảng 1,67%/tháng) theo Điều 468 BLDS 2015. Giấy vay tiền an toàn cần: (1) Đầy đủ họ tên, số CCCD, địa chỉ hai bên; (2) Số tiền bằng số & chữ + mục đích/lãi suất rõ ràng; (3) Thời hạn trả nợ cụ thể; (4) Chữ ký tươi/điểm chỉ kèm sao kê chuyển khoản ghi rõ nội dung \"Cho vay\".",
       "summary": "Bảo vệ tài sản khi thực hiện hai giao dịch dân sự rủi ro cao nhất đời thường tại Việt Nam: đặt cọc mua bán tài sản lớn (đất, xe) và cho người thân/bạn bè vay tiền.",
       "diagramType": "civilContract",
       "diagramCaption": "Lá chắn Pháp lý 2 Giao dịch Dân sự Phổ biến: Cho vay Tiền & Đặt cọc Mua bán (BLDS 2015)",
@@ -495,19 +496,19 @@
         "[Duy trì hệ thống] Ghi nhớ quy tắc vàng trước mọi giao dịch tài sản lớn: Kiểm tra giấy tờ gốc + Chữ ký đủ đồng sở hữu + Chuyển khoản rõ nội dung."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Pháp lý Đặt cọc Mua bán & Cho vay Tiền Dân sự An toàn\" — bắt đầu ngay từ bước: Nguyên tắc 1 — Cho vay tiền dân sự: Rõ giấy tờ & Rõ giới hạn chịu mất.",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Lưu sẵn 1 mẫu Giấy biên nhận đặt cọc hoặc Giấy vay tiền có ghi rõ lãi suất (≤ 20%/năm) và phương thức chuyển khoản có nội dung cụ thể.",
+        "deliverable": "1 mẫu biên nhận hợp lệ sẵn dùng, tránh giao dịch tiền mặt không chứng từ"
       },
       "related": [
         "fin-5",
@@ -538,7 +539,7 @@
       "flashA": "Công dân có quyền: (1) Được biết & Đồng ý trước khi dữ liệu bị thu thập; (2) Yêu cầu chỉnh sửa, rút lại sự đồng ý hoặc XÓA dữ liệu cá nhân; (3) Khiếu nại/tố cáo khi bị lộ lọt. Với trẻ em: áp dụng nguyên tắc \"Đồng hành thay vì cấm đoán cực đoan\", không đăng công khai ảnh/thông tin trường lớp của con (Sharenting) và bật kiểm soát nội dung theo độ tuổi.",
       "summary": "Chủ động bảo vệ dấu vết số của bản thân theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) và thiết lập rào chắn an toàn số thực tế cho trẻ em và người lớn tuổi trong gia đình.",
       "diagramType": "digitalPrivacy",
-      "diagramCaption": "Lá chắn Quyền riêng tư Số (Luật BVDLCN 2025 (91/2025/QH15)) & Quy tắc An toàn Mạng Gia đình",
+      "diagramCaption": "Lá chắn Quyền riêng tư Số (Luật BVDLCN 91/2025/QH15) & Quy tắc An toàn Mạng Gia đình",
       "mechanism": "Mỗi bức ảnh chụp thẻ lên máy bay, ảnh CCCD gửi qua nhóm chat, ảnh con mặc đồng phục đứng trước cổng trường hay biểu mẫu nhận quà miễn phí đều để lại \"mảnh ghép định danh\" (Digital Footprint). Kẻ xấu chỉ cần ghép 3–4 mảnh ghép công khai này là đủ xây dựng kịch bản lừa đảo giả danh cực kỳ thuyết phục (như gọi điện cho phụ huynh đọc đúng tên con, tên lớp, tên cô giáo báo con bị tai nạn) hoặc đánh cắp danh tính vay tiền.",
       "steps": [
         {
@@ -563,7 +564,7 @@
         "strong": "Chuyển album ảnh gia đình về chế độ Bạn bè thân thiết, che logo trường học; bật Apple Screen Time / Google Family Link giới hạn giờ ngủ, đặt máy sạc tại phòng khách và thống nhất quy tắc \"có chuyện lạ báo ngay bố mẹ cùng xử lý\"."
       },
       "doList": [
-        "Dùng Mẫu Bản cam kết An toàn Số cho Trẻ em & Mẫu Yêu cầu Xóa dữ liệu cá nhân (Luật BVDLCN 2025 (91/2025/QH15)) trong mục Công cụ → Mẫu văn bản.",
+        "Dùng Mẫu Bản cam kết An toàn Số cho Trẻ em & Mẫu Yêu cầu Xóa dữ liệu cá nhân (Luật BVDLCN 91/2025/QH15) trong mục Công cụ → Mẫu văn bản.",
         "Kiểm tra mục Quyền riêng tư trên iPhone (Cài đặt → Quyền riêng tư & Bảo mật) để tắt theo dõi ứng dụng (Tracking) và tắt vị trí chính xác với các app không cần bản đồ.",
         "Dạy trẻ em và ông bà cách nhận diện tài khoản giả mạo và đường link lừa đảo nhận thưởng trong game."
       ],
@@ -574,7 +575,7 @@
       ],
       "script": "3 quy tắc vàng dạy trẻ từ 7–15 tuổi dễ nhớ: \"1) Không bao giờ gửi ảnh cá nhân, địa chỉ nhà, tên trường hay mật khẩu cho người quen qua mạng; 2) Không bấm link nhận quà/nạp game miễn phí; 3) Nếu gặp ai khiến con thấy khó chịu hoặc đe dọa, chụp màn hình và báo bố mẹ ngay — bố mẹ luôn đứng về phía con.\"",
       "refs": [
-        "Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) của Chính phủ về Bảo vệ dữ liệu cá nhân (Điều 9: Quyền của chủ thể dữ liệu; Điều 20: Bảo vệ dữ liệu cá nhân của trẻ em)",
+        "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Điều 4: Quyền và nghĩa vụ của chủ thể dữ liệu; Điều 24: Bảo vệ dữ liệu cá nhân của trẻ em)",
         "Tổng đài Quốc gia Bảo vệ Trẻ em 111 & Mạng lưới Ứng cứu, Bảo vệ trẻ em trên môi trường mạng (VN-COP)"
       ],
       "checklist": [
@@ -583,19 +584,19 @@
         "[Duy trì hệ thống] Nếu nhà có trẻ nhỏ, thiết lập Apple Screen Time hoặc Google Family Link và cùng con thống nhất Bản cam kết An toàn Số."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút đối chiếu hồ sơ/giấy tờ cá nhân theo chuẩn \"Bảo vệ Dữ liệu Cá nhân & An toàn Số cho Trẻ em – Gia đình\" — bắt đầu ngay từ bước: Kiểm soát 5 loại thông tin TUYỆT ĐỐI không đăng công khai.",
-        "deliverable": "1 điều khoản hoặc mốc thời hạn quan trọng bạn vừa xác minh xong"
+        "prompt": "Rà lại quyền truy cập ứng dụng (vị trí, ảnh, danh bạ) trên điện thoại của bạn hoặc con nhỏ và bật xác thực 2 lớp (2FA) cho tài khoản chính.",
+        "deliverable": "Ít nhất 1 tài khoản quan trọng được bật 2FA và gỡ quyền ứng dụng thừa"
       },
       "related": [
         "health-3",
@@ -645,8 +646,8 @@
       ],
       "script": "Mẫu email yêu cầu xóa dữ liệu cá nhân: \"Kính gửi Bộ phận Bảo vệ Dữ liệu [Tên công ty], căn cứ Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) về bảo vệ dữ liệu cá nhân, tôi (Họ tên, SĐT/Email đăng ký) chính thức rút lại sự đồng ý xử lý dữ liệu cho mục đích tiếp thị và đề nghị Quý công ty xóa dữ liệu tài khoản của tôi trong thời hạn quy định.\"",
       "refs": [
-        "Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) về Bảo vệ dữ liệu cá nhân",
-        "Luật Bảo vệ dữ liệu cá nhân & Cổng thông tin quốc gia về bảo vệ dữ liệu cá nhân (Bộ Công an)"
+        "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Quốc hội ban hành, hiệu lực 01/01/2026)",
+        "Nghị định 356/2025/NĐ-CP & Cổng thông tin quốc gia về bảo vệ dữ liệu cá nhân (Bộ Công an)"
       ],
       "checklist": [
         "[5 phút ngay] Vào Cài đặt iPhone → Quyền riêng tư & Bảo mật → Theo dõi, tắt quyền theo dõi chéo ứng dụng và kiểm tra quyền Vị trí.",
@@ -668,14 +669,14 @@
         "strong": "Chỉ cấp quyền tối thiểu (Least Privilege) trên iOS, khóa ảnh giấy tờ trong mục bảo vệ Face ID và luôn chèn watermark mục đích + ngày tháng khi cần gửi bản mềm."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm pháp lý dữ liệu số · Biên tập & đối chiếu nội bộ theo Luật BVDLCN 2025 (91/2025/QH15) và hành lang pháp lý bảo vệ dữ liệu cá nhân 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -695,7 +696,7 @@
     "legal-1": {
       "before": "Bạn Linh đi làm 8 tháng mới phát hiện công ty chỉ đóng BHXH mức 5 triệu dù lương ghi 16 triệu và hợp đồng ghi chung chung \"lương theo quy chế công ty\", khiến quyền lợi thai sản và BHTN bị thiệt hơn một nửa.",
       "after": "Khi chuyển sang công ty mới, Linh hỏi thẳng trước khi ký offer về mức đóng BHXH, yêu cầu ghi rõ lương chính + phụ cấp trong HĐLĐ và đối chiếu trên VssID ngay tháng thứ 2.",
-      "edge": "Với hợp đồng cộng tác viên (CTV) hoặc hợp đồng dịch vụ Freelance (không phải HĐLĐ), bạn không thuộc diện đóng BHXH bắt buộc từ công ty nhưng cần kiểm tra kỹ điều khoản khấu trừ thuế 10% (với khoản chi từ 2 triệu/lần), nghiệm thu bàn giao và quyền sở hữu sản phẩm.",
+      "edge": "Với hợp đồng cộng tác viên (CTV) hoặc hợp đồng dịch vụ Freelance (không phải HĐLĐ), bạn không thuộc diện đóng BHXH bắt buộc từ công ty nhưng cần kiểm tra kỹ điều khoản khấu trừ thuế 10% (với khoản chi từ 5 triệu đồng/lần theo Điều 50 NĐ 253/2026/NĐ-CP), nghiệm thu bàn giao và quyền sở hữu sản phẩm.",
       "whenNotToUse": "Với các hợp đồng giá trị rất lớn (mua bán bất động sản, góp vốn cổ phần, thỏa thuận cổ đông) hoặc khi đã phát sinh tranh chấp phức tạp, không tự xử lý theo mẫu cơ bản mà cần luật sư rà soát trực tiếp.",
       "vnCase": "Khi nhận hợp đồng lao động vị trí chuyên viên, Bảo kiểm tra kỹ 5 điều khoản cốt lõi trước khi ký: phát hiện mức lương đóng BHXH ghi chỉ bằng 60% lương thực nhận, điều khoản 'thử việc 60 ngày hưởng 75% lương' (trái BLLĐ 2019 — tối thiểu phải 85%) và phụ lục phạt tiền khi nghỉ việc không rõ căn cứ. Bảo trao đổi lịch sự với HR dựa trên đúng điều luật và được điều chỉnh hợp đồng chuẩn trước khi ký.",
       "quickFormula": "Soi 5 điểm Hợp đồng (Lao động & Thuê nhà): Chủ thể ký có thẩm quyền · Tổng tiền & cách trả · Điều kiện chấm dứt/cọc · Phạt vi phạm · Biên bản bàn giao có ảnh chụp · KPI 7 ngày: đọc lại HĐLĐ hoặc HĐ thuê nhà hiện tại của bạn."
@@ -753,7 +754,7 @@
       "after": "Tuấn áp dụng nguyên tắc chỉ nộp giấy tờ qua kênh pháp nhân xác thực, luôn chèn watermark mục đích và tắt quyền danh bạ/theo dõi trên iPhone — giảm hẳn cuộc gọi rác và rủi ro mạo danh.",
       "edge": "Một số thủ tục hành chính hoặc ngân hàng yêu cầu ảnh CCCD không che thông tin để hệ thống eKYC quét tự động — trong trường hợp đó, chỉ chụp trực tiếp trong ứng dụng ngân hàng/VNeID chính thống thay vì gửi ảnh qua chat trung gian.",
       "whenNotToUse": "Quyền yêu cầu xóa dữ liệu không áp dụng cho các hồ sơ mà tổ chức có nghĩa vụ pháp lý bắt buộc lưu trữ theo luật chuyên ngành (hồ sơ thuế, chứng từ kế toán, dữ liệu điều tra, nghĩa vụ hợp đồng đang còn hiệu lực).",
-      "vnCase": "Anh Hoàng liên tục nhận cuộc gọi chào mời vay tiêu dùng và đầu tư từ một đơn vị tài chính anh chưa từng giao dịch. Vận dụng quyền của chủ thể dữ liệu theo Luật Bảo vệ dữ liệu cá nhân 2025 (Luật số 91/2025/QH15, có hiệu lực từ 01/01/2026), anh ghi âm/lưu thông tin đơn vị gọi, gửi văn bản yêu cầu rút lại sự đồng ý và xóa dữ liệu cá nhân tới email chính thức của doanh nghiệp liên quan, đồng thời phản ánh cuộc gọi rác tới đầu số 5656.",
+      "vnCase": "Anh Hoàng liên tục nhận cuộc gọi chào mời vay tiêu dùng và đầu tư từ một đơn vị tài chính anh chưa từng giao dịch. Vận dụng quyền của chủ thể dữ liệu theo Luật Bảo vệ dữ liệu cá nhân 2025 (Luật số 91/2025/QH15, có hiệu lực từ 01/01/2026), anh ghi âm/lưu thông tin đơn vị gọi, gửi văn bản yêu cầu rút lại sự đồng ý và xóa dữ liệu cá nhân tới email chính thức của doanh nghiệp liên quan, đồng thời phản ánh cuộc gọi rác tới đầu số 5656 (tin nhắn) hoặc 156 (cuộc gọi miễn phí).",
       "quickFormula": "Quyền Dữ liệu Cá nhân (Luật 91/2025/QH15): Bạn có quyền được biết, đồng ý/rút lại sự đồng ý, yêu cầu cung cấp & xóa dữ liệu cá nhân · KPI 7 ngày: rà lại và thu hồi quyền truy cập của các app/dịch vụ không còn dùng trên điện thoại."
     }
   }

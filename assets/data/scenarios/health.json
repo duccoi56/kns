@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Nguyên tắc 3 KHÔNG chống lừa đảo: KHÔNG bấm link lạ/cài file .apk · KHÔNG đọc mã OTP/mật khẩu · KHÔNG chuyển tiền theo lệnh gọi điện"
   },
   {
     "id": "sc-fire",
@@ -547,7 +548,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Thoát nạn Khói độc: Cúi thấp sát sàn + Khăn ẩm che mũi miệng + Tuyệt đối không dùng thang máy + Bịt khe cửa chờ 114 nếu lối thoát bị lửa/khói chặn"
   },
   {
     "id": "sc-infant",
@@ -573,7 +575,7 @@
             "reply": "CỰC KỲ NGUY HIỂM! Trẻ dưới 1 tuổi tuyệt đối KHÔNG được làm Heimlich vì dễ gây chấn thương vỡ gan/lách!"
           },
           {
-            "text": "Hô gọi 115, đặt bé nằm sấp cẳng tay đầu thấp hơn thân (đỡ hàm), vỗ 5 cái giữa 2 bả vai rồi lật ngửa ấn ngực 5 cái bằng 2 ngón.",
+            "text": "Hô gọi 115, đặt bé nằm sấp cẳng tay đầu thấp hơn thân (đỡ hàm), vỗ 5 cái giữa 2 bả vai rồi lật ngửa ấn ngực 5 cái bằng gốc 1 bàn tay (chuẩn AHA 2025).",
             "score": 10,
             "metrics": {
               "eff": 10,
@@ -623,7 +625,7 @@
             "nextNodeId": "r3_mid"
           },
           {
-            "text": "Dừng ép bụng; đặt bé nằm sấp đầu thấp làm 5 vỗ lưng – 5 ấn ngực 2 ngón (gọi 115), bất tỉnh chuyển ngay CPR nhũ nhi.",
+            "text": "Dừng ép bụng; đặt bé nằm sấp đầu thấp làm 5 vỗ lưng – 5 ấn ngực bằng gốc 1 bàn tay (gọi 115), bất tỉnh chuyển ngay CPR nhũ nhi.",
             "score": 9,
             "metrics": {
               "eff": 9,
@@ -690,7 +692,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Gọi 115 loa ngoài, đặt bé nằm ngửa mặt phẳng cứng làm CPR nhũ nhi (30 ấn 2 ngón sâu ~4cm : 2 thổi ngạt mũi miệng), chỉ gắp khi thấy rõ.",
+            "text": "Gọi 115 loa ngoài, đặt bé nằm ngửa mặt phẳng cứng làm CPR nhũ nhi (30 ấn bằng gốc 1 bàn tay/2 ngón cái ôm ngực sâu ~4cm : 2 thổi ngạt mũi miệng), chỉ gắp khi thấy rõ.",
             "score": 9,
             "metrics": {
               "eff": 9,
@@ -714,13 +716,13 @@
         ]
       },
       "r3_high": {
-        "roundLabel": "Vòng 3 · Theo dõi y tế sau hóc dị vật & phòng ngừa tái diễn",
-        "situation": "Miếng chuối đã bật ra, bé khóc to và hồng hào trở lại sau thao tác vỗ lưng – ấn ngực đúng chuẩn trẻ dưới 1 tuổi. Cả nhà thở phào nhẹ nhõm. Bạn làm gì tiếp theo?",
+        "roundLabel": "Vòng 3 · Chuẩn hóa an toàn ăn dặm & Phòng ngừa tái diễn với ông bà",
+        "situation": "Sau khi bác sĩ nhi kiểm tra xác nhận đường thở của bé hoàn toàn ổn định, bà nội vẫn lo lắng hỏi: 'Từ mai cứ xay nhuyễn hết cho chắc, với lỡ bé bất tỉnh thì làm sao hả con?'. Bạn thống nhất quy tắc gia đình thế nào?",
         "choices": [
           {
-            "text": "Đưa bé khám nhi kiểm tra đường thở/ngực sau sơ cứu, chuẩn hóa ăn dặm (cắt dọc, nghiền mềm, ngồi thẳng có giám sát).",
+            "text": "Hướng dẫn cả nhà cách cắt thức ăn dọc/mềm đúng độ tuổi, luôn cho bé ngồi ghế thẳng lưng có giám sát, và dán thẻ nhớ AHA 2025 (nếu bất tỉnh: gọi 115 + CPR nhũ nhi).",
             "score": 10,
-            "reply": "Chuẩn y khoa nhi! Sau thao tác ấn ngực hoặc nghi ngờ còn mảnh nhỏ ở đường thở, kiểm tra bác sĩ và chuẩn hóa an toàn ăn dặm là bước không thể thiếu.",
+            "reply": "Tuyệt vời! An toàn ăn dặm bền vững đến từ việc đồng bộ cả người chăm sóc trong nhà về cách cắt thức ăn, tư thế ngồi và kịch bản dự phòng CPR nếu trẻ bất tỉnh.",
             "metrics": {
               "eff": 10,
               "rel": 10,
@@ -728,22 +730,22 @@
             }
           },
           {
-            "text": "Thấy bé nín khóc và hồng hào nên cho bé nằm trên võng ăn tiếp phần chuối còn lại trong bát cho đỡ phí.",
-            "score": 1,
-            "reply": "Cực kỳ nguy hiểm! Cho trẻ ăn khi nằm hoặc ngay sau khi vừa hóc rất dễ tái phát sặc đường thở nặng hơn.",
+            "text": "Cấm tuyệt đối không cho bé ăn dặm thức ăn mềm nữa, chỉ uống sữa đến 2 tuổi cho an toàn tuyệt đối.",
+            "score": 3,
+            "reply": "Tránh cực đoan làm chậm phát triển kỹ năng nhai nuốt và dinh dưỡng của trẻ; giải pháp đúng là chuẩn hóa độ mềm, hình dạng cắt và giám sát khi ăn.",
             "metrics": {
-              "eff": 1,
-              "rel": 5,
-              "safe": 1
+              "eff": 3,
+              "rel": 6,
+              "safe": 5
             }
           },
           {
-            "text": "Đưa ngón tay vào móc kiểm tra sâu trong cổ họng bé một lượt nữa cho chắc chắn không còn mẩu chuối nào dính lại bên trong.",
-            "score": 2,
-            "reply": "Tuyệt đối không móc mù (blind finger sweep) vì rất dễ làm tổn thương niêm mạc họng hoặc đẩy mảnh nhỏ tụt sâu lại vào khí quản.",
+            "text": "Trấn an bà rằng lần sau nếu bé hóc lại cứ móc họng thật nhanh hoặc bế xốc chạy thẳng ra đầu ngõ nhờ hàng xóm.",
+            "score": 1,
+            "reply": "Rất nguy hiểm! Móc họng mù có thể đẩy dị vật tụt sâu vào khí quản, còn trì hoãn sơ cứu tại chỗ để bế chạy sẽ làm mất phút vàng thiếu oxy não.",
             "metrics": {
-              "eff": 2,
-              "rel": 6,
+              "eff": 1,
+              "rel": 5,
               "safe": 1
             }
           }
@@ -751,7 +753,7 @@
       },
       "r3_mid": {
         "roundLabel": "Vòng 3 · Duy trì chu kỳ sơ cứu khi dị vật chưa bật ra hoàn toàn",
-        "situation": "Sau chu kỳ đầu tiên (5 lần vỗ lưng – 5 lần ấn ngực bằng 2 ngón tay), bé vẫn chưa bật được dị vật và bắt đầu có dấu hiệu lả đi. Người nhà đang gọi 115 bên cạnh. Bạn xử lý thế nào?",
+        "situation": "Sau chu kỳ đầu tiên (5 lần vỗ lưng – 5 lần ấn ngực bằng gốc 1 bàn tay), bé vẫn chưa bật được dị vật và bắt đầu có dấu hiệu lả đi. Người nhà đang gọi 115 bên cạnh. Bạn xử lý thế nào?",
         "choices": [
           {
             "text": "Bật loa ngoài nghe 115, đặt bé nằm ngửa mặt phẳng cứng làm CPR nhũ nhi (30:2 hoặc 15:2 nếu 2 người), chỉ lấy khi thấy rõ.",
@@ -822,7 +824,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Sơ cứu Trẻ nhỏ & Người già: Hóc dị vật → Trẻ <1 tuổi: 5 vỗ lưng + 5 ấn ngực bằng gốc 1 bàn tay (KHÔNG Heimlich); ≥1 tuổi/người lớn: 5 vỗ lưng + 5 ép bụng (không móc mù) · Đột quỵ người già → Nhận diện F.A.S.T và gọi 115 ngay (không cạo gió/chích máu ngón tay)"
   },
   {
     "id": "sc-health-1",
@@ -1097,7 +1100,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Bộ 3 Nền tảng: Ngủ cố định giờ thức + 150 phút vận động vừa/tuần + Đĩa ăn 1/2 rau củ, 1/4 đạm, 1/4 tinh bột tốt"
   },
   {
     "id": "sc-health-2",
@@ -1466,7 +1470,7 @@
         "situation": "Sàn nhà ướt dẫn điện rất nguy hiểm. Bạn lập tức lùi ra khỏi vùng nước và thấy hộp cầu dao tổng ngay hành lang khô.",
         "choices": [
           {
-            "text": "Ngắt dứt khoát cầu dao tổng, kiểm tra phản ứng/nhịp thở và gọi 115 ngay (nếu ngưng thở/không mạch thì CPR 30:2 ngay).",
+            "text": "Ngắt dứt khoát cầu dao tổng, kiểm tra phản ứng/nhịp thở và gọi 115 ngay (nếu bất tỉnh và không thở hoặc thở ngáp cá thì ép tim CPR ngay).",
             "score": 9,
             "nextNodeId": "r3_mid",
             "reply": "Kịp thời đưa hiện trường về trạng thái an toàn và chuyển sang cấp cứu đúng chuẩn!",
@@ -1648,7 +1652,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Cấp cứu Chảy máu / Điện giật / Đuối nước: Ép chặt trực tiếp (chảy máu) · Ngắt nguồn điện trước khi chạm (điện giật) · Không dốc ngược chạy (đuối nước, làm CPR ngay)"
   },
   {
     "id": "sc-health-5",
@@ -1819,7 +1824,7 @@
         "situation": "Hôm sau trời tạnh nhưng đường còn trơn ướt, bạn chạy xe phía sau 1 xe tải container lớn gần ngã tư.",
         "choices": [
           {
-            "text": "Lái xe phòng thủ: giữ khoảng cách ≥ 3–4 giây lúc đường ướt, tránh đi vào điểm mù bên hông hay cắt sát đầu xe container.",
+            "text": "Lái xe phòng thủ: giữ khoảng cách 5–6 giây lúc đường ướt, tránh đi vào điểm mù bên hông hay cắt sát đầu xe container.",
             "score": 10,
             "reply": "Xuất sắc! Tránh điểm mù xe lớn và giữ quy tắc 3 giây giúp phòng tránh phần lớn tai nạn giao thông nghiêm trọng tại Việt Nam.",
             "metrics": {
@@ -1923,7 +1928,8 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Chuẩn bị 72 giờ trước bão + Quy tắc 3 giây khi lái xe: Không đi qua dòng nước chảy xiết ngập quá nửa bánh xe"
   },
   {
     "id": "sc-health-8",
@@ -2198,6 +2204,7 @@
         ]
       }
     },
-    "pillarId": "health"
+    "pillarId": "health",
+    "frameworkHint": "Lá chắn Chống Deepfake: Thống nhất 'Mật khẩu gia đình' bí mật + Luôn gọi lại bằng kênh thứ 2 độc lập + Quy tắc trì hoãn 15 phút trước mọi lệnh chuyển tiền khẩn"
   }
 ]

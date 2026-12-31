@@ -64,19 +64,19 @@
         "strong": "Ngày 5 nhận 18 triệu Net → Tự động tách ngay 3,6 triệu (20%) sang tài khoản tích lũy không gắn app mua sắm; giữ 9 triệu (50%) cho nhà–ăn–điện nước; nạp 5,4 triệu (30%) sang ví chi tiêu cá nhân."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Quản lý dòng tiền với Quy tắc 50/30/20\" — bắt đầu ngay từ bước: Tính đúng Thu nhập Thực nhận (Net) & Ghi nhận 30 ngày thực chi.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Mở ứng dụng ngân hàng xem tổng chi 7 ngày qua và phân loại nhanh vào 3 giỏ: Thiết yếu (50%) – Mong muốn (30%) – Tích lũy/Trả nợ (20%).",
+        "deliverable": "3 con số tỷ lệ thực tế của tuần này và 1 khoản chi rò rỉ cần cắt"
       },
       "related": [
         "fin-2",
@@ -94,7 +94,7 @@
       "readTime": "6 phút",
       "relatedTool": "budget",
       "flashQ": "Quỹ khẩn cấp chuẩn nên có quy mô bao nhiêu và cất giữ ở đâu?",
-      "flashA": "Bằng 3–6 tháng chi tiêu thiết yếu (6–9 tháng nếu làm tự do); gửi tiết kiệm thanh khoản cao, tách biệt tiền đầu tư rủi ro.",
+      "flashA": "Bằng 3–6 tháng chi tiêu thiết yếu (6–12 tháng nếu làm tự do hoặc có gia đình); gửi tiết kiệm thanh khoản cao, tách biệt tiền đầu tư rủi ro.",
       "summary": "Quỹ khẩn cấp giúp bạn vững vàng trước biến cố mất việc, ốm đau mà không phải vay nóng hay bán tháo tài sản.",
       "diagramType": "emergencyFund",
       "diagramCaption": "Lộ trình 3 tầng xây dựng Lá chắn Tài chính an toàn",
@@ -150,19 +150,19 @@
         "strong": "Chi phí thiết yếu 10 triệu/tháng → Xây Quỹ khẩn cấp 60 triệu tách thành 3 sổ tiết kiệm online (10tr + 20tr + 30tr) ở ngân hàng khác với tài khoản chi tiêu hàng ngày; kèm BHYT đầy đủ để chặn rủi ro viện phí lớn."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Xây dựng Quỹ Khẩn Cấp & Lá chắn Rủi ro\" — bắt đầu ngay từ bước: Tính đúng \"Chi phí Thiết yếu tối thiểu\" mỗi tháng.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Nhân tổng chi phí thiết yếu 1 tháng với 6 để chốt con số mục tiêu Quỹ Khẩn Cấp và cài lệnh chuyển tự động ngay sau ngày nhận lương.",
+        "deliverable": "1 con số mục tiêu Quỹ Khẩn Cấp và 1 lệnh tiết kiệm tự động hàng tháng"
       },
       "related": [
         "fin-1",
@@ -238,19 +238,19 @@
         "strong": "Giữ riêng Quỹ khẩn cấp 6 tháng trong sổ tiết kiệm; trích tự động 3 triệu/tháng mua đều chứng chỉ quỹ chỉ số (DCA) với kỳ vọng thực tế 8–11%/năm trong 15 năm, dùng Máy tính Lãi kép để kiểm soát kế hoạch."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Lãi suất kép & Nguyên tắc Đầu tư An toàn\" — bắt đầu ngay từ bước: Xây đủ nền móng trước khi đầu tư đồng tiền đầu tiên.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Nhập số tiền tích lũy định kỳ hàng tháng vào Công cụ Lãi suất kép trong ứng dụng với 2 mốc 10 năm và 20 năm để thấy sức mạnh thời gian.",
+        "deliverable": "1 kịch bản tích lũy dài hạn và cam kết không rút non trước hạn"
       },
       "related": [
         "fin-2",
@@ -299,7 +299,8 @@
       ],
       "script": "Nguyên tắc kiểm tra trước khi quẹt thẻ: \"Nếu ngay lúc này trong tài khoản ngân hàng không có sẵn đủ tiền mặt cho món đồ này, mình sẽ KHÔNG quẹt thẻ tín dụng.\"",
       "refs": [
-        "Ngân hàng Nhà nước & Kiến thức Tài chính Cá nhân (Debt Snowball vs. Avalanche)"
+        "Ngân hàng Nhà nước Việt Nam — Thông tư 39/2016/TT-NHNN (sửa đổi bởi TT 06/2023/TT-NHNN) về hoạt động cho vay tiêu dùng & minh bạch lãi suất",
+        "Kiến thức Quản trị Nợ Cá nhân (Chiến lược Debt Avalanche vs. Debt Snowball)"
       ],
       "checklist": [
         "[5 phút ngay] Nhập toàn bộ khoản nợ (nếu có) vào Công cụ So sánh Trả nợ Avalanche vs. Snowball để thấy tổng tiền lãi tiết kiệm được.",
@@ -316,14 +317,14 @@
         "fin-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Thẻ tín dụng được thiết kế để khai thác tâm lý \"giảm đau khi chi trả\" (Pain of Paying bị trì hoãn 30–45 ngày) và bẫy thanh toán tối thiểu (chỉ 5% dư nợ nhưng tính lãi 25–35%/năm trên toàn bộ sao kê từ ngày giao dịch). Nguyên tắc an toàn là chỉ coi thẻ tín dụng như thẻ ghi nợ trả sau đã có sẵn tiền trong tài khoản, còn khi đã mang nợ thì chọn Avalanche (tiết kiệm lãi tối đa) hoặc Snowball (tạo đà tâm lý).",
       "contrast": {
@@ -333,8 +334,8 @@
       "relatedTool": "budget",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Thoát nợ & Dùng Thẻ tín dụng An toàn\" — bắt đầu ngay từ bước: 3 Quy tắc Vàng dùng Thẻ tín dụng.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Liệt kê toàn bộ khoản nợ/thẻ tín dụng hiện có theo thứ tự lãi suất thực từ cao xuống thấp và bật thanh toán tự động 100% dư nợ sao kê.",
+        "deliverable": "Danh sách nợ xếp theo lãi suất để áp dụng chiến lược Tuyết lở (Avalanche)"
       },
       "related": [
         "fin-1",
@@ -402,14 +403,14 @@
         "think-3"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Rủi ro lớn nhất khi vay mua nhà tại Việt Nam không nằm ở năm đầu hưởng lãi suất ưu đãi (6–8%/năm), mà ở cú sốc dòng tiền khi chuyển sang lãi suất thả nổi (+3,5% đến +5% biên độ) trùng thời điểm thu nhập biến động. Quy tắc 28/36 và kiểm thử sức chịu đựng (Stress-test +3% lãi suất) giúp bạn giữ tỷ lệ trả nợ trong vùng sống sót trước khi đặt bút ký hợp đồng tín dụng.",
       "contrast": {
@@ -418,8 +419,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Vay mua nhà & Quản trị Khoản vay Lớn (28/36)\" — bắt đầu ngay từ bước: Chuẩn bị tối thiểu 30% vốn tự có + 6 tháng dự phòng.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Tính thử tỷ lệ tiền trả góp nhà dự kiến trên thu nhập ròng tháng (chuẩn ≤ 28%) và cộng thêm +3% lãi suất để kiểm tra sức chịu đựng dòng tiền.",
+        "deliverable": "1 kết quả stress-test lãi suất trước khi đặt cọc vay mua nhà"
       },
       "related": [
         "fin-1",
@@ -461,7 +462,7 @@
         },
         {
           "title": "Soi 4 điểm cốt tử trong Bộ Hợp đồng trước khi ký & trong 21 ngày cân nhắc",
-          "desc": "(1) Kê khai trung thực 100% tình trạng sức khỏe/bệnh có sẵn (không nghe tư vấn viên xúi \"bỏ qua cho dễ duyệt\" — sẽ bị từ chối chi trả khi xảy ra sự kiện); (2) Bảng Giá trị hoàn lại ở cột lãi suất thấp/đảm bảo (không chỉ nhìn cột minh họa 8–9%); (3) Điều khoản Loại trừ & Thời gian chờ (thường 30 ngày bệnh thường, 90 ngày bệnh hiểm nghèo); (4) Quyền hủy nhận lại 100% phí trong 21 ngày kể từ ngày nhận hợp đồng."
+          "desc": "(1) Kê khai trung thực 100% tình trạng sức khỏe/bệnh có sẵn (không nghe tư vấn viên xúi \"bỏ qua cho dễ duyệt\" — sẽ bị từ chối chi trả khi xảy ra sự kiện); (2) Bảng Giá trị hoàn lại ở cột lãi suất thấp/đảm bảo (không chỉ nhìn cột minh họa 8–9%); (3) Điều khoản Loại trừ & Thời gian chờ (thường 30 ngày bệnh thường, 90 ngày bệnh hiểm nghèo); (4) Quyền hủy hoàn lại phí đã đóng (sau khi trừ chi phí hợp lý/khám sức khỏe nếu có theo Điều 35 Luật KDBH 2022) trong 21 ngày kể từ ngày nhận hợp đồng."
         },
         {
           "title": "Tách bạch rành mạch \"Bảo vệ\" và \"Đầu tư\"",
@@ -484,7 +485,7 @@
       ],
       "script": "3 câu hỏi bắt buộc gửi tư vấn viên qua tin nhắn (lưu bằng chứng): \"1) Đây là sản phẩm bảo hiểm gì, thời hạn đóng phí dự kiến bao nhiêu năm? 2) Nếu năm thứ 3 tôi hủy hợp đồng thì giá trị hoàn lại thực tế theo bảng minh họa là bao nhiêu? 3) Bệnh [X] của tôi có thuộc diện loại trừ hay tăng phí không?\"",
       "refs": [
-        "Luật Kinh doanh Bảo hiểm số 08/2022/QH15 (Quy định về nghĩa vụ kê khai trung thực, tư vấn sản phẩm ILP và thời gian cân nhắc 21 ngày)",
+        "Luật Kinh doanh Bảo hiểm 08/2022/QH15 (sửa đổi bởi Luật 139/2025/QH15, VBHN 31/VBHN-VPQH năm 2026) (Quy định về nghĩa vụ kê khai trung thực, tư vấn sản phẩm ILP và thời gian cân nhắc 21 ngày)",
         "Bộ Tài chính — Cục Quản lý, giám sát bảo hiểm (Khuyến cáo minh bạch hợp đồng bảo hiểm qua kênh ngân hàng)"
       ],
       "checklist": [
@@ -493,19 +494,19 @@
         "[Duy trì hệ thống] Lưu Mẫu Checklist rà soát hợp đồng Bảo hiểm trong mục Công cụ → Mẫu văn bản để dùng trước khi ký bất kỳ hợp đồng nào."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Đọc vị Bảo hiểm Nhân thọ & Bảo hiểm Sức khỏe Rời\" — bắt đầu ngay từ bước: Xác định đúng Đối tượng & Thứ tự Ưu tiên Bảo vệ.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Mở trang tóm tắt quyền lợi hợp đồng bảo hiểm hiện có và kiểm tra 2 mục: Bệnh loại trừ/thời gian chờ và tổng phí năm có vượt quá 10% thu nhập không.",
+        "deliverable": "2 điểm xác minh hợp đồng bảo hiểm cần hỏi lại tư vấn viên hoặc điều chỉnh"
       },
       "related": [
         "fin-2",
@@ -532,7 +533,7 @@
         "fin-2"
       ],
       "flashQ": "3 nguyên tắc sống còn khi quản trị tài chính và thuế của người làm Freelance / thu nhập đa nguồn là gì?",
-      "flashA": "1) Tách biệt hoàn toàn tài khoản công việc và tài khoản sinh hoạt cá nhân; 2) Trích ngay 10–15% mỗi hóa đơn nhận về vào \"Hũ Thuế & Dự phòng\"; 3) Lưu đủ chứng từ khấu trừ thuế 10% (với khoản chi ≥ 2 triệu) và quyết toán TNCN hàng năm trên eTax Mobile.",
+      "flashA": "1) Tách biệt hoàn toàn tài khoản công việc và tài khoản sinh hoạt cá nhân; 2) Trích ngay 10–15% mỗi hóa đơn nhận về vào \"Hũ Thuế & Dự phòng\"; 3) Lưu đủ chứng từ khấu trừ thuế 10% (với khoản chi ≥ 5 triệu đồng/lần theo Điều 50 NĐ 253/2026/NĐ-CP) và quyết toán TNCN hàng năm trên eTax Mobile.",
       "summary": "Xây dựng hệ thống tài chính vững vàng cho Freelancer, người làm nghề tự do và chủ hộ kinh doanh: chống sốc dòng tiền mùa thấp điểm, đóng BHXH tự nguyện và tuân thủ thuế đúng luật.",
       "diagramType": "freelanceCash",
       "diagramCaption": "Mô hình 4 Hũ Dòng tiền Freelancer & Quy trình Thuế Thu nhập Đa nguồn",
@@ -544,11 +545,11 @@
         },
         {
           "title": "Bước 2 — Nắm rõ quy định Thuế TNCN cho Freelancer & Hộ kinh doanh",
-          "desc": "• Hợp đồng dịch vụ / CTV (cá nhân không ĐKKD): Doanh nghiệp chi trả khoản từ 2 triệu đồng/lần trở lên sẽ khấu trừ 10% thuế TNCN tại nguồn (trừ khi bạn đủ điều kiện làm Cam kết 08/CK-TNCN nếu tổng thu nhập năm dự kiến dưới ngưỡng chịu thuế). Cuối năm bắt buộc thu thập đủ Chứng từ khấu trừ thuế điện tử để quyết toán trên eTax Mobile (để nộp bổ sung hoặc nhận hoàn thuế nếu đã bị trừ thừa!).\n• Hộ kinh doanh / Bán hàng online: Đăng ký MST hộ kinh doanh, kê khai thuế GTGT + TNCN theo tỷ lệ doanh thu ngành nghề (VD: dịch vụ 5%+2%, phân phối hàng hóa 1%+0,5%) khi doanh thu vượt ngưỡng miễn thuế theo quy định hiện hành."
+          "desc": "• Hợp đồng dịch vụ / CTV (cá nhân không ĐKKD): Doanh nghiệp chi trả khoản từ 5 triệu đồng/lần trở lên sẽ khấu trừ 10% thuế TNCN tại nguồn (Điều 50 NĐ 253/2026/NĐ-CP, hiệu lực từ 01/07/2026) (trừ khi bạn đủ điều kiện làm Cam kết 08/CK-TNCN nếu tổng thu nhập năm dự kiến dưới ngưỡng chịu thuế). Cuối năm bắt buộc thu thập đủ Chứng từ khấu trừ thuế điện tử để quyết toán trên eTax Mobile (để nộp bổ sung hoặc nhận hoàn thuế nếu đã bị trừ thừa!).\n• Hộ kinh doanh / Bán hàng online: Đăng ký MST hộ kinh doanh, kê khai thuế GTGT + TNCN theo tỷ lệ doanh thu ngành nghề (VD: dịch vụ 5%+2%, phân phối hàng hóa 1%+0,5%) khi doanh thu vượt ngưỡng miễn thuế trên 01 tỷ đồng/năm (theo Nghị định 141/2026/NĐ-CP, áp dụng hồi tố từ 01/01/2026; nếu doanh thu ≤ 01 tỷ đồng vẫn thực hiện thông báo doanh thu theo Mẫu 01/TKN-CNKD)."
         },
         {
           "title": "Bước 3 — Tự xây Lá chắn BHYT hộ gia đình & BHXH tự nguyện",
-          "desc": "Freelancer không có công ty đóng BHXH bắt buộc nên rất dễ bỏ trống bảo hiểm. Hãy chủ động mua BHYT hộ gia đình liên tục hàng năm (~1,26 triệu/năm cho người thứ nhất) và cân nhắc tham gia BHXH tự nguyện (có chế độ hưu trí và thai sản mới theo Luật BHXH 2024)."
+          "desc": "Freelancer không có công ty đóng BHXH bắt buộc nên rất dễ bỏ trống bảo hiểm. Hãy chủ động mua BHYT hộ gia đình liên tục hàng năm (~1,37 triệu/năm — 1.366.200đ/năm cho người thứ nhất từ 01/07/2026 theo NĐ 161/2026/NĐ-CP) và cân nhắc tham gia BHXH tự nguyện (có chế độ hưu trí và thai sản mới theo Luật BHXH 2024)."
         },
         {
           "title": "Bước 4 — Chốt Hợp đồng Dịch vụ & Lịch thanh toán chia đợt (Milestone)",
@@ -571,7 +572,7 @@
       ],
       "script": "Mẫu nhắn chốt cọc & phạm vi cho khách hàng mới: \"Em cảm ơn anh/chị đã tin tưởng! Em gửi tóm tắt phạm vi công việc gồm [3 hạng mục], tối đa 2 vòng chỉnh sửa, bàn giao ngày [DD/MM]. Để em khóa lịch triển khai ngay, anh/chị chuyển giúp em 50% tạm ứng ([số tiền]) và xác nhận qua email này nhé ạ.\"",
       "refs": [
-        "Luật Thuế TNCN số 109/2025/QH15 & Thông tư 111/2013/TT-BTC (Khấu trừ 10% vãng lai & Quyết toán thuế đa nguồn)",
+        "Luật Thuế TNCN số 109/2025/QH15, Điều 50–51 Nghị định 253/2026/NĐ-CP (khấu trừ 10% vãng lai từ 5 triệu/lần; miễn quyết toán phần vãng lai ≤ 15 triệu/tháng) & Nghị định 141/2026/NĐ-CP (ngưỡng miễn thuế HKD 01 tỷ đồng/năm từ 01/01/2026)",
         "Luật Bảo hiểm Xã hội số 41/2024/QH15 (Chính sách BHXH tự nguyện & trợ cấp thai sản từ 01/07/2025)",
         "Cổng thuế điện tử & Ứng dụng eTax Mobile — Cục Thuế Việt Nam"
       ],
@@ -581,26 +582,26 @@
         "[Duy trì hệ thống] Chơi thử Kịch bản mô phỏng 13 (Khách hàng Freelancer chậm thanh toán & đòi sửa ngoài phạm vi) và lưu Mẫu Hợp đồng 1 trang."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Pháp lý/Thuế · Biên tập & đối chiếu nội bộ theo VBQPPL Việt Nam hiệu lực 2026. Rà soát lại mỗi tháng 1 hàng năm.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở bảng số liệu cá nhân 2 phút để rà soát nhanh \"Thuế & Quản trị Dòng tiền cho Freelancer / Hộ Kinh Doanh\" — bắt đầu ngay từ bước: Bước 1 — Tách 2 tài khoản & Đặt \"Lương cố định tự trả\" cho chính mình.",
-        "deliverable": "1 con số thực tế (thu/chi/quỹ/lãi suất) và 1 hành động chốt trong tuần"
+        "prompt": "Mở ứng dụng eTax Mobile kiểm tra mã số thuế cá nhân, các nguồn thu nhập đã kê khai và tạo thư mục lưu chứng từ khấu trừ thuế 10% năm nay.",
+        "deliverable": "1 thư mục lưu chứng từ thuế điện tử sẵn sàng cho kỳ quyết toán"
       },
       "related": [
         "fin-1",
         "legal-2",
         "legal-1"
       ],
-      "applyQ": "Freelancer nhận thu nhập vãng lai từ 2 triệu đồng/lần trở lên bị doanh nghiệp khấu trừ tại nguồn 10% thuế TNCN. Vì sao bạn cần yêu cầu và lưu giữ Chứng từ khấu trừ thuế?",
+      "applyQ": "Freelancer nhận thu nhập vãng lai từ 5 triệu đồng/lần trở lên bị doanh nghiệp khấu trừ tại nguồn 10% thuế TNCN. Vì sao bạn cần yêu cầu và lưu giữ Chứng từ khấu trừ thuế?",
       "applyA": "Để làm căn cứ hợp pháp khi tự quyết toán thuế TNCN cuối năm — nếu tổng thu nhập sau giảm trừ gia cảnh chưa đến ngưỡng chịu thuế, bạn có thể làm hồ sơ hoàn lại số tiền đã bị khấu trừ."
     },
     {
@@ -664,14 +665,14 @@
         "strong": "Khóa cứng 15% thu nhập cho Quỹ Hưu trí tự động, duy trì BHYT + quỹ y tế dự phòng riêng cho cha mẹ và chọn lộ trình học tập cho con phù hợp ngân sách bền vững."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm tài chính gia đình & hưu trí · Biên tập & đối chiếu nội bộ theo quy định BHXH/BHYT Việt Nam 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -725,7 +726,7 @@
       "after": "Tích đủ ≥30% vốn tự có + giữ riêng Quỹ khẩn cấp 6 tháng, giữ tiền trả gốc/lãi ≤28% thu nhập và test trước kịch bản lãi +3%.",
       "edge": "Nếu giá thuê nhà cùng phân khúc thấp hơn nhiều so với tiền lãi vay hàng tháng, thuê nhà kết hợp đầu tư tích lũy vẫn là lựa chọn rất thông minh.",
       "whenNotToUse": "Tránh vay mua nhà khi công việc đang trong giai đoạn bất ổn (<12 tháng thâm niên hoặc ngành đang cắt giảm), chưa có quỹ khẩn cấp tối thiểu 6 tháng chi tiêu sau khi đóng tiền đối ứng, hoặc dự định chuyển chỗ ở/thành phố trong vòng 3–5 năm tới.",
-      "vnCase": "Vợ chồng chị Thảo thu nhập ròng 42 triệu/tháng định mua căn hộ 3,2 tỷ tại ngoại thành Hà Nội khi mới có 650 triệu vốn tự có (phải vay gần 80% = 2,55 tỷ). Khi áp dụng quy tắc 28/36 và tính kịch bản lãi suất thả nổi tăng lên 11,5%/năm, tổng tiền gốc + lãi vọt lên gần 30 triệu/tháng (71% thu nhập — cực kỳ nguy hiểm). Hai vợ chồng quyết định chọn căn 2,2 tỷ, vay dưới 55% để khoản trả nợ nằm gọn trong ngưỡng an toàn 30% thu nhập.",
+      "vnCase": "Vợ chồng chị Thảo thu nhập ròng 42 triệu/tháng định mua căn hộ 3,2 tỷ tại ngoại thành Hà Nội khi mới có 650 triệu vốn tự có (phải vay gần 80% = 2,55 tỷ, kỳ hạn 15 năm). Khi áp dụng quy tắc 28/36 và tính kịch bản lãi suất thả nổi tăng lên 11,5%/năm, tổng tiền gốc + lãi vọt lên gần 30 triệu/tháng (71% thu nhập — cực kỳ nguy hiểm). Hai vợ chồng quyết định chọn căn 2,2 tỷ, vay dưới 55% để khoản trả nợ nằm gọn trong ngưỡng an toàn 30% thu nhập.",
       "quickFormula": "Quy tắc 28/36 + Stress-test lãi thả nổi: Trả góp nhà ≤ 28–30% thu nhập ròng, tổng mọi khoản nợ ≤ 36%, luôn thử kịch bản lãi tăng thêm +3% · KPI 7 ngày: chạy bảng tính dòng tiền mua nhà với lãi thả nổi."
     },
     "fin-6": {
@@ -739,7 +740,7 @@
     "fin-7": {
       "before": "Bạn Kiên làm thiết kế tự do thu nhập 25–35 triệu/tháng nhưng tiêu hết theo cảm hứng, không lấy chứng từ khấu trừ thuế 10%. Khi bị ốm nghỉ 3 tuần và gặp 2 tháng vắng khách, Kiên phải vay thẻ tín dụng 40 triệu để trả tiền nhà.",
       "after": "Kiên tách riêng tài khoản Doanh thu, tự trả lương cố định 15 triệu/tháng, tích lũy đủ Quỹ đệm 8 tháng, mua BHYT hộ gia đình và lấy đủ chứng từ thuế — cuối năm được hoàn thuế hơn 14 triệu đồng qua eTax Mobile.",
-      "edge": "Nếu bạn vừa đi làm công ty toàn thời gian vừa nhận việc Freelance ngoài giờ (thu nhập từ 2 nơi trở lên), bạn KHÔNG được ủy quyền cho công ty quyết toán thay mà phải tự quyết toán thuế TNCN trực tiếp trên eTax Mobile trước 30/04 hàng năm.",
+      "edge": "Nếu bạn vừa đi làm công ty toàn thời gian vừa nhận việc Freelance ngoài giờ (thu nhập từ 2 nơi trở lên), bạn KHÔNG được ủy quyền cho công ty quyết toán thay mà phải tự quyết toán thuế TNCN trên eTax Mobile trước 30/04 hàng năm (kỳ tính thuế 2026 lùi sang 04/05/2027 do nghỉ lễ) — trừ trường hợp thu nhập vãng lai nơi khác bình quân tháng trong năm ≤ 15 triệu đồng/tháng và đã bị khấu trừ 10% tại nguồn (điểm b khoản 1 Điều 51 Nghị định 253/2026/NĐ-CP, áp dụng kỳ tính thuế 2026; khi đó bạn chỉ cần tự quyết toán nếu muốn hoàn thuế thừa).",
       "whenNotToUse": "Khi doanh thu kinh doanh tự do phát triển lớn và ổn định (nhiều nhân sự phụ việc, cần xuất hóa đơn VAT thường xuyên), hãy tham khảo kế toán dịch vụ chuyên nghiệp để cân nhắc chuyển lên mô hình Hộ kinh doanh kê khai hoặc Doanh nghiệp TNHH thay vì tự kê khai cá nhân.",
       "vnCase": "Ngọc làm thiết kế tự do (Freelancer) thu nhập dao động từ 12 đến 45 triệu/tháng, trước đây tháng kiếm nhiều thì tiêu hết nên tháng ít việc phải vay mượn và bối rối khi quyết toán thuế TNCN. Ngọc áp dụng 'Lương cố định tự trả': mọi tiền khách chuyển vào tài khoản kinh doanh, trích ngay 10% vào quỹ Thuế, trả cho tài khoản cá nhân đúng 18 triệu/tháng vào ngày mùng 1, phần dư chảy vào Quỹ đệm mùa thấp điểm.",
       "quickFormula": "Dòng tiền Freelancer: Tách tài khoản Kinh doanh vs. Cá nhân + Trích sẵn quỹ Thuế mỗi hóa đơn + Tự trả lương cố định · KPI 7 ngày: lưu giữ đủ chứng từ khấu trừ thuế TNCN 10% từ khách hàng."

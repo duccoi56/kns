@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v12.0.0 — Theme (Auto/Light/Sepia/Dark/OLED) & Native iOS Share Backup Module
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — Theme (Auto/Light/Sepia/Dark/OLED) & Native iOS Share Backup Module
 (function (global) {
   'use strict';
 

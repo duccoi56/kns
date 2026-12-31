@@ -22,7 +22,7 @@
           "desc": "(1) Confirmation Bias (chỉ đọc tin hợp ý); (2) Sunk Cost Fallacy (tiếc vốn/thời gian cũ không dám dừng); (3) Availability Heuristic (thấy 1 vụ việc ồn ào trên mạng tưởng phổ biến); (4) Halo Effect (thấy người nổi tiếng/giàu có nói liền tin mọi lĩnh vực)."
         },
         {
-          "title": "Áp dụng quy tắc \"Tìm bằng chứng ngược\" (Steelmanning)",
+          "title": "Tìm bằng chứng ngược (Disconfirmation) & Dựng lập luận mạnh nhất của phe đối lập (Steelmanning)",
           "desc": "Trước khi tin một luận điểm mạnh trên mạng hoặc ra quyết định lớn, chủ động tìm ít nhất 2 lập luận phản biện mạnh nhất từ phía đối lập và kiểm tra nguồn gốc dữ liệu gốc."
         },
         {
@@ -64,19 +64,19 @@
         "strong": "Kiểm tra nguồn gốc: Ai viết? Có nghiên cứu y khoa độc lập nào chứng minh không hay đang bán hàng? Thử tìm kiếm ngược với từ khóa phản biện trước khi tin hoặc chia sẻ."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Tư duy phản biện & Tránh bẫy thiên kiến nhận thức\" — bắt đầu ngay từ bước: Tách rõ 3 tầng: Dữ kiện (Fact) – Diễn giải (Inference) – Ý kiến (Opinion).",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Chọn 1 nhận định bạn đang tin chắc hôm nay và tách riêng 2 cột: Dữ kiện kiểm chứng được vs. Suy diễn cá nhân.",
+        "deliverable": "1 giả định ẩn vừa tách ra khỏi dữ kiện thực tế"
       },
       "related": [
         "think-2",
@@ -149,19 +149,19 @@
         "strong": "Hỏi 4 tầng: Trễ gửi → Chờ số liệu kho → Kho nhập tay từ 3 file rời → Chưa có biểu mẫu đồng bộ và mốc khóa sổ 15h ngày cuối tháng → Giải pháp: Tạo 1 file mẫu dùng chung + chốt lịch khóa sổ tự động lúc 15h."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Truy tìm nguyên nhân gốc rễ với 5 Whys\" — bắt đầu ngay từ bước: Mô tả sự cố bằng dữ kiện khách quan (không gắn cảm xúc).",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Lấy 1 sự cố lặp lại gần đây và hỏi nhanh chuỗi 3–5 câu 'Tại sao?' để tìm điểm nghẽn quy trình thay vì đổ lỗi cá nhân.",
+        "deliverable": "1 nguyên nhân gốc rễ cấp hệ thống/quy trình cần chỉnh sửa"
       },
       "related": [
         "think-1",
@@ -203,7 +203,7 @@
       "doList": [
         "Luôn viết phân tích 10-10-10 và Pre-mortem ra giấy thay vì chỉ suy nghĩ vòng vo trong đầu.",
         "Mời 1 người đáng tin cậy đóng vai \"người phản biện\" (Devil's Advocate) để chỉ ra điểm mù bạn đang bỏ qua.",
-        "Kết hợp dùng 3 Cây quyết định tương tác (Nhảy việc, Trả nợ/Đầu tư, Thuê/Mua nhà) trong mục Công cụ."
+        "Kết hợp dùng 12 Cây quyết định tương tác (như Nhảy việc, Trả nợ/Đầu tư, Thuê/Mua nhà...) trong mục Công cụ."
       ],
       "dontList": [
         "Đưa ra quyết định Cửa 1 chiều khi đang quá giận dữ, quá hưng phấn (FOMO) hoặc thiếu ngủ.",
@@ -236,19 +236,19 @@
         "strong": "Xác định đây là Quyết định Cửa 1 chiều → Chạy 10-10-10 & Pre-mortem → Giả định kịch bản lãi suất tăng +3% và mất việc 3 tháng → Phát hiện dòng tiền trả nợ vượt 45% thu nhập → Quyết định hoãn mua hoặc giảm hạn mức vay xuống dưới 28% thu nhập."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Ra quyết định sáng suốt: 10-10-10 & Pre-mortem\" — bắt đầu ngay từ bước: Phân loại Quyết định Cửa 1 chiều hay Cửa 2 chiều.",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Với 1 quyết định đang phân vân, viết 3 dòng theo trục 10-10-10: cảm giác sau 10 phút, 10 tháng và 10 năm nữa.",
+        "deliverable": "3 dòng đánh giá đa mốc thời gian giúp tách cảm xúc nhất thời khỏi hệ quả dài hạn"
       },
       "related": [
         "think-5",
@@ -313,14 +313,14 @@
         "think-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Tư duy tuyến tính (A gây ra B) thường thất bại trước các vấn đề phức tạp vì thế giới thực vận hành bằng các Vòng phản hồi (Tăng cường – Reinforcing và Cân bằng – Balancing) có độ trễ thời gian (Delay). Khi bạn chỉ xử lý triệu chứng bề nổi mà không tìm đúng Điểm đòn bẩy (Leverage Point), hệ thống sẽ tự phản kháng và kéo vấn đề quay lại nặng hơn.",
       "contrast": {
@@ -330,8 +330,8 @@
       "relatedTool": "decision",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Tư duy Hệ thống & Vòng phản hồi (Systems Thinking)\" — bắt đầu ngay từ bước: Vẽ bản đồ các yếu tố liên quan.",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Vẽ nhanh mũi tên nhân quả của 1 giải pháp chữa cháy gần đây để xem nó có tạo ra vòng phản hồi làm vấn đề nặng thêm sau 1 tháng không.",
+        "deliverable": "1 sơ đồ vòng lặp 3 bước chỉ ra tác dụng phụ tiềm ẩn"
       },
       "related": [
         "think-2",
@@ -380,7 +380,7 @@
       ],
       "script": "Câu hỏi kiểm tra rủi ro bất đối xứng: \"Trong kịch bản xấu nhất, mình mất tối đa bao nhiêu và có sống sót bình thường không? Trong kịch bản tốt, mình được gì?\"",
       "refs": [
-        "Annie Duke — Thinking in Bets (Tư duy như một tay chơi cờ)",
+        "Annie Duke — Thinking in Bets (Tư duy Đặt cược / Ra quyết định trong Bất định)",
         "Nassim Nicholas Taleb — Antifragile"
       ],
       "checklist": [
@@ -393,14 +393,14 @@
         "think-3"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Não bộ tiến hóa để ưa sự chắc chắn tuyệt đối nên thường nhầm lẫn giữa \"kết quả xấu\" và \"quyết định tồi\" (Resulting Bias). Tư duy xác suất tách bạch chất lượng quyết định khỏi yếu tố may rủi, tính Giá trị kỳ vọng (Expected Value) và đặt rào chắn tuyệt đối chống \"Rủi ro cháy tài khoản\" (Ruin Risk) — không bao giờ đặt cược thứ bạn không thể mất dù xác suất thắng là 95%.",
       "contrast": {
@@ -410,8 +410,8 @@
       "relatedTool": "decision",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Tư duy Xác suất & Quản trị Rủi ro trong Bất định\" — bắt đầu ngay từ bước: Tách chất lượng Quyết định khỏi Kết quả ngẫu nhiên.",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Liệt kê nhanh 3 kịch bản (Tốt – Trung bình – Xấu) cho 1 khoản chi/đầu tư sắp tới và xác định mức lỗ tối đa bạn chịu được.",
+        "deliverable": "1 ngưỡng cắt lỗ rõ ràng đảm bảo không dính Rủi ro Phá sản"
       },
       "related": [
         "think-3",
@@ -485,19 +485,19 @@
         "[Duy trì hệ thống] Áp dụng câu hỏi \"Và sau đó thì sao?\" trước mọi quyết định tài chính lớn hoặc thay đổi quy trình làm việc."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Tư duy Bậc hai (Second-Order Thinking) & Chi phí Cơ hội\" — bắt đầu ngay từ bước: Vẽ đủ 3 tầng hệ quả bằng câu hỏi \"Và sau đó thì sao?\".",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Chọn 1 việc bạn dự định làm tối nay và viết ra 1 hệ quả Bậc 2 (tuần tới) cùng Chi phí cơ hội lớn nhất bạn đang đánh đổi.",
+        "deliverable": "1 quyết định giữ lại hoặc hủy bỏ việc đó dựa trên lợi ích dài hạn"
       },
       "related": [
         "think-3",
@@ -571,19 +571,19 @@
         "[Duy trì hệ thống] Chơi thử Kịch bản mô phỏng 15 (Mâu thuẫn góp vốn mở quán) để rèn kỹ năng tách Lập trường khỏi Lợi ích."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút kiểm tra 1 quyết định tuần này bằng khung \"Giải quyết Xung đột Mục tiêu Đa bên (Win-Win & BATNA)\" — bắt đầu ngay từ bước: Bước 1 — Xác định BATNA & Điểm rút lui (Walk-away Point) trước khi vào bàn.",
-        "deliverable": "1 giả định ẩn bạn vừa phát hiện và 1 dữ kiện cần kiểm chứng thêm"
+        "prompt": "Trước cuộc thương lượng sắp tới, viết 1 dòng BATNA (phương án dự phòng tốt nhất nếu không chốt được) và 1 lợi ích cốt lõi của đối phương.",
+        "deliverable": "1 câu BATNA rõ ràng và 2 phương án mở rộng lợi ích đôi bên"
       },
       "related": [
         "comm-2",
@@ -655,14 +655,14 @@
         "strong": "Dùng AI để tóm tắt các điểm cần kiểm tra, sau đó mở trực tiếp văn bản pháp quy chính thống đối chiếu từng con số và yêu cầu AI rà soát lại các trường hợp ngoại lệ."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm năng lực tư duy kỷ nguyên AI · Biên tập & đối chiếu nội bộ theo khung NIST AI RMF & nghiên cứu nhận thức 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",

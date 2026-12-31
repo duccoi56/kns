@@ -1,4 +1,4 @@
-HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V16.3.0 TRÊN iPHONE (iOS)
+HƯỚNG DẪN CHẠY CẨM NANG KỸ NĂNG SỐNG V16.4.0 TRÊN iPHONE (iOS)
 =============================================================
 
 Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (PWA 2 tầng, tích hợp sẵn Tailwind CSS, Chart.js & 64 sơ đồ SVG tải lười, bộ icon Lucide tinh gọn), tối ưu chuyên sâu cho iPhone (Safe-Area, 5 giao diện Sáng / Giấy ấm Sepia đồng nhất / Tối / OLED / Tự động, nút chạm chuẩn Apple HIG ≥ 44px, SOS 1 chạm, Spotlight phím tắt và lưu tiến độ cục bộ + chia sẻ iCloud).
@@ -8,27 +8,27 @@ Bộ tệp này đã được đóng gói hoàn chỉnh ngoại tuyến (PWA 2 t
 2. Kéo thả thư mục CamNangKyNangSong_iOS lên dịch vụ lưu trữ tĩnh miễn phí (ví dụ: app.netlify.com/drop, Cloudflare Pages hoặc GitHub Pages) để nhận 1 đường link https:// riêng.
 3. Mở đường link đó bằng trình duyệt Safari trên iPhone.
 4. Bấm nút Chia sẻ (ô vuông có mũi tên lên ở đáy màn hình) → chọn "Thêm vào MH chính" (Add to Home Screen) → bấm "Thêm".
-5. Service Worker 2 tầng (v16.3.0) sẽ cài ngay lớp khung ứng dụng (~500 KB) và tự động nạp nền toàn bộ dữ liệu mô-đun (`assets/data/core.json`, `pillars/*.json`, `scenarios/*.json`, `quizzes.json`), ảnh WebP và 2 tài liệu PDF A4 chuẩn V12.5 để sử dụng hoàn toàn ngoại tuyến.
+5. Service Worker 2 tầng (v16.4.0) sẽ cài ngay lớp khung ứng dụng (~500 KB) và tự động nạp nền toàn bộ dữ liệu mô-đun (`assets/data/core.json`, `pillars/*.json`, `scenarios/*.json`, `quizzes.json`), ảnh WebP và 2 tài liệu PDF A4 chuẩn V16.4 để sử dụng hoàn toàn ngoại tuyến.
 
 --- CÁCH 2 (CHẠY CỤC BỘ TRÊN MÁY TÍNH / MẠNG LAN) ---
 Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy chủ tĩnh cục bộ (tránh mở trực tiếp `file://`):
 - Bằng Python: chạy `python3 -m http.server 8080` trong thư mục `CamNangKyNangSong_iOS` rồi mở `http://localhost:8080`
 - Bằng Node: chạy `npx serve .` trong thư mục `CamNangKyNangSong_iOS`.
 
---- DANH SÁCH TỆP TRONG GÓI V16.3.0 ---
+--- DANH SÁCH TỆP TRONG GÓI V16.4.0 ---
 - index.html                           : Khung giao diện chính (tải lười Chart.js & sơ đồ SVG, 100% form controls đạt nhãn Accessibility).
 - assets/css/app-theme.css             : Chủ đề 5 chế độ (Tự động / Sáng / Giấy ấm Sepia đồng nhất / Tối / OLED) & chuẩn chạm 44px.
 - assets/styles.min.css                : CSS Tailwind biên dịch sẵn (ngoại tuyến 100%).
-- assets/js/app.js & assets/js/modules/* : Bộ máy ứng dụng & 10 module độc lập (SM-2, Vuốt thẻ, So sánh 2 Offer, Xuất ảnh PNG công thức, Spotlight bàn phím, Tải lười script).
+- assets/js/app.js & assets/js/modules/* : Bộ máy ứng dụng & 14 module độc lập (SM-2, Vuốt thẻ, So sánh 2 Offer, Xuất ảnh PNG công thức, Spotlight bàn phím, Tải lười script).
 - assets/js/diagrams.js                : 64 sơ đồ SVG trực quan có Dark/Sepia Mode (tải lười khi mở bài).
 - assets/data/*                        : `core.json`, 8 tệp `pillars/*.json`, 8 tệp `scenarios/*.json` + `scenarios/index.json`, `quizzes.json` (cân bằng 64 × 3 = 192 câu).
 - assets/img/*.webp                    : 9 hình minh họa WebP tải lười.
 - vendor/                              : Chart.js (tải lười) & Lucide subset (0 icon thiếu).
-- manifest.json, sw.js, icon-*.png     : Cấu hình PWA & Service Worker 2 tầng v16.3.0.
-- cam_nang_ky_nang_song_in_an_A4.pdf   : Bản tóm tắt in ấn A4 (V12.5 — 2 trang cân đối, chuẩn pháp lý 2026 & thẻ cắt SOS).
-- bo_the_hanh_dong_theo_persona_A4.pdf : Bộ thẻ hành động A4 theo 6 chân dung Persona (V12.5 — 2 trang cân đối).
+- manifest.json, sw.js, icon-*.png     : Cấu hình PWA & Service Worker 2 tầng v16.4.0.
+- cam_nang_ky_nang_song_in_an_A4.pdf   : Bản tóm tắt in ấn A4 (V16.4 — 2 trang cân đối, chuẩn pháp lý 2026 & thẻ cắt SOS).
+- bo_the_hanh_dong_theo_persona_A4.pdf : Bộ thẻ hành động A4 theo 6 chân dung Persona (V16.4 — 2 trang cân đối).
 
---- CÁC NÂNG CẤP TRỌN GÓI TRONG V16.3.0 ---
+--- CÁC NÂNG CẤP TRỌN GÓI TRONG V16.4.0 ---
 1. Kiểm định Tâm trắc học & Đại tu Nội dung Kịch bản + Trắc nghiệm:
    - Cân bằng độ dài toàn diện cho 64 kịch bản (448 nút × 3 vòng) và 192 câu trắc nghiệm (64 × 3), loại bỏ hoàn toàn thiên lệch "câu dài nhất là đúng" mà không dùng câu đuôi độn lặp lại.
    - Bổ sung điều kiện cổng an toàn (`requireFalse`) cho cả 6 Cây quyết định đầu tiên (Nhảy việc, Mua nhà, Bảo hiểm, Cho vay, Freelance, Họp) để không bỏ sót rủi ro sống còn.
@@ -38,10 +38,10 @@ Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy ch�
    - Nâng cấp Máy tính Xóa nợ Snowball/Avalanche thành thẻ 2 tầng trên iPhone 390px để số dư nợ 8 chữ số không bao giờ bị cắt; đồng bộ nhãn và nút Xưởng Ghép Khung, Offer Comparator, Pomodoro, Eisenhower.
    - Nâng cấp bảng màu Giấy ấm Sepia đồng nhất trên mọi thẻ, badge, SOS, biểu đồ và sơ đồ SVG; sửa chạm chữ trên sơ đồ 50/30/20 (`fin-1`); bổ sung điều hướng phím mũi tên + bôi sáng `<mark>` + 5 từ khóa gần đây cho Spotlight (`⌘K`).
    - Đạt 0 trường nhập liệu thiếu nhãn Accessibility trên toàn bộ `index.html`, bổ sung `role="status"` cho Toast và ẩn vệt mờ mép khi cuộn tới cuối thanh tab.
-3. Tài liệu In ấn A4 V12.5 Chuẩn 2026:
+3. Tài liệu In ấn A4 V16.4 Chuẩn 2026:
    - Tái tạo mới hoàn toàn 2 tệp PDF A4 với bố cục 2 trang cân đối, cập nhật Luật BVDLCN 2025 (`91/2025/QH15`), Cục Thuế, Luật Thuế TNCN 5 bậc (`109/2025/QH15`), NĐ `293/2025/NĐ-CP`, Luật Việc làm `74/2025/QH15` và 4 thẻ sơ cứu SOS cắt bỏ ví.
 
---- CÁC NÂNG CẤP QUIET iOS TRONG V16.3.0 (BẢO TOÀN 100% NỘI DUNG) ---
+--- LỊCH SỬ NÂNG CẤP QUIET iOS (TỪ V12.x — BẢO TOÀN 100% NỘI DUNG) ---
 1. Giao diện Tối giản chuẩn Apple HIG trên iPhone:
    - Header gọn chỉ còn 2 nút (Tìm kiếm + SOS tinh giản); chuyển Đổi giao diện & Sao lưu vào Hồ sơ (và menu ⋯ khi đọc bài).
    - Bổ sung iOS Large Title "Hôm nay", gỡ Hero quảng bá thừa & nút FAB nổi trên mobile; chạm Header để cuộn lên đầu trang.
@@ -52,30 +52,30 @@ Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy ch�
    - Tab Chuyên sâu mở sẵn 3 mục cốt lõi (Cơ chế, Tình huống VN, Công thức) và gom các mục bổ trợ vào accordion mở 1 chạm (kèm nút "Mở tất cả" và tự mở toàn bộ khi in PDF).
 3. Sửa lỗi & Tối ưu kỹ thuật iOS Safari:
    - Tắt cử chỉ vuốt ngang thân trang chuyển 5 tab (tránh chuyển tab nhầm khi cuộn chéo); chỉnh đường cong sheet chuẩn iOS.
-   - Sửa lỗi trình đọc giọng nói (TTS) im lặng lần bấm đầu trên iOS Safari bằng cơ chế pre-warm giọng đọc & gọi đồng bộ.
+   - [Lịch sử bản cũ — TTS đã gỡ ở v16.4.0] Sửa lỗi trình đọc giọng nói (TTS) im lặng lần bấm đầu trên iOS Safari bằng cơ chế pre-warm giọng đọc & gọi đồng bộ.
    - Sửa lỗi biến CSS --text-muted chưa khai báo, dọn !important thừa, đồng bộ status bar black-translucent & theme_color, bổ sung gợi ý cài PWA bảo vệ dữ liệu 7 ngày của Safari.
 
---- CÁC NÂNG CẤP GIAI ĐOẠN 1 TRONG V16.3.0 ---
+--- LỊCH SỬ NÂNG CẤP GIAI ĐOẠN 1 (TỪ V13.2.0) ---
 1. Đồng bộ phiên bản & Sẵn sàng rà soát pháp lý 2027:
-   - Đồng bộ thống nhất phiên bản 13.2.0 trên `core.json`, `sw.js`, `index.html` và tài liệu hướng dẫn.
+   - [Lịch sử v13.2.0] Đồng bộ thống nhất phiên bản 13.2.0 trên `core.json`, `sw.js`, `index.html` và tài liệu hướng dẫn.
    - Bổ sung cảnh báo sớm trước 30 ngày so với mốc rà soát pháp lý định kỳ `2027-01-15`.
 2. Tối ưu PWA & Lối tắt nhanh (App Shortcuts):
    - Nâng cấp `manifest.json` với `lang: "vi"`, `categories` và 4 lối tắt 1 chạm từ màn hình chính: Sơ cứu SOS, Ôn Flashcards hôm nay, Pomodoro 25 phút, Thư viện 64 chuyên đề.
-   - Thêm thuộc tính `defer` cho toàn bộ 13 thẻ `<script>` ngoài trong `index.html` giúp trình duyệt dựng khung trang nhanh hơn mà vẫn giữ nguyên thứ tự thực thi.
+   - Thêm thuộc tính `defer` cho toàn bộ 18 thẻ `<script>` ngoài trong `index.html` giúp trình duyệt dựng khung trang nhanh hơn mà vẫn giữ nguyên thứ tự thực thi.
 3. Deep-linking & Tìm kiếm tiếng Việt không dấu chính xác hơn:
    - Hỗ trợ mở thẳng từng mục qua tham số URL (`?lesson=`, `?tool=`, `?sos=`, `?view=`, `?q=`), tự chuẩn hóa về hash để nút Quay lại trên iOS hoạt động mượt.
    - Nâng cấp `highlightMatch` trong Spotlight để tô sáng đúng chữ tiếng Việt có dấu (kể cả đ/Đ) khi người dùng gõ tìm không dấu.
 
---- CÁC NÂNG CẤP GIAI ĐOẠN 2 TRONG V16.3.0 (KIẾN TRÚC, HIỆU NĂNG & BẢO MẬT) ---
+--- LỊCH SỬ NÂNG CẤP GIAI ĐOẠN 2 (TỪ V14.x — KIẾN TRÚC, HIỆU NĂNG & BẢO MẬT) ---
 1. Tách nhỏ `core.json` (giảm 22,8% dung lượng tải khởi động: 320 KB → 247 KB):
-   - Chuyển 32 mẫu biểu (`templates.json`), 12 cây quyết định (`decision-trees.json`) và 30 thuật ngữ (`glossary.json`) sang cơ chế tải lười khi mở tab hoặc Spotlight, đồng thời nạp nền ngoại tuyến ở Tier 2 Service Worker.
+   - Chuyển 32 mẫu biểu (`templates.json`), 12 cây quyết định (`decision-trees.json`) và 38 thuật ngữ (`glossary.json`) sang cơ chế tải lười khi mở tab hoặc Spotlight, đồng thời nạp nền ngoại tuyến ở Tier 2 Service Worker.
 2. Siết chặt bảo mật CSP (`script-src 'self'`):
    - Tách script chống nháy nền (FOUC) khỏi `index.html` sang `assets/js/theme-init.js` và loại bỏ hoàn toàn `'unsafe-inline'` khỏi `script-src` (0 inline script trên toàn trang).
 3. Tái cấu trúc mô-đun & Tối ưu CSS iPhone:
    - Tách tầng cấu hình khung thực hành/chẩn đoán (`framework-data.js`) và tầng schema/kiểm định trạng thái (`state-store.js`) khỏi `app.js` thành các mô-đun độc lập dễ kiểm thử.
    - Dọn trùng lặp `backdrop-filter` trong `app-theme.css` để giảm tải GPU khi cuộn trên iPhone.
 
---- CÁC NÂNG CẤP GIAI ĐOẠN 3 TRONG V16.3.0 (LƯU TRỮ BỀN VỮNG, MÃ HÓA & ĐỒNG BỘ) ---
+--- LỊCH SỬ NÂNG CẤP GIAI ĐOẠN 3 (TỪ V15.x — LƯU TRỮ BỀN VỮNG, MÃ HÓA & ĐỒNG BỘ) ---
 1. Lưu trữ kép IndexedDB + localStorage (`idb-sync.js`):
    - Tự động sao lưu nền mọi thay đổi tiến độ học sang IndexedDB (`cam_nang_kns_db_v1`) và tự phục hồi khi khởi động nếu localStorage bị dọn sạch.
 2. Đồng bộ đa tab thời gian thực (`BroadcastChannel` + `storage` fallback):
@@ -84,64 +84,40 @@ Vì ứng dụng tải dữ liệu JSON theo mô-đun, hãy mở bằng máy ch�
    - Hỗ trợ đặt mật khẩu tùy chọn (PBKDF2-SHA256 100.000 vòng + AES-256-GCM) khi tải tệp, chia sẻ iCloud hoặc sao chép JSON.
    - Bổ sung nút "Chọn tệp .json từ máy / iCloud" ngay trong hộp thoại Sao lưu để khôi phục 1 chạm trên iPhone.
 
---- CÁC NÂNG CẤP GIAI ĐOẠN 4 TRONG V16.3.0 (PRODUCTION WEBAPP / PWA HOÀN THIỆN) ---
+--- CÁC NÂNG CẤP GIAI ĐOẠN 4 TRONG V16.4.0 (PRODUCTION WEBAPP / PWA HOÀN THIỆN) ---
 1. Phân tích Năng lực & Ôn bù SM-2 theo 8 Trụ cột (`progress-insights.js`):
    - Tự động tính tỷ lệ hoàn thành chuyên đề (60%) + độ nhớ thẻ SRS (40%) và số thẻ đến hạn trên từng trụ cột ngay trong tab Hồ sơ.
    - Đề xuất 1 trụ cột yếu/đến hạn nhiều nhất kèm nút "Ôn trụ cột này" 1 chạm.
 2. Cấu hình triển khai WebApp Production (`_headers` + Content-Hashed SW Cache):
    - Kèm tệp `_headers` chuẩn cho Cloudflare Pages / Netlify (HTTP security headers + Cache-Control tối ưu cho `sw.js`, `manifest.json` và ảnh WebP).
-   - Mã hóa tên cache Service Worker bằng SHA-256 (`cam-nang-kns-v16.3.0-0d616ead`) để cập nhật PWA luôn đồng bộ.
+   - Mã hóa tên cache Service Worker bằng SHA-256 (`cam-nang-kns-v16.4.0-ce18ca4b`) để cập nhật PWA luôn đồng bộ.
 3. Bộ công cụ kiểm định & phát hành tự động (nằm riêng trong thư mục `tools/` ngoài gói deploy):
    - `tools/verify_webapp.py`: kiểm định toàn diện JSON, CSP, SW precache, cú pháp JS và unit test trước khi phát hành.
    - `tools/bump_release.py`: tự động tăng phiên bản đồng bộ trên toàn dự án và sinh lại mã băm cache `sw.js`.
 
---- BẢN VÁ LỖI KIỂM TOÁN SÂU V16.3.0 ---
+--- BẢN VÁ LỖI KIỂM TOÁN SÂU V16.4.0 ---
 - Thay biểu tượng nút chọn tệp `.json` (`upload` không có trong bộ Lucide rút gọn) bằng inline SVG sắc nét.
 - Sửa đúng ID `#header-search-btn` và `#global-search-input` cho deep-link tìm kiếm `?q=`.
 - Sửa đúng ID `#decision-stage` cho trạng thái đang tải 12 cây quyết định.
 - Bổ sung trường `id` cho 6 thẻ SOS (`stroke`, `choking`, `fire`, `burn`, `bleeding`, `electric`) và thuộc tính `data-sos-id` để deep-link `?sos=` cuộn chính xác tới từng thẻ.
 - Bổ sung kiểm tra tự động icon Lucide, DOM ID và SOS ID vào `tools/verify_webapp.py`.
 
---- CẬP NHẬT V16.3.0 (GỠ BỎ TTS) ---
+--- CẬP NHẬT V16.4.0 (GỠ BỎ TTS) ---
 - Gỡ bỏ hoàn toàn tính năng đọc giọng nói (TTS / `audio-reader.js`, thanh điều khiển nghe bài, cấu hình `ttsRate` và cache SW liên quan) để giao diện trình đọc tinh gọn tuyệt đối.
 
---- CẬP NHẬT ĐỢT 1 GIAO DIỆN V16.3.0 (SỔ TAY THỰC ĐỊA — KHÔNG AI SLOP) ---
+--- CẬP NHẬT ĐỢT 1 GIAO DIỆN V16.4.0 (SỔ TAY THỰC ĐỊA — KHÔNG AI SLOP) ---
 - Bảng màu 5 token mới: Nền giấy trung tính Alabaster `#F7F7F5`, bề mặt phụ Stone Wash `#EFEFEA`, mực đậm `#14181F`, một màu nhấn chủ đạo Prussian Teal `#0F4C5C` và đỏ cảnh báo riêng cho SOS `#B42318` (thay thế hoàn toàn bảng màu kem + cam đất mặc định).
 - Hệ chữ biên tập ngoại tuyến 100%: Serif `New York / Iowan Old Style` cho tiêu đề chuyên đề, `SF Pro Text / Be Vietnam Pro` kèm `tabular-nums` cho toàn bộ máy tính/bảng số, và cột đọc bài chuẩn `68ch` (`line-height: 1.72`).
 - Dọn sạch toàn bộ emoji trang trí khỏi giao diện, chuẩn hóa mã chữ cho 6 thẻ SOS (`F`, `H`, `CH`, `B`, `M`, `Đ`) và gỡ bỏ hơn 35 nhãn ALL-CAPS kéo giãn chữ.
 - Hoàn tất quét sạch 100% emoji còn sót trong `index.html`, `core.json` (15 tình huống mã hóa `01–15`, 4 lộ trình `T1–T4`) và các chuỗi giao diện động trong `app.js`.
 
---- CẬP NHẬT ĐỢT 2 GIAO DIỆN V16.3.0 (CHỐNG "HỘP SAAS") ---
+--- CẬP NHẬT ĐỢT 2 GIAO DIỆN V16.4.0 (CHỐNG "HỘP SAAS") ---
 - Giảm độ bo tròn dư thừa trên toàn bộ `index.html` (`rounded-2xl/3xl`: 80 → 0) và `app.js` (`rounded-2xl/3xl`: 10 → 0), chuyển về phân cấp rõ ràng: khung nội dung `8–10px`, hộp thoại nổi `14px`.
 - Chuyển các nhãn chữ `rounded-full` (51 → 7) sang nhãn biên tập góc gọn `rounded-md` (giữ nguyên hình tròn cho thanh tiến độ và avatar/icon tròn).
 - Loại bỏ toàn bộ bóng đổ trang trí trên thẻ tĩnh, chỉ giữ độ nổi cho modal, sheet và thông báo Toast; tắt hiệu ứng nảy/nâng thẻ đại trà khi di chuột.
 
---- CẬP NHẬT ĐỢT 3 HỆ THỐNG HÌNH ẢNH V16.3.0 (TRANH RISOGRAPH & MINH HỌA Y KHOA SOS) ---
-- Tái tạo đồng bộ 9 tranh minh họa bìa và 8 Trụ cột (`assets/img/*.webp`) theo phong cách in ấn **Risograph / Mực phẳng biên tập** trên nền Alabaster `#F7F7F5` (tổng 9 ảnh Retina tối ưu chỉ 235.6 KB).
-- Bổ sung **6 minh họa thao tác sơ cứu y khoa dạng SVG 2 màu tối giản** (`#14181F` + `#B42318`) ngay trong 6 thẻ SOS (`stroke`, `choking`, `fire`, `burn`, `bleeding`, `electric`) giúp nhận diện thao tác trong 2 giây kể cả khi hoàn toàn ngoại tuyến.
-
---- CẬP NHẬT ĐỢT 4 GIAO DIỆN V16.3.0 (CHUẨN HÓA 64 SƠ ĐỒ BIÊN TẬP SVG) ---
-- Chuẩn hóa toàn bộ 64 sơ đồ trong `assets/js/diagrams.js` sang phong cách **Sơ đồ Biên tập Kỹ thuật (Editorial Schematic)**: nền lưới chấm tinh tế 16px, góc bo chuẩn `6px`, nét đồng nhất `1.75px`, đồng bộ kiểu chữ `var(--font-sans)` kèm `tabular-nums`.
-- Chuyển đổi toàn bộ màu nền pastel và màu chữ cứng sang hệ biến CSS ngữ nghĩa (`--svg-tint-*`, `--svg-ink-*`, `--svg-primary`) đạt chuẩn tương phản WCAG AA trên cả 5 giao diện Sáng / Sepia / Tối / OLED / Tự động.
-
---- CẬP NHẬT ĐỢT 3 HỆ THỐNG HÌNH ẢNH V16.3.0 (RISOGRAPH & SƠ ĐỒ Y KHOA SOS) ---
-- Tái tạo đồng bộ 100% 9 tranh minh họa (`hero.webp` + 8 `pillar-*.webp`) theo phong cách in Risograph 3 màu (Prussian Teal `#0F4C5C`, mực than `#14181F`, xanh xô thơm `#6B8E78`) trên nền giấy Alabaster `#F7F7F5`, chuẩn Retina 2x cho iPhone và tối ưu WebP nhẹ.
-- Bổ sung 6 sơ đồ minh họa thao tác sơ cứu y khoa dạng SVG 2 màu (Đột quỵ F.A.S.T, Hóc dị vật, Thoát khói cháy nổ, Bỏng nhiệt, Cầm máu, Điện giật) ngay trong từng thẻ SOS, tự thích ứng 5 giao diện và hiển thị tức thì 100% ngoại tuyến.
-
---- CẬP NHẬT ĐỢT 4 GIAO DIỆN V16.3.0 (CHUẨN HÓA 64 SƠ ĐỒ BIÊN TẬP) ---
-- Chuyển hóa toàn bộ 64 sơ đồ SVG trong `diagrams.js` sang hệ biến màu ngữ nghĩa `--svg-*` và `--svg-solid-*` (giảm mã màu cứng từ 219 → 40), đạt chuẩn tương phản WCAG AA trên cả 5 giao diện Sáng / Sepia / Tối / OLED / Tự động.
-- Đồng bộ lưới chấm kỹ thuật, kiểu chữ `--font-sans` kèm `tabular-nums`, gỡ sạch 3 emoji còn sót trong sơ đồ `healthPlate` (`💧`, `🌙`, `🏃`).
-- Bổ sung kiểm định tự động 64 sơ đồ & biến `--svg-*` vào `tools/verify_webapp.py`.
-
---- CẬP NHẬT ĐỢT 3 HỆ THỐNG HÌNH ẢNH V16.3.0 (RISOGRAPH & SƠ ĐỒ Y KHOA SOS) ---
-- Tái tạo đồng bộ 100% 9 tranh minh họa (`hero.webp` + 8 `pillar-*.webp`) theo phong cách in Risograph 3 màu trên nền giấy Alabaster `#F7F7F5` (Prussian Teal `#0F4C5C`, Charcoal Ink `#14181F`, Muted Sage `#6B9080`), tối ưu WebP chuẩn Retina 2x (tổng 9 ảnh chỉ 142.1 KB).
-- Bổ sung 6 sơ đồ thao tác y khoa dạng SVG 2 màu tối giản ngay trên từng thẻ SOS (`stroke`, `choking`, `fire`, `burn`, `bleeding`, `electric`) giúp nhận diện quy trình cấp cứu dưới 2 giây cả khi ngoại tuyến.
-
---- CẬP NHẬT ĐỢT 4 GIAO DIỆN V16.3.0 (CHUẨN HÓA 64 SƠ ĐỒ BIÊN TẬP SVG) ---
-- Loại bỏ 100% mã màu cứng (`#BE123C`, `#2D6A4F`, `#1B6B7A`, `#64748B`, `#BAE6FD`, `#FDE68A`, `#CBD5E1`) trong `assets/js/diagrams.js`, chuyển toàn bộ sang hệ biến màu CSS `--svg-*` và `--svg-on-solid-sub` đạt tương phản WCAG AA trên cả 5 giao diện (Tự động / Sáng / Sepia / Tối / OLED).
-- Đồng bộ chuẩn hình học Editorial Schematic cho cả 64 sơ đồ: bo góc `rx="6"`, nét viền `1.75px`, lưới chấm nền `16px`, chữ đồng nhất `var(--font-sans)` kèm `tabular-nums`.
-- Cập nhật nhãn pháp lý trên sơ đồ bảo vệ dữ liệu (`dataPrivacy`) từ `NĐ 13/2023` sang `Luật 91/2025` (Luật BVDLCN 91/2025/QH15) và thêm kiểm định tự động sơ đồ vào `tools/verify_webapp.py`.
-
---- CẬP NHẬT ĐỢT 3 HỆ THỐNG HÌNH ẢNH V16.2.0 (RISOGRAPH & SƠ CỨU Y KHOA) ---
-- Tái tạo đồng bộ 9 tranh biên tập phong cách Risograph (1 ảnh bìa `hero.webp` + 8 ảnh trụ cột `pillar-*.webp`) trên nền giấy Alabaster `#F7F7F5` với 3 lớp mực Prussian Teal / Charcoal / Ochre, tối ưu WebP Retina (~404 KB tổng cộng).
-- Bổ sung 6 sơ đồ minh họa thao tác y khoa 2 màu dạng SVG đường nét tối giản trực tiếp trên 6 thẻ sơ cứu SOS (`stroke`, `choking`, `fire`, `burn`, `bleeding`, `electric`), tự đổi màu theo 5 giao diện và hiển thị tức thì ngoại tuyến.
+--- CẬP NHẬT KIỂM TOÁN CHUYÊN SÂU V16.4.0 (30/12/2026) ---
+1. Cập nhật mức lương cơ sở / mức tham chiếu BHXH lên 2.530.000đ/tháng (trần BHXH-BHYT 50,6 triệu; BHYT hộ gia đình ~1,37 triệu/năm) theo NĐ 161/2026/NĐ-CP; bổ sung lưu ý NĐ 399/2026/NĐ-CP từ 01/01/2027.
+2. Cập nhật chuẩn sơ cứu hóc dị vật AHA 2025 (5 vỗ lưng + 5 ép bụng cho người lớn/trẻ ≥ 1 tuổi; gốc 1 bàn tay cho trẻ < 1 tuổi), sửa nhầm tuổi ở health-7.vnCase, bổ sung thổi ngạt đuối nước (Q077) và nâng cờ đỏ viêm màng não lên mức gọi 115 (emergency_er).
+3. Vá lỗi render đôi SVG trên 6 thẻ SOS, bỏ giới hạn 12 biến Quick-Fill (giữ đủ trường pháp lý cho 32/32 biểu mẫu), sửa logic thuế thưởng Offer A vs B, khôi phục nhánh R4 cây side_hustle, sửa lỗi hiển thị HTML entity & tràn chữ ở 4 sơ đồ SVG.
+4. Bổ sung 84 nhãn vòng (roundLabel) bị thiếu ở 12 kịch bản learn/legal, tách 3 node đồng hạng điểm, sửa câu quiz tham chiếu treo Q035 và tái xuất 2 tài liệu PDF A4 đồng bộ V16.4.0.

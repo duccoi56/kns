@@ -38,7 +38,7 @@
         </div>
         <div>
           <div class="font-extrabold text-tealDeep text-sm sm:text-base leading-tight tracking-tight">Kỹ Năng Sống</div>
-          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v16.2</div>
+          <div class="text-[11px] text-slate-500 hidden lg:block">8 Trụ cột · 64 Chuyên đề · v16.4</div>
         </div>
       </button>
 
@@ -73,7 +73,7 @@
         <button id="header-search-btn" type="button" class="v12-icon-btn ios-hdr-btn p-2 rounded-xl text-tealDeep hover:bg-sand transition" title="Tìm kiếm nhanh mọi nội dung (⌘K)" aria-label="Tìm kiếm nhanh">
           <i data-lucide="search" class="w-5 h-5"></i>
         </button>
-        <button id="header-sos-btn" type="button" class="header-sos-btn" title="Mở nhanh Cấp cứu & Sơ cứu SOS (115/114/113/111)" aria-label="Cấp cứu SOS khẩn cấp">
+        <button id="header-sos-btn" type="button" class="header-sos-btn" title="Mở nhanh Cấp cứu & Sơ cứu SOS (115/114/113/112/111/117)" aria-label="Cấp cứu SOS khẩn cấp">
           <i data-lucide="shield-alert" class="w-4 h-4"></i><span>SOS</span>
         </button>
         <button id="theme-toggle-btn" type="button" class="hidden md:inline-flex v12-icon-btn p-2 rounded-lg border border-slate-200 text-tealDeep hover:bg-sand transition" title="Chuyển chế độ Sáng / Giấy ấm / Tối / OLED" aria-label="Chuyển giao diện hiển thị">
@@ -138,7 +138,7 @@
         </div>
       </div>
 
-      <!-- DAILY COCKPIT (v7.5.0 Unified Today Hub) -->
+      <!-- DAILY COCKPIT (Unified Today Hub) -->
       <div id="home-daily-cockpit" class="daily-cockpit-shell rounded-xl border border-[#E8E2D5] p-4 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -214,7 +214,7 @@
       <div class="space-y-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-tealDeep">8 Trụ cột Kỹ năng Sống Toàn diện</h2>
-          <p class="text-sm text-slate-600 mt-0.5">64 chuyên đề cân bằng hoàn hảo (8 trụ cột × 8 bài), 100% có Case Study Trước/Sau & Ngoại lệ viết riêng, kèm Từ điển 30 thuật ngữ.</p>
+          <p class="text-sm text-slate-600 mt-0.5">64 chuyên đề cân bằng hoàn hảo (8 trụ cột × 8 bài), 100% có Case Study Trước/Sau & Ngoại lệ viết riêng, kèm Từ điển 38 thuật ngữ.</p>
         </div>
         <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
@@ -418,7 +418,7 @@
         </div>
       </div>
 
-      <!-- Mobile Sticky Back Bar when inside a specific tool (v12.0 compact 1-line) -->
+      <!-- Mobile Sticky Back Bar when inside a specific tool (compact 1-line) -->
       <div id="tool-mobile-back-bar" class="md:hidden sticky top-16 z-20 bg-white/95 backdrop-blur rounded-lg border border-[#E8E2D5] px-3 py-2 flex items-center justify-between gap-2">
         <button id="tool-back-to-hub-btn" type="button" class="v12-btn-44 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl bg-sand text-tealDeep text-xs font-bold flex items-center gap-1.5">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Công cụ
@@ -474,7 +474,7 @@
             <button type="button" data-launch-tool="sos" class="tool-hub-card bg-rose-50/70 rounded-lg border border-rose-200 p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
               <div class="text-sm font-extrabold text-rose-900 leading-snug">Sơ cứu & Gọi SOS</div>
-              <div class="text-[11px] text-rose-800/80 leading-snug">115/114/113/111 & 6 quy trình</div>
+              <div class="text-[11px] text-rose-800/80 leading-snug">115/114/113/112/111/117 & 6 quy trình</div>
             </button>
             <button type="button" data-launch-tool="templates" class="tool-hub-card bg-white rounded-lg border border-[#E8E2D5] p-4 space-y-2">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div>
@@ -713,7 +713,7 @@
                 <div class="grid grid-cols-2 gap-3">
                   <div>
                     <label for="gn-dependents" class="block text-xs font-bold text-slate-600 mb-1">Số người phụ thuộc</label>
-                    <input id="gn-dependents" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-tealDeep" />
+                    <input id="gn-dependents" type="number" inputmode="numeric" min="0" max="20" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-tealDeep" />
                   </div>
                   <div>
                     <label for="gn-region" class="block text-xs font-bold text-slate-600 mb-1">Vùng lương tối thiểu (BHTN)</label>
@@ -735,8 +735,9 @@
                     </select>
                   </div>
                   <div>
-                    <label for="gn-exempt-allowance" class="block text-xs font-bold text-slate-600 mb-1">Phụ cấp miễn thuế (VNĐ)</label>
+                    <label for="gn-exempt-allowance" class="block text-xs font-bold text-slate-600 mb-1">Phụ cấp miễn thuế &amp; không đóng BH (VNĐ)</label>
                     <input id="gn-exempt-allowance" type="number" inputmode="numeric" min="0" step="100000" value="0" placeholder="Ăn trưa, điện thoại..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-tealDeep" />
+                    <p class="text-[11px] text-slate-500 mt-1">Lưu ý: Giảm trừ y tế &amp; giáo dục tối đa 47tr/năm (NĐ 253/2026) tính khi quyết toán cuối năm; phụ cấp chịu BHXH có thể khác phụ cấp miễn thuế TNCN.</p>
                   </div>
                 </div>
                 <div id="gn-custom-ins-wrap" class="hidden">
@@ -785,7 +786,7 @@
             </div>
           </div>
 
-          <!-- v12.5: Offer A vs Offer B Annual Comparator -->
+          <!-- Offer A vs Offer B Annual Comparator -->
           <details id="offer-compare-details" class="mt-5 rounded-lg border border-[#E8E2D5] bg-cream/50 p-4">
             <summary class="cursor-pointer font-extrabold text-sm text-tealDeep flex items-center justify-between gap-2 list-none">
               <span class="flex items-center gap-2 min-w-0"><i data-lucide="scale" class="w-4 h-4 text-terracotta shrink-0"></i> <span class="leading-snug">So sánh 2 Offer lương song song (Cả năm)</span></span>
@@ -840,7 +841,7 @@
               <div>
                 <span class="text-xs font-bold tracking-normal text-sage bg-sageLight px-2.5 py-0.5 rounded-md">Đầu tư dài hạn</span>
                 <h2 class="text-xl font-extrabold text-tealDeep mt-1.5">3. Máy tính Lãi suất Kép</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Mô phỏng sức mạnh tích lũy đều đặn hàng tháng theo thời gian.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Mô phỏng sức mạnh tích lũy đều đặn hàng tháng (tính theo kỳ nộp đầu mỗi tháng).</p>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div><label for="ci-principal" class="block text-xs font-bold text-slate-600 mb-1">Vốn ban đầu (VNĐ)</label><input id="ci-principal" type="number" inputmode="numeric" min="0" step="1000000" value="20000000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-tealDeep" /></div>
@@ -1103,7 +1104,7 @@
     <!-- ==================== VIEW 4: FLASHCARDS, ASSESSMENT, MULTI-STEP SCENARIOS & QUIZ ==================== -->
     <section id="view-assess" class="view-section hidden space-y-5">
       <div class="md:hidden pt-1"><h1 class="ios-large-title">Ôn tập</h1></div>
-      <!-- iOS Segmented Control for Assess (v12.0 crisp 1-line labels) -->
+      <!-- iOS Segmented Control for Assess (crisp 1-line labels) -->
       <div id="assess-subnav" class="ios-segmented-bar grid grid-cols-4 gap-1 p-1 rounded-lg bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Chế độ ôn tập và đánh giá">
         <button type="button" role="tab" data-assess-tab="flashcards" aria-selected="true" class="assess-subtab-btn is-active px-1.5 py-2 rounded-xl text-xs font-bold transition"><span class="sm:hidden">Thẻ SRS</span><span class="hidden sm:inline">Flashcards</span></button>
         <button type="button" role="tab" data-assess-tab="scenarios" aria-selected="false" class="assess-subtab-btn px-1.5 py-2 rounded-xl text-xs font-bold text-slate-600 transition"><span class="sm:hidden">Kịch bản</span><span class="hidden sm:inline">Mô phỏng</span></button>
@@ -1111,7 +1112,7 @@
         <button type="button" role="tab" data-assess-tab="radar" aria-selected="false" class="assess-subtab-btn px-1.5 py-2 rounded-xl text-xs font-bold text-slate-600 transition">Radar</button>
       </div>
 
-      <!-- Part 0: 192-Card Active Recall Flashcards Deck (v12.0 SM-2 + Swipe + Mobile Drawer) -->
+      <!-- Part 0: 192-Card Active Recall Flashcards Deck (SM-2 + Swipe + Mobile Drawer) -->
       <div data-assess-pane="flashcards" class="bg-white rounded-lg border border-[#E8E2D5] p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
@@ -1300,7 +1301,7 @@
             <i data-lucide="database" class="w-4 h-4"></i> Sao lưu &amp; Khôi phục
           </button>
         </div>
-        <!-- v12.0: 5-Mode Theme Switcher (Auto / Light / Sepia / Dark / OLED) -->
+        <!-- 5-Mode Theme Switcher (Auto / Light / Sepia / Dark / OLED) -->
         <div class="w-full pt-3 mt-1 border-t border-[#E8E2D5] flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold text-slate-600">Giao diện đọc:</span>
           <div class="ios-theme-segmented flex flex-wrap gap-1 w-full sm:w-auto" role="group" aria-label="Chọn giao diện hiển thị">
@@ -1313,7 +1314,7 @@
         </div>
       </div>
 
-      <!-- Backup Nudge Banner (v10.0) -->
+      <!-- Backup Nudge Banner -->
       <div id="backup-nudge-banner" class="hidden rounded-lg bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-0.5 min-w-0 flex-1">
           <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
@@ -1335,7 +1336,7 @@
         </div>
       </div>
 
-      <!-- iOS Segmented Control for Profile (v12.0 crisp 1-line labels) -->
+      <!-- iOS Segmented Control for Profile (crisp 1-line labels) -->
       <div id="profile-subnav" class="ios-segmented-bar grid grid-cols-3 gap-1 p-1 rounded-lg bg-sand/80 border border-[#E8E2D5]" role="tablist" aria-label="Phân mục Hồ sơ">
         <button type="button" role="tab" data-profile-tab="roadmap" aria-selected="true" class="profile-subtab-btn is-active px-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Lộ trình</button>
         <button type="button" role="tab" data-profile-tab="journal" aria-selected="false" class="profile-subtab-btn px-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 transition">Sổ tay</button>
@@ -1532,8 +1533,8 @@
           <div class="p-4 rounded-xl bg-cream border border-[#E8E2D5] space-y-2">
             <div class="font-extrabold text-tealDeep">5 Thông số cần rà soát vào Tháng 1 hàng năm</div>
             <ul class="space-y-1.5 text-slate-600 list-disc pl-4">
-              <li>Mức lương cơ sở / mức tham chiếu tính trần BHXH – BHYT (hiện 20 × 2,34tr = 46,8tr).</li>
-              <li>Mức lương tối thiểu 4 vùng (Vùng I hiện 5,31tr → trần đóng BHTN 20×; trần hưởng trợ cấp 5× = 26,55tr/tháng).</li>
+              <li>Mức lương cơ sở / mức tham chiếu tính trần BHXH – BHYT (từ 01/07/2026: 20 × 2,53tr = 50,6tr theo NĐ 161/2026/NĐ-CP).</li>
+              <li>Mức lương tối thiểu 4 vùng (2026 theo NĐ 293/2025: Vùng I 5,31tr → trần BHTN 106,2tr; từ 01/01/2027 áp dụng NĐ 399/2026: Vùng I 5,70tr → trần BHTN 114,0tr).</li>
               <li>Mức giảm trừ gia cảnh &amp; thời hạn đăng ký người phụ thuộc (trước 31/12).</li>
               <li>Cập nhật thủ đoạn lừa đảo trực tuyến mới từ Cục An toàn Thông tin.</li>
               <li>Hạn sử dụng thuốc/gạc trong tủ y tế gia đình và thông tin liên hệ khẩn cấp.</li>
@@ -1703,17 +1704,17 @@
   <!-- Footer -->
   <footer class="border-t border-[#E8E2D5] bg-white mt-12 pb-20 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v16.2 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
+      <div class="font-semibold text-tealDeep">Cẩm Nang Kỹ Năng Sống Toàn Diện v16.4 · 8 Trụ cột × 8 = 64 Chuyên đề · 192 Flashcards SM-2</div>
       <div>Tiến độ, chuỗi ngày học và ghi chú được lưu tự động trên thiết bị và có thể sao lưu iCloud/JSON.</div>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top FAB (v12.5 Inline SVG) -->
+  <!-- Floating Back-to-Top FAB (Inline SVG) -->
   <button id="back-to-top-fab" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang" class="hidden md:flex no-print">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
 
-  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (v12.5) ==================== -->
+  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL ==================== -->
   <div id="global-search-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-20">
     <div class="max-w-xl w-full bg-white rounded-xl shadow-2xl border border-[#E8E2D5] overflow-hidden">
       <div class="p-3.5 sm:p-4 border-b border-[#E8E2D5] flex items-center gap-2.5">
@@ -1727,7 +1728,7 @@
     </div>
   </div>
 
-  <!-- ==================== ONBOARDING 1-STEP PERSONA MODAL (v12.0 Compact 2x3 Above-the-Fold) ==================== -->
+  <!-- ==================== ONBOARDING 1-STEP PERSONA MODAL (Compact 2x3 Above-the-Fold) ==================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-modal-title">
     <div class="bg-white rounded-xl border border-[#E8E2D5] shadow-2xl max-w-2xl w-full overflow-y-auto p-4 sm:p-6 space-y-3.5" style="max-height:90vh">
       <div class="flex items-start justify-between gap-2">

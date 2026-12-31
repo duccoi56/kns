@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v12.0.0 — v12 Enhancements Module
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — v12 Enhancements Module
 // Includes: Lazy Script Loader, SM-2 Light SRS Scheduler, Flashcard Touch Swipe, Offer A vs B Comparator, Formula Card PNG Exporter
 (function (global) {
   'use strict';
@@ -166,15 +166,23 @@
       const gross = Math.max(0, Number(o.gross) || 0);
       const bonusMonths = Math.max(12, Math.min(24, Number(o.months) || 12));
       const deps = Math.max(0, Number(o.deps) || 0);
-      const regionMin = Number(o.regionMin) || 5310000;
+      const regionMin = Number(o.regionMin) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
       const insMode = o.insMode || 'full';
       const customBase = Number(o.customInsBase) || 8000000;
       const exempt = Number(o.exemptAllowance) || 0;
       const monthly = calcFromGrossFn(legalCfg, gross, deps, insMode, regionMin, customBase, exempt);
       const extraBonusGross = Math.max(0, bonusMonths - 12) * gross;
-      // Approximate extra bonus net (bonus doesn't add BHXH, taxed around marginal rate — use conservative estimate via single-month tax delta)
+      // Bonus does NOT add BHXH/BHYT/BHTN: compute marginal PIT delta directly on taxable income
+      const calcPitOnly = (taxableInc) => {
+        const brackets = (legalCfg && Array.isArray(legalCfg.pitBrackets)) ? legalCfg.pitBrackets : [];
+        const t = Math.max(0, taxableInc);
+        for (const br of brackets) {
+          if (br.upTo === null || t <= br.upTo) return Math.max(0, t * br.rate - br.quickSub);
+        }
+        return 0;
+      };
       const bonusTaxEstimate = extraBonusGross > 0
-        ? Math.max(0, calcFromGrossFn(legalCfg, gross + extraBonusGross / 12, deps, insMode, regionMin, customBase, exempt).pit - monthly.pit) * 12
+        ? Math.max(0, calcPitOnly(monthly.taxable + extraBonusGross / 12) - monthly.pit) * 12
         : 0;
       const annualNet = Math.round(monthly.net * 12 + Math.max(0, extraBonusGross - bonusTaxEstimate));
       const annualIns = Math.round((monthly.bhxh + monthly.bhyt + monthly.bhtn) * 12);
@@ -311,7 +319,7 @@
     // Footer watermark
     ctx.fillStyle = '#64748B';
     ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText('Cẩm Nang Kỹ Năng Sống Toàn Diện · v12.0', 72, 1288);
+    ctx.fillText('Cẩm Nang Kỹ Năng Sống Toàn Diện · v16.4', 72, 1288);
     ctx.fillStyle = '#114B5F';
     ctx.fillText('8 Trụ cột · 64 Chuyên đề', 735, 1288);
 

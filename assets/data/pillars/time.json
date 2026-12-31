@@ -9,8 +9,8 @@
       "readTime": "6 phút",
       "relatedTool": "eisenhower",
       "flashQ": "4 góc phần tư của Ma trận Eisenhower tương ứng 4 hành động nào?",
-      "flashA": "Q1 (Khẩn + Quan trọng): Làm ngay · Q2 (Không khẩn + Quan trọng): Lên lịch ★ · Q3: Ủy thác · Q4: Loại bỏ.",
-      "summary": "Bận rộn không đồng nghĩa với hiệu quả. Học cách dành 60%+ thời gian cho Góc 2 (Quan trọng nhưng chưa khẩn cấp) để làm chủ cuộc sống.",
+      "flashA": "Q1 (Khẩn + Quan trọng): Làm ngay · Q2 (Không khẩn + Quan trọng): Lên lịch · Q3: Ủy thác · Q4: Loại bỏ.",
+      "summary": "Bận rộn không đồng nghĩa với hiệu quả. Học cách từng bước tăng quỹ thời gian cho Góc 2 (Quan trọng nhưng chưa khẩn cấp — từ mức sàn 20–30% hướng tới 50–60% khi thành thạo) để làm chủ cuộc sống.",
       "diagramType": "eisenhower",
       "diagramCaption": "Ma trận 4 góc phần tư Eisenhower: Kim chỉ nam phân bổ thời gian",
       "steps": [
@@ -34,7 +34,7 @@
       "doList": [
         "Dùng Ma trận Eisenhower kéo-thả ngay trong mục Công cụ vào mỗi sáng thứ Hai hoặc cuối ngày hôm trước.",
         "Đặt câu hỏi phân loại sắc bén: \"Nếu việc này không làm hôm nay, 3 tháng nữa có ai quan tâm không?\" để phân biệt Góc 2 với Góc 3.",
-        "Bảo vệ ít nhất 20–30% quỹ thời gian mỗi tuần cho Góc 2."
+        "Bảo vệ mức sàn ít nhất 20–30% quỹ thời gian mỗi tuần cho Góc 2 và nâng dần lên 50–60% khi đã giảm bớt Góc 1 & Góc 3."
       ],
       "dontList": [
         "Đánh dấu mọi đầu việc là \"Khẩn cấp & Quan trọng\" (nếu tất cả đều ưu tiên số 1 thì không có gì là ưu tiên).",
@@ -64,19 +64,19 @@
         "strong": "Liệt kê 6 đầu việc lên Ma trận Eisenhower → Dành 90 phút đầu ngày xử lý 1 việc Góc 2 quan trọng nhất, sau đó mới giải quyết Góc 1 và gom Góc 3 vào khung 11h00 & 16h30."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Ma trận Eisenhower – Khẩn cấp & Quan trọng\" — bắt đầu ngay từ bước: Góc 1 — Khẩn cấp & Quan trọng (Làm ngay, nhưng phải tìm cách giảm).",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Viết 3 đầu việc ngày mai và khoanh tròn đúng 1 việc thuộc Góc 2 (Quan trọng nhưng chưa khẩn cấp) để làm trước khi mở hộp thư.",
+        "deliverable": "1 đầu việc Góc 2 được đặt lịch ưu tiên đầu ngày mai"
       },
       "related": [
         "time-2",
@@ -95,7 +95,7 @@
       "relatedTool": "focus",
       "flashQ": "Chu trình chuẩn của Kỹ thuật Pomodoro là gì?",
       "flashA": "25 phút tập trung tuyệt đối vào 1 việc duy nhất → 5 phút nghỉ rời màn hình → Sau 4 chu kỳ nghỉ dài 15–20 phút.",
-      "summary": "Mỗi lần phân tâm, não mất trung bình 15–23 phút để quay lại tập trung sâu. Pomodoro giúp chia nhỏ nỗ lực và giữ năng lượng bền bỉ.",
+      "summary": "Mỗi lần bị ngắt quãng, não mất trung bình ~23 phút để quay lại tập trung sâu (Gloria Mark) và chịu 'dư lượng chú ý' (Sophie Leroy). Pomodoro giúp chia nhỏ nỗ lực và giữ năng lượng bền bỉ.",
       "diagramType": "pomodoro",
       "diagramCaption": "Chu trình Pomodoro: 25 phút tập trung tuyệt đối + 5 phút nghỉ hồi phục",
       "steps": [
@@ -145,25 +145,25 @@
       "prerequisites": [
         "time-1"
       ],
-      "mechanism": "Nghiên cứu về \"Dư lượng chú ý\" (Attention Residue — Sophie Leroy) chứng minh mỗi lần bạn liếc sang tin nhắn Zalo/Slack khi đang làm việc sâu, bộ não cần trung bình 15–23 phút để quay lại trạng thái tập trung đỉnh cao. Vì vậy, làm việc đa nhiệm 8 tiếng thường tạo ra ít giá trị hơn 2 khối Tập trung sâu (Deep Work) 45–60 phút hoàn toàn không bị cắt ngang.",
+      "mechanism": "Nghiên cứu của Gloria Mark và cộng sự (UC Irvine) cho thấy mỗi lần bị ngắt quãng khi đang làm việc sâu, bộ não mất trung bình khoảng 23 phút để quay lại mạch tập trung, đồng thời chịu hiệu ứng \"Dư lượng chú ý\" (Attention Residue — Sophie Leroy, 2009) làm giảm hiệu suất xử lý. Vì vậy, làm việc đa nhiệm 8 tiếng thường tạo ra ít giá trị hơn 2 khối Tập trung sâu (Deep Work) 45–60 phút hoàn toàn không bị cắt ngang.",
       "contrast": {
         "weak": "Mở cùng lúc 12 tab trình duyệt, để thông báo Zalo/Email bật liên tục và trả lời ngay trong 30 giây mọi tin nhắn → Hết ngày rất mệt nhưng đầu việc quan trọng nhất vẫn chưa xong.",
         "strong": "Khóa lịch 9h00–10h30 mỗi sáng là khung Deep Work (đổi trạng thái chat sang \"Đang tập trung xử lý báo cáo, trả lời lúc 10h30\"), hoàn thành 2 phiên 45 phút rồi mở lại chat xử lý đồng loạt trong 20 phút."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Tập trung sâu (Deep Work) & Pomodoro\" — bắt đầu ngay từ bước: Dọn sạch môi trường trước khi bấm đồng hồ (2 phút).",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Đặt 1 phiên tập trung 25 phút ngay bây giờ: bật chế độ Không làm phiền, đóng hết tab thừa và chỉ làm duy nhất 1 đầu việc.",
+        "deliverable": "1 phiên Deep Work hoàn chỉnh không bị ngắt bởi thông báo"
       },
       "related": [
         "time-5",
@@ -240,19 +240,19 @@
         "strong": "\"Từ 01/03 đến 31/05 (90 ngày), tôi đạt IELTS Speaking 6.5 (hoặc giao tiếp họp 15 phút không đọc giấy) bằng cách luyện shadowing 25 phút lúc 6h30 sáng Thứ 2–6 và nói với giáo viên 2 buổi/tuần lúc 20h Thứ 3 & Thứ 5.\""
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Thiết lập mục tiêu S.M.A.R.T & Kế hoạch tuần\" — bắt đầu ngay từ bước: S – Specific (Cụ thể hóa hành vi & đầu ra).",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Chuyển 1 mục tiêu mơ hồ tuần này (như 'học tiếng Anh') thành 1 câu S.M.A.R.T có con số đo lường và hạn chót cụ thể.",
+        "deliverable": "1 mục tiêu S.M.A.R.T rõ ràng gắn vào lịch tuần"
       },
       "related": [
         "time-1",
@@ -318,24 +318,24 @@
         "comm-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
-      "mechanism": "Người đọc trong môi trường công việc thường quét thông tin theo mô hình chữ F và chỉ dành 10–15 giây đầu để quyết định có đọc tiếp hay không. Nguyên tắc BLUF (Bottom Line Up Front) kết hợp Kim tự tháp Minto đảo ngược lối viết kể chuyện học đường: đưa kết luận và yêu cầu hành động lên 2 dòng đầu tiên, theo sau là 3 luận điểm hỗ trợ có số liệu, giúp giảm 50% email hỏi lại qua lại.",
+      "mechanism": "Người đọc trong môi trường công việc thường quét thông tin theo mô hình chữ F và chỉ dành 10–15 giây đầu để quyết định có đọc tiếp hay không. Nguyên tắc BLUF (Bottom Line Up Front) kết hợp Kim tự tháp Minto đảo ngược lối viết kể chuyện học đường: đưa kết luận và yêu cầu hành động lên 2 dòng đầu tiên, theo sau là 3 luận điểm hỗ trợ có số liệu, giúp giảm đáng kể email hỏi lại qua lại (nhiều đội nhóm ghi nhận cắt giảm tới khoảng một nửa).",
       "contrast": {
         "weak": "Viết một đoạn email dài 18 dòng kể toàn bộ quá trình liên hệ 3 nhà cung cấp từ thứ Hai đến thứ Năm, đến dòng cuối cùng mới hỏi: \"Vậy sếp duyệt giúp em gói B nhé\".",
         "strong": "Tiêu đề: [Cần duyệt trước 16h 12/12] Chọn nhà cung cấp gói B (tiết kiệm 18%). Mở đầu: \"Kính gửi anh/chị, em đề xuất duyệt gói B (42 triệu) trước 16h hôm nay để kịp tiến độ in. Tóm tắt 3 lý do so sánh ở bảng dưới đây...\""
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Viết Email & Báo cáo Sắc bén (Nguyên tắc BLUF)\" — bắt đầu ngay từ bước: Tiêu đề nói rõ mục đích + Thời hạn.",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Mở email hoặc tin nhắn công việc sắp gửi và đưa kết luận chính + yêu cầu hành động + hạn chót lên ngay 2 dòng đầu theo chuẩn BLUF.",
+        "deliverable": "1 email/tin nhắn ngắn gọn giúp người nhận xử lý ngay"
       },
       "related": [
         "comm-6",
@@ -362,7 +362,7 @@
       "flashA": "Trì hoãn KHÔNG phải do lười quản lý thời gian, mà là cơ chế né tránh cảm xúc khó chịu (sợ khó, sợ sai, mơ hồ). Phá băng bằng \"Quy tắc 5 phút\" & chia nhỏ bước đầu tiên thật cụ thể.",
       "summary": "Thời gian là hữu hạn nhưng năng lượng có thể tái tạo. Hiểu gốc rễ tâm lý của sự trì hoãn và sắp xếp việc khớp với nhịp sinh học cá nhân.",
       "diagramType": "antiProcrastinate",
-      "diagramCaption": "Vòng xoáy Trì hoãn Cảm xúc & 3 Đòn bẩy Phá băng tức thì",
+      "diagramCaption": "4 Đòn bẩy Phá băng tức thì: Từ Trì hoãn sang Hành động",
       "steps": [
         {
           "title": "Hiểu đúng: Trì hoãn là vấn đề quản lý CẢM XÚC",
@@ -370,7 +370,7 @@
         },
         {
           "title": "Áp dụng \"Quy tắc 5 phút\" (Vượt ma sát khởi động)",
-          "desc": "Tự thỏa thuận chỉ làm đúng 5 phút rồi được phép dừng. Thực tế 80% trường hợp khi đã vượt phút thứ 5, não tự động vào đà làm tiếp."
+          "desc": "Tự thỏa thuận chỉ làm đúng 5 phút rồi được phép dừng. Thực tế phần lớn trường hợp khi đã vượt phút thứ 5, não tự động vào đà làm tiếp."
         },
         {
           "title": "Xếp việc theo Đường cong Năng lượng (Chronotype)",
@@ -399,14 +399,14 @@
         "time-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Trì hoãn không phải là vấn đề quản lý lịch biểu mà là cơ chế \"né tránh cảm xúc khó chịu\" của hạch hạnh nhân (sợ thất bại, sợ nhàm chán, mơ hồ bước đầu). Song song đó, năng lượng sinh học dao động theo chu kỳ Ultradian (~90 phút tập trung / 15–20 phút phục hồi), nên xếp việc đòi hỏi tư duy sâu vào khung giờ đỉnh sinh học hiệu quả hơn cố ép làm việc 12 tiếng liên tục trong trạng thái cạn pin.",
       "contrast": {
@@ -415,8 +415,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Quản lý Năng lượng & Chống Trì hoãn Khoa học\" — bắt đầu ngay từ bước: Hiểu đúng: Trì hoãn là vấn đề quản lý CẢM XÚC.",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Chọn 1 đầu việc bạn đang trì hoãn nhất, mở tệp lên và đặt hẹn giờ đúng 5 phút chỉ để gõ 3 gạch đầu dòng nháp đầu tiên.",
+        "deliverable": "Bước khởi động 5 phút phá vỡ sức ỳ trì hoãn"
       },
       "related": [
         "health-1",
@@ -441,8 +441,8 @@
         "time-1",
         "time-4"
       ],
-      "flashQ": "4 yếu tố bắt buộc của một cuộc họp hiệu quả và 5 cấp độ ủy quyền (Delegation) là gì?",
-      "flashA": "Họp hiệu quả cần: (1) Mục tiêu/Quyết định cần chốt rõ ràng, (2) Chương trình (Agenda) gửi trước, (3) Đúng người quyết định (tối đa 5–7 người), (4) Biên bản 3 cột (Ai – Làm gì – Hạn nào). Giao việc hiệu quả truyền rõ Mục tiêu & Ranh giới quyền hạn thay vì cầm tay chỉ từng thao tác.",
+      "flashQ": "4 yếu tố bắt buộc của một cuộc họp hiệu quả và khung Giao việc 5 rõ (Delegation) là gì?",
+      "flashA": "Họp hiệu quả cần: (1) Mục tiêu/Quyết định cần chốt rõ ràng, (2) Chương trình (Agenda) gửi trước, (3) Đúng người quyết định (tối đa 5–7 người), (4) Biên bản W-W-W (Ai – Làm gì – Hạn nào). Giao việc 5 rõ gồm: Mục tiêu – Bối cảnh – Tiêu chuẩn đầu ra – Quyền hạn tự quyết – Mốc kiểm tra 30%.",
       "summary": "Cắt giảm 50% thời gian họp vô ích và làm chủ kỹ năng giao việc rõ ràng để nhân rộng hiệu suất cá nhân lẫn đội nhóm mà không rơi vào bẫy ôm đồm.",
       "diagramType": "meetingDelegate",
       "diagramCaption": "Khung Họp Tinh gọn (Trước – Trong – Sau) & Giao việc theo Chuẩn Đầu ra",
@@ -490,19 +490,19 @@
         "[Duy trì hệ thống] Chọn 1 đầu việc lặp lại (đạt quy tắc 70%) để bàn giao theo khung 5 rõ kèm mốc check-in 30%."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Quản trị Cuộc họp Hiệu quả & Nghệ thuật Giao việc (Delegation)\" — bắt đầu ngay từ bước: Kiểm tra \"Bộ lọc 3 câu\" trước khi bấm đặt lịch họp.",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Trước cuộc họp sắp tới, gửi trước 3 dòng mục tiêu họp và chốt sẵn quy tắc W-W-W (Ai làm – Việc gì – Hạn nào) ở cuối biên bản.",
+        "deliverable": "1 khung chương trình họp gọn có đầu ra W-W-W rõ ràng"
       },
       "related": [
         "comm-6",
@@ -559,7 +559,7 @@
       "doList": [
         "Luôn tuân thủ thứ tự: Loại bỏ trước → Chuẩn hóa mẫu → Mới tự động hóa (đừng tự động hóa một quy trình rườm rà vô ích).",
         "Đặt lịch kiểm tra nhanh 10 phút vào cuối tháng để rà soát các giao dịch tự động trích nợ (tránh bị trừ tiền gói dịch vụ không còn dùng).",
-        "Tận dụng ngay 24 Mẫu văn bản trong mục Công cụ làm bộ khung chuẩn hóa cá nhân."
+        "Tận dụng ngay 32 Mẫu văn bản trong mục Công cụ làm bộ khung chuẩn hóa cá nhân."
       ],
       "dontList": [
         "Tốn 10 giờ mày mò công cụ tự động hóa phức tạp cho một việc cả năm chỉ làm 1 lần mất 5 phút.",
@@ -577,19 +577,19 @@
         "[Duy trì hệ thống] Tạo 2 bộ lọc Gmail tự động phân loại Hóa đơn và Bản tin quảng cáo để giữ Hộp thư đến gọn sạch."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Dành 2 phút sắp xếp lại lịch ngày mai theo nguyên tắc \"Hệ thống Tự động hóa Việc lặp lại cho Cá nhân\" — bắt đầu ngay từ bước: Bước 1 — Kiểm toán 7 ngày các thao tác lặp lại ≥ 2 lần/tuần.",
-        "deliverable": "1 khung giờ cốt lõi được bảo vệ và 1 việc không ưu tiên được loại bỏ"
+        "prompt": "Chọn 1 đoạn văn bản hoặc email bạn phải gõ lặp lại trên 3 lần/tuần và lưu thành phím tắt gõ nhanh (Text Replacement) trên điện thoại/máy tính.",
+        "deliverable": "1 mẫu phím tắt tiết kiệm thời gian lặp lại mỗi tuần"
       },
       "related": [
         "learn-5",
@@ -625,7 +625,7 @@
           "desc": "Gỡ app mạng xã hội khỏi màn hình chính, chuyển sang đăng nhập trình duyệt hoặc đặt Giới hạn ứng dụng (App Limits) 20 phút/ngày."
         },
         {
-          "title": "Bảo vệ 60 phút đầu ngày & 45 phút trước ngủ",
+          "title": "Bảo vệ 60 phút đầu ngày & 45–60 phút trước ngủ",
           "desc": "Sạc điện thoại ngoài tầm với giường ngủ, dùng đồng hồ báo thức rời và chỉ mở tin nhắn công việc sau khi hoàn thành 1 việc ưu tiên đầu ngày."
         }
       ],
@@ -662,14 +662,14 @@
         "strong": "Bật Focus Mode theo lịch, đặt điện thoại ở phòng khác trong 2 phiên Deep Work 90 phút buổi sáng và chỉ kiểm tra tin nhắn tập trung ở 3 khung giờ cố định."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm quản trị chú ý & nhịp sống số · Biên tập & đối chiếu nội bộ theo nghiên cứu tâm lý học nhận thức.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -748,7 +748,7 @@
       "edge": "Nếu công việc của bạn yêu cầu trực hỗ trợ khách hàng hoặc vận hành hệ thống 24/7, đừng tắt toàn bộ mà hãy tách riêng 1 kênh cảnh báo khẩn cấp (VIP/Pager) khỏi toàn bộ các kênh nhiễu còn lại.",
       "whenNotToUse": "Không nên cực đoan \"cai công nghệ hoàn toàn\" gây gián đoạn liên lạc gia đình khẩn cấp hoặc bỏ lỡ thông báo ngân hàng/bảo mật quan trọng — mục tiêu là chủ động chọn lọc, không phải cô lập.",
       "vnCase": "Kiểm tra mục Thời gian sử dụng (Screen Time) trên iPhone, Minh giật mình thấy mình mở máy 112 lần/ngày và mất 3,5 giờ lướt video ngắn vô thức. Áp dụng Digital Minimalism, Minh tắt toàn bộ thông báo đẩy trừ cuộc gọi/tin nhắn người thân, gỡ app mạng xã hội khỏi màn hình chính, bật chế độ màn hình xám (Grayscale) sau 21h30 và đặt bộ lọc Focus theo khung giờ. Minh lấy lại gần 12 giờ/tuần cho giấc ngủ và đọc sách.",
-      "quickFormula": "Kiến trúc Chú ý: Tắt thông báo không do người gửi trực tiếp + Khung giờ không màn hình 60 phút trước ngủ · KPI 7 ngày: giảm 30% thời lượng lướt mạng vô định trên Screen Time."
+      "quickFormula": "Kiến trúc Chú ý: Tắt thông báo không do người gửi trực tiếp + Khung giờ không màn hình 45–60 phút trước ngủ · KPI 7 ngày: giảm 30% thời lượng lướt mạng vô định trên Screen Time."
     }
   }
 }

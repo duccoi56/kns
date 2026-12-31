@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v13.2.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) with Keyboard Nav, Highlighting & Recents
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — Unified Search & Global Spotlight (Cmd/Ctrl+K) with Keyboard Nav, Highlighting & Recents
 (function (global) {
   'use strict';
 

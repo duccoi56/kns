@@ -1,4 +1,4 @@
-// IndexedDB Durable Mirror & BroadcastChannel Multi-Tab Sync — Cẩm Nang Kỹ Năng Sống v14.5.0
+// IndexedDB Durable Mirror & BroadcastChannel Multi-Tab Sync — Cẩm Nang Kỹ Năng Sống v16.4.0
 (function (global) {
   'use strict';
 

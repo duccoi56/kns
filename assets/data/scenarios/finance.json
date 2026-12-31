@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "finance"
+    "pillarId": "finance",
+    "frameworkHint": "Quỹ Khẩn cấp = 3–6 tháng chi tiêu THIẾT YẾU (không phải tổng thu nhập), để nơi thanh khoản cao & tách biệt tài khoản chi tiêu"
   },
   {
     "id": "sc-insurance",
@@ -547,7 +548,8 @@
         ]
       }
     },
-    "pillarId": "finance"
+    "pillarId": "finance",
+    "frameworkHint": "Bảo vệ trước, đầu tư sau: Tổng phí bảo hiểm không vượt 8–10% thu nhập năm + Kiểm tra kỹ 21 ngày cân nhắc & bảng minh họa giá trị hoàn lại"
   },
   {
     "id": "sc-freelance",
@@ -822,7 +824,8 @@
         ]
       }
     },
-    "pillarId": "finance"
+    "pillarId": "finance",
+    "frameworkHint": "Dòng tiền Freelancer: Tách tài khoản Kinh doanh vs. Cá nhân + Trích sẵn quỹ Thuế mỗi hóa đơn + Tự trả lương cố định"
   },
   {
     "id": "sc-fin-1",
@@ -1649,7 +1652,8 @@
         ]
       }
     },
-    "pillarId": "finance"
+    "pillarId": "finance",
+    "frameworkHint": "Quy tắc Thẻ tín dụng & Thoát nợ: Luôn thanh toán 100% dư nợ sao kê trước hạn + Trả khoản lãi cao nhất trước (Tuyết lở)"
   },
   {
     "id": "sc-fin-5",
@@ -1661,7 +1665,7 @@
     "nodes": {
       "r1": {
         "roundLabel": "Vòng 1 · Kiểm định dòng tiền trước khi đặt cọc",
-        "situation": "Tổng thu nhập hai vợ chồng bạn là 45 triệu/tháng, tích lũy được 550 triệu. Môi giới giới thiệu căn hộ 2,5 tỷ rất đẹp, hỗ trợ vay 80% (2 tỷ) với lãi ưu đãi năm đầu 6,5% (trả 16 triệu/tháng), nhưng năm thứ 2 thả nổi dự kiến 10,5–11,5% (~22–24 triệu/tháng). Môi giới giục cọc ngay hôm nay.",
+        "situation": "Tổng thu nhập hai vợ chồng bạn là 45 triệu/tháng, tích lũy được 550 triệu. Môi giới giới thiệu căn hộ 2,5 tỷ rất đẹp, hỗ trợ vay 80% (2 tỷ, kỳ hạn 15 năm) với lãi ưu đãi năm đầu 6,5% (trả ~17,4 triệu/tháng), nhưng năm thứ 2 thả nổi dự kiến 10,5–11,5% (~22–23,4 triệu/tháng). Môi giới giục cọc ngay hôm nay.",
         "choices": [
           {
             "text": "Chưa mua căn 2,5 tỷ (vượt trần 28/36): vốn mới 22%, cọc hết sẽ cạn Quỹ khẩn cấp, lãi thả nổi lên ~50% thu nhập.",
@@ -1675,10 +1679,10 @@
             }
           },
           {
-            "text": "Thấy năm đầu ưu đãi chỉ phải trả 16 triệu vừa sức nên dốc sạch 550 triệu đặt cọc và ký vay 2 tỷ ngay hôm nay.",
+            "text": "Thấy năm đầu ưu đãi chỉ phải trả 17,4 triệu vừa sức nên dốc sạch 550 triệu đặt cọc và ký vay 2 tỷ ngay hôm nay.",
             "score": 2,
             "nextNodeId": "r2_c",
-            "reply": "Hết năm đầu ưu đãi, lãi thả nổi nhảy lên 11,5% đẩy tiền trả ngân hàng lên 23,5 triệu/tháng (>52% thu nhập), trong khi nhà không còn 1 đồng quỹ khẩn cấp!",
+            "reply": "Hết năm đầu ưu đãi, lãi thả nổi nhảy lên 11,5% đẩy tiền trả ngân hàng lên 23,4 triệu/tháng (>52% thu nhập), trong khi nhà không còn 1 đồng quỹ khẩn cấp!",
             "metrics": {
               "eff": 2,
               "rel": 6,
@@ -1778,7 +1782,7 @@
       },
       "r2_c": {
         "roundLabel": "Vòng 2 · Xử lý áp lực khi lãi thả nổi tăng vọt năm thứ 2",
-        "situation": "Bước sang năm thứ 2, tiền trả ngân hàng lên 23,5 triệu/tháng, gia đình bạn cực kỳ ngột ngạt và hay cãi vã vì tiền.",
+        "situation": "Bước sang năm thứ 2, tiền trả ngân hàng lên 23,4 triệu/tháng, gia đình bạn cực kỳ ngột ngạt và hay cãi vã vì tiền.",
         "choices": [
           {
             "text": "So sánh biên độ lãi và phí phạt để đàm phán hạ lãi hoặc chuyển ngân hàng, cắt chi lập lại quỹ 3–6 tháng.",
@@ -2200,6 +2204,7 @@
         ]
       }
     },
-    "pillarId": "finance"
+    "pillarId": "finance",
+    "frameworkHint": "Bảo vệ 2 đầu: Khóa BHYT/quỹ y tế cho cha mẹ + Bảo toàn quỹ hưu trí cá nhân ≥ 10–15% thu nhập"
   }
 ]

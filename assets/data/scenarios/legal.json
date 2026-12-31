@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "Soi 5 điểm Hợp đồng (Lao động & Thuê nhà): Chủ thể ký có thẩm quyền · Tổng tiền & cách trả · Điều kiện chấm dứt/cọc · Phạt vi phạm · Biên bản bàn giao có ảnh chụp"
   },
   {
     "id": "sc-loan",
@@ -547,13 +548,14 @@
         ]
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "An toàn Cọc & Cho vay: Xác minh quyền sở hữu thật + Hợp đồng bằng văn bản rõ điều khoản phạt/trả nợ + Chuyển khoản ghi rõ mục đích"
   },
   {
     "id": "sc-aidata",
     "title": "16. Đồng nghiệp tải file dữ liệu khách hàng lên AI công cộng",
     "tag": "Công dân số · Luật BVDLCN 2025 (91/2025/QH15)",
-    "lessonId": "legal-7",
+    "lessonId": "legal-8",
     "startNodeId": "r1",
     "totalRounds": 3,
     "nodes": {
@@ -822,7 +824,8 @@
         ]
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "Quyền Dữ liệu Cá nhân (Luật 91/2025/QH15): Bạn có quyền được biết, đồng ý/rút lại sự đồng ý, yêu cầu cung cấp & xóa dữ liệu cá nhân"
   },
   {
     "id": "sc-legal-2",
@@ -868,7 +871,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Sau 3 tháng đi làm với mức Gross 30 triệu (đã đăng ký 1 người phụ thuộc), bạn muốn tự kiểm chứng xem công ty có thực sự đóng đủ BHXH/BHYT/BHTN (10,5% phần NLĐ) và nộp thuế TNCN đúng quy định không. Bạn kiểm tra bằng kênh chính thống nào?",
@@ -906,7 +910,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "8 tháng sau, công ty tái cơ cấu cho bạn nghỉ việc. Lúc làm hồ sơ trợ cấp thất nghiệp, bạn bàng hoàng nhận ra mức trợ cấp chỉ tính trên lương đóng BHXH 6 triệu (60% = 3,6 triệu/tháng) thay vì 30 triệu, và phần 'tiền ngoài sổ' không có chứng từ đòi bồi thường. Bạn rút ra điều gì và xử lý bước tiếp theo ra sao?",
@@ -944,7 +949,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Vào làm được 2 tháng, bạn mở VssID thấy công ty chỉ đóng BHXH cho bạn trên mức lương tối thiểu Vùng I (5,31 triệu theo NĐ 293/2025/NĐ-CP) thay vì mức thực nhận 25 triệu Net. Bạn xử lý thế nào?",
@@ -982,15 +988,16 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Cuối năm 2026 bạn được thăng chức lên mức lương Gross 55 triệu/tháng (vẫn ở TP.HCM — Vùng I). Khi tính mức khấu trừ bảo hiểm bắt buộc 10,5% cho mức lương 55 triệu này, điểm kỹ thuật nào cực kỳ quan trọng cần nhớ để không tính nhầm?",
         "choices": [
           {
-            "text": "Nhớ 2 mức trần: BHXH (8%) & BHYT (1,5%) chặn ở 20×2,34tr = 46,8tr; BHTN (1%) chặn ở 20×5,31tr = 106,2tr (Vùng I) nên tính trên đủ 55tr.",
+            "text": "Nhớ 2 mức trần: BHXH (8%) & BHYT (1,5%) chặn ở 20×2,53tr = 50,6tr (NĐ 161/2026 từ 01/07/2026); BHTN (1%) chặn ở 20×5,31tr = 106,2tr (Vùng I) nên tính trên đủ 55tr.",
             "score": 10,
-            "reply": "Đỉnh cao am hiểu pháp lý lao động 2026! Nắm chắc hai mức trần khác nhau này giúp bạn tự kiểm tra phiếu lương chính xác tới từng nghìn đồng.",
+            "reply": "Đỉnh cao am hiểu pháp lý lao động 2026! Nắm chắc hai mức trần khác nhau này giúp bạn tự kiểm tra phiếu lương chính xác tới từng nghìn đồng. (Lưu ý: Từ 01/01/2027 theo NĐ 399/2026/NĐ-CP, trần BHTN Vùng I tăng từ 106,2 triệu lên 114,0 triệu/tháng.)",
             "metrics": {
               "eff": 10,
               "rel": 10,
@@ -1000,7 +1007,7 @@
           {
             "text": "Lấy thẳng lương Gross 55 triệu nhân với 10,5% ra 5,775 triệu vì nghĩ thu nhập bao nhiêu thì cứ khấu trừ đủ tỷ lệ đó, không có trần.",
             "score": 4,
-            "reply": "Bạn đã tính dư phần BHXH/BHYT vượt trần 46,8 triệu! Việc biết mức trần giúp bạn kiểm tra đúng số thực nhận và quyết toán thuế cuối năm.",
+            "reply": "Bạn đã tính dư phần BHXH/BHYT vượt trần 50,6 triệu (từ 01/07/2026)! Việc biết mức trần giúp bạn kiểm tra đúng số thực nhận và quyết toán thuế cuối năm.",
             "metrics": {
               "eff": 4,
               "rel": 6,
@@ -1008,7 +1015,7 @@
             }
           },
           {
-            "text": "Cho rằng cả 3 quỹ BHXH, BHYT và BHTN đều bị khống chế chung ở một mức trần duy nhất là 20 lần lương tham chiếu (46,8 triệu/tháng).",
+            "text": "Cho rằng cả 3 quỹ BHXH, BHYT và BHTN đều bị khống chế chung ở một mức trần duy nhất là 20 lần lương tham chiếu (50,6 triệu/tháng từ 01/07/2026).",
             "score": 5,
             "reply": "Gần đúng nhưng chưa chính xác ở BHTN: trần BHTN tính theo 20 lần lương tối thiểu vùng (Vùng I là 106,2 triệu theo NĐ 293/2025/NĐ-CP), cao hơn trần BHXH/BHYT.",
             "metrics": {
@@ -1017,7 +1024,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Cuối năm tài chính, bạn có thêm thu nhập từ 1 dự án freelance bên ngoài đã bị khấu trừ tại nguồn 10%. Bạn cần làm gì trên eTax Mobile vào mùa quyết toán thuế?",
@@ -1052,7 +1060,8 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sau những lúng túng về lương, thuế và bảo hiểm, bạn lập danh mục kiểm tra (checklist) chuẩn cho mọi hợp đồng lao động tương lai thế nào?",
@@ -1087,10 +1096,12 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "Bộ đôi Pháp lý Người đi làm: Cài VssID (soi BHXH/BHYT) + eTax Mobile (soi Thuế TNCN & người phụ thuộc)"
   },
   {
     "id": "sc-legal-3",
@@ -1136,7 +1147,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Sau khi ẩn danh hóa dữ liệu (chỉ còn nhóm khách hàng, tỷ lệ sử dụng, mục tiêu gia hạn), bạn muốn AI giúp soạn khung email đề xuất gia hạn thật sắc nét. Bạn viết câu lệnh (prompt) theo khung R.C.T.F như thế nào?",
@@ -1174,7 +1186,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Bạn vừa lỡ dán danh sách khách hàng thật lên AI công cộng và giật mình nhớ ra quy định bảo mật thông tin của công ty. Bạn xử lý sự cố thế nào?",
@@ -1212,7 +1225,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "AI trả về bản dự thảo báo cáo nhìn rất mượt mà, có trích dẫn 2 điều luật thương mại và 3 phép tính phần trăm tăng trưởng. Trước khi ghép dữ liệu thật ngoại tuyến và gửi khách hàng, bạn làm gì?",
@@ -1250,7 +1264,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Bạn đã có bản đề xuất gia hạn rất chất lượng và an toàn dữ liệu. Sếp khen tiến độ nhanh và hỏi bạn cách nâng tầm việc dùng AI cho cả nhóm. Bạn đề xuất vai trò nào của AI mang lại giá trị cao nhất mà vẫn giữ đạo đức nghề nghiệp?",
@@ -1285,7 +1300,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Bản nháp từ AI đã có, bạn muốn kiểm tra xem đề xuất gia hạn của mình còn điểm yếu nào khách hàng có thể từ chối không. Bạn tận dụng AI thế nào?",
@@ -1320,7 +1336,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sự cố sai sót/rò rỉ vừa rồi là lời cảnh tỉnh lớn. Bạn thiết lập lại thói quen làm việc với AI của bản thân thế nào?",
@@ -1355,7 +1372,8 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "legal",
@@ -1405,7 +1423,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Chiều ra sân bay làm thủ tục bay nội địa, mạng 4G chỗ quầy hơi chập chờn nên bạn định mở ảnh chụp màn hình thẻ CCCD điện tử trong VNeID lưu sẵn trong thư viện ảnh ra đưa nhân viên an ninh. Điều này có hợp lệ không?",
@@ -1443,7 +1462,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Bạn vừa bấm vào link lạ trên Zalo và điện thoại bắt đầu tải xuống một file `.apk` lạ. Bạn xử lý khẩn cấp thế nào?",
@@ -1481,7 +1501,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Bạn lỡ đọc mã OTP cho kẻ giả mạo và lập tức thấy tin nhắn báo đăng nhập lạ trên ứng dụng. Bạn xử lý khẩn cấp thế nào?",
@@ -1519,7 +1540,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Chuyến bay suôn sẻ. Về nhà, kiện hàng máy lọc không khí 6,5 triệu vừa được giao tới. Bạn nhận hàng và xử lý thế nào nếu mở ra thấy máy bị nứt vỏ, sai mã hàng và người bán trên sàn chối bỏ trách nhiệm?",
@@ -1554,7 +1576,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Khi nhận chiếc máy lọc không khí 6,5 triệu và kiểm tra bằng chứng để bảo vệ mình khi mua sắm online cũng như làm dịch vụ công, bạn chốt bộ nguyên tắc an toàn nào?",
@@ -1589,7 +1612,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sau hàng loạt tình huống suýt mất quyền lợi vì chủ quan với VNeID và mua hàng online, bạn rút ra 3 ranh giới đỏ nào không bao giờ vượt qua?",
@@ -1624,10 +1648,12 @@
               "safe": 2
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "Bảo vệ Quyền lợi Số: Định danh VNeID mức 2 cho dịch vụ công + Quay video mở hộp liền mạch + Lưu hóa đơn/chat khi mua hàng"
   },
   {
     "id": "sc-legal-5",
@@ -1673,7 +1699,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Bạn nộp hồ sơ hưởng BHTN hợp lệ (online qua Cổng DVC Quốc gia hoặc trực tiếp tại Trung tâm Dịch vụ việc làm). Với 48 tháng đóng BHTN và bình quân lương đóng BHTN 6 tháng liền kề là 22 triệu/tháng tại Vùng I (lương tối thiểu vùng 5,31 triệu theo NĐ 293/2025/NĐ-CP), bạn tính nhẩm quyền lợi của mình thế nào để lập ngân sách chuyển nghề?",
@@ -1711,7 +1738,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Bạn vừa định nhắn tin nghỉ ngang nhưng kịp dừng lại khi kiểm tra Luật Việc làm 2025. Hiện công ty vẫn đang chờ bạn ký biên bản thỏa thuận chấm dứt HĐLĐ và bàn giao trong 10 ngày. Bạn làm gì?",
@@ -1749,7 +1777,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Bạn đã nghỉ việc được 2 tháng 10 ngày rồi mới sực nhớ ra mốc 3 tháng nộp hồ sơ BHTN. Bạn xử lý khẩn trương ra sao?",
@@ -1787,7 +1816,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Bạn đã nhận quyết định hưởng 4 tháng trợ cấp thất nghiệp (13,2 triệu/tháng) và muốn nhân dịp này học thêm kỹ năng chuyển sang mảng Phân tích dữ liệu. Theo điểm mới của Luật Việc làm 2025 (hiệu lực 01/01/2026), bạn có thể tận dụng thêm quyền lợi gì ngoài tiền trợ cấp hàng tháng?",
@@ -1822,7 +1852,8 @@
               "safe": 5
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Trong tháng thứ 2 hưởng BHTN, bạn nhận được thư mời làm việc rất tốt và ký HĐLĐ chính thức. Bạn cần làm thủ tục gì với Trung tâm Dịch vụ việc làm?",
@@ -1857,7 +1888,8 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sau những vấp váp suýt mất quyền lợi BHTN, bạn đúc kết cẩm nang chuyển nghề an toàn năm 2026 gồm những nguyên tắc nào?",
@@ -1892,7 +1924,8 @@
               "safe": 2
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "legal",
@@ -1942,7 +1975,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "3 tháng sau, bạn không tập ở phòng gym đó nữa nhưng liên tục bị các bên thứ ba (bảo hiểm, bất động sản, spa lạ) gọi điện chào mời và đọc đúng tên, số điện thoại lẫn lịch sử tập luyện của bạn. Bạn thực thi quyền chủ thể dữ liệu theo Luật BVDLCN 2025 (91/2025/QH15) thế nào?",
@@ -1980,7 +2014,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Sau khi gửi ảnh CCCD trần và bấm 'Cho phép tất cả' cho hàng loạt app, bạn thấy điện thoại nhận rất nhiều tin nhắn rác có đích danh tên mình và quảng cáo hiện đúng chỗ bạn vừa đi qua. Bạn xử lý khắc phục thế nào?",
@@ -2018,7 +2053,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Chủ nhà yêu cầu bạn gửi bản chụp CCCD để làm thủ tục đăng ký tạm trú. Bạn vừa muốn hợp tác đúng luật vừa muốn bảo vệ dữ liệu nhạy cảm của mình. Bạn làm thế nào?",
@@ -2056,7 +2092,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Phòng gym đã xác nhận ngừng dùng thông tin của bạn cho tiếp thị và xóa dữ liệu không bắt buộc lưu trữ. Để duy trì 'vệ sinh dữ liệu cá nhân' lâu dài trên iPhone và ngoài đời thực, bạn thiết lập lịch kiểm tra định kỳ thế nào?",
@@ -2091,7 +2128,8 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Sau khi gửi văn bản yêu cầu rút lại sự đồng ý, doanh nghiệp trả lời rằng họ vẫn phải giữ bản hóa đơn dịch vụ bạn đã thanh toán trong 10 năm theo Luật Kế toán, nhưng sẽ xóa số điện thoại của bạn khỏi danh sách tiếp thị. Bạn đánh giá phản hồi này thế nào?",
@@ -2126,7 +2164,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sau những phiền toái vì lộ dữ liệu cá nhân, bạn áp dụng ngay 3 hành động nền tảng nào trong tuần này?",
@@ -2161,9 +2200,11 @@
               "safe": 1
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
-    "pillarId": "legal"
+    "pillarId": "legal",
+    "frameworkHint": "Quyền Dữ liệu Cá nhân (Luật 91/2025/QH15): Bạn có quyền được biết, đồng ý/rút lại sự đồng ý, yêu cầu cung cấp & xóa dữ liệu cá nhân"
   }
 ]

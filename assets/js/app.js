@@ -28,7 +28,7 @@
     let PERSONA_PACKS = {};
     let GUIDED_TRACKS = [];
     let LEGAL_2026 = {
-      baseReferenceSalary: 2340000,
+      baseReferenceSalary: 2530000,
       bhxhCapMultiplier: 20,
       bhtnCapMultiplier: 20,
       insuranceRates: { bhxh: 0.08, bhyt: 0.015, bhtn: 0.01 },
@@ -463,7 +463,7 @@
     function updateBHTN2026() {
       const avgSal = Math.max(0, Number(document.getElementById('bhtn-avg-sal')?.value) || 0);
       const paidMonths = Math.max(0, Math.round(Number(document.getElementById('bhtn-months-paid')?.value) || 0));
-      const minRegion = Number(document.getElementById('bhtn-region')?.value) || 5310000;
+      const minRegion = Number(document.getElementById('bhtn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
       const r = MOD_CALC.calcBHTN2026(avgSal, paidMonths, minRegion);
       document.getElementById('bhtn-monthly-val').textContent = formatVND(r.monthly);
       document.getElementById('bhtn-duration-val').textContent = r.duration > 0 ? `${r.duration} tháng` : 'Chưa đủ 12 tháng';
@@ -2872,7 +2872,7 @@
       const outEl = document.getElementById('offer-compare-result');
       if (!outEl || !MOD_V12.calcOfferComparison || !MOD_CALC.calcFromGross2026) return;
       const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents')?.value) || 0)));
-      const regionMin = Number(document.getElementById('gn-region')?.value) || 5310000;
+      const regionMin = Number(document.getElementById('gn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
       const offerA = {
         gross: Number(document.getElementById('cmp-a-gross')?.value) || 0,
         months: Number(document.getElementById('cmp-a-months')?.value) || 12,
@@ -2914,7 +2914,7 @@
       const val = Math.max(0, Number(document.getElementById('gn-gross').value) || 0);
       const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents').value) || 0)));
       const insMode = document.getElementById('gn-ins-cap').value;
-      const regionMin = Number(document.getElementById('gn-region')?.value) || 5310000;
+      const regionMin = Number(document.getElementById('gn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
       const customInsBase = Math.max(0, Number(document.getElementById('gn-ins-custom')?.value) || 0);
       const exemptAllowance = Math.max(0, Number(document.getElementById('gn-exempt-allowance')?.value) || 0);
       const customWrap = document.getElementById('gn-custom-ins-wrap');

@@ -8,13 +8,13 @@
       "level": "Cơ bản",
       "readTime": "5 phút",
       "flashQ": "Mô hình Ikigai gồm 4 vòng tròn giao nhau nào?",
-      "flashA": "Điều bạn THÍCH + Điều bạn GIỎI + Điều thế giới CẦN + Điều tạo THU NHẬP.",
+      "flashA": "Điều bạn THÍCH + Điều bạn GIỎI + Điều thế giới CẦN + Điều tạo THU NHẬP (khung Ikigai 4 vòng theo cách tiếp cận hướng nghiệp hiện đại).",
       "summary": "Hiểu rõ điểm mạnh, điểm mù và điều thực sự có ý nghĩa với bạn thông qua mô hình Cửa sổ Johari và la bàn Ikigai.",
       "diagramType": "ikigai",
-      "diagramCaption": "Mô hình Ikigai: Giao điểm của 4 yếu tố giúp xác định hướng đi bền vững",
+      "diagramCaption": "Mô hình Ikigai (phiên bản hướng nghiệp 4 vòng hiện đại): Giao điểm của 4 yếu tố giúp xác định hướng đi bền vững",
       "steps": [
         {
-          "title": "Ghi chép nhật ký năng lượng (3 ngày)",
+          "title": "Ghi chép nhật ký năng lượng (3 ngày khởi động, mở rộng 14 ngày)",
           "desc": "Liệt kê các việc khiến bạn hứng khởi và các việc rút cạn năng lượng mỗi cuối ngày."
         },
         {
@@ -41,7 +41,7 @@
       ],
       "checklist": [
         "[5 phút ngay] Liệt kê 3 giá trị cốt lõi bạn không bao giờ đánh đổi trong công việc và cuộc sống.",
-        "[Trong 7 ngày] Ghi nhật ký năng lượng 3 ngày liên tiếp: việc nào làm bạn hứng khởi và việc nào hút cạn sức lực.",
+        "[Trong 7 ngày] Ghi nhật ký năng lượng 3–14 ngày liên tiếp: việc nào làm bạn hứng khởi và việc nào hút cạn sức lực.",
         "[Duy trì hệ thống] Hỏi 2 người tin cậy 1 điểm mạnh nổi bật và 1 điểm mù bạn nên cải thiện (mở rộng Cửa sổ Johari)."
       ],
       "stages": [
@@ -52,14 +52,14 @@
       ],
       "prerequisites": [],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Tự nhận thức (Self-Awareness) không đến từ việc suy ngẫm một mình trong đầu — vì não bộ có xu hướng tự hợp lý hóa điểm mù (Blind Spot trong Cửa sổ Johari). Chỉ khi kết hợp tự soi chiếu giá trị cốt lõi (Ikigai) với phản hồi trung thực từ 3–5 người tin cậy và dữ liệu năng lượng hàng tuần, bạn mới phân biệt được điều mình thực sự muốn với kỳ vọng mượn từ xã hội.",
       "contrast": {
@@ -69,8 +69,8 @@
       "relatedTool": "decision",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Tự nhận thức & Khám phá giá trị cốt lõi\" — bắt đầu ngay từ bước: Ghi chép nhật ký năng lượng (3 ngày).",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Ghi nhanh 2 việc hôm nay khiến bạn tràn năng lượng và 2 việc rút cạn năng lượng vào ghi chú để mở đầu Nhật ký năng lượng 3–14 ngày.",
+        "deliverable": "4 gạch đầu dòng năng lượng đầu tiên làm dữ liệu soi chiếu giá trị cốt lõi"
       },
       "related": [
         "time-3",
@@ -89,7 +89,7 @@
       "relatedTool": "focus",
       "flashQ": "Quy trình 4 bước S.T.O.P khi đang nóng giận gồm những gì?",
       "flashA": "Stop (Dừng lại) → Take a breath (Thở sâu 4-7-8) → Observe (Gọi tên cảm xúc) → Proceed (Chọn hành động tối ưu).",
-      "summary": "Ngắt mạch phản ứng nóng giận trong 90 giây bằng kỹ thuật S.T.O.P và phương pháp thở 4-7-8 giúp hạ cortisol nhanh chóng.",
+      "summary": "Ngắt mạch xung động nóng giận ban đầu trong 90 giây bằng kỹ thuật S.T.O.P và phương pháp thở 4-7-8 giúp kích hoạt hệ phó giao cảm, ngăn phản ứng bốc đồng.",
       "diagramType": "stop",
       "diagramCaption": "Quy trình 4 bước S.T.O.P tạo \"khoảng dừng vàng\" trước khi phản ứng",
       "steps": [
@@ -103,7 +103,7 @@
         },
         {
           "title": "O – Observe (Gọi tên chính xác cảm xúc — Name it to Tame it)",
-          "desc": "Tách rõ cơn cảm xúc thay vì nói chung chung \"mình đang điên tiết\": mình đang thấy *bị thiếu tôn trọng*, *sợ trễ hạn*, hay *tổn thương*? Gọi tên chính xác giúp giảm ngay hoạt động của hạch hạnh nhân (Amygdala)."
+          "desc": "Tách rõ cơn cảm xúc thay vì nói chung chung \"mình đang điên tiết\": mình đang thấy “bị thiếu tôn trọng”, “sợ trễ hạn”, hay “tổn thương”? Gọi tên chính xác giúp giảm ngay hoạt động của hạch hạnh nhân (Amygdala)."
         },
         {
           "title": "P – Proceed (Chọn phản hồi phục vụ mục tiêu dài hạn)",
@@ -140,25 +140,25 @@
       "prerequisites": [
         "eq-1"
       ],
-      "mechanism": "Theo nhà thần kinh học Jill Bolte Taylor, khi một cơn giận dữ hoặc hoảng loạn bùng phát, làn sóng hóa chất căng thẳng (Adrenaline, Cortisol) chỉ mất khoảng 90 giây để dâng lên và tự tan khỏi dòng máu nếu bạn không tiếp tục \"đổ thêm dầu\" bằng những suy nghĩ lặp lại. Kỹ thuật thở kéo dài nhịp thở ra (như Thở 4-7-8) kích thích dây thần kinh phế vị (Vagus Nerve), trực tiếp chuyển hệ thần kinh từ chế độ \"Chiến đấu/Bỏ chạy\" sang chế độ bình tĩnh để vỏ não lý trí lấy lại quyền kiểm soát.",
+      "mechanism": "Theo nhà thần kinh học Jill Bolte Taylor, khi một cơn giận dữ hoặc hoảng loạn bùng phát, xung động phản ứng căng thẳng cấp tính ban đầu thường dịu xuống sau khoảng 90 giây (quy tắc thực hành của TS. Jill Bolte Taylor) nếu bạn không tiếp tục \"đổ thêm dầu\" bằng suy nghĩ nghiền ngẫm — lưu ý Cortisol trong máu thực tế cần 60–90 phút mới bán thải, nên việc ngắt sớm vòng lặp suy nghĩ nghiền ngẫm là yếu tố then chốt. Kỹ thuật thở kéo dài nhịp thở ra (như Thở 4-7-8) kích thích dây thần kinh phế vị (Vagus Nerve), trực tiếp chuyển hệ thần kinh từ chế độ \"Chiến đấu/Bỏ chạy\" sang chế độ bình tĩnh để vỏ não lý trí lấy lại quyền kiểm soát.",
       "contrast": {
         "weak": "Nhận email góp ý gay gắt từ đồng nghiệp lúc 16h50 → Nóng mặt gõ ngay email phản pháo 20 dòng kèm CC cho sếp trong vòng 3 phút → Mâu thuẫn leo thang không thể cứu vãn.",
         "strong": "Đứng dậy rót cốc nước, chạy 3 chu kỳ thở 4-7-8 (S-T), nhận ra mình đang lo bị hiểu nhầm (O), lưu nháp email và hẹn sáng mai 9h trao đổi trực tiếp 10 phút với đầy đủ số liệu đối chiếu (P)."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Quản trị cảm xúc & Kiểm soát căng thẳng\" — bắt đầu ngay từ bước: S – Stop (Dừng phản xạ ngay lập tức — Quy tắc 90 giây).",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Tập ngay 2 chu kỳ thở 4-7-8 (hoặc thở ra dài hơn hít vào) và đặt tên chính xác cảm xúc mạnh nhất bạn vừa trải qua hôm nay.",
+        "deliverable": "1 nhãn cảm xúc cụ thể (thay vì nói chung 'khó chịu') và nhịp tim dịu xuống"
       },
       "related": [
         "eq-4",
@@ -182,7 +182,7 @@
       "steps": [
         {
           "title": "Làm cho rõ ràng (Tín hiệu)",
-          "desc": "Gắn thói quen mới vào thói quen cũ: \"Sau khi pha cà phê sáng, tôi đọc 5 trang sách\"."
+          "desc": "Gắn thói quen mới vào thói quen cũ: \"Sau khi pha cà phê sáng, tôi đọc 2 trang sách\"."
         },
         {
           "title": "Làm cho dễ dàng (Quy tắc 2 phút)",
@@ -225,14 +225,14 @@
         "eq-1"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Thói quen vận hành theo vòng lặp thần kinh Tín hiệu → Thèm muốn → Phản hồi → Phần thưởng (Cue–Craving–Response–Reward) tại hạch nền (Basal Ganglia), gần như không tốn ý chí một khi đã tự động hóa. Đa số người thất bại vì dựa vào động lực (dao động theo cảm xúc) thay vì thiết kế lại ma sát môi trường và neo hành vi vào bản sắc mới.",
       "contrast": {
@@ -242,8 +242,8 @@
       "relatedTool": "focus",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Xây dựng thói quen bền vững (Atomic Habits)\" — bắt đầu ngay từ bước: Làm cho rõ ràng (Tín hiệu).",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Viết 1 câu Chồng thói quen (Habit Stacking) thu nhỏ dưới 2 phút: 'Sau khi [thói quen sẵn có], tôi sẽ [hành vi mới siêu nhỏ].'",
+        "deliverable": "1 câu cam kết Habit Stacking dán ngay tại nơi thực hiện"
       },
       "related": [
         "time-5",
@@ -274,8 +274,8 @@
           "desc": "Cắt bớt 20–30% việc không thiết yếu (Góc 3–4), chủ động trao đổi phân bổ lại khối lượng công việc và xin nghỉ phép ngắn."
         },
         {
-          "title": "Phục hồi đủ 4 loại nghỉ ngơi",
-          "desc": "Nghỉ thể chất (ngủ đủ), nghỉ tinh thần (rời màn hình), nghỉ cảm xúc (ở bên người an toàn) và nghỉ sáng tạo (đi dạo thiên nhiên)."
+          "title": "Phục hồi đủ 7 loại nghỉ ngơi (4 nhóm ưu tiên)",
+          "desc": "4 nhóm ưu tiên: Nghỉ thể chất (ngủ đủ), nghỉ trí óc (rời màn hình, ngắt nạp thông tin), nghỉ cảm xúc (ở bên người an toàn) và nghỉ sáng tạo (đi dạo thiên nhiên); kết hợp đủ 3 nhóm còn lại: nghỉ giác quan (tắt tiếng ồn/ánh sáng xanh), nghỉ xã hội (tạm tách quan hệ hút năng lượng) và nghỉ tâm linh / ý nghĩa (kết nối giá trị sống)."
         },
         {
           "title": "Khi nào cần gặp chuyên gia tâm lý?",
@@ -309,14 +309,14 @@
         "eq-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Burnout (Kiệt sức nghề nghiệp theo ICD-11) không phải là \"lười\" hay \"thiếu ngủ một đêm\" mà là trạng thái hệ thần kinh giao cảm bị kích hoạt quá tải kéo dài, dẫn đến 3 trục suy kiệt: cạn năng lượng, chai lì/hoài nghi với công việc và giảm hiệu suất. Vì vậy ngủ bù cuối tuần không giải quyết được gốc rễ nếu vẫn giữ nguyên mức tải và sự thiếu kiểm soát công việc.",
       "contrast": {
@@ -326,8 +326,8 @@
       "relatedTool": "focus",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Nhận diện & Phục hồi sau Kiệt sức (Burnout)\" — bắt đầu ngay từ bước: Nhận diện sớm 3 tín hiệu đỏ (WHO).",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Chấm nhanh điểm năng lượng hôm nay (1–10) và khoanh 1 đầu việc không thiết yếu có thể cắt bỏ hoặc dời lịch ngay chiều nay.",
+        "deliverable": "1 đầu việc được loại/hoãn để lấy lại ít nhất 30 phút hồi phục"
       },
       "related": [
         "eq-2",
@@ -389,14 +389,14 @@
         "eq-1"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Hội chứng Kẻ mạo danh (Imposter Syndrome) xảy ra khi não bộ áp dụng cơ chế quy gán lệch lạc (Attribution Bias): thành công thì đổ cho \"may mắn, người khác giúp\", còn sai sót nhỏ thì quy cho \"bản thân bất tài\". Sự tự tin bền vững không đến từ tự khen sáo rỗng mà từ \"bằng chứng năng lực đo được\" (Competence Evidence) và tư duy phát triển coi sai sót là dữ liệu học tập.",
       "contrast": {
@@ -406,8 +406,8 @@
       "relatedTool": "templates",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Tự tin Lành mạnh & Vượt qua Hội chứng Kẻ mạo danh\" — bắt đầu ngay từ bước: Nhận diện 3 suy nghĩ bẫy của Kẻ mạo danh.",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Mở một ghi chú mang tên 'Hồ sơ bằng chứng' và ghi lại 3 việc khó bạn đã tự xử lý thành công trong 3 tháng qua kèm kết quả thực tế.",
+        "deliverable": "3 dòng bằng chứng năng lực khách quan để đối chiếu mỗi khi nghi ngờ bản thân"
       },
       "related": [
         "eq-7",
@@ -439,7 +439,7 @@
       "summary": "Phân biệt chính xác stress đời thường với rối loạn lo âu và trầm cảm để tự chăm sóc đúng cách và nhận diện sớm ngưỡng cần thăm khám chuyên khoa.",
       "diagramType": "mentalSpectrum",
       "diagramCaption": "Phổ Sức khỏe Tâm thần: Từ Căng thẳng Đời thường đến Ngưỡng Cần Chuyên gia",
-      "mechanism": "Nhiều người Việt Nam vẫn nhầm lẫn trầm cảm hay rối loạn lo âu với \"yếu đuối tinh thần\" hoặc \"suy nghĩ tiêu cực\", dẫn đến tự trách bản thân hoặc nghe lời khuyên \"cố vui lên đi\". Thực tế y khoa chứng minh rối loạn lo âu và trầm cảm liên quan trực tiếp đến sự mất cân bằng chất dẫn truyền thần kinh (Serotonin, Norepinephrine, Dopamine), di truyền và sang chấn kéo dài — hoàn toàn có thể điều trị hiệu quả bằng tâm lý trị liệu và/hoặc thuốc chuyên khoa khi phát hiện sớm.",
+      "mechanism": "Nhiều người Việt Nam vẫn nhầm lẫn trầm cảm hay rối loạn lo âu với \"yếu đuối tinh thần\" hoặc \"suy nghĩ tiêu cực\", dẫn đến tự trách bản thân hoặc nghe lời khuyên \"cố vui lên đi\". Thực tế y khoa chứng minh rối loạn lo âu và trầm cảm bắt nguồn từ sự tương tác phức tạp giữa sinh học não bộ (mạng lưới thần kinh, chất dẫn truyền, phản ứng viêm), yếu tố di truyền, sang chấn tâm lý và áp lực môi trường/xã hội — hoàn toàn có thể điều trị hiệu quả bằng tâm lý trị liệu và/hoặc thuốc chuyên khoa khi phát hiện sớm.",
       "steps": [
         {
           "title": "Phân biệt 3 trạng thái theo thời gian & tác nhân",
@@ -472,7 +472,7 @@
         "Tự ý ngưng thuốc điều trị tâm thần đột ngột khi vừa thấy đỡ hơn (rất dễ gây tái phát nặng).",
         "Dùng rượu bia hoặc chất kích thích để \"dễ ngủ\" (làm rối loạn giấc ngủ sâu và trầm trọng hóa lo âu)."
       ],
-      "script": "Câu mở lời khi cần hỗ trợ từ người thân hoặc bác sĩ: \"Khoảng [3 tuần] nay mình gặp tình trạng [mất ngủ/mất tập trung/lo âu kéo dài] ảnh hưởng khá rõ đến sinh hoạt. Mình muốn chia sẻ để bạn nắm tình hình và hỗ trợ mình đặt lịch đi kiểm tra chuyên khoa sớm.\"\n\nĐường dây nóng hỗ trợ khẩn cấp tại Việt Nam: 115 (Cấp cứu y tế 24/7), 111 (Tổng đài Quốc gia Bảo vệ Trẻ em 24/7 miễn phí), 096 306 1414 (Đường dây nóng Ngày Mai hỗ trợ trầm cảm & khủng hoảng tâm lý), 1900 1267 (BV Tâm thần TP.HCM), 1900 9095 (Bộ Y tế).",
+      "script": "Câu mở lời khi cần hỗ trợ từ người thân hoặc bác sĩ: \"Khoảng [3 tuần] nay mình gặp tình trạng [mất ngủ/mất tập trung/lo âu kéo dài] ảnh hưởng khá rõ đến sinh hoạt. Mình muốn chia sẻ để bạn nắm tình hình và hỗ trợ mình đặt lịch đi kiểm tra chuyên khoa sớm.\"\n\nĐường dây nóng hỗ trợ tại Việt Nam: 115 (Cấp cứu y tế 24/7 — gọi ngay nếu có nguy cơ tự hại tức thì), 111 (Tổng đài Quốc gia Bảo vệ Trẻ em 24/7 miễn phí), 117 (Tổng đài Quốc gia phòng chống Bạo lực gia đình 24/7), 096 306 1414 (Đường dây nóng Ngày Mai, trực 13h00–20h30 Thứ 4–Chủ Nhật; ngoài giờ khẩn cấp gọi 115), 1900 1267 (CSKH & đặt lịch khám BV Tâm thần TP.HCM — không phải trực khẩn cấp 24/7).",
       "refs": [
         "Tổ chức Y tế Thế giới (WHO) — ICD-11 & Tài liệu hướng dẫn nhận diện Rối loạn Trầm cảm và Lo âu",
         "Hiệp hội Tâm thần học Hoa Kỳ (APA) — DSM-5 (Tiêu chuẩn nhận diện giai đoạn trầm cảm ≥ 2 tuần)",
@@ -484,19 +484,19 @@
         "[Duy trì hệ thống] Lưu sẵn 1–2 địa chỉ phòng khám/chuyên gia tâm lý uy tín tại địa phương để dùng khi bản thân hoặc người thân cần."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Sức khỏe Tâm thần Nền tảng: Stress, Lo âu & Trầm cảm\" — bắt đầu ngay từ bước: Phân biệt 3 trạng thái theo thời gian & tác nhân.",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Tự rà nhanh 3 tín hiệu (giấc ngủ, mức hứng thú, khả năng tập trung trong 2 tuần qua) và lưu sẵn số 115 cùng 096 306 1414 vào danh bạ.",
+        "deliverable": "1 bản tự kiểm tra trạng thái tâm lý 2 tuần và danh bạ hỗ trợ khẩn cấp"
       },
       "related": [
         "eq-4",
@@ -504,7 +504,7 @@
         "health-1"
       ],
       "applyQ": "Người thân bạn có dấu hiệu mất ngủ nặng, thu mình và nói 'sống chẳng còn ý nghĩa gì' suốt 3 tuần qua. Điều quan trọng nhất bạn cần làm ngay là gì?",
-      "applyA": "Lắng nghe không phán xét, không khuyên sáo rỗng kiểu 'cố lên đừng nghĩ nữa', và chủ động cùng họ kết nối bác sĩ chuyên khoa tâm thần hoặc đường dây nóng hỗ trợ khẩn cấp."
+      "applyA": "Lắng nghe không phán xét, không khuyên sáo rỗng kiểu 'cố lên đừng nghĩ nữa', KHÔNG để người có ý nghĩ tự hại rõ ràng ở một mình, và chủ động cùng họ kết nối bác sĩ chuyên khoa tâm thần hoặc gọi 115 / đưa thẳng tới khoa Cấp cứu nếu có nguy cơ tức thì."
     },
     {
       "id": "eq-7",
@@ -571,19 +571,19 @@
         "[Duy trì hệ thống] Ghi vào mục Tổng kết tuần 1 điều bạn đã cố gắng dù kết quả chưa hoàn hảo."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm rủi ro cao Tâm lý · Biên tập & đối chiếu nội bộ theo khung ICD-11/DSM-5. Có ranh giới rõ giữa tự hỗ trợ và thăm khám chuyên khoa.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thực hành 2 phút nhận diện cảm xúc & viết 1 câu tự đối thoại cho \"Tự trắc ẩn (Self-Compassion) & Phục hồi sau Biến cố Lớn\" — bắt đầu ngay từ bước: Bước 1 — Dừng vòng lặp tự công kích bằng phép thử \"Người bạn thân\".",
-        "deliverable": "1 dòng ghi lại cảm xúc thực tế và hành động điều chỉnh bạn chọn hôm nay"
+        "prompt": "Khi vừa tự trách mình về một sai sót, viết 1 câu tự đối thoại theo giọng người bạn thân: công nhận khó khăn và chốt 1 bước sửa lỗi.",
+        "deliverable": "1 câu tự trắc ẩn đi kèm 1 hành động khắc phục cụ thể"
       },
       "related": [
         "eq-5",
@@ -654,14 +654,14 @@
         "strong": "Chủ động chia vai rõ ràng với bạn đời và anh chị em, duy trì khung giờ phục hồi bất khả xâm phạm hàng tuần và dùng dịch vụ hỗ trợ khi vượt ngưỡng năng lượng."
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm sức khỏe tinh thần · Biên tập & đối chiếu ranh giới tự hỗ trợ vs. chuyên khoa theo khuyến cáo APA/WHO 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -680,7 +680,7 @@
   "lessonDepth": {
     "eq-1": {
       "before": "Chọn việc theo trào lưu đám đông rồi làm 6 tháng thấy chán nản, mất phương hướng.",
-      "after": "Ghi nhật ký năng lượng 3 ngày + xác định 3 giá trị cốt lõi → chọn môi trường khớp với điểm mạnh và Ikigai.",
+      "after": "Ghi nhật ký năng lượng 3–14 ngày + xác định 3 giá trị cốt lõi → chọn môi trường khớp với điểm mạnh và Ikigai.",
       "edge": "Giá trị cốt lõi có thể dịch chuyển theo giai đoạn sống (độc thân vs. có con nhỏ) — nên rà soát lại mỗi 1–2 năm.",
       "whenNotToUse": "Không nên sa đà vào \"tự phân tích quá mức\" (over-introspection) khi đang rơi vào giai đoạn trầm cảm cấp hoặc khủng hoảng tâm lý nặng — lúc đó việc soi lỗi bản thân chỉ làm tăng tự trách; hãy ưu tiên ổn định giấc ngủ, vận động và gặp chuyên gia trước.",
       "vnCase": "Minh (29 tuổi, Hà Nội) làm quản lý dự án lương 32 triệu nhưng tối nào cũng cạn kiệt vì bị điều chuyển sang mảng chạy doanh số ngắn hạn. Sau khi làm bài tập Giá trị cốt lõi (chọn 3 giá trị: Tự chủ – Học sâu – Gia đình) và đối chiếu nhật ký năng lượng 14 ngày, Minh phát hiện 70% căng thẳng đến từ việc xung đột giá trị chứ không phải thiếu năng lực. Minh đề xuất chuyển sang vai trò tối ưu quy trình nội bộ cùng mức thu nhập và lấy lại sự hứng khởi sau 3 tuần.",
@@ -707,7 +707,7 @@
       "after": "Nhận diện Burnout sớm → dùng Eisenhower chốt 2 việc trọng tâm, trao đổi giãn tải và ngắt kết nối cuối tuần.",
       "edge": "Phân biệt Burnout với trầm cảm lâm sàng: nếu mất niềm vui ở MỌI khía cạnh cuộc sống (kể cả lúc nghỉ phép), cần thăm khám chuyên khoa.",
       "whenNotToUse": "Nếu tình trạng mất hứng thú kéo dài trên 2 tuần kèm rối loạn giấc ngủ nặng, cảm giác vô dụng lan sang cả đời sống cá nhân hoặc có ý nghĩ tự làm hại bản thân, đây có thể đã vượt ranh giới Burnout sang Trầm cảm lâm sàng — cần gặp bác sĩ tâm thần/chuyên gia tâm lý, không tự xử lý bằng mẹo nghỉ ngơi.",
-      "vnCase": "Thảo (nhân sự ngân hàng) liên tục làm 11 tiếng/ngày suốt 4 tháng, bắt đầu mất ngủ lúc 3h sáng, hay quên số liệu đơn giản và thấy chán ghét cả việc trước đây từng thích. Nhận diện đây là dấu hiệu Burnout giai đoạn 2, Thảo xin nghỉ phép 2 ngày cắt hoàn toàn Zalo công việc, rà lại danh sách việc để cắt 3 báo cáo không ai đọc và khóa khung 18h30 tắt thông báo. Sau 3 tuần, chất lượng giấc ngủ và hiệu suất trở lại bình thường.",
+      "vnCase": "Thảo (nhân sự ngân hàng) liên tục làm 11 tiếng/ngày suốt 4 tháng, bắt đầu mất ngủ lúc 3h sáng, hay quên số liệu đơn giản và thấy chán ghét cả việc trước đây từng thích. Nhận diện đây là dấu hiệu Burnout rõ rệt, Thảo xin nghỉ phép 2 ngày cắt hoàn toàn Zalo công việc, rà lại danh sách việc để cắt 3 báo cáo không ai đọc và khóa khung 18h30 tắt thông báo. Sau 3 tuần, chất lượng giấc ngủ và hiệu suất trở lại bình thường.",
       "quickFormula": "Bộ 3 phục hồi Burnout: Ngắt kết nối cứng sau giờ làm + Cắt 20% việc ít giá trị + Ngủ đủ 7–8 giờ · KPI 7 ngày: giữ 5/7 tối không mở tin nhắn công việc sau 19h30."
     },
     "eq-5": {

@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "learn"
+    "pillarId": "learn",
+    "frameworkHint": "Cấu trúc P.A.R.A: Tổ chức thông tin theo 'Nơi sẽ dùng tới' (Dự án/Hành động) thay vì theo 'Nơi nó đến'"
   },
   {
     "id": "sc-learn-1",
@@ -318,7 +319,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Trong lúc đọc sâu (Read) chương 5 về quy trình triển khai, bạn thấy có nhiều số liệu và mô hình mới. Bạn xử lý thế nào sau mỗi mục lớn để kiến thức thực sự ở lại trong đầu?",
@@ -356,7 +358,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Cuối ngày thứ 3 bạn mới đọc được 90 trang, trang nào cũng vàng rực bút highlight nhưng khi đồng nghiệp hỏi 'cuốn này đề xuất gì cho nhóm mình', bạn lại ấp úng. Bạn điều chỉnh ra sao?",
@@ -394,7 +397,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Khi trao đổi thử với trưởng nhóm, anh ấy hỏi ngược về phụ lục hợp đồng mẫu và các điều kiện ràng buộc pháp lý trong báo cáo. Bạn chưa hề đọc phần đó!",
@@ -432,7 +436,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Tối ngày thứ 4, bạn đã hoàn thành bản tóm tắt theo các câu hỏi cốt lõi. Trước buổi hội thảo sáng mai, bạn thực hiện bước Review (Ôn tập) và xử lý phần phụ lục kỹ thuật như thế nào?",
@@ -467,7 +472,8 @@
               "safe": 7
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Còn 1 buổi tối trước giờ báo cáo, bạn đã gom được các ý chính nhưng vẫn hơi rời rạc. Bạn hoàn thiện bước cuối ra sao?",
@@ -502,7 +508,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sáng hội thảo đã đến gần mà bạn vẫn bị ngợp giữa đống thông tin chưa hệ thống. Bạn xoay xở thế nào để giảm thiểu rủi ro và rút kinh nghiệm?",
@@ -537,7 +544,8 @@
               "safe": 3
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -587,7 +595,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Buổi học ngày thứ nhất vừa kết thúc lúc 17h00. Theo nguyên tắc vàng của Cornell, bạn cần làm gì với cột trái (30%) và khung tóm tắt ở đáy trang?",
@@ -625,7 +634,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Sau ngày 1, file ghi chép tốc ký của bạn dài 10 trang đặc chữ, bạn bắt đầu thấy ngán khi nhìn lại. Làm sao cứu vãn để ngày 2 và phần ôn tập hiệu quả hơn?",
@@ -663,7 +673,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Tối về mở 65 ảnh chụp slide ra, bạn thấy nhiều sơ đồ không hiểu tại sao lại có mũi tên như vậy vì không ghi chú lời giảng. Bạn xử lý thế nào?",
@@ -701,7 +712,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Trước buổi kiểm tra ứng dụng cuối tuần, bạn dùng trang ghi chép Cornell đã hoàn thiện thế nào? Ngoài ra, tuần sau bạn còn phải làm thư ký biên bản họp giao nhận pháp lý — có nên dùng Cornell cho biên bản đó không?",
@@ -736,7 +748,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Bạn đã có bản ghi chép Cornell cho phần lớn nội dung, nhưng một số chỗ còn ghi hơi dài dòng. Bạn tối ưu buổi ôn cuối tuần thế nào?",
@@ -771,7 +784,8 @@
               "safe": 5
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sát giờ kiểm tra bạn thấy mình nhớ rất lơ mơ dù đã ngồi nghe đủ 2 ngày. Bạn rút ra thay đổi cốt lõi nào cho các buổi học và họp chuyên môn tiếp theo?",
@@ -806,7 +820,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -856,7 +871,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Khi tạo Flashcard cho SRS, bạn gặp cả hai loại thông tin: (1) Các nguyên lý cốt lõi phải vận dụng nhanh khi thi, và (2) Bảng mã số tra cứu hiếm dùng có thể thay đổi theo từng năm. Bạn xử lý ra sao?",
@@ -894,7 +910,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Hết tuần thứ 2, bạn đọc hết 1 lượt giáo trình và thử làm 1 đề thi thử thì chỉ đạt 48% điểm, rất nhiều khái niệm 'nhớ mang máng' nhưng không phân biệt được đáp án đúng. Bạn điều chỉnh thế nào?",
@@ -932,7 +949,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Chỉ còn 6 ngày nữa là thi và bạn mới bắt đầu mở sách. Bạn xử lý thế nào để tối ưu phần thời gian ít ỏi mà không bị kiệt sức?",
@@ -970,7 +988,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Đến ngày thứ 24 (chu kỳ ôn ngày 21), bạn đã trả lời trôi chảy 90% bộ Flashcard, nhưng sợ mình chỉ đang 'thuộc mặt chữ trên thẻ' chứ chưa thực sự hiểu bản chất. Bạn kiểm chứng tầng sâu nhất thế nào?",
@@ -1005,7 +1024,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Còn 3 ngày trước giờ thi, điểm thi thử của bạn đã lên 78% nhưng vẫn hay sai lặp lại ở khoảng 15 câu hỏi bẫy. Bạn dùng 3 ngày cuối thế nào?",
@@ -1040,7 +1060,8 @@
               "safe": 5
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Sau kỳ thi thử không như ý vì thói quen học nhồi/đọc thụ động, bạn thiết kế lại kỷ luật học cho chu kỳ 30 ngày tới thế nào?",
@@ -1075,7 +1096,8 @@
               "safe": 5
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -1125,7 +1147,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Đến giờ thực hành thứ 4, biểu đồ của bạn chạy sai số liên tục, giao diện trông rất xấu so với mẫu trên mạng. Cảm giác 'mình dốt quá' trỗi dậy khiến bạn muốn đóng máy lướt mạng xã hội. Bạn xử lý rào cản này ra sao?",
@@ -1163,7 +1186,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Sau 10 ngày bạn mới xem được 12 tiếng video nhưng chưa tự tay tạo nổi một biểu đồ nào, bắt đầu thấy ngán và sợ không kịp hạn 1 tháng. Bạn xoay chuyển thế nào?",
@@ -1201,7 +1225,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Sau 5 ngày bấm thử lung tung, file bài tập của bạn lỗi tùm lum không ra số đúng. Bạn cần thiết lập lại khung học thế nào?",
@@ -1239,7 +1264,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Sau 20 giờ thực hành đều đặn (45 phút/ngày), bạn đã tự dựng được dashboard rõ ràng, sạch đẹp cho phòng. Một người bạn thấy bạn học nhanh quá nên hỏi: 'Áp dụng quy tắc 20 giờ này để tự học chẩn đoán bệnh hay tự tính kết cấu xây nhà được không?' Bạn trả lời thế nào?",
@@ -1274,7 +1300,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Bạn đã đi được 14/20 giờ và dựng được 70% dashboard, còn 1 tuần nữa là đến buổi trình bày với sếp. Bạn chốt 6 giờ cuối thế nào?",
@@ -1309,7 +1336,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Tháng đầu trôi qua mà bạn vẫn chưa tự làm được báo cáo vì học đứt quãng và sa đà lý thuyết. Bạn khởi động lại theo đúng tinh thần 20 giờ thế nào?",
@@ -1344,7 +1372,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -1394,7 +1423,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Bạn đã chọn được 4 nguồn uy tín (1 báo cáo học thuật, 1 case study ngành tương đồng, 1 tài liệu kỹ thuật hãng, 1 bài phân tích rủi ro). Cả 4 tài liệu đều dài 50–120 trang. Bạn tổng hợp chúng thế nào?",
@@ -1432,7 +1462,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Khi trình bày thử bản tổng hợp dựa trên tài liệu nhà cung cấp, giám đốc tài chính hỏi: 'Chi phí tích hợp, đào tạo lại nhân sự và rủi ro gián đoạn 6 tháng đầu thì sao?' Bạn nhận ra tài liệu hãng không hề nhắc tới!",
@@ -1470,7 +1501,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Các bài mạng xã hội mỗi nơi nói một kiểu, có bài trích số liệu cũ từ 5 năm trước. Bạn chuyển sang phương pháp đọc tổng hợp bài bản thế nào?",
@@ -1508,7 +1540,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Bạn đã có ma trận so sánh sắc nét và kết luận độc lập cho công ty. Bạn lưu trữ tri thức này ra sao? Đồng thời, nếu tuần tới bạn muốn học một ngành hoàn toàn mới mà mình đang ở mức số 0 (ví dụ: kế toán cơ bản), bạn có nên dùng Syntopical Reading ngay từ ngày đầu không?",
@@ -1543,7 +1576,8 @@
               "safe": 6
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Ma trận đối chiếu đã hoàn thành nhưng còn 1 điểm mâu thuẫn lớn về thời gian hoàn vốn (12 tháng vs 30 tháng). Bạn chốt kết luận độc lập thế nào trước khi gửi ban giám đốc?",
@@ -1578,7 +1612,8 @@
               "safe": 2
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Đề xuất của bạn bị trả lại vì thiếu góc nhìn phản biện và nguồn dữ liệu không đồng nhất. Bạn làm lại quy trình nghiên cứu thế nào?",
@@ -1613,7 +1648,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -1663,7 +1699,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "Khi tự giảng trên giấy trắng, đến đoạn liên kết giữa bước 2 và bước 3 bạn bỗng thấy mình phải nói vòng vo, ấp úng. Theo bước 3 của Feynman, bạn xử lý 'điểm nghẽn' này thế nào?",
@@ -1701,7 +1738,8 @@
             },
             "nextNodeId": "r3_mid"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Trong buổi tập dượt với một đồng nghiệp, anh ấy bảo: 'Cậu nói toàn thuật ngữ cao siêu, tớ nghe xong vẫn chưa hình dung mai vào việc phải bấm hay làm bước nào trước!' Bạn sửa lại bài hướng dẫn ra sao?",
@@ -1739,7 +1777,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Sau khi xem video mẫu, nhân sự mới hỏi: 'Áp dụng mô hình này vào dữ liệu đặc thù của công ty mình thì xử lý ngoại lệ ra sao?' Bạn nhận ra mình chưa tự chuyển hóa kiến thức nên lúng túng.",
@@ -1777,7 +1816,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Bạn đã hiểu thông suốt và giảng rất dễ hiểu. Để hoàn tất bước 4 (Chuyển hóa thành sản phẩm — Learn in Public / Teach Back) và đồng thời đảm bảo độ chính xác khi viết tài liệu kỹ thuật/pháp lý chuẩn hóa cho công ty, bạn làm thế nào?",
@@ -1812,7 +1852,8 @@
               "safe": 7
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Buổi hướng dẫn diễn ra khá ổn nhưng 1 bạn mới vẫn chưa chắc chắn ở bước áp dụng thực tế. Bạn kết thúc quy trình chuyển hóa kiến thức thế nào?",
@@ -1847,7 +1888,8 @@
               "safe": 5
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Buổi hướng dẫn chưa đạt kỳ vọng vì bạn chuẩn bị còn nặng tính sao chép lý thuyết. Bạn rút ra quy trình chuẩn cho lần học sâu tới ra sao?",
@@ -1882,7 +1924,8 @@
               "safe": 4
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",
@@ -1932,7 +1975,8 @@
             },
             "nextNodeId": "r2_c"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 1 · Tình huống mở đầu"
       },
       "r2_a": {
         "situation": "AI Socratic đã dẫn dắt bạn hiểu được 3 dòng tiền (Kinh doanh, Đầu tư, Tài chính). Để kiểm tra xem mình có thực sự phân biệt được các trường hợp phức tạp ngoài đời thực không, bạn đề nghị AI làm gì tiếp theo?",
@@ -1970,7 +2014,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Xử lý diễn biến thuận lợi"
       },
       "r2_b": {
         "situation": "Bạn có 15 trang ghi chú copy từ AI trong Notion, nhưng khi đồng nghiệp hỏi sự khác nhau giữa lợi nhuận ròng và dòng tiền thuần, bạn lại mở Notion tìm chứ không giải thích nổi. Bạn thay đổi cách học thế nào?",
@@ -2008,7 +2053,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
         "situation": "Trong lúc giải thích, AI trích dẫn một quy định chuẩn mực kế toán Việt Nam (VAS) nghe rất thuyết phục kèm một công thức tính tỷ số tài chính. Bạn xử lý thông tin AI vừa đưa ra thế nào?",
@@ -2046,7 +2092,8 @@
             },
             "nextNodeId": "r3_low"
           }
-        ]
+        ],
+        "roundLabel": "Vòng 2 · Khắc phục rủi ro phát sinh"
       },
       "r3_high": {
         "situation": "Kết thúc buổi học sâu 60 phút với AI Socratic, bạn đã giải thích trôi chảy các tình huống vùng xám và tự kiểm chứng xong số liệu chuẩn mực gốc. Bước cuối cùng để khóa chặt kiến thức vào bộ não là gì?",
@@ -2081,7 +2128,8 @@
               "safe": 3
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Chốt giải pháp tối ưu"
       },
       "r3_mid": {
         "situation": "Bạn phát hiện AI đã trích nhầm một điều khoản chuẩn mực kế toán khi đối chiếu với văn bản gốc. Bạn tận dụng phát hiện này thế nào?",
@@ -2116,7 +2164,8 @@
               "safe": 3
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Củng cố phương án bền vững"
       },
       "r3_low": {
         "situation": "Bạn nhận ra sau 2 tuần dùng AI kiểu 'hỏi–copy–đọc lướt', khả năng tự phân tích của mình gần như không tiến bộ. Bạn thiết lập lại kỷ luật học cùng AI thế nào?",
@@ -2151,7 +2200,8 @@
               "safe": 3
             }
           }
-        ]
+        ],
+        "roundLabel": "Vòng 3 · Thu hồi thiệt hại & thiết lập ranh giới"
       }
     },
     "pillarId": "learn",

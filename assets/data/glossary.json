@@ -112,7 +112,7 @@
   {
     "term": "Heimlich",
     "cat": "Sức khỏe",
-    "def": "Thủ thuật ép bụng hướng vào trong và lên trên (ngay trên rốn) để đẩy dị vật khỏi đường thở khi nạn nhân bị hóc nghẹn."
+    "def": "Thủ thuật sơ cứu hóc dị vật đường thở cho người lớn và trẻ ≥ 1 tuổi: theo chuẩn AHA 2025, thực hiện luân phiên 5 lần vỗ lưng giữa hai bả vai và 5 lần ép bụng hướng vào trong–lên trên (với thai kỳ cuối hoặc người béo phì thì thay bằng 5 lần ép ngực). Tuyệt đối KHÔNG dùng Heimlich cho trẻ < 1 tuổi (thay bằng 5 vỗ lưng + 5 ấn ngực bằng gốc 1 bàn tay)."
   },
   {
     "term": "2FA (Xác thực 2 lớp)",
@@ -125,7 +125,7 @@
     "def": "5 bước đọc chủ động: Survey (Khảo sát) – Question (Đặt câu hỏi) – Read (Đọc) – Recite (Diễn đạt lại) – Review (Ôn tập)."
   },
   {
-    "term": "Active Recall & Spaced Rep.",
+    "term": "Active Recall & Spaced Repetition",
     "cat": "Học tập",
     "def": "Tự lục tìm câu trả lời trong trí nhớ (Gợi nhớ chủ động) kết hợp ôn lại theo chu kỳ 1–3–7–21 ngày (Lặp lại ngắt quãng)."
   },
@@ -137,7 +137,7 @@
   {
     "term": "Lương Gross vs. Net",
     "cat": "Pháp lý",
-    "def": "Gross là tổng thu nhập trước khi trừ bảo hiểm (10,5%) và thuế TNCN; Net là số tiền thực nhận về tài khoản hàng tháng."
+    "def": "Gross là tổng lương ghi trên hợp đồng trước khi trừ bảo hiểm bắt buộc phần NLĐ đóng (10,5% = BHXH 8% + BHYT 1,5% + BHTN 1%, có mức trần đóng theo quy định) và thuế TNCN; Net là số tiền thực nhận vào tài khoản."
   },
   {
     "term": "Giảm trừ gia cảnh 2026",
@@ -147,6 +147,46 @@
   {
     "term": "BHTN 2026 (Luật Việc làm 2025)",
     "cat": "Pháp lý",
-    "def": "Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
+    "def": "Điều kiện đóng đủ từ 12 tháng trở lên trong 24 tháng trước khi nghỉ việc đúng luật. Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
+  },
+  {
+    "term": "BATNA",
+    "cat": "Tư duy",
+    "def": "Best Alternative to a Negotiated Agreement — phương án thay thế tốt nhất nếu đàm phán đổ vỡ. BATNA càng mạnh, vị thế đàm phán của bạn càng vững."
+  },
+  {
+    "term": "ZOPA",
+    "cat": "Tư duy",
+    "def": "Zone of Possible Agreement — vùng thỏa thuận khả dĩ giao nhau giữa mức tối thiểu người bán chấp nhận và mức tối đa người mua sẵn sàng trả."
+  },
+  {
+    "term": "Pre-mortem",
+    "cat": "Tư duy",
+    "def": "Kỹ thuật giả định dự án đã thất bại sau 6–12 tháng rồi truy ngược nguyên nhân trước khi bắt tay làm, giúp phát hiện điểm mù sớm hơn lạc quan chủ quan."
+  },
+  {
+    "term": "Dư lượng chú ý (Attention Residue)",
+    "cat": "Thời gian",
+    "def": "Hiện tượng một phần nhận thức vẫn còn bám lại ở công việc trước khi bạn vừa chuyển sang việc mới (Sophie Leroy, 2009), làm sụt giảm rõ rệt hiệu suất làm việc sâu."
+  },
+  {
+    "term": "Managing Up",
+    "cat": "Giao tiếp",
+    "def": "Chủ động cập nhật tiến độ, cảnh báo sớm rủi ro kèm phương án đề xuất (khung 1-3-1) và đồng bộ ưu tiên với cấp trên thay vì thụ động chờ bị hỏi."
+  },
+  {
+    "term": "Kỹ thuật Feynman",
+    "cat": "Học tập",
+    "def": "Phương pháp kiểm tra độ hiểu sâu bằng cách giải thích lại một khái niệm phức tạp bằng ngôn ngữ giản dị như đang dạy cho học sinh lớp 6 — chỗ nào tắc chính là lỗ hổng kiến thức."
+  },
+  {
+    "term": "Ảo giác AI (AI Hallucination)",
+    "cat": "An toàn số",
+    "def": "Hiện tượng mô hình AI tự tạo ra số liệu, trích dẫn điều luật hoặc sự kiện nghe rất thuyết phục nhưng hoàn toàn sai hoặc không tồn tại — luôn phải kiểm chứng nguồn sơ cấp."
+  },
+  {
+    "term": "Quy tắc P.A.S.S",
+    "cat": "Sức khỏe",
+    "def": "4 bước dùng bình chữa cháy mini: Pull (Rút chốt) – Aim (Hướng vòi vào gốc lửa) – Squeeze (Bóp van) – Sweep (Quét ngang gốc lửa ở khoảng cách an toàn 1,5–2m)."
   }
 ]

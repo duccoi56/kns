@@ -272,7 +272,8 @@
         ]
       }
     },
-    "pillarId": "think"
+    "pillarId": "think",
+    "frameworkHint": "Giá trị kỳ vọng & Cắt lỗ: Tính 3 kịch bản (Tốt/Vừa/Xấu) + Bảo vệ đáy (không bao giờ đánh cược thứ không thể mất)"
   },
   {
     "id": "sc-cofounder",
@@ -404,7 +405,7 @@
         "situation": "Cuộc đàm phán với người anh đã dừng lại. Bạn đánh giá lại BATNA (phương án tốt nhất tiếp theo) của chính mình thế nào?",
         "choices": [
           {
-            "text": "Rút bài học giao tiếp, thử mô hình mang đi gọn bằng 200 triệu hoặc lập kế hoạch rõ gọi vốn mới.",
+            "text": "Đi vay nóng 400 triệu lãi cao để tự mở quán lớn chứng minh mình đủ sức làm một mình.",
             "score": 1,
             "metrics": {
               "eff": 1,
@@ -415,7 +416,7 @@
             "nextNodeId": "r3_low"
           },
           {
-            "text": "Đi vay nóng 400 triệu lãi cao để tự mở quán lớn chứng minh mình đủ sức làm một mình.",
+            "text": "Rút bài học giao tiếp, thử mô hình mang đi gọn bằng 200 triệu hoặc lập kế hoạch rõ gọi vốn mới.",
             "score": 9,
             "metrics": {
               "eff": 9,
@@ -547,7 +548,8 @@
         ]
       }
     },
-    "pillarId": "think"
+    "pillarId": "think",
+    "frameworkHint": "Chuẩn bị BATNA trước khi ngồi vào bàn: Tách 'Lập trường' (con số đòi hỏi) khỏi 'Lợi ích gốc' → Mở rộng chiếc bánh"
   },
   {
     "id": "sc-think-1",
@@ -822,7 +824,8 @@
         ]
       }
     },
-    "pillarId": "think"
+    "pillarId": "think",
+    "frameworkHint": "Bộ lọc 3 câu Phản biện: Nguồn gốc dữ liệu ở đâu? Bằng chứng ngược lại là gì? Ai được lợi nếu tôi tin điều này?"
   },
   {
     "id": "sc-think-2",
@@ -1253,13 +1256,13 @@
           },
           {
             "text": "Nhờ luật sư kiểm tra giấy cọc xem chủ cũ có giấu hạn hợp đồng để đòi hoàn tiền không.",
-            "score": 9,
+            "score": 8,
             "nextNodeId": "r3_mid",
             "reply": "Rất khôn ngoan! Nếu bên sang nhượng cố tình giấu việc hợp đồng sắp hết hạn, bạn có cơ sở thương lượng thu hồi lại tiền.",
             "metrics": {
-              "eff": 9,
+              "eff": 8,
               "rel": 8,
-              "safe": 9
+              "safe": 8
             }
           }
         ]
@@ -1766,13 +1769,13 @@
           },
           {
             "text": "Tự viết công cụ Excel tự động hóa 50% khâu nhập liệu để vừa giữ thu nhập vừa dư giờ học.",
-            "score": 10,
+            "score": 8,
             "nextNodeId": "r3_high",
             "reply": "Quá sáng tạo! Bạn vừa thực hành kỹ năng tự động hóa thật, vừa giải phóng thời gian.",
             "metrics": {
-              "eff": 10,
-              "rel": 9,
-              "safe": 10
+              "eff": 8,
+              "rel": 8,
+              "safe": 8
             }
           }
         ]
@@ -1925,7 +1928,8 @@
         ]
       }
     },
-    "pillarId": "think"
+    "pillarId": "think",
+    "frameworkHint": "Hỏi tiếp 'Và sau đó thì sao?': Luôn kiểm tra Hệ quả bậc 2 (sau 6–24 tháng) + Chi phí cơ hội bị đánh đổi"
   },
   {
     "id": "sc-think-8",
@@ -2200,6 +2204,7 @@
         ]
       }
     },
-    "pillarId": "think"
+    "pillarId": "think",
+    "frameworkHint": "Quy tắc C-V-O với AI: Co-pilot (đồng hành, không phó mặc) → Verify (kiểm chứng nguồn gốc mọi số liệu/luật) → Own (chịu trách nhiệm 100% đầu ra)"
   }
 ]

@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v12.0.0 — Interactive Scenarios Engine (Shuffled Choices + Consequence Meters + Debrief)
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — Interactive Scenarios Engine (Shuffled Choices + Consequence Meters + Debrief)
 (function (global) {
   'use strict';
 

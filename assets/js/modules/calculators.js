@@ -1,8 +1,17 @@
-// Cẩm Nang Kỹ Năng Sống v8.0.0 — Pure Financial Calculators Module (2026)
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — Pure Financial Calculators Module (2026)
 (function (global) {
   'use strict';
 
-  function calcFromGross2026(legalCfg, gross, deps, insMode, regionMin = 5310000, customInsBase = 8000000, exemptAllowance = 0) {
+  function getDefaultRegionMin(legalCfg) {
+    const is2027Plus = Date.now() >= Date.parse('2027-01-01T00:00:00+07:00');
+    const L = legalCfg || {};
+    if (is2027Plus) {
+      return (L.regionalMinWages2027 && L.regionalMinWages2027[0] && L.regionalMinWages2027[0].amount) || 5700000;
+    }
+    return (L.regionalMinWages && L.regionalMinWages[0] && L.regionalMinWages[0].amount) || 5310000;
+  }
+
+  function calcFromGross2026(legalCfg, gross, deps, insMode, regionMin, customInsBase = 8000000, exemptAllowance = 0) {
     const L = legalCfg || {};
     const rates = L.insuranceRates || { bhxh: 0.08, bhyt: 0.015, bhtn: 0.01 };
     const deducts = L.deductions || { personal: 15500000, dependent: 6200000 };
@@ -12,9 +21,9 @@
     const safeDeps = Math.max(0, Math.min(20, Math.round(Number(deps) || 0)));
     const safeExempt = Math.max(0, Math.min(safeGross, Number(exemptAllowance) || 0));
     const salaryForTaxAndIns = Math.max(0, safeGross - safeExempt);
-    const effRegionMin = Number(regionMin) || 5310000;
+    const effRegionMin = Number(regionMin) || getDefaultRegionMin(L);
     const bhtnCap = effRegionMin * (L.bhtnCapMultiplier || 20);
-    const bhxhCap = (L.baseReferenceSalary || 2340000) * (L.bhxhCapMultiplier || 20);
+    const bhxhCap = (L.baseReferenceSalary || 2530000) * (L.bhxhCapMultiplier || 20);
 
     let baseRef = salaryForTaxAndIns;
     if (insMode === 'base5') baseRef = Math.min(salaryForTaxAndIns, effRegionMin);
@@ -57,10 +66,10 @@
     return calcFromGross2026(legalCfg, (lo + hi) / 2, deps, insMode, regionMin, customInsBase, exemptAllowance);
   }
 
-  function calcBHTN2026(avgSal, paidMonths, minRegion = 5310000) {
+  function calcBHTN2026(avgSal, paidMonths, minRegion) {
     const safeSal = Math.max(0, Number(avgSal) || 0);
     const safeMonths = Math.max(0, Math.round(Number(paidMonths) || 0));
-    const safeMin = Number(minRegion) || 5310000;
+    const safeMin = Number(minRegion) || getDefaultRegionMin();
     const cap = safeMin * 5;
     const monthly = safeMonths >= 12 ? Math.min(safeSal * 0.6, cap) : 0;
     let dur = 0;
@@ -95,6 +104,7 @@
 
   global.KNSModules = global.KNSModules || {};
   global.KNSModules.calculators = {
+    getDefaultRegionMin,
     calcFromGross2026,
     calcNetToGross2026,
     calcBHTN2026,

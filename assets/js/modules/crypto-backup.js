@@ -1,4 +1,4 @@
-// AES-256-GCM Encrypted Backup Module (PBKDF2-SHA256) — Cẩm Nang Kỹ Năng Sống v14.5.0
+// AES-256-GCM Encrypted Backup Module (PBKDF2-SHA256) — Cẩm Nang Kỹ Năng Sống v16.4.0
 (function (global) {
   'use strict';
 

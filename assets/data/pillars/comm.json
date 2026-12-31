@@ -61,25 +61,25 @@
       "prerequisites": [
         "eq-2"
       ],
-      "mechanism": "Con người nói trung bình 125–150 từ/phút nhưng bộ não có thể xử lý tới 400 từ/phút. Khoảng trống nhận thức này khiến đa số chúng ta chỉ \"nghe để chuẩn bị phản bác\" hoặc nhảy ngay sang khuyên bảo (Fix-it mode) khi người kia mới nói được nửa câu. Lắng nghe chủ động (Active Listening) chuyển mục tiêu từ \"chứng minh mình đúng\" sang \"hiểu chính xác cả dữ kiện lẫn cảm xúc ẩn sau lời nói\", giúp hạ nhiệt phòng thủ ngay lập tức.",
+      "mechanism": "Con người thường được ước lượng nói khoảng 125–150 từ/phút trong khi bộ não có thể xử lý tốc độ nghe nhanh hơn nhiều (~300–400 từ/phút). Khoảng trống nhận thức này khiến đa số chúng ta chỉ \"nghe để chuẩn bị phản bác\" hoặc nhảy ngay sang khuyên bảo (Fix-it mode) khi người kia mới nói được nửa câu. Lắng nghe chủ động (Active Listening) chuyển mục tiêu từ \"chứng minh mình đúng\" sang \"hiểu chính xác cả dữ kiện lẫn cảm xúc ẩn sau lời nói\", giúp hạ nhiệt phòng thủ ngay lập tức.",
       "contrast": {
         "weak": "Bạn/đồng nghiệp than mệt vì dự án → Bạn ngắt lời: \"Trời ơi có thế thôi mà cũng stress, hồi xưa mình còn làm gấp đôi thế, cậu chỉ cần sắp xếp lại lịch là xong!\" (Khiến người kia đóng cửa cảm xúc).",
-        "strong": "\"Nghe cậu kể là tuần này vừa gánh 2 bản báo cáo vừa bị đổi yêu cầu sát giờ nên khá kiệt sức đúng không? Hiện tại cậu muốn xả cho nhẹ đầu hay muốn mình xem cùng xem phần nào có thể đẩy lùi hạn?\""
+        "strong": "\"Nghe cậu kể là tuần này vừa gánh 2 bản báo cáo vừa bị đổi yêu cầu sát giờ nên khá kiệt sức đúng không? Hiện tại cậu muốn xả cho nhẹ đầu hay muốn mình cùng xem phần nào có thể đẩy lùi hạn?\""
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Lắng nghe chủ động & Thấu cảm\" — bắt đầu ngay từ bước: Hiện diện trọn vẹn 100% (Tín hiệu phi ngôn từ).",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Trong cuộc trò chuyện tiếp theo hôm nay, đặt điện thoại úp xuống bàn và lặp lại 1 câu tóm ý bằng lời của bạn trước khi phản hồi.",
+        "deliverable": "1 câu phản hồi mở đầu kiểu 'Ý bạn là...' xác nhận đúng điều đối phương muốn nói"
       },
       "related": [
         "comm-2",
@@ -154,19 +154,19 @@
         "strong": "\"Trong 2 tuần gần đây, file số liệu gửi sang sau 17h thứ Năm (Quan sát). Mình thấy khá căng thẳng (Cảm xúc) vì cần ít nhất 3 tiếng kiểm tra chéo trước khi gửi sếp sáng thứ Sáu (Nhu cầu). Tuần tới cậu gửi trước 14h thứ Năm, hoặc báo trước lúc 10h nếu có vướng mắc được không? (Đề nghị)\""
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Giao tiếp phi bạo lực & Hóa giải xung đột (NVC)\" — bắt đầu ngay từ bước: O – Observation (Quan sát khách quan như ống kính máy quay).",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Viết lại 1 câu phàn nàn gần đây theo đúng 4 bước NVC: Quan sát khách quan → Cảm xúc → Nhu cầu → Đề nghị cụ thể.",
+        "deliverable": "1 tin nhắn hoặc câu nói NVC dài 2–3 dòng không chứa từ phán xét"
       },
       "related": [
         "comm-1",
@@ -240,19 +240,19 @@
         "strong": "\"Em hiểu báo cáo này cần gấp cho buổi họp sáng mai. Hiện lịch em đang kín cho deadline dự án X tới 18h nên em không thể làm trọn bộ 15 slide tối nay. Em có thể gửi trước 3 slide số liệu cốt lõi vào 7h30 sáng mai và hoàn thiện đủ 15 slide lúc 11h trưa — anh thấy phương án này ổn không ạ?\""
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Nghệ thuật từ chối khéo léo & Thiết lập ranh giới\" — bắt đầu ngay từ bước: Dừng 3 giây & Tách \"con người\" khỏi \"yêu cầu\".",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Soạn sẵn 1 mẫu câu từ chối lịch sự (Cảm ơn + Từ chối rõ + Gợi ý thay thế) cho lời nhờ vả dễ làm bạn quá tải tuần này.",
+        "deliverable": "1 mẫu câu từ chối lưu sẵn trong Ghi chú để dùng ngay khi cần"
       },
       "related": [
         "eq-4",
@@ -272,7 +272,7 @@
       "flashA": "Situation (Bối cảnh) → Task (Nhiệm vụ) → Action (Hành động cụ thể CỦA BẠN) → Result (Kết quả đo đếm bằng số liệu).",
       "summary": "Trình bày năng lực thuyết phục bằng câu chuyện có số liệu và đàm phán mức đãi ngộ công bằng dựa trên giá trị thị trường.",
       "diagramType": "star",
-      "diagramCaption": "Cấu trúc S.T.A.R (tập trung 60% thời lượng vào Action & Result)",
+      "diagramCaption": "Cấu trúc S.T.A.R (tập trung ~60–70% thời lượng vào Action & Result)",
       "steps": [
         {
           "title": "Chuẩn bị 5 câu chuyện S.T.A.R chủ lực",
@@ -318,14 +318,14 @@
         "comm-1"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Nhà tuyển dụng không đánh giá ứng viên qua tính từ tự nhận (\"chăm chỉ, trách nhiệm\") mà qua bằng chứng hành vi trong quá khứ (Behavioral Evidence). Cấu trúc S.T.A.R biến câu chuyện rời rạc thành chuỗi nhân–quả có đo lường, còn kỹ thuật Neo khoảng lương (Salary Anchoring) dựa trên dữ liệu thị trường chuyển cuộc đàm phán từ \"xin–cho\" sang \"trao đổi giá trị ngang hàng\".",
       "contrast": {
@@ -335,8 +335,8 @@
       "relatedTool": "templates",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Phỏng vấn mô hình S.T.A.R & Đàm phán lương\" — bắt đầu ngay từ bước: Chuẩn bị 5 câu chuyện S.T.A.R chủ lực.",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Chọn 1 thành tích công việc gần nhất và gạch nhanh 4 ý S-T-A-R, kèm ít nhất 1 con số đo lường ở phần Kết quả.",
+        "deliverable": "1 khung câu chuyện S.T.A.R gọn 4 dòng sẵn sàng cho buổi phỏng vấn hoặc đánh giá"
       },
       "related": [
         "legal-1",
@@ -357,7 +357,7 @@
         "family"
       ],
       "flashQ": "Mô hình 3 quỹ tài chính gia đình hài hòa gồm những quỹ nào?",
-      "flashA": "1) Quỹ Chung (chi tiêu gia đình & con cái) · 2) Quỹ Tích lũy/Đầu tư Chung (mục tiêu lớn) · 3) Quỹ Riêng cá nhân (tự do chi tiêu nhỏ không cần báo cáo).",
+      "flashA": "1) Quỹ Chung (sinh hoạt gia đình & con cái) · 2) Quỹ Tích lũy / Mục tiêu chung (đầu tư, dự phòng, hiếu hỉ hai bên) · 3) Quỹ Riêng cá nhân (tự do chi tiêu nhỏ không cần giải trình).",
       "summary": "Hóa giải bất đồng quan điểm với cha mẹ lớn tuổi bằng sự tôn trọng + ranh giới êm dịu, và xây dựng nguyên tắc tiền bạc minh bạch trong hôn nhân.",
       "diagramType": "familyComm",
       "diagramCaption": "Cầu nối Gia đình: Giao tiếp Liên thế hệ 3 bước & Mô hình 3 Quỹ Hôn nhân",
@@ -372,7 +372,7 @@
         },
         {
           "title": "Tài chính hôn nhân: Minh bạch & Mô hình 3 Quỹ",
-          "desc": "Thống nhất đóng góp vào Quỹ Chung (theo tỷ lệ thu nhập) + Quỹ Tích lũy Chung, đồng thời mỗi người vẫn giữ một khoản Quỹ Riêng nhỏ để có cảm giác tự chủ."
+          "desc": "Thống nhất đóng góp vào Quỹ Chung (chi tiêu sinh hoạt gia đình theo tỷ lệ thu nhập) + Quỹ Tích lũy / Mục tiêu chung (đầu tư, dự phòng, hiếu hỉ hai bên), đồng thời mỗi người vẫn giữ một khoản Quỹ Riêng cá nhân để có cảm giác tự chủ."
         },
         {
           "title": "Quy tắc \"Ngưỡng bàn bạc\" trước khi chi lớn",
@@ -400,14 +400,14 @@
         "comm-2"
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "mechanism": "Xung đột liên thế hệ thường không bắt nguồn từ chuyện đúng–sai lý trí mà từ sự lệch pha giữa hai nhu cầu nền tảng: thế hệ trước ưu tiên \"an toàn – thể diện – gắn kết\", trong khi thế hệ trẻ ưu tiên \"tự chủ – ranh giới – minh bạch\". Khi bạn công nhận thiện chí bảo vệ của cha mẹ trước rồi mới đưa nguyên tắc tài chính rõ ràng, não bộ người nghe giảm phản ứng phòng vệ và dễ hợp tác hơn.",
       "contrast": {
@@ -417,8 +417,8 @@
       "relatedTool": "templates",
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Giao tiếp Liên thế hệ & Tài chính Chung Gia đình\" — bắt đầu ngay từ bước: Với cha mẹ khác thế hệ: Ghi nhận thiện ý trước, nêu góc nhìn sau.",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Liệt kê 3 khoản chi lớn nhất của gia đình tháng trước và đặt lịch 15 phút cuối tuần để hai vợ chồng/người thân cùng nhìn bảng số liệu.",
+        "deliverable": "1 lịch hẹn 15 phút tài chính gia đình và 1 ngưỡng chi cần hỏi ý kiến chung"
       },
       "related": [
         "eq-8",
@@ -459,7 +459,7 @@
         },
         {
           "title": "Báo cáo rủi ro sớm + Công thức 1-3-1 (1 Vấn đề · 3 Phương án · 1 Khuyến nghị)",
-          "desc": "Khi thấy nguy cơ trễ hạn hoặc phát sinh trở ngại, báo ngay khi mới lệch 20% (không giấu đến sát giờ). Luôn kèm 2–3 phương án xử lý (ưu/nhược) và chỉ rõ phương án bạn đề xuất chọn."
+          "desc": "Khi thấy nguy cơ trễ hạn hoặc phát sinh trở ngại, báo ngay khi mới lệch 20% (không giấu đến sát giờ). Luôn kèm 3 phương án xử lý (hoặc ít nhất 2 phương án khi ít biến số) (ưu/nhược) và chỉ rõ phương án bạn đề xuất chọn."
         },
         {
           "title": "Chủ động điều phối buổi 1-on-1 (15–30 phút/2 tuần)",
@@ -468,7 +468,7 @@
       ],
       "contrast": {
         "weak": "Sát giờ giao hàng mới nhắn: \"Anh ơi dự án X bị lỗi số liệu từ bên đối tác nên chắc nay chưa gửi được, giờ làm sao hả anh?\" (Đẩy toàn bộ bài toán khó về cho sếp lúc đã quá muộn).",
-        "strong": "Báo trước 24h theo 1-3-1: \"Anh ơi, đối tác báo chậm số liệu phần B 1 ngày. Em đề xuất 2 phương án: (1) Gửi trước bản hoàn chỉnh phần A+C đúng hạn sáng mai và bổ sung phần B vào 15h; (2) Dời lịch gửi toàn bộ sang 15h chiều mai. Em khuyến nghị Phương án 1 để khách hàng kịp xem số liệu chính — anh duyệt hướng nào ạ?\""
+        "strong": "Báo trước 24h theo 1-3-1: \"Anh ơi, đối tác báo chậm số liệu phần B 1 ngày. Em đề xuất 3 phương án: (1) Gửi trước bản hoàn chỉnh phần A+C đúng hạn sáng mai và bổ sung phần B vào 15h; (2) Dời lịch gửi toàn bộ sang 15h chiều mai; (3) Dùng số liệu tạm tính tuần trước cho phần B kèm ghi chú cập nhật. Em khuyến nghị Phương án 1 để khách hàng kịp xem số liệu chính — anh duyệt hướng nào ạ?\""
       },
       "doList": [
         "Gửi bản cập nhật trạng thái ngắn 3 dòng (Đã xong – Đang làm – Cần hỗ trợ) vào chiều Thứ Sáu hàng tuần.",
@@ -491,19 +491,19 @@
         "[Duy trì hệ thống] Thiết lập thói quen gửi cập nhật nhanh 3 dòng vào 16h chiều Thứ Sáu hoặc gửi agenda trước buổi họp 1-on-1."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Quản lý Sếp (Managing Up) & Đồng bộ Kỳ vọng Hiệu quả\" — bắt đầu ngay từ bước: Giải mã \"Bản đồ vận hành\" của quản lý trực tiếp.",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Chọn 1 vấn đề đang tắc ở chỗ làm và phác thảo nhanh khung 1-3-1 (1 Vấn đề, 3 Phương án, 1 Khuyến nghị) trước khi nhắn sếp.",
+        "deliverable": "1 tin nhắn báo cáo ngắn theo chuẩn 1-3-1 giúp sếp duyệt nhanh trong 30 giây"
       },
       "related": [
         "time-4",
@@ -525,13 +525,15 @@
         "growth"
       ],
       "relatedTool": "templates",
-      "prerequisites": [],
+      "prerequisites": [
+        "comm-1"
+      ],
       "flashQ": "3 thành phần cấu tạo nên một bài Kể chuyện bằng Dữ liệu (Data Storytelling) thuyết phục là gì?",
       "flashA": "1) Dữ liệu chuẩn xác (Data — nền tảng bằng chứng); 2) Trực quan hóa rõ ràng (Visuals — biểu đồ làm nổi bật đúng 1 điểm nhấn); 3) Mạch kể chuyện dẫn tới hành động (Narrative — Bối cảnh → Xung đột/Vấn đề → Giải pháp & Quyết định).",
       "summary": "Biến những bảng số liệu khô khan và slide dày đặc chữ thành bài thuyết trình ngắn gọn, sắc bén giúp người nghe hiểu ngay trong 30 giây và đồng ý hành động.",
       "diagramType": "dataStory",
       "diagramCaption": "Kiến trúc Data Storytelling: Dữ liệu + Biểu đồ 1 Điểm nhấn + Tiêu đề Kết luận",
-      "mechanism": "Não bộ con người xử lý hình ảnh và câu chuyện nhanh hơn bảng chữ số thuần túy hàng chục lần, nhưng dung lượng trí nhớ làm việc (Working Memory) chỉ giữ được 3–4 đơn vị thông tin cùng lúc. Khi bạn chiếu một slide có 200 chữ và bảng 8 cột 10 dòng, khán giả buộc phải dừng nghe bạn nói để tự đọc chữ — dẫn đến mất kết nối hoàn toàn. Dùng tiêu đề nêu kết luận (Action Title) và làm nổi bật đúng 1 dữ liệu trọng tâm giúp giảm tải nhận thức và tăng sức thuyết phục gấp nhiều lần.",
+      "mechanism": "Não bộ con người xử lý hình ảnh trực quan và mạch kể chuyện nhanh hơn, ít tốn tải nhận thức hơn nhiều so với bảng chữ số dày đặc, nhưng dung lượng trí nhớ làm việc (Working Memory) chỉ giữ được 3–4 đơn vị thông tin cùng lúc. Khi bạn chiếu một slide có 200 chữ và bảng 8 cột 10 dòng, khán giả buộc phải dừng nghe bạn nói để tự đọc chữ — dẫn đến mất kết nối hoàn toàn. Dùng tiêu đề nêu kết luận (Action Title) và làm nổi bật đúng 1 dữ liệu trọng tâm giúp giảm tải nhận thức và tăng sức thuyết phục gấp nhiều lần.",
       "steps": [
         {
           "title": "Xác định \"1 Thông điệp Lõi\" & \"1 Quyết định Mong muốn\"",
@@ -576,19 +578,19 @@
         "[Duy trì hệ thống] Luôn dành tối thiểu 20% tổng thời lượng thuyết trình cho phần Q&A và chốt hành động tiếp theo."
       ],
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
-        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v12.0).",
+        "qaNote": "Đã qua biên tập học thuật & đối chiếu nguồn gốc (cập nhật v16.4.0).",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Soạn nháp trong 2 phút một câu mở đầu áp dụng trực tiếp \"Thuyết trình Sắc bén & Kể chuyện bằng Dữ liệu (Data Storytelling)\" — bắt đầu ngay từ bước: Xác định \"1 Thông điệp Lõi\" & \"1 Quyết định Mong muốn\".",
-        "deliverable": "1 mẫu câu hoàn chỉnh bạn có thể dùng ngay trong cuộc trò chuyện tới"
+        "prompt": "Mở slide hoặc báo cáo gần nhất của bạn và viết lại tiêu đề trang đầu tiên thành 1 câu kết luận có con số cụ thể.",
+        "deliverable": "1 tiêu đề hành động (Action Title) thay cho tiêu đề chung chung kiểu 'Báo cáo tháng'"
       },
       "related": [
         "time-4",
@@ -653,20 +655,20 @@
       "prerequisites": [
         "comm-2"
       ],
-      "mechanism": "Khi giao tiếp qua văn bản trong môi trường Hybrid, 55–80% tín hiệu phi ngôn ngữ (giọng điệu, nét mặt) biến mất, khiến não bộ tự điền vào \"thiên kiến tiêu cực\" (Negativity Bias — đọc một câu ngắn là thấy bị trách móc). Cộng thêm sự khác biệt thói quen số giữa các thế hệ, xung đột thường nổ ra từ kênh và cách truyền đạt hơn là từ bản chất công việc.",
+      "mechanism": "Khi giao tiếp qua văn bản trong môi trường Hybrid, toàn bộ tín hiệu phi ngôn ngữ (giọng điệu, nhịp ngắt, nét mặt) đều biến mất, khiến não bộ tự điền vào \"thiên kiến tiêu cực\" (Negativity Bias — đọc một câu ngắn là thấy bị trách móc). Cộng thêm sự khác biệt thói quen số giữa các thế hệ, xung đột thường nổ ra từ kênh và cách truyền đạt hơn là từ bản chất công việc.",
       "contrast": {
         "weak": "Quản lý nhắn lúc 20h: \"File này làm kiểu gì thế, mai nói chuyện\" → Nhân sự Gen Z căng thẳng mất ngủ cả đêm và bắt đầu tìm việc mới.",
         "strong": "Quản lý để lịch gửi 8h30 sáng hôm sau: \"Mình đã xem bản nháp, phần dữ liệu rất tốt; riêng mục 3 cần bổ sung so sánh quý trước. 10h sáng nay mình call 10 phút thống nhất hướng sửa nhé.\""
       },
       "meta": {
-        "version": "12.0",
-        "lastVerifiedDate": "2026-12-12",
+        "version": "16.4.0",
+        "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
         "qaStatus": "internal-review",
         "qaNote": "Nhóm kỹ năng giao tiếp tổ chức · Biên tập & đối chiếu nội bộ theo chuẩn quản trị làm việc lai 2026.",
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
-        "lastReviewed": "2026-12-12"
+        "lastReviewed": "2026-12-30"
       },
       "microAction": {
         "duration": "2 phút",
@@ -713,14 +715,14 @@
       "edge": "Nếu chưa có số liệu doanh thu tuyệt đối, hãy dùng tỷ lệ %, thời gian tiết kiệm được hoặc số lượng khách hàng phục vụ.",
       "whenNotToUse": "Không nên dồn ép đàm phán lương ở vòng phỏng vấn đầu khi nhà tuyển dụng chưa xác nhận bạn phù hợp chuyên môn, hoặc dùng S.T.A.R quá dài dòng (>2,5 phút) cho những câu hỏi xã giao ngắn mở đầu buổi phỏng vấn.",
       "vnCase": "Hải phỏng vấn vị trí Chuyên viên Phân tích Dữ liệu tại Hà Nội. Thay vì trả lời chung chung 'Em rất chăm chỉ và giỏi Excel', Hải kể câu chuyện S.T.A.R: Bối cảnh báo cáo tồn kho mất 6 giờ/tuần → Tự viết script chuẩn hóa → Giảm xuống 25 phút và phát hiện 420 triệu hàng chậm luân chuyển. Khi nhận offer 22 triệu, Hải đối chiếu dải lương thị trường và thành tựu trên để đàm phán thành công mức 26 triệu Gross.",
-      "quickFormula": "STAR + Số liệu: 20% Bối cảnh/Nhiệm vụ + 50% Hành động cá nhân + 30% Kết quả đo bằng %, tiền hoặc giờ · KPI 7 ngày: viết sẵn 5 câu chuyện STAR có số liệu."
+      "quickFormula": "STAR + Số liệu: 30% Bối cảnh/Nhiệm vụ + 45% Hành động cá nhân + 25% Kết quả đo bằng %, tiền hoặc giờ · KPI 7 ngày: viết sẵn 5 câu chuyện STAR có số liệu."
     },
     "comm-5": {
       "before": "Tranh cãi gay gắt trong bữa cơm gia đình để chứng minh quan điểm nuôi con/tiền bạc của cha mẹ là \"lỗi thời\".",
       "after": "Ghi nhận sự lo lắng của cha mẹ trước, lắng nghe ôn hòa và giữ nhất quán nguyên tắc 3 Quỹ tài chính của gia đình nhỏ.",
       "edge": "Mỗi gia đình có mức độ gắn kết văn hóa khác nhau — đôi khi \"đồng ý giữ khác biệt trong tôn trọng\" tốt hơn cố thuyết phục nhau.",
       "whenNotToUse": "Nếu gia đình đang có dấu hiệu bạo lực tài chính kéo dài (ép đứng tên vay nợ, kiểm soát toàn bộ thu nhập, thao túng cảm xúc nặng), không thể chỉ dùng lời nói mềm mỏng mà cần thiết lập ranh giới tài khoản độc lập ngay và tìm hỗ trợ pháp lý/tư vấn gia đình.",
-      "vnCase": "Vợ chồng trẻ tại TP.HCM liên tục căng thẳng vì chồng muốn gửi biếu bố mẹ 6 triệu/tháng trong khi vợ lo không đủ đóng trả góp nhà. Hai người tổ chức buổi 'Họp Tài chính Gia đình' trên tinh thần không đổ lỗi, lập cấu trúc 3 tài khoản (Quỹ chung đóng theo tỷ lệ thu nhập + Quỹ hiếu hỉ/bố mẹ chốt trần rõ ràng + Quỹ cá nhân tự do chi tiêu) và thống nhất quy tắc: mọi khoản chi trên 3 triệu phải bàn trước 24 giờ.",
+      "vnCase": "Vợ chồng trẻ tại TP.HCM liên tục căng thẳng vì chồng muốn gửi biếu bố mẹ 6 triệu/tháng trong khi vợ lo không đủ đóng trả góp nhà. Hai người tổ chức buổi 'Họp Tài chính Gia đình' trên tinh thần không đổ lỗi, lập cấu trúc 3 tài khoản (Quỹ Chung sinh hoạt đóng theo tỷ lệ thu nhập + Quỹ Tích lũy / Mục tiêu chung chốt trần rõ khoản hiếu hỉ hai bên + Quỹ Riêng cá nhân tự do chi tiêu) và thống nhất quy tắc: mọi khoản chi trên 3 triệu phải bàn trước 24 giờ.",
       "quickFormula": "Tài chính chung minh bạch: 1 buổi họp 30 phút/tháng + Ngưỡng chi phải bàn trước + Tôn trọng quỹ riêng · KPI 7 ngày: chốt hạn mức chi không cần hỏi ý kiến và lịch rà soát tháng."
     },
     "comm-6": {
@@ -728,8 +730,8 @@
       "after": "Đức chuyển sang chốt đầu ra 3 dòng trước khi làm và gửi bản nháp 30% sớm sau ngày đầu tiên. Sếp kịp điều chỉnh ngay trong 5 phút, Đức tiết kiệm 3 ngày công và được tin tưởng giao dẫn dắt nhóm nhỏ.",
       "edge": "Với kiểu sếp quản lý vi mô (Micromanager), cách giảm sự kiểm soát hiệu quả nhất lại là chủ động báo cáo trước khi họ kịp hỏi (ví dụ cập nhật ngắn đầu ngày và cuối ngày trong 2–3 tuần) để xây đủ niềm tin.",
       "whenNotToUse": "Nếu quản lý trực tiếp có hành vi vi phạm pháp luật, quấy rối, bắt nạt có hệ thống hoặc bóc lột sức khỏe kéo dài dù bạn đã trao đổi minh bạch, Managing Up không thể sửa được môi trường độc hại — hãy chuẩn bị kế hoạch chuyển đội/chuyển việc.",
-      "vnCase": "Tùng thường xuyên bị sếp hỏi dồn 'Tiến độ tới đâu rồi?' lúc 22h khiến cả hai đều mệt mỏi. Áp dụng Managing Up, Tùng chủ động gửi bản tin 3 gạch đầu dòng lúc 16h thứ Sáu mỗi tuần: (1) Đã xong gì, (2) Việc ưu tiên tuần tới, (3) 1 rủi ro kèm 2 phương án đề xuất để sếp chỉ cần chọn A hoặc B. Sau 2 tuần, sếp hoàn toàn tin tưởng và không còn nhắn ngoài giờ.",
-      "quickFormula": "Nguyên tắc 1-2-1 Managing Up: Báo cáo chủ động trước khi bị hỏi + Mang theo 2 phương án kèm 1 đề xuất ưu tiên · KPI 7 ngày: gửi 1 bản cập nhật tiến độ chủ động trước cuối tuần."
+      "vnCase": "Tùng thường xuyên bị sếp hỏi dồn 'Tiến độ tới đâu rồi?' lúc 22h khiến cả hai đều mệt mỏi. Áp dụng Managing Up, Tùng chủ động gửi bản tin 3 gạch đầu dòng lúc 16h thứ Sáu mỗi tuần: (1) Đã xong gì, (2) Việc ưu tiên tuần tới, (3) 1 rủi ro kèm 3 phương án (khung 1-3-1) và 1 đề xuất ưu tiên để sếp chỉ cần duyệt nhanh. Sau 2 tuần, sếp hoàn toàn tin tưởng và không còn nhắn ngoài giờ.",
+      "quickFormula": "Nguyên tắc 1-3-1 Managing Up: Báo cáo chủ động 1 vấn đề rõ ràng + Mang theo 3 phương án kèm 1 đề xuất ưu tiên · KPI 7 ngày: gửi 1 bản cập nhật tiến độ chủ động trước cuối tuần."
     },
     "comm-7": {
       "before": "Nhóm dự án của Minh chuẩn bị 35 slide dày đặc số liệu cho buổi bảo vệ ngân sách 20 phút. Mới trình bày tới slide thứ 12 đã hết giờ và ban giám đốc chưa hiểu nhóm muốn xin duyệt bao nhiêu tiền.",

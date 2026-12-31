@@ -1,4 +1,4 @@
-// Cẩm Nang Kỹ Năng Sống v11.1.1 — Native iOS Touch Gestures Controller
+// Cẩm Nang Kỹ Năng Sống v16.4.0 — Native iOS Touch Gestures Controller
 // Handles: (1) Lesson modal pull-to-dismiss, (2) Left-edge swipe-back (PWA + Safari smart zone), (3) 5-Tab iPhone Home Screen live pager
 (function (global) {
   'use strict';

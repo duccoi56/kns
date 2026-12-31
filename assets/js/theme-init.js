@@ -1,4 +1,4 @@
-// Early anti-FOUC theme bootstrap — Cẩm Nang Kỹ Năng Sống v14.0.0
+// Early anti-FOUC theme bootstrap — Cẩm Nang Kỹ Năng Sống v16.4.0
 (function(){
   try {
     var raw = localStorage.getItem('cam_nang_kns_state_v3') || localStorage.getItem('cam_nang_kns_state_v2') || localStorage.getItem('cam_nang_kns_state_v1');

@@ -1,5 +1,5 @@
-// Service Worker v16.2.0 — Production WebApp PWA with Content-Hashed Cache (Quiet iOS)
-const CACHE_NAME = 'cam-nang-kns-v16.2.0-0458d843';
+// Service Worker v16.4.0 — Production WebApp PWA with Content-Hashed Cache (Quiet iOS)
+const CACHE_NAME = 'cam-nang-kns-v16.4.0-ce18ca4b';
 
 // Tier 1: Critical App Shell (~500 KB) — atomic install so flaky mobile 4G never breaks offline install
 const CRITICAL_ASSETS = [
