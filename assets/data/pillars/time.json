@@ -64,7 +64,7 @@
         "strong": "Liệt kê 6 đầu việc lên Ma trận Eisenhower → Dành 90 phút đầu ngày xử lý 1 việc Góc 2 quan trọng nhất, sau đó mới giải quyết Góc 1 và gom Góc 3 vào khung 11h00 & 16h30."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -151,7 +151,7 @@
         "strong": "Khóa lịch 9h00–10h30 mỗi sáng là khung Deep Work (đổi trạng thái chat sang \"Đang tập trung xử lý báo cáo, trả lời lúc 10h30\"), hoàn thành 2 phiên 45 phút rồi mở lại chat xử lý đồng loạt trong 20 phút."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -240,7 +240,7 @@
         "strong": "\"Từ 01/03 đến 31/05 (90 ngày), tôi đạt IELTS Speaking 6.5 (hoặc giao tiếp họp 15 phút không đọc giấy) bằng cách luyện shadowing 25 phút lúc 6h30 sáng Thứ 2–6 và nói với giáo viên 2 buổi/tuần lúc 20h Thứ 3 & Thứ 5.\""
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -318,7 +318,7 @@
         "comm-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -327,7 +327,7 @@
         "qaLabel": "Biên tập nội bộ · Tham khảo giáo dục (chưa thẩm định chuyên gia độc lập)",
         "lastReviewed": "2026-12-30"
       },
-      "mechanism": "Người đọc trong môi trường công việc thường quét thông tin theo mô hình chữ F và chỉ dành 10–15 giây đầu để quyết định có đọc tiếp hay không. Nguyên tắc BLUF (Bottom Line Up Front) kết hợp Kim tự tháp Minto đảo ngược lối viết kể chuyện học đường: đưa kết luận và yêu cầu hành động lên 2 dòng đầu tiên, theo sau là 3 luận điểm hỗ trợ có số liệu, giúp giảm đáng kể email hỏi lại qua lại (nhiều đội nhóm ghi nhận cắt giảm tới khoảng một nửa).",
+      "mechanism": "Người đọc trong môi trường công việc thường quét thông tin theo mô hình chữ F và chỉ dành 10–15 giây đầu để quyết định có đọc tiếp hay không. Nguyên tắc BLUF (Bottom Line Up Front) kết hợp Kim tự tháp Minto đảo ngược lối viết kể chuyện học đường: đưa kết luận và yêu cầu hành động lên 2 dòng đầu tiên, theo sau là 3 luận điểm hỗ trợ có số liệu, giúp giảm đáng kể email hỏi lại qua lại (nhiều đội nhóm cắt giảm đáng kể lượng tin nhắn hỏi lại).",
       "contrast": {
         "weak": "Viết một đoạn email dài 18 dòng kể toàn bộ quá trình liên hệ 3 nhà cung cấp từ thứ Hai đến thứ Năm, đến dòng cuối cùng mới hỏi: \"Vậy sếp duyệt giúp em gói B nhé\".",
         "strong": "Tiêu đề: [Cần duyệt trước 16h 12/12] Chọn nhà cung cấp gói B (tiết kiệm 18%). Mở đầu: \"Kính gửi anh/chị, em đề xuất duyệt gói B (42 triệu) trước 16h hôm nay để kịp tiến độ in. Tóm tắt 3 lý do so sánh ở bảng dưới đây...\""
@@ -399,7 +399,7 @@
         "time-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -490,7 +490,7 @@
         "[Duy trì hệ thống] Chọn 1 đầu việc lặp lại (đạt quy tắc 70%) để bàn giao theo khung 5 rõ kèm mốc check-in 30%."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -577,7 +577,7 @@
         "[Duy trì hệ thống] Tạo 2 bộ lọc Gmail tự động phân loại Hóa đơn và Bản tin quảng cáo để giữ Hộp thư đến gọn sạch."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -606,15 +606,15 @@
       "level": "Cơ bản",
       "readTime": "5 phút",
       "relatedTool": "focus",
-      "flashQ": "Quy tắc 3 lớp thông báo (Notification Triage) giúp lấy lại 1–2 giờ tập trung mỗi ngày trên iPhone là gì?",
+      "flashQ": "Quy tắc 3 lớp thông báo (Notification Triage) giúp lấy lại 1–2 giờ tập trung mỗi ngày trên điện thoại (iPhone/Android) là gì?",
       "flashA": "Lớp 1 (Cho phép rung/âm): chỉ cuộc gọi & người thân khẩn cấp · Lớp 2 (Tóm tắt theo lịch 2 lần/ngày): email, tin nhắn công việc · Lớp 3 (Tắt hoàn toàn huy hiệu đỏ & banner): mạng xã hội, sàn TMĐT, tin tức.",
-      "summary": "Giành lại quyền làm chủ sự chú ý trước thuật toán gây nghiện, thiết lập Chế độ Tập trung (Focus Mode) trên iPhone và giữ 60–90 phút đầu ngày không màn hình.",
+      "summary": "Giành lại quyền làm chủ sự chú ý trước thuật toán gây nghiện, thiết lập Chế độ Tập trung (Focus Mode) trên điện thoại (iPhone/Android) và giữ 60–90 phút đầu ngày không màn hình.",
       "diagramType": "digitalMin",
       "diagramCaption": "Phễu 3 lớp lọc thông báo bảo vệ sự chú ý trên iPhone",
       "steps": [
         {
           "title": "Kiểm toán thời gian màn hình 7 ngày (Screen Time Audit)",
-          "desc": "Mở Cài đặt → Thời gian sử dụng trên iPhone để xem 3 ứng dụng ngốn nhiều phút nhất và số lần cầm máy/ngày (pickup count)."
+          "desc": "Mở Cài đặt → Thời gian sử dụng (iPhone) hoặc Sức khỏe kỹ thuật số / Digital Wellbeing (Android) để xem 3 ứng dụng ngốn nhiều phút nhất và số lần cầm máy/ngày (pickup count)."
         },
         {
           "title": "Thiết lập Quy tắc 3 lớp thông báo",
@@ -630,7 +630,7 @@
         }
       ],
       "doList": [
-        "Cài đặt iOS Focus Mode (Làm việc · Cá nhân · Ngủ) tự động bật theo khung giờ.",
+        "Cài đặt chế độ Tập trung (iOS Focus Mode / Android Digital Wellbeing: Làm việc · Cá nhân · Ngủ) tự động bật theo khung giờ.",
         "Chuyển màn hình sang chế độ Thang độ xám (Grayscale) vào buổi tối nếu bạn hay lướt video ngắn mất kiểm soát."
       ],
       "dontList": [
@@ -662,7 +662,7 @@
         "strong": "Bật Focus Mode theo lịch, đặt điện thoại ở phòng khác trong 2 phiên Deep Work 90 phút buổi sáng và chỉ kiểm tra tin nhắn tập trung ở 3 khung giờ cố định."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",

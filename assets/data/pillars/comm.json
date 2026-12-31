@@ -61,13 +61,13 @@
       "prerequisites": [
         "eq-2"
       ],
-      "mechanism": "Con người thường được ước lượng nói khoảng 125–150 từ/phút trong khi bộ não có thể xử lý tốc độ nghe nhanh hơn nhiều (~300–400 từ/phút). Khoảng trống nhận thức này khiến đa số chúng ta chỉ \"nghe để chuẩn bị phản bác\" hoặc nhảy ngay sang khuyên bảo (Fix-it mode) khi người kia mới nói được nửa câu. Lắng nghe chủ động (Active Listening) chuyển mục tiêu từ \"chứng minh mình đúng\" sang \"hiểu chính xác cả dữ kiện lẫn cảm xúc ẩn sau lời nói\", giúp hạ nhiệt phòng thủ ngay lập tức.",
+      "mechanism": "Con người thường được ước lượng nói khoảng 125–150 từ/phút trong khi bộ não có thể xử lý tốc độ nghe nhanh hơn nhiều (~300–400 từ/phút, ước lượng tham chiếu theo tiếng Anh). Khoảng trống nhận thức này khiến đa số chúng ta chỉ \"nghe để chuẩn bị phản bác\" hoặc nhảy ngay sang khuyên bảo (Fix-it mode) khi người kia mới nói được nửa câu. Lắng nghe chủ động (Active Listening) chuyển mục tiêu từ \"chứng minh mình đúng\" sang \"hiểu chính xác cả dữ kiện lẫn cảm xúc ẩn sau lời nói\", giúp hạ nhiệt phòng thủ ngay lập tức.",
       "contrast": {
         "weak": "Bạn/đồng nghiệp than mệt vì dự án → Bạn ngắt lời: \"Trời ơi có thế thôi mà cũng stress, hồi xưa mình còn làm gấp đôi thế, cậu chỉ cần sắp xếp lại lịch là xong!\" (Khiến người kia đóng cửa cảm xúc).",
         "strong": "\"Nghe cậu kể là tuần này vừa gánh 2 bản báo cáo vừa bị đổi yêu cầu sát giờ nên khá kiệt sức đúng không? Hiện tại cậu muốn xả cho nhẹ đầu hay muốn mình cùng xem phần nào có thể đẩy lùi hạn?\""
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -154,7 +154,7 @@
         "strong": "\"Trong 2 tuần gần đây, file số liệu gửi sang sau 17h thứ Năm (Quan sát). Mình thấy khá căng thẳng (Cảm xúc) vì cần ít nhất 3 tiếng kiểm tra chéo trước khi gửi sếp sáng thứ Sáu (Nhu cầu). Tuần tới cậu gửi trước 14h thứ Năm, hoặc báo trước lúc 10h nếu có vướng mắc được không? (Đề nghị)\""
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -240,7 +240,7 @@
         "strong": "\"Em hiểu báo cáo này cần gấp cho buổi họp sáng mai. Hiện lịch em đang kín cho deadline dự án X tới 18h nên em không thể làm trọn bộ 15 slide tối nay. Em có thể gửi trước 3 slide số liệu cốt lõi vào 7h30 sáng mai và hoàn thiện đủ 15 slide lúc 11h trưa — anh thấy phương án này ổn không ạ?\""
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -318,7 +318,7 @@
         "comm-1"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -400,7 +400,7 @@
         "comm-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -459,7 +459,7 @@
         },
         {
           "title": "Báo cáo rủi ro sớm + Công thức 1-3-1 (1 Vấn đề · 3 Phương án · 1 Khuyến nghị)",
-          "desc": "Khi thấy nguy cơ trễ hạn hoặc phát sinh trở ngại, báo ngay khi mới lệch 20% (không giấu đến sát giờ). Luôn kèm 3 phương án xử lý (hoặc ít nhất 2 phương án khi ít biến số) (ưu/nhược) và chỉ rõ phương án bạn đề xuất chọn."
+          "desc": "Khi thấy nguy cơ trễ hạn hoặc phát sinh trở ngại, báo ngay khi mới lệch 20% (không giấu đến sát giờ). Luôn kèm 3 phương án xử lý (hoặc ít nhất 2 phương án kèm ưu/nhược điểm khi ít biến số) và chỉ rõ phương án bạn đề xuất chọn."
         },
         {
           "title": "Chủ động điều phối buổi 1-on-1 (15–30 phút/2 tuần)",
@@ -491,7 +491,7 @@
         "[Duy trì hệ thống] Thiết lập thói quen gửi cập nhật nhanh 3 dòng vào 16h chiều Thứ Sáu hoặc gửi agenda trước buổi họp 1-on-1."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -578,7 +578,7 @@
         "[Duy trì hệ thống] Luôn dành tối thiểu 20% tổng thời lượng thuyết trình cho phần Q&A và chốt hành động tiếp theo."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -655,13 +655,13 @@
       "prerequisites": [
         "comm-2"
       ],
-      "mechanism": "Khi giao tiếp qua văn bản trong môi trường Hybrid, toàn bộ tín hiệu phi ngôn ngữ (giọng điệu, nhịp ngắt, nét mặt) đều biến mất, khiến não bộ tự điền vào \"thiên kiến tiêu cực\" (Negativity Bias — đọc một câu ngắn là thấy bị trách móc). Cộng thêm sự khác biệt thói quen số giữa các thế hệ, xung đột thường nổ ra từ kênh và cách truyền đạt hơn là từ bản chất công việc.",
+      "mechanism": "Khi giao tiếp qua văn bản trong môi trường Hybrid, toàn bộ tín hiệu phi ngôn ngữ (giọng điệu, nhịp ngắt, nét mặt) đều biến mất, khiến não bộ tự điền vào \"thiên kiến tiêu cực\" (Negative Interpretation Bias — thiên kiến diễn giải tiêu cực qua văn bản, đọc câu ngắn dễ thấy bị trách móc). Cộng thêm sự khác biệt thói quen số giữa các thế hệ, xung đột thường nổ ra từ kênh và cách truyền đạt hơn là từ bản chất công việc.",
       "contrast": {
         "weak": "Quản lý nhắn lúc 20h: \"File này làm kiểu gì thế, mai nói chuyện\" → Nhân sự Gen Z căng thẳng mất ngủ cả đêm và bắt đầu tìm việc mới.",
         "strong": "Quản lý để lịch gửi 8h30 sáng hôm sau: \"Mình đã xem bản nháp, phần dữ liệu rất tốt; riêng mục 3 cần bổ sung so sánh quý trước. 10h sáng nay mình call 10 phút thống nhất hướng sửa nhé.\""
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",

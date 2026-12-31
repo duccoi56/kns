@@ -64,7 +64,7 @@
         "strong": "Ngày 5 nhận 18 triệu Net → Tự động tách ngay 3,6 triệu (20%) sang tài khoản tích lũy không gắn app mua sắm; giữ 9 triệu (50%) cho nhà–ăn–điện nước; nạp 5,4 triệu (30%) sang ví chi tiêu cá nhân."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -150,7 +150,7 @@
         "strong": "Chi phí thiết yếu 10 triệu/tháng → Xây Quỹ khẩn cấp 60 triệu tách thành 3 sổ tiết kiệm online (10tr + 20tr + 30tr) ở ngân hàng khác với tài khoản chi tiêu hàng ngày; kèm BHYT đầy đủ để chặn rủi ro viện phí lớn."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -238,7 +238,7 @@
         "strong": "Giữ riêng Quỹ khẩn cấp 6 tháng trong sổ tiết kiệm; trích tự động 3 triệu/tháng mua đều chứng chỉ quỹ chỉ số (DCA) với kỳ vọng thực tế 8–11%/năm trong 15 năm, dùng Máy tính Lãi kép để kiểm soát kế hoạch."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -317,7 +317,7 @@
         "fin-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -403,7 +403,7 @@
         "think-3"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
@@ -494,7 +494,7 @@
         "[Duy trì hệ thống] Lưu Mẫu Checklist rà soát hợp đồng Bảo hiểm trong mục Công cụ → Mẫu văn bản để dùng trước khi ký bất kỳ hợp đồng nào."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -545,7 +545,7 @@
         },
         {
           "title": "Bước 2 — Nắm rõ quy định Thuế TNCN cho Freelancer & Hộ kinh doanh",
-          "desc": "• Hợp đồng dịch vụ / CTV (cá nhân không ĐKKD): Doanh nghiệp chi trả khoản từ 5 triệu đồng/lần trở lên sẽ khấu trừ 10% thuế TNCN tại nguồn (Điều 50 NĐ 253/2026/NĐ-CP, hiệu lực từ 01/07/2026) (trừ khi bạn đủ điều kiện làm Cam kết 08/CK-TNCN nếu tổng thu nhập năm dự kiến dưới ngưỡng chịu thuế). Cuối năm bắt buộc thu thập đủ Chứng từ khấu trừ thuế điện tử để quyết toán trên eTax Mobile (để nộp bổ sung hoặc nhận hoàn thuế nếu đã bị trừ thừa!).\n• Hộ kinh doanh / Bán hàng online: Đăng ký MST hộ kinh doanh, kê khai thuế GTGT + TNCN theo tỷ lệ doanh thu ngành nghề (VD: dịch vụ 5%+2%, phân phối hàng hóa 1%+0,5%) khi doanh thu vượt ngưỡng miễn thuế trên 01 tỷ đồng/năm (theo Nghị định 141/2026/NĐ-CP, áp dụng hồi tố từ 01/01/2026; nếu doanh thu ≤ 01 tỷ đồng vẫn thực hiện thông báo doanh thu theo Mẫu 01/TKN-CNKD)."
+          "desc": "• Hợp đồng dịch vụ / CTV (cá nhân không ĐKKD): Doanh nghiệp chi trả khoản từ 5 triệu đồng/lần trở lên sẽ khấu trừ 10% thuế TNCN tại nguồn (Điều 50 NĐ 253/2026/NĐ-CP, hiệu lực từ 01/07/2026) (trừ khi bạn đủ điều kiện làm Cam kết 08/CK-TNCN nếu tổng thu nhập năm dự kiến dưới ngưỡng chịu thuế). Cuối năm bắt buộc thu thập đủ Chứng từ khấu trừ thuế điện tử để quyết toán trên eTax Mobile (để nộp bổ sung hoặc nhận hoàn thuế nếu đã bị trừ thừa; riêng người có lương chính tại 1 công ty và thu nhập vãng lai nơi khác bình quân ≤ 15 triệu/tháng ĐÃ khấu trừ 10% thì không phải quyết toán phần vãng lai theo Điều 51 NĐ 253/2026/NĐ-CP).\n• Hộ kinh doanh / Bán hàng online: Đăng ký MST hộ kinh doanh, kê khai thuế GTGT + TNCN theo tỷ lệ doanh thu ngành nghề (VD: dịch vụ 5%+2%, phân phối hàng hóa 1%+0,5%) khi doanh thu vượt ngưỡng miễn thuế trên 01 tỷ đồng/năm (theo Nghị định 141/2026/NĐ-CP, áp dụng hồi tố từ 01/01/2026; nếu doanh thu ≤ 01 tỷ đồng vẫn thực hiện thông báo doanh thu theo Mẫu 01/TKN-CNKD). Lưu ý ưu đãi mới: hộ kinh doanh doanh thu không quá 10 tỷ/năm được giảm 30% thuế TNCN phải nộp kỳ 2026–2027 theo Nghị định 398/2026/NĐ-CP."
         },
         {
           "title": "Bước 3 — Tự xây Lá chắn BHYT hộ gia đình & BHXH tự nguyện",
@@ -574,7 +574,8 @@
       "refs": [
         "Luật Thuế TNCN số 109/2025/QH15, Điều 50–51 Nghị định 253/2026/NĐ-CP (khấu trừ 10% vãng lai từ 5 triệu/lần; miễn quyết toán phần vãng lai ≤ 15 triệu/tháng) & Nghị định 141/2026/NĐ-CP (ngưỡng miễn thuế HKD 01 tỷ đồng/năm từ 01/01/2026)",
         "Luật Bảo hiểm Xã hội số 41/2024/QH15 (Chính sách BHXH tự nguyện & trợ cấp thai sản từ 01/07/2025)",
-        "Cổng thuế điện tử & Ứng dụng eTax Mobile — Cục Thuế Việt Nam"
+        "Cổng thuế điện tử & Ứng dụng eTax Mobile — Cục Thuế Việt Nam",
+        "Nghị định 398/2026/NĐ-CP (giảm 30% thuế TNCN kỳ 2026–2027 cho hộ kinh doanh doanh thu ≤ 10 tỷ/năm)"
       ],
       "checklist": [
         "[5 phút ngay] Cài đặt và đăng nhập ứng dụng eTax Mobile bằng tài khoản VNeID để kiểm tra lịch sử thu nhập và chứng từ thuế của bạn.",
@@ -582,7 +583,7 @@
         "[Duy trì hệ thống] Chơi thử Kịch bản mô phỏng 13 (Khách hàng Freelancer chậm thanh toán & đòi sửa ngoài phạm vi) và lưu Mẫu Hợp đồng 1 trang."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -665,7 +666,7 @@
         "strong": "Khóa cứng 15% thu nhập cho Quỹ Hưu trí tự động, duy trì BHYT + quỹ y tế dự phòng riêng cho cha mẹ và chọn lộ trình học tập cho con phù hợp ngân sách bền vững."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",

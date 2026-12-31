@@ -648,15 +648,15 @@
     "pillarId": "think",
     "level": "Nâng cao",
     "lessonId": "think-7",
-    "q": "Trong đàm phán Harvard, vai trò cốt lõi của BATNA (Phương án thay thế tốt nhất nếu không đạt thỏa thuận) là gì?",
+    "q": "Trong Đàm phán Harvard, việc sử dụng 'Tiêu chuẩn khách quan' (giá thị trường, định mức ngành, báo giá tham chiếu) giúp ích gì?",
     "options": [
-      "Giúp bạn tạo áp lực tâm lý buộc đối phương phải nhượng bộ toàn bộ yêu cầu ngay từ vòng đầu.",
-      "Xác định ngưỡng rút lui an toàn để bạn không ký một thỏa thuận tệ hơn phương án sẵn có.",
-      "Thay thế hoàn toàn nhu cầu tìm hiểu lợi ích chung và xây dựng mối quan hệ dài hạn với đối tác.",
-      "Đảm bảo mọi cuộc đàm phán đều kết thúc bằng việc chia đôi chính xác 50/50 khoảng chênh lệch giá."
+      "Giúp hai bên tranh luận dựa trên dữ kiện công bằng thay vì đấu ý chí xem ai cứng rắn hơn.",
+      "Buộc đối phương phải chấp nhận ngay mức giá thấp nhất bạn đưa ra mà không cần thương lượng.",
+      "Giúp kéo dài thời gian đàm phán để đối phương mệt mỏi và tự động nhượng bộ toàn bộ.",
+      "Thay thế hoàn toàn bước chuẩn bị phương án dự phòng BATNA trước khi bước vào bàn đàm phán."
     ],
-    "correct": 1,
-    "explain": "BATNA mạnh là điểm tựa lý trí giúp bạn biết chính xác khi nào nên đứng dậy rời bàn đàm phán thay vì ký một thỏa thuận bất lợi do sợ mất cơ hội.",
+    "correct": 0,
+    "explain": "Tiêu chuẩn khách quan chuyển cuộc đàm phán từ 'cuộc chiến ý chí' sang cùng kiểm chứng chuẩn mực công bằng, giúp giữ quan hệ và dễ đạt đồng thuận bền vững.",
     "id": "q-think-14"
   },
   {
@@ -692,15 +692,15 @@
   {
     "pillarId": "time",
     "level": "Trung cấp",
-    "q": "Nghiên cứu về \"Dư lượng chú ý\" (Attention Residue) của Sophie Leroy chỉ ra hậu quả gì khi bạn cứ 10 phút lại liếc sang Zalo/Email trong lúc viết báo cáo?",
+    "q": "Hiện tượng \"Dư lượng chú ý\" (Attention Residue — Sophie Leroy, 2009) giải thích điều gì khi bạn vừa làm việc sâu vừa liếc kiểm tra tin nhắn?",
     "options": [
-      "Não bộ cần trung bình 15–23 phút để quay lại độ sâu tập trung cũ.",
-      "Giúp bạn vừa phản hồi nhanh vừa làm việc hiệu quả hơn nhờ đa nhiệm.",
-      "Chỉ ảnh hưởng nếu bạn trả lời tin nhắn, còn chỉ đọc lướt thì không sao.",
-      "Chỉ mất đúng 10 giây liếc màn hình nên không ảnh hưởng đáng kể."
+      "Một phần nhận thức vẫn bám ở tin nhắn cũ, làm giảm rõ độ sâu tập trung ở việc chính.",
+      "Não bộ xử lý song song tốt hơn nên bạn hoàn thành cả hai việc nhanh hơn bình thường.",
+      "Kiểm tra tin nhắn dưới 10 giây không gây ảnh hưởng nào tới năng suất tư duy.",
+      "Chỉ những người làm công việc sáng tạo mới chịu tác động của việc chuyển đổi ngữ cảnh."
     ],
     "correct": 0,
-    "explain": "Mỗi lần chuyển ngữ cảnh đều để lại dư lượng chú ý ở tác vụ trước, làm vỡ hoàn toàn trạng thái Deep Work.",
+    "explain": "Sophie Leroy (2009) chứng minh khi chuyển việc liên tục, một phần chú ý vẫn dính lại ở nhiệm vụ trước (Attention Residue); kết hợp nghiên cứu của Gloria Mark, mỗi lần gián đoạn có thể làm mất trung bình ~23 phút để lấy lại độ sâu tập trung.",
     "lessonId": "time-2",
     "id": "q-time-02"
   },
@@ -888,15 +888,15 @@
     "pillarId": "time",
     "level": "Trung cấp",
     "lessonId": "time-5",
-    "q": "Khi đối diện một đầu việc lớn gây tâm lý ngại bắt đầu (trì hoãn cảm xúc), kỹ thuật khởi động nào hiệu quả nhất theo khoa học hành vi?",
+    "q": "Theo nguyên lý quản trị năng lượng (nhịp siêu ngày — Ultradian Rhythm), cách sắp xếp đầu việc khó nào mang lại hiệu suất bền vững nhất?",
     "options": [
-      "Thu nhỏ bước đầu xuống 'quy tắc 2–5 phút' (ví dụ chỉ mở file viết 3 gạch đầu dòng nháp) để vượt qua sức ỳ kích hoạt.",
-      "Chờ đến khi cảm thấy thật sự có cảm hứng và tràn đầy năng lượng mới bắt tay vào làm cho đạt chất lượng cao.",
-      "Đặt mục tiêu phải hoàn thành toàn bộ bản báo cáo trong một mạch 4 tiếng liên tục không được đứng dậy.",
-      "Dọn dẹp lại toàn bộ bàn làm việc, kiểm tra hết email và tin nhắn trước rồi mới bắt đầu mở tài liệu chính."
+      "Làm liên tục 5 giờ không nghỉ rồi uống nhiều cà phê vào cuối giờ chiều để bù lại sự mệt mỏi.",
+      "Đặt việc tư duy sâu vào giờ đỉnh cao năng lượng, xen kẽ nghỉ ngắn 10–15 phút mỗi chu kỳ ~90 phút.",
+      "Dành toàn bộ buổi sáng để trả lời tin nhắn, họp ngắn và dồn việc sáng tạo khó nhất sang 10 giờ đêm.",
+      "Mở đồng thời 4–5 đầu việc trên màn hình để luân phiên xử lý mỗi khi cảm thấy hơi chán một việc."
     ],
-    "correct": 0,
-    "explain": "Trì hoãn thường xuất phát từ cảm giác choáng ngợp cảm xúc; bước khởi động siêu nhỏ (2–5 phút) phá vỡ kháng cự ban đầu và kích hoạt hiệu ứng Zeigarnik.",
+    "correct": 1,
+    "explain": "Năng lượng nhận thức dao động theo chu kỳ ~90 phút; khớp việc sâu với giờ đỉnh cao và nghỉ phục hồi ngắn giúp duy trì chất lượng tư duy cao hơn cày liên tục.",
     "id": "q-time-15"
   },
   {
@@ -2133,15 +2133,15 @@
     "pillarId": "eq",
     "lessonId": "eq-6",
     "level": "Nâng cao",
-    "q": "Khi người thân tâm sự đang kiệt quệ tinh thần kéo dài và nghi ngờ mình bị trầm cảm, cách phản hồi nào thể hiện sự đồng hành đúng chuẩn nhất?",
+    "q": "Dấu hiệu nào giúp phân biệt rõ nhất giữa \"Stress cấp tính thông thường\" và \"Nguy cơ Trầm cảm cần đánh giá chuyên khoa\"?",
     "options": [
-      "Lắng nghe không phán xét, công nhận nỗi đau của họ và đề nghị cùng đặt lịch khám bác sĩ chuyên khoa tâm thần.",
-      "Nhắc họ rằng ngoài kia còn nhiều người khổ hơn nhiều nên hãy cố gắng vui vẻ lên là tự hết.",
-      "Khuyên họ ngừng ngay thuốc bác sĩ kê và chuyển sang uống thảo dược hoặc thực phẩm chức năng cho lành tính.",
-      "Giữ im lặng hoàn toàn và tránh hỏi thăm thêm để không khơi gợi lại suy nghĩ tiêu cực của họ."
+      "Cảm thấy hồi hộp trước buổi thuyết trình quan trọng nhưng nhẹ nhõm ngay sau khi trình bày xong.",
+      "Mệt mỏi sau 2 ngày tăng ca liên tục nhưng ngủ đủ giấc cuối tuần là thấy tinh thần hồi phục ngay.",
+      "Buồn trống rỗng hoặc mất sạch hứng thú liên tục ≥ 14 ngày kèm rối loạn ngủ–ăn.",
+      "Thỉnh thoảng khó ngủ 1 đêm duy nhất do uống cà phê đặc quá muộn vào buổi chiều."
     ],
-    "correct": 0,
-    "explain": "Lắng nghe không phủ nhận cảm xúc và hỗ trợ tiếp cận chuyên khoa tâm thần hoặc tâm lý lâm sàng là cách giúp đỡ an toàn nhất; các câu kiểu 'cố vui lên' dễ khiến người bệnh thêm thu mình.",
+    "correct": 2,
+    "explain": "Stress cấp tính gắn với tác nhân cụ thể và dịu đi khi tác nhân qua đi; còn khí sắc trầm hoặc mất hứng thú kéo dài liên tục từ 2 tuần trở lên kèm rối loạn sinh học là mốc cần thăm khám chuyên khoa.",
     "id": "q-eq-22"
   },
   {
@@ -2253,15 +2253,15 @@
     "pillarId": "comm",
     "lessonId": "comm-5",
     "level": "Nâng cao",
-    "q": "Để giảm xung đột tài chính trong gia đình, mô hình '3 Quỹ' (Quỹ Chung – Quỹ Tích lũy/Mục tiêu chung – Quỹ Riêng cá nhân) hoạt động hiệu quả nhất khi đi kèm nguyên tắc nào?",
+    "q": "Khi cần góp ý cha mẹ về một thói quen sức khỏe hoặc thông tin chưa kiểm chứng trên mạng, cách tiếp cận nào dễ được đón nhận nhất?",
     "options": [
-      "Góp chung theo tỷ lệ thu nhập, chốt ngưỡng chi cần bàn và tôn trọng quỹ cá nhân.",
-      "Hạn chế tối đa việc nói chuyện tiền bạc hay ngân sách để tránh làm mất hòa khí.",
-      "Một người giữ toàn bộ thẻ ngân hàng và quyết định mọi khoản chi không cần báo trước.",
-      "Chia đôi chính xác 50/50 mọi hóa đơn bất kể thu nhập hai bên chênh lệch gấp 3 lần."
+      "Ngắt lời ngay và chỉ ra cha mẹ đang tin vào tin giả lạc hậu để chấm dứt cuộc tranh luận.",
+      "Tránh nói chuyện hoàn toàn và tự ý xóa các ứng dụng trên điện thoại của cha mẹ không báo trước.",
+      "Gửi hàng loạt đường link bài báo phản bác vào nhóm gia đình kèm lời chê trách công khai.",
+      "Bắt đầu từ sự quan tâm và tôn trọng trải nghiệm, sau đó chia sẻ nhẹ nhàng nguồn bác sĩ uy tín."
     ],
-    "correct": 0,
-    "explain": "Minh bạch tỷ lệ đóng góp hợp lý, đặt ngưỡng chi cần đồng thuận và giữ khoảng tự do hợp lý cho quỹ riêng giúp vừa kỷ luật vừa tôn trọng nhau.",
+    "correct": 3,
+    "explain": "Trong giao tiếp liên thế hệ, giữ thể diện và xuất phát từ sự lo lắng chân thành giúp cha mẹ mở lòng thay vì bật cơ chế phòng thủ.",
     "id": "q-comm-23"
   },
   {
@@ -2478,15 +2478,15 @@
     "pillarId": "finance",
     "lessonId": "fin-1",
     "level": "Trung cấp",
-    "q": "Thao tác nào giúp biến mục tiêu tiết kiệm hàng tháng thành tự động thay vì chờ 'cuối tháng còn dư mới cất'?",
+    "q": "Khi lương tăng thêm 20%, bẫy 'lạm phát lối sống' (Lifestyle Inflation) xảy ra như thế nào và cách chặn hiệu quả là gì?",
     "options": [
-      "Để toàn bộ lương trong một tài khoản thanh toán chung và tự nhắc mình không chi tiêu quá tay.",
-      "Chỉ trích tiết kiệm vào những tháng có khoản thưởng quý hoặc thưởng Tết.",
-      "Rút hết tiền mặt về cất ở nhà để nhìn thấy tiền vơi dần cho đỡ tiêu.",
-      "Cài lệnh chuyển tự động ngay ngày nhận lương sang tài khoản tiết kiệm/đầu tư tách biệt."
+      "Chi tiêu tăng nhanh hơn thu nhập, nên tự động trích ít nhất 50% phần tăng cho tích sản.",
+      "Gửi toàn bộ phần lương tăng vào tài khoản không kỳ hạn chung với tiền ăn uống để tiện chi tiêu hàng ngày.",
+      "Tăng ngay hạn mức thẻ tín dụng và trả góp thiết bị đắt tiền để tạo động lực phấn đấu kiếm tiền nhiều hơn.",
+      "Cắt giảm toàn bộ chi phí ăn uống thiết yếu xuống mức tối thiểu trong khi vẫn giữ nguyên chi tiêu giải trí."
     ],
-    "correct": 3,
-    "explain": "Nguyên tắc 'Pay Yourself First' loại bỏ sự cám dỗ chi tiêu trước khi tiết kiệm bằng tự động hóa ngay đầu kỳ lương.",
+    "correct": 0,
+    "explain": "Chuyển trước ít nhất 50% phần thu nhập tăng thêm vào kênh tiết kiệm/đầu tư giúp nâng mức sống vừa phải mà vẫn tăng tốc tốc độ tích lũy.",
     "id": "q-finance-19"
   },
   {
@@ -2553,15 +2553,15 @@
     "pillarId": "finance",
     "lessonId": "fin-8",
     "level": "Nâng cao",
-    "q": "Với người ở độ tuổi 35–45 thuộc Thế hệ Kẹp giữa, chiến lược phân bổ tài chính nào bảo vệ bền vững cho cả 3 thế hệ?",
+    "q": "Khi cha mẹ lớn tuổi có lương hưu hoặc khoản tiết kiệm riêng nhưng thường xuyên nhận cuộc gọi chào mời đầu tư lãi cao, cách đồng hành tài chính nào phù hợp nhất với Thế hệ Kẹp giữa?",
     "options": [
-      "Đóng đủ BHYT cho cha mẹ, lập quỹ y tế chung với anh em và bảo toàn quỹ hưu trí cá nhân.",
-      "Rút toàn bộ tiền hưu trí để cho con học trường đắt nhất, sau này về già sẽ nhờ con nuôi lại.",
-      "Không mua BHYT cho cha mẹ vì đã có khoản tiền mặt tiết kiệm dự phòng.",
-      "Dồn toàn bộ tiền nhàn rỗi vào một tài sản kém thanh khoản duy nhất để chờ tăng giá."
+      "Yêu cầu cha mẹ giao toàn bộ sổ tiết kiệm và thẻ ngân hàng cho con cái trực tiếp đứng tên giữ hộ.",
+      "Tôn trọng quyền tự chủ tài chính, đồng thời lập quy ước xác minh lời mời đầu tư lạ.",
+      "Không can thiệp hay trao đổi bất kỳ điều gì về tiền bạc để tránh làm cha mẹ phật lòng.",
+      "Khuyên cha mẹ rút hết sổ tiết kiệm chuyển sang cổ phiếu tăng trưởng nóng để bù lạm phát."
     ],
-    "correct": 0,
-    "explain": "Phòng ngừa rủi ro y tế cho cha mẹ bằng bảo hiểm kết hợp bảo toàn quỹ hưu trí bản thân giúp cắt đứt vòng lặp gánh nặng tài chính liên thế hệ.",
+    "correct": 1,
+    "explain": "Tôn trọng sự tự chủ của cha mẹ song song với thiết lập lớp bảo vệ chống lừa đảo tài chính giúp giữ hòa khí gia đình và bảo toàn tài sản dưỡng già.",
     "id": "q-finance-24"
   },
   {
@@ -2628,15 +2628,15 @@
     "pillarId": "health",
     "lessonId": "health-8",
     "level": "Nâng cao",
-    "q": "Tại sao kỹ thuật 'Mật khẩu gia đình bí mật' kết hợp 'gọi lại bằng kênh độc lập' lại đánh bại được kịch bản lừa đảo Deepfake giọng nói và khuôn mặt?",
+    "q": "Dấu hiệu kỹ thuật nào dưới đây thường xuất hiện trong một cuộc gọi video lừa đảo dùng AI Deepfake thời gian thực?",
     "options": [
-      "Vì công nghệ Deepfake hiện nay vẫn chưa thể giả lập được ngữ điệu tiếng Việt tự nhiên.",
-      "Kẻ gian sao chép được mặt/giọng từ mạng xã hội nhưng không biết mật khẩu gia đình.",
-      "Vì cuộc gọi Deepfake luôn bị vỡ nét hoàn toàn nên không nhìn rõ mặt.",
-      "Vì hệ thống nhà mạng di động đã tự động quét và chặn toàn bộ cuộc gọi Deepfake."
+      "Video chớp nhoáng vài giây, lệch khẩu hình và hối chuyển tiền gấp.",
+      "Người gọi trò chuyện bình tĩnh suốt 15 phút, khung hình rõ nét và không yêu cầu chuyển tiền gấp.",
+      "Cuộc gọi đến trong giờ hành chính từ số điện thoại bàn cố định quen thuộc của cơ quan bạn.",
+      "Người thân hẹn gặp trực tiếp tại nhà vào cuối tuần để trao đổi công việc gia đình."
     ],
-    "correct": 1,
-    "explain": "Xác minh qua kênh thứ 2 độc lập và câu hỏi bí mật gia đình chặn đứng hoàn toàn kịch bản giả mạo khẩn cấp bằng AI.",
+    "correct": 0,
+    "explain": "Các cuộc gọi Deepfake thường cố tình cắt ngắn thời lượng, đổ lỗi mạng yếu để che lỗi khớp miệng/viền ánh sáng và tạo áp lực thời gian gấp nhằm ngăn nạn nhân kiểm chứng.",
     "id": "q-health-24"
   },
   {
@@ -2733,15 +2733,15 @@
     "pillarId": "learn",
     "lessonId": "learn-8",
     "level": "Nâng cao",
-    "q": "Cách sử dụng AI nào dưới đây giúp tăng tốc học sâu thực sự thay vì làm suy giảm năng lực tự tư duy?",
+    "q": "Khi dùng AI tra cứu số liệu thống kê hoặc điều luật mới phục vụ học tập và báo cáo, thói quen bắt buộc nào giúp tránh 'ảo giác AI' (Hallucination)?",
     "options": [
-      "Tự phác thảo lời giải trước, rồi nhờ AI phản biện lỗ hổng và tạo bài tự kiểm tra.",
-      "Dán thẳng đề bài vào AI rồi nộp nguyên văn kết quả cuối cùng để tiết kiệm tối đa thời gian.",
-      "Chỉ đọc bản tóm tắt 3 dòng do AI viết thay cho mọi tài liệu chuyên môn quan trọng.",
-      "Tin tuyệt đối mọi lập luận của AI mà không cần tự đối chiếu giáo trình."
+      "Hỏi lại AI xem thông tin đó có chắc chắn đúng không; nếu AI khẳng định có thì yên tâm trích dẫn.",
+      "Yêu cầu AI viết lại đoạn giải thích dài hơn và trang trọng hơn để tăng độ tin cậy của bài làm.",
+      "Luôn đối chiếu ngược mọi con số, tên văn bản và hiệu lực luật trực tiếp trên nguồn sơ cấp chính thống.",
+      "Chuyển câu hỏi sang tiếng Anh rồi dịch ngược về tiếng Việt để loại bỏ hoàn toàn sai sót dữ liệu."
     ],
-    "correct": 0,
-    "explain": "Giữ bước tự tư duy ở đầu (effortful processing) và dùng AI làm gia sư phản biện Socratic giúp tối ưu cả tốc độ lẫn độ sâu ghi nhớ.",
+    "correct": 2,
+    "explain": "AI có thể tự tin tạo ra trích dẫn hoặc số hiệu văn bản không có thật; chỉ kiểm chứng trên văn bản gốc/nguồn sơ cấp mới đảm bảo độ chính xác.",
     "id": "q-learn-24"
   },
   {

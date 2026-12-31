@@ -27,7 +27,7 @@
         },
         {
           "title": "Bù nước chủ động & Kiểm tra sức khỏe định kỳ",
-          "desc": "Uống đều 1,5–2 lít nước/ngày (tăng thêm khi vận động hoặc trời nóng) (ưu tiên nước lọc, hạn chế trà sữa/nước ngọt đóng chai). Khám sức khỏe tổng quát 1 lần/năm để theo dõi huyết áp, đường huyết đói, mỡ máu và men gan."
+          "desc": "Uống đều 1,5–2 lít nước/ngày (tăng thêm khi vận động hoặc trời nóng; ưu tiên nước lọc, hạn chế trà sữa/nước ngọt đóng chai). Khám sức khỏe tổng quát 1 lần/năm để theo dõi huyết áp, đường huyết đói, mỡ máu và men gan."
         }
       ],
       "doList": [
@@ -62,13 +62,13 @@
         "eq-4",
         "time-5"
       ],
-      "mechanism": "Giấc ngủ, dinh dưỡng và vận động không phải 3 thói quen tách rời mà là một hệ thống sinh học liên kết chặt chẽ qua nhịp sinh học (Circadian Rhythm) và hormone. Chỉ cần thiếu ngủ dưới 6 tiếng vài đêm liên tiếp, hormone đói Ghrelin tăng vọt trong khi hormone no Leptin giảm mạnh, khiến bạn thèm đồ ngọt–tinh bột tinh chế, giảm khả năng kiểm soát cảm xúc tới 30% và mất động lực vận động ngày hôm sau.",
+      "mechanism": "Giấc ngủ, dinh dưỡng và vận động không phải 3 thói quen tách rời mà là một hệ thống sinh học liên kết chặt chẽ qua nhịp sinh học (Circadian Rhythm) và hormone. Chỉ cần thiếu ngủ dưới 6 tiếng vài đêm liên tiếp, hormone đói Ghrelin tăng vọt trong khi hormone no Leptin giảm mạnh, khiến bạn thèm đồ ngọt–tinh bột tinh chế, làm suy giảm rõ rệt khả năng kiểm soát cảm xúc và mất động lực vận động ngày hôm sau.",
       "contrast": {
         "weak": "Ngủ bù 11 tiếng ngày cuối tuần sau cả tuần thức đến 1h sáng; nhịn ăn sáng, trưa ăn cơm văn phòng nhiều tinh bột trắng – ít rau, uống trà sữa chiều chống buồn ngủ rồi ngồi liền 8 tiếng.",
         "strong": "Ngủ 23h00 – 6h30 đều đặn; ăn sáng đủ đạm (2 quả trứng + bánh mì nguyên cám), trưa gọi thêm 1 phần rau luộc và ăn rau trước; đứng dậy đi lại 3 phút mỗi 60 phút ngồi và đi bộ nhanh 30 phút sau giờ làm."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -99,13 +99,13 @@
       "relatedTool": "sos",
       "flashQ": "Quy trình tiếp cận nạn nhân D.R.S.A.B.C gồm 6 bước nào?",
       "flashA": "Danger (An toàn) → Response (Phản ứng) → Send for help (Gọi 115) → Airway (Đường thở) → Breathing (Hơi thở) → CPR (Ép tim).",
-      "summary": "Nắm vững nguyên tắc DRSABCD, nhận diện đột quỵ F.A.S.T và thao tác Heimlich để bảo vệ tính mạng trong những phút vàng.",
+      "summary": "Nắm vững nguyên tắc D.R.S.A.B.C (kèm máy sốc tim AED nếu có), nhận diện đột quỵ F.A.S.T và thao tác Heimlich để bảo vệ tính mạng trong những phút vàng.",
       "diagramType": "firstAid",
       "diagramCaption": "Quy trình Sơ cứu Chuẩn Quốc tế D.R.S.A.B.C trước mọi tai nạn",
       "steps": [
         {
           "title": "Bước 1 — Quy trình đánh giá hiện trường D.R.S.A.B.C",
-          "desc": "D (Danger): Đảm bảo an toàn cho chính bạn trước (điện, giao thông, khí độc) → R (Response): Gọi to, vỗ vai kiểm tra tỉnh táo → S (Send for help): Gọi ngay 115 và nhờ người xung quanh hỗ trợ → A (Airway): Mở thông đường thở (ngửa đầu nâng cằm) → B (Breathing): Quan sát lồng ngực 10 giây → C (CPR): Nếu không thở/ngừng tim, ép tim ngoài lồng ngực giữa xương ức sâu 5–6 cm, tốc độ 100–120 lần/phút."
+          "desc": "D (Danger): Đảm bảo an toàn cho chính bạn trước (điện, giao thông, khí độc) → R (Response): Gọi to, vỗ vai kiểm tra tỉnh táo → S (Send for help): Gọi ngay 115 và nhờ người xung quanh hỗ trợ → A (Airway): Mở thông đường thở (ngửa đầu nâng cằm) → B (Breathing): Quan sát lồng ngực 10 giây → C (CPR): Nếu không thở/ngừng tim, ép tim ngoài lồng ngực giữa xương ức sâu 5–6 cm, tốc độ 100–120 lần/phút. Nếu khu vực có máy sốc tim tự động (D – Defibrillation / AED), bật máy và làm theo hướng dẫn giọng nói."
         },
         {
           "title": "Bước 2 — Nhận diện Đột quỵ bằng F.A.S.T (Thời gian vàng 3–4,5 giờ)",
@@ -113,7 +113,7 @@
         },
         {
           "title": "Bước 3 — Sơ cứu Hóc dị vật ĐÚNG ĐỘ TUỔI (Cực kỳ quan trọng)",
-          "desc": "• Người lớn & Trẻ từ 1 tuổi trở lên (chuẩn AHA 2025 — luân phiên 5 vỗ lưng & 5 ép bụng Heimlich): Khi nạn nhân không thể ho/nói/thở → Cho nạn nhân cúi người về trước, dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai bả vai; nếu dị vật chưa ra thì đứng sau ôm eo, đặt nắm tay ngay trên rốn dưới xương ức, giật mạnh vào trong & lên trên (chữ J) 5 lần. Lặp lại chu kỳ 5–5 cho đến khi dị vật bật ra.\n• TRẺ DƯỚI 1 TUỔI (Vỗ lưng – Ấn ngực · TUYỆT ĐỐI KHÔNG dùng Heimlich): Đặt trẻ nằm sấp dọc theo cẳng tay bạn, đầu thấp hơn thân, đỡ chắc đầu–cằm → Dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai xương bả vai → Lật trẻ nằm ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng gốc 1 bàn tay ấn ngực 5 cái (chuẩn AHA 2025) (dưới đường nối hai núm vú, sâu ~4 cm). Lặp lại chu kỳ 5–5 đến khi dị vật bật ra hoặc trẻ khóc được."
+          "desc": "• Người lớn & Trẻ từ 1 tuổi trở lên (chuẩn AHA 2025 — luân phiên 5 vỗ lưng & 5 ép bụng Heimlich): Khi nạn nhân không thể ho/nói/thở → Cho nạn nhân cúi người về trước, dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai bả vai; nếu dị vật chưa ra thì đứng sau ôm eo, đặt nắm tay ngay trên rốn dưới xương ức, giật mạnh vào trong & lên trên (chữ J) 5 lần. Lặp lại chu kỳ 5–5 cho đến khi dị vật bật ra.\n• TRẺ DƯỚI 1 TUỔI (Vỗ lưng – Ấn ngực · TUYỆT ĐỐI KHÔNG dùng Heimlich): Đặt trẻ nằm sấp dọc theo cẳng tay bạn, đầu thấp hơn thân, đỡ chắc đầu–cằm → Dùng gốc bàn tay vỗ dứt khoát 5 cái vào giữa hai xương bả vai → Lật trẻ nằm ngửa dọc cẳng tay, đầu thấp hơn thân → Dùng gốc 1 bàn tay ấn ngực 5 cái (chuẩn AHA 2025 — dưới đường nối hai núm vú, sâu ~4 cm). Lặp lại chu kỳ 5–5 đến khi dị vật bật ra hoặc trẻ khóc được."
         },
         {
           "title": "Bước 4 — Sơ cứu Bỏng nhiệt & Tư thế nằm nghiêng an toàn",
@@ -154,7 +154,7 @@
         "strong": "Đột quỵ: Gọi ngay 115, ghi chính xác giờ khởi phát triệu chứng, nới lỏng cổ áo và không cho uống bất cứ thứ gì. Trẻ <1 tuổi hóc dị vật: Lập tức thực hiện chu kỳ 5 lần vỗ lưng – 5 lần ấn ngực đúng tư thế đầu thấp hơn thân."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
@@ -217,8 +217,7 @@
       ],
       "script": "Câu phản xạ vàng 5 giây khi bị hối thúc chuyển tiền/xác minh: \"Mình không bao giờ xử lý giao dịch hay cài ứng dụng qua cuộc gọi gấp. Mình sẽ cúp máy và tự gọi lại qua số tổng đài chính thức / số di động gốc để xác minh.\"",
       "refs": [
-        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.khonggianmang.vn)",
-        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 - Bộ Công an) — Khuyến cáo phòng chống lừa đảo trực tuyến"
+        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.khonggianmang.vn) & Khuyến cáo phòng chống lừa đảo trực tuyến"
       ],
       "checklist": [
         "[5 phút ngay] Bật xác thực 2 lớp (2FA) cho Email chính và Zalo/Facebook; đổi mật khẩu nếu đang dùng chung 1 mật khẩu cho nhiều nơi.",
@@ -239,7 +238,7 @@
         "strong": "Cúp máy ngay khi nghe yêu cầu cài app ngoài kho chính thức hoặc gửi OTP; nhớ nguyên tắc cơ quan công an/nhà nước KHÔNG làm việc, không yêu cầu chuyển tiền xác minh qua điện thoại/Zalo; tự ra Công an phường hoặc kiểm tra trực tiếp trên ứng dụng VNeID tải từ App Store/Google Play."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
@@ -250,8 +249,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Thống nhất ngay 1 'mật khẩu gia đình' bí mật với người thân để xác minh mỗi khi có cuộc gọi video/giọng nói mượn tiền khẩn cấp.",
-        "deliverable": "1 mật khẩu xác minh nội bộ chống lừa đảo Deepfake"
+        "prompt": "Bật xác thực 2 lớp (2FA bằng ứng dụng Authenticator hoặc Passkey) cho Email chính và kiểm tra xem bạn có đang dùng chung 1 mật khẩu cho nhiều tài khoản quan trọng không.",
+        "deliverable": "Email chính đã bật 2FA/Passkey và danh sách tài khoản cần tách mật khẩu riêng"
       },
       "related": [
         "health-8",
@@ -314,7 +313,7 @@
         "health-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
@@ -400,7 +399,7 @@
         "health-4"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
@@ -493,7 +492,7 @@
         "[Duy trì hệ thống] Thực hành Kịch bản mô phỏng 11 (Báo cháy chung cư lúc 2h sáng) và hướng dẫn trẻ em/người lớn tuổi trong nhà cách cúi thấp khi có khói."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
@@ -559,7 +558,7 @@
       },
       "doList": [
         "Cắt nhỏ thực phẩm hình tròn/trơn (nho, cà chua bi, xúc xích, thạch rau câu, các loại hạt) theo chiều dọc cho trẻ dưới 4 tuổi.",
-        "Lắp thanh vịn chống trượt trong nhà vệ sinh và đèn cảm ứng ban đêm dọc hành lang cho người cao tuổi (ngăn 70% tai nạn té ngã tại nhà).",
+        "Lắp thanh vịn chống trượt trong nhà vệ sinh và đèn cảm ứng ban đêm dọc hành lang cho người cao tuổi (giúp giảm đáng kể nguy cơ té ngã tại nhà).",
         "Dán danh sách thuốc đang uống (đặc biệt thuốc chống đông, huyết áp, tiểu đường) của bố mẹ lớn tuổi ngay cánh tủ lạnh để đưa nhanh cho bác sĩ 115 khi cần.",
         "Cảnh giác Sốt xuất huyết (đặc biệt ngày 3–7 khi hạ sốt): nếu có dấu hiệu cảnh báo (đau bụng nhiều, nôn liên tục, chảy máu cam/chân răng, lừ đừ) đưa viện ngay — tuyệt đối KHÔNG dùng Aspirin, Ibuprofen hay nhóm NSAID vì tăng nguy cơ xuất huyết nặng."
       ],
@@ -580,7 +579,7 @@
         "[Duy trì hệ thống] Rà soát 3 điểm nguy cơ trong nhà: thảm chống trượt nhà tắm, nắp che ổ điện/tủ thuốc xa tầm tay trẻ và kích thước đồ ăn của bé."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-medical",
@@ -642,8 +641,7 @@
       ],
       "script": "Câu hỏi kiểm chứng khi nghi ngờ Deepfake: \"Mạng hơi giật, để mình tắt máy gọi lại số di động của bạn nhé. Trước khi chuyển khoản, đọc giúp mình mật khẩu nhà mình hôm Tết vừa rồi là gì?\"",
       "refs": [
-        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cẩm nang Phòng chống Lừa đảo Trực tuyến & Deepfake",
-        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 - Bộ Công an)"
+        "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05 — Bộ Công an) — Cẩm nang Phòng chống Lừa đảo Trực tuyến & Deepfake"
       ],
       "checklist": [
         "[5 phút ngay] Nhắn hoặc gọi trực tiếp thống nhất 1 \"Mật khẩu Gia đình\" với cha mẹ và bạn đời.",
@@ -664,7 +662,7 @@
         "strong": "Hít sâu giữ bình tĩnh, cúp máy gọi thẳng vào số di động của con và gọi thêm cho giáo viên/đồng nghiệp của con, đồng thời yêu cầu xác nhận Mật khẩu Gia đình."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -725,7 +723,7 @@
       "after": "Dừng lại tìm lộ trình cao hơn chờ nước rút, luôn giữ khoảng cách 3 giây và tránh tuyệt đối điểm mù xe tải lớn.",
       "edge": "Khi có cảnh báo siêu bão/lũ quét, luôn tuân thủ lệnh sơ tán của chính quyền địa phương thay vì cố ở lại giữ tài sản. Mùa mưa lũ cũng tăng nguy cơ rắn cắn (xử trí: giữ yên bất động chi bị cắn thấp hơn tim, trấn an và đưa tới viện ngay — tuyệt đối KHÔNG garô siết chặt, KHÔNG rạch hút nọc hay đắp lá) và sốt xuất huyết.",
       "whenNotToUse": "Không cố ở lại nhà để bảo vệ tài sản khi chính quyền đã phát lệnh sơ tán bắt buộc vùng ngập lụt/sạt lở; và không áp dụng kỹ năng tự cứu hộ nước xiết nếu bạn không có áo phao, dây neo và kỹ năng cứu hộ chuyên nghiệp.",
-      "vnCase": "Trước khi siêu bão đổ bộ miền Bắc, gia đình anh Phong chủ động chuẩn bị 'Túi khẩn cấp 72 giờ' (nước đóng chai 2–3 lít/người/ngày, pin sạc dự phòng đầy 100%, đèn pin, thuốc thiết yếu, bản sao giấy tờ bọc túi chống nước), gia cố cửa kính bằng băng keo chữ X, ngắt cầu dao nếu nước dâng gần ổ điện và tuyệt đối không chạy xe ra đường khi gió giật cấp 8 trở lên.",
+      "vnCase": "Trước khi siêu bão đổ bộ miền Bắc, gia đình anh Phong chủ động chuẩn bị 'Túi khẩn cấp 72 giờ' (nước đóng chai 2–3 lít/người/ngày, pin sạc dự phòng đầy 100%, đèn pin, thuốc thiết yếu, bản sao giấy tờ bọc túi chống nước), đóng kín chốt cửa, che chắn bên ngoài bằng cửa chớp/ván gỗ (nếu có) và tránh xa cửa kính khi bão quét qua — KHÔNG dán băng keo chữ X vì dễ tạo mảnh vỡ lớn nguy hiểm hơn, ngắt cầu dao nếu nước dâng gần ổ điện và tuyệt đối không chạy xe ra đường khi gió giật cấp 8 trở lên.",
       "quickFormula": "Chuẩn bị 72 giờ trước bão + Quy tắc 3 giây khi lái xe: Không đi qua dòng nước chảy xiết ngập quá nửa bánh xe · KPI 7 ngày: kiểm tra đèn pin, sạc dự phòng và áo mưa phản quang trong cốp xe."
     },
     "health-6": {

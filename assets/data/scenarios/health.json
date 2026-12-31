@@ -1269,7 +1269,7 @@
       },
       "r3_high": {
         "roundLabel": "Vòng 3 · Xử trí tình huống sơ cứu sinh hoạt khác (Bỏng nước sôi)",
-        "situation": "Nhờ đưa viện đúng giờ vàng, bác bạn hồi phục rất tốt! Tuần sau ở bếp, một người nhà bị đổ nước sôi vào cẳng tay (bỏng nhiệt độ 2, vùng bằng lòng bàn tay).",
+        "situation": "[Tình huống mở rộng] Nhờ đưa viện đúng giờ vàng, bác bạn hồi phục rất tốt! Tuần sau ở bếp, một người nhà bị đổ nước sôi vào cẳng tay (bỏng nhiệt độ 2, vùng bằng lòng bàn tay).",
         "choices": [
           {
             "text": "Xả nước mát sạch chảy nhẹ 15–20 phút, tháo nhẫn/đồng hồ, phủ gạc sạch (KHÔNG bôi kem đánh răng, nước mắm, đá) rồi khám nếu rộp lớn.",
@@ -1545,7 +1545,7 @@
       },
       "r3_high": {
         "roundLabel": "Vòng 3 · Kiểm tra kiến thức sơ cứu Đuối nước",
-        "situation": "Một tuần sau đi dã ngoại hồ bơi, bạn thấy 1 em nhỏ vừa được vớt lên bờ trong tình trạng bất tỉnh, tím tái, ngưng thở. Xung quanh có người hô to: 'Dốc ngược chân vác lên vai chạy quanh hồ cho ra nước!'.",
+        "situation": "[Tình huống mở rộng] Một tuần sau đi dã ngoại hồ bơi, bạn thấy 1 em nhỏ vừa được vớt lên bờ trong tình trạng bất tỉnh, tím tái, ngưng thở. Xung quanh có người hô to: 'Dốc ngược chân vác lên vai chạy quanh hồ cho ra nước!'.",
         "choices": [
           {
             "text": "Ngăn dốc ngược chạy; đặt trẻ nằm ngửa mặt phẳng cứng, gọi 115 và lập tức thổi ngạt + ép tim CPR đến khi thở lại/có y tế.",
@@ -1668,7 +1668,7 @@
         "situation": "Trung tâm Dự báo Khí tượng cảnh báo bão mạnh đổ bộ vào khu vực bạn sống vào đêm mai, có nguy cơ mất điện, cắt nước và ngập cục bộ 2–3 ngày.",
         "choices": [
           {
-            "text": "Soạn Túi khẩn cấp 72h: nước (2L/người/ngày), đồ khô, đèn pin, sạc dự phòng, thuốc, bọc chống nước giấy tờ và gia cố cửa.",
+            "text": "Soạn Túi khẩn cấp 72h: nước (2–3L/người/ngày), đồ khô, đèn pin, sạc dự phòng, thuốc, bọc chống nước giấy tờ và gia cố cửa.",
             "score": 10,
             "nextNodeId": "r2_b",
             "reply": "Quá chủ động! Khi điện nước bị cắt 36 giờ sau bão, cả gia đình bạn vẫn hoàn toàn bình tĩnh, đủ nước sạch và liên lạc thông suốt.",
@@ -1821,7 +1821,7 @@
       },
       "r3_high": {
         "roundLabel": "Vòng 3 · Lái xe phòng thủ trên đường đông sau mưa",
-        "situation": "Hôm sau trời tạnh nhưng đường còn trơn ướt, bạn chạy xe phía sau 1 xe tải container lớn gần ngã tư.",
+        "situation": "[Tình huống mở rộng] Hôm sau trời tạnh nhưng đường còn trơn ướt, bạn chạy xe phía sau 1 xe tải container lớn gần ngã tư.",
         "choices": [
           {
             "text": "Lái xe phòng thủ: giữ khoảng cách 5–6 giây lúc đường ướt, tránh đi vào điểm mù bên hông hay cắt sát đầu xe container.",
@@ -1857,7 +1857,7 @@
       },
       "r3_mid": {
         "roundLabel": "Vòng 3 · Nguyên tắc không thỏa hiệp khi tham gia giao thông",
-        "situation": "Tối cuối tuần bạn đi liên hoan có uống 2 lon bia, nhà chỉ cách quán 2km. Bạn chọn cách nào về nhà?",
+        "situation": "[Tình huống mở rộng] Tối cuối tuần bạn đi liên hoan có uống 2 lon bia, nhà chỉ cách quán 2km. Bạn chọn cách nào về nhà?",
         "choices": [
           {
             "text": "Giữ nguyên tắc 'Đã uống rượu bia — KHÔNG lái xe': gửi xe lại quán, đặt xe công nghệ hoặc dịch vụ lái xe hộ về an toàn.",

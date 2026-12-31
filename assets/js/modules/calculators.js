@@ -2,8 +2,9 @@
 (function (global) {
   'use strict';
 
-  function getDefaultRegionMin(legalCfg) {
-    const is2027Plus = Date.now() >= Date.parse('2027-01-01T00:00:00+07:00');
+  function getDefaultRegionMin(legalCfg, nowDate) {
+    const nowMs = nowDate != null ? (nowDate instanceof Date ? nowDate.getTime() : Date.parse(nowDate)) : Date.now();
+    const is2027Plus = nowMs >= Date.parse('2027-01-01T00:00:00+07:00');
     const L = legalCfg || {};
     if (is2027Plus) {
       return (L.regionalMinWages2027 && L.regionalMinWages2027[0] && L.regionalMinWages2027[0].amount) || 5700000;
@@ -11,11 +12,19 @@
     return (L.regionalMinWages && L.regionalMinWages[0] && L.regionalMinWages[0].amount) || 5310000;
   }
 
-  function calcFromGross2026(legalCfg, gross, deps, insMode, regionMin, customInsBase = 8000000, exemptAllowance = 0) {
+  const DEFAULT_PIT_BRACKETS_2026 = [
+    { upTo: 10000000, rate: 0.05, quickSub: 0 },
+    { upTo: 30000000, rate: 0.10, quickSub: 500000 },
+    { upTo: 60000000, rate: 0.20, quickSub: 3500000 },
+    { upTo: 100000000, rate: 0.30, quickSub: 9500000 },
+    { upTo: null, rate: 0.35, quickSub: 14500000 }
+  ];
+
+  function calcFromGross2026(legalCfg, gross, deps, insMode, regionMin, customInsBase = 8000000, exemptAllowance = 0, extraTaxDeduction = 0) {
     const L = legalCfg || {};
     const rates = L.insuranceRates || { bhxh: 0.08, bhyt: 0.015, bhtn: 0.01 };
     const deducts = L.deductions || { personal: 15500000, dependent: 6200000 };
-    const brackets = Array.isArray(L.pitBrackets) ? L.pitBrackets : [];
+    const brackets = (Array.isArray(L.pitBrackets) && L.pitBrackets.length) ? L.pitBrackets : DEFAULT_PIT_BRACKETS_2026;
 
     const safeGross = Math.max(0, Number(gross) || 0);
     const safeDeps = Math.max(0, Math.min(20, Math.round(Number(deps) || 0)));
@@ -36,7 +45,9 @@
     const bhtn = bhtnBase * (rates.bhtn || 0.01);
     const totalIns = bhxh + bhyt + bhtn;
 
-    const deduct = (deducts.personal || 15500000) + safeDeps * (deducts.dependent || 6200000);
+    // Mức quy đổi/tháng (y tế-giáo dục NĐ 253/2026 tối đa 47tr/năm ≈ 3,92tr/tháng + từ thiện hợp lệ), không vượt thu nhập chịu thuế
+    const safeExtraDeduct = Math.max(0, Math.min(salaryForTaxAndIns, Number(extraTaxDeduction) || 0));
+    const deduct = (deducts.personal || 15500000) + safeDeps * (deducts.dependent || 6200000) + safeExtraDeduct;
     const taxable = Math.max(0, salaryForTaxAndIns - totalIns - deduct);
     let pit = 0;
     for (const b of brackets) {
@@ -54,16 +65,16 @@
     };
   }
 
-  function calcNetToGross2026(legalCfg, targetNet, deps, insMode, regionMin, customInsBase, exemptAllowance) {
+  function calcNetToGross2026(legalCfg, targetNet, deps, insMode, regionMin, customInsBase, exemptAllowance, extraTaxDeduction = 0) {
     const val = Math.max(0, Number(targetNet) || 0);
     let lo = val;
     let hi = val * 1.8 + 5000000;
     for (let i = 0; i < 45; i++) {
       const mid = (lo + hi) / 2;
-      if (calcFromGross2026(legalCfg, mid, deps, insMode, regionMin, customInsBase, exemptAllowance).net < val) lo = mid;
+      if (calcFromGross2026(legalCfg, mid, deps, insMode, regionMin, customInsBase, exemptAllowance, extraTaxDeduction).net < val) lo = mid;
       else hi = mid;
     }
-    return calcFromGross2026(legalCfg, (lo + hi) / 2, deps, insMode, regionMin, customInsBase, exemptAllowance);
+    return calcFromGross2026(legalCfg, (lo + hi) / 2, deps, insMode, regionMin, customInsBase, exemptAllowance, extraTaxDeduction);
   }
 
   function calcBHTN2026(avgSal, paidMonths, minRegion) {

@@ -64,7 +64,7 @@
         "strong": "Kiểm tra CCCD chủ nhà, chuyển khoản cọc ghi rõ nội dung, ký hợp đồng ghi rõ đơn giá điện/nước + điều kiện hoàn cọc trong 3 ngày sau bàn giao, và gửi video hiện trạng phòng qua Zalo ngay ngày dọn vào."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -101,11 +101,11 @@
       "steps": [
         {
           "title": "Phân biệt Lương Gross và Lương Net",
-          "desc": "Gross là tổng thu nhập trước khi trừ 10,5% bảo hiểm bắt buộc (8% BHXH, 1,5% BHYT có trần 20× lương cơ sở 50,6 triệu; 1% BHTN có trần 20× lương tối thiểu vùng) và thuế TNCN."
+          "desc": "Gross là tổng thu nhập trước khi trừ 10,5% bảo hiểm bắt buộc (8% BHXH, 1,5% BHYT có trần 20× lương cơ sở 50,6 triệu; 1% BHTN có trần 20× lương tối thiểu vùng (Vùng I: 106,2 triệu năm 2026 theo NĐ 293/2025/NĐ-CP; 114 triệu từ 01/01/2027 theo NĐ 399/2026/NĐ-CP)) và thuế TNCN."
         },
         {
           "title": "Giảm trừ gia cảnh mới từ năm 2026",
-          "desc": "Theo Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP: Bản thân được giảm trừ 15,5 triệu/tháng (186 triệu/năm), mỗi người phụ thuộc 6,2 triệu/tháng, và bổ sung giảm trừ chi phí y tế, giáo dục có hóa đơn chứng từ hợp lệ tối đa 47 triệu/năm."
+          "desc": "Theo Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP: Bản thân được giảm trừ 15,5 triệu/tháng (186 triệu/năm), mỗi người phụ thuộc 6,2 triệu/tháng, và bổ sung giảm trừ chi phí y tế, giáo dục có hóa đơn chứng từ hợp lệ tối đa 47 triệu/năm (tách riêng tối đa 23 triệu/năm chi phí y tế tại cơ sở trong nước thuộc danh mục BHYT chi trả và tối đa 24 triệu/năm chi phí giáo dục trong nước, không gộp chéo); mức miễn thuế tiền ăn giữa ca cũng tăng lên 1,2 triệu/tháng."
         },
         {
           "title": "Biểu thuế lũy tiến 5 bậc (2026)",
@@ -128,7 +128,8 @@
       "refs": [
         "Luật Thuế TNCN số 109/2025/QH15 & Nghị định 253/2026/NĐ-CP (Biểu 5 bậc, Giảm trừ 15,5tr/6,2tr & Y tế/Giáo dục tối đa 47tr/năm)",
         "Luật BHXH 2024 · Ứng dụng VssID & eTax Mobile",
-        "Nghị định 161/2026/NĐ-CP (mức lương cơ sở/tham chiếu 2,53 triệu từ 01/07/2026 → trần BHXH-BHYT 50,6 triệu)"
+        "Nghị định 161/2026/NĐ-CP (mức lương cơ sở/tham chiếu 2,53 triệu từ 01/07/2026 → trần BHXH-BHYT 50,6 triệu)",
+        "Nghị định 293/2025/NĐ-CP (lương tối thiểu vùng 2026) & Nghị định 399/2026/NĐ-CP (lương tối thiểu vùng từ 01/01/2027)"
       ],
       "checklist": [
         "[5 phút ngay] Dùng Công cụ Gross ↔ Net 2026 (đã hỗ trợ chọn Vùng I–IV, mức đóng BH tùy chỉnh & phụ cấp miễn thuế) để kiểm tra lại phiếu lương tháng này.",
@@ -145,7 +146,7 @@
         "fin-1"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -238,7 +239,7 @@
         "strong": "Xóa sạch tên công ty/giá trị thật, dùng khung R.C.T.F nhờ AI chỉ ra 5 điểm rủi ro thường gặp cần lưu ý ở điều khoản phạt vi phạm, sau đó tự đối chiếu lại với Bộ luật Dân sự 2015 hoặc gửi bộ phận pháp chế xác nhận."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",
@@ -317,7 +318,7 @@
         "health-3"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -403,7 +404,7 @@
         "fin-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -496,7 +497,7 @@
         "[Duy trì hệ thống] Ghi nhớ quy tắc vàng trước mọi giao dịch tài sản lớn: Kiểm tra giấy tờ gốc + Chữ ký đủ đồng sở hữu + Chuyển khoản rõ nội dung."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -584,7 +585,7 @@
         "[Duy trì hệ thống] Nếu nhà có trẻ nhỏ, thiết lập Apple Screen Time hoặc Google Family Link và cùng con thống nhất Bản cam kết An toàn Số."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -595,8 +596,8 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Rà lại quyền truy cập ứng dụng (vị trí, ảnh, danh bạ) trên điện thoại của bạn hoặc con nhỏ và bật xác thực 2 lớp (2FA) cho tài khoản chính.",
-        "deliverable": "Ít nhất 1 tài khoản quan trọng được bật 2FA và gỡ quyền ứng dụng thừa"
+        "prompt": "Kiểm tra chế độ công khai ảnh/bài đăng có tên trường lớp của trẻ trên mạng xã hội và bật Apple Screen Time hoặc Google Family Link trên thiết bị gia đình.",
+        "deliverable": "1 quy ước bảo mật thông tin trẻ em và lớp kiểm soát phụ huynh đã kích hoạt"
       },
       "related": [
         "health-3",
@@ -624,8 +625,8 @@
           "desc": "Dữ liệu nhạy cảm (sức khỏe, tài khoản ngân hàng, vị trí định vị, sinh trắc học) có mức độ rủi ro rất cao — tuyệt đối không chia sẻ tùy tiện để nhận quà/voucher."
         },
         {
-          "title": "Kiểm toán quyền ứng dụng trên iPhone định kỳ",
-          "desc": "Vào Cài đặt → Quyền riêng tư & Bảo mật: chuyển Vị trí sang \"Khi dùng ứng dụng\", tắt \"Cho phép ứng dụng yêu cầu theo dõi\" và thu hồi quyền Danh bạ/Ảnh của app không cần thiết."
+          "title": "Kiểm toán quyền ứng dụng trên điện thoại (iOS / Android) định kỳ",
+          "desc": "Trên iPhone: Cài đặt → Quyền riêng tư & Bảo mật (chuyển Vị trí sang \"Khi dùng ứng dụng\", tắt Theo dõi ứng dụng). Trên Android: Cài đặt → Quyền riêng tư → Trình quản lý quyền (thu hồi quyền Vị trí, Danh bạ, Ảnh của các app không cần thiết)."
         },
         {
           "title": "Thực thi quyền từ chối & yêu cầu xóa dữ liệu",
@@ -669,7 +670,7 @@
         "strong": "Chỉ cấp quyền tối thiểu (Least Privilege) trên iOS, khóa ảnh giấy tờ trong mục bảo vệ Face ID và luôn chèn watermark mục đích + ngày tháng khi cần gửi bản mềm."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "high-legal",
@@ -680,7 +681,7 @@
       },
       "microAction": {
         "duration": "2 phút",
-        "prompt": "Mở Cài đặt → Quyền riêng tư & Bảo mật trên iPhone trong 2 phút và thu hồi quyền Vị trí hoặc Danh bạ của ít nhất 2 ứng dụng không cần thiết.",
+        "prompt": "Mở Cài đặt → Quyền riêng tư trên iPhone hoặc Android trong 2 phút và thu hồi quyền Vị trí hoặc Danh bạ của ít nhất 2 ứng dụng không cần thiết.",
         "deliverable": "Tên 2 ứng dụng bạn vừa siết lại quyền riêng tư"
       },
       "related": [

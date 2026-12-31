@@ -91,10 +91,10 @@
     }];
     const pct = Math.round((totalScore / maxScore) * 100);
     const rank = pct >= 85
-      ? { badge: '🏆 Phản xạ Xuất sắc', cls: 'bg-emerald-100 text-emerald-900' }
+      ? { badge: 'Phản xạ Xuất sắc', cls: 'bg-emerald-100 text-emerald-900' }
       : (pct >= 65
-        ? { badge: '👍 Xử lý Khá vững', cls: 'bg-amber-100 text-amber-900' }
-        : { badge: '🧭 Cần rèn thêm ranh giới & bình tĩnh', cls: 'bg-rose-100 text-rose-900' });
+        ? { badge: 'Xử lý Khá vững', cls: 'bg-amber-100 text-amber-900' }
+        : { badge: 'Cần rèn thêm ranh giới & bình tĩnh', cls: 'bg-rose-100 text-rose-900' });
 
     const axes = [
       { label: 'Hiệu quả xử lý', val: meters.eff },
@@ -111,7 +111,7 @@
         </div>
         ${sc.frameworkHint ? `
           <div class="text-xs bg-sageLight/70 border border-sage/30 rounded-xl px-3 py-2 text-tealDeep">
-            <strong>💡 Khung tư duy ẩn sau kịch bản:</strong> ${escapeHtml(sc.frameworkHint)}
+            <strong>Khung tư duy ẩn sau kịch bản:</strong> ${escapeHtml(sc.frameworkHint)}
           </div>
         ` : ''}
         <div class="space-y-1.5">

@@ -62,7 +62,7 @@
         "strong": "Khảo sát mục lục 5 phút → Chọn đọc kỹ đúng 3 chương giải quyết vấn đề đang gặp → Ghi 1 trang tóm tắt Cornell + 2 hành động áp dụng ngay tuần này."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -149,7 +149,7 @@
         "strong": "Cột phải ghi 6 ý chính ngắn gọn; cột trái ghi 3 câu hỏi trọng tâm + 2 đầu việc cần giao; đáy trang chốt 2 câu tóm tắt kết luận cuộc họp. Khi cần tra cứu hoặc ôn thi, chỉ mất 20 giây quét cột trái và đáy trang."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -235,7 +235,7 @@
         "strong": "Đọc 1 chương → Tạo 5 câu hỏi Flashcard ngắn → Ôn mỗi ngày 5 phút trên bộ Flashcard 1–3–7–21 ngay trong ứng dụng này → Nhớ bền vững sau nhiều tháng với tổng thời gian ôn chỉ bằng 1/3."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -314,7 +314,7 @@
         "time-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -398,7 +398,7 @@
         "time-1"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -490,7 +490,7 @@
         "[Duy trì hệ thống] Đóng gói bảng đối chiếu thành 1 trang tóm tắt trong thư mục Resources (P.A.R.A) để dùng cho công việc."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -529,7 +529,7 @@
         "learn-4"
       ],
       "flashQ": "4 bước của Kỹ thuật Feynman và nguyên tắc \"Đầu ra tạo nên Sự hiểu thật\" là gì?",
-      "flashA": "1) Chọn 1 khái niệm; 2) Giải thích lại bằng ngôn ngữ cực kỳ đơn giản như giảng cho học sinh lớp 6 (không dùng biệt ngữ che giấu); 3) Phát hiện đúng chỗ ngập ngừng và quay lại nguồn học bù lỗ hổng; 4) Tinh gọn thành ví dụ/sản phẩm thực tế (bài viết, hướng dẫn, template).",
+      "flashA": "1) Chọn 1 khái niệm; 2) Giải thích lại bằng ngôn ngữ cực kỳ đơn giản như giảng cho học sinh cấp 2 (khoảng 12 tuổi / lớp 6) (không dùng biệt ngữ che giấu); 3) Phát hiện đúng chỗ ngập ngừng và quay lại nguồn học bù lỗ hổng; 4) Tinh gọn thành ví dụ/sản phẩm thực tế (bài viết, hướng dẫn, template).",
       "summary": "Phá vỡ vòng lặp \"học mãi không nhớ, biết nhiều nhưng không làm được\" bằng Kỹ thuật Feynman và tư duy học tập hướng đầu ra (Output-Driven Learning).",
       "diagramType": "feynmanLoop",
       "diagramCaption": "Vòng lặp Feynman 4 bước: Chọn khái niệm → Giảng đơn giản → Vá lỗ hổng → Đóng gói Đầu ra",
@@ -540,7 +540,7 @@
           "desc": "Thu hẹp phạm vi xuống 1 chủ đề cụ thể (VD: \"Biểu thuế TNCN lũy tiến từng phần hoạt động thế nào?\" thay vì \"Thuế Việt Nam\"). Đóng toàn bộ tài liệu lại."
         },
         {
-          "title": "Bước 2 — Giải thích bằng ngôn ngữ cho học sinh 12 tuổi (Cấm biệt ngữ)",
+          "title": "Bước 2 — Giải thích bằng ngôn ngữ cho học sinh cấp 2 (12 tuổi) (Cấm biệt ngữ)",
           "desc": "Viết hoặc nói thành tiếng giải thích khái niệm đó bằng những từ ngữ bình dị nhất kèm 1 ví dụ ẩn dụ đời thường. Hễ bạn buộc phải dùng thuật ngữ khó để giải thích một thuật ngữ khác, đó chính là điểm bạn chưa hiểu gốc."
         },
         {
@@ -566,7 +566,7 @@
         "Chờ đến khi \"trở thành chuyên gia 100%\" mới dám viết bài chia sẻ hay hướng dẫn người mới.",
         "Học lan man quá nhiều kỹ năng cùng lúc mà không hoàn thành nổi 1 sản phẩm đầu ra nào."
       ],
-      "script": "Phép thử Feynman 2 phút trước khi đánh dấu \"Đã hoàn thành\" bất kỳ bài học nào: \"Nếu bây giờ một người em lớp 8 hỏi mình: [Khái niệm X] là gì và tại sao nó quan trọng? — Mình có giải thích xong trong 4 câu bình dị kèm 1 ví dụ thực tế mà không cần nhìn tài liệu không?\"",
+      "script": "Phép thử Feynman 2 phút trước khi đánh dấu \"Đã hoàn thành\" bất kỳ bài học nào: \"Nếu bây giờ một người em học cấp 2 hỏi mình: [Khái niệm X] là gì và tại sao nó quan trọng? — Mình có giải thích xong trong 4 câu bình dị kèm 1 ví dụ thực tế mà không cần nhìn tài liệu không?\"",
       "refs": [
         "Richard P. Feynman & Ralph Leighton — Surely You're Joking, Mr. Feynman! (Nguồn cảm hứng cho Kỹ thuật Feynman 4 bước do Scott H. Young hệ thống hóa)",
         "Scott H. Young (2019) — Ultralearning (Nguyên tắc Học sâu qua thực hành trực tiếp & Phản hồi)"
@@ -577,7 +577,7 @@
         "[Duy trì hệ thống] Với mọi khóa học hoặc cuốn sách mới, cam kết tạo ít nhất 1 sản phẩm đầu ra (checklist, bảng mẫu, bài tóm tắt) trước khi chuyển sang chủ đề tiếp theo."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -662,7 +662,7 @@
         "strong": "Đọc lướt mục lục, tự đặt 3 câu hỏi cần giải đáp, dùng AI đối thoại Socratic để đào sâu chỗ khó rồi tự viết lại bản tóm tắt 1 trang bằng lời của mình."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -691,7 +691,7 @@
       "after": "Quang áp dụng SQ3R: khảo sát mục lục trước, đặt 3 câu hỏi gắn với công việc hiện tại rồi đọc thẳng chương trọng tâm. Trong 6 tháng anh đọc kỹ và ứng dụng trọn vẹn 8 cuốn vào quy trình nhóm.",
       "edge": "Với sách văn học, tiểu thuyết, hồi ký hoặc sách đọc để thư giãn, hãy đọc tự nhiên để thưởng thức cảm xúc và văn phong — không cần ép khung SQ3R.",
       "whenNotToUse": "Không dùng SQ3R kiểu đọc lướt bỏ chương với các văn bản pháp lý, hợp đồng, hướng dẫn sử dụng thuốc hoặc quy trình an toàn kỹ thuật — những tài liệu này bắt buộc đọc đầy đủ từng điều khoản.",
-      "vnCase": "Thay vì đọc tuyến tính từ trang 1 cuốn sách chuyên ngành 400 trang rồi quên sạch sau 1 tuần, Hùng dùng SQ3R: dành 10 phút lướt mục lục & tóm tắt chương (Survey), tự đặt 5 câu hỏi muốn giải đáp (Question), đọc chủ động để tìm câu trả lời và ghi chú bên lề (Read), gấp sách lại tự diễn đạt 3 ý chính mỗi chương (Recite) và ôn lại sơ đồ tóm tắt sau 3 ngày (Review). Thời gian đọc giảm 40% nhưng tỷ lệ nhớ tăng gấp 3.",
+      "vnCase": "Thay vì đọc tuyến tính từ trang 1 cuốn sách chuyên ngành 400 trang rồi quên sạch sau 1 tuần, Hùng dùng SQ3R: dành 10 phút lướt mục lục & tóm tắt chương (Survey), tự đặt 5 câu hỏi muốn giải đáp (Question), đọc chủ động để tìm câu trả lời và ghi chú bên lề (Read), gấp sách lại tự diễn đạt 3 ý chính mỗi chương (Recite) và ôn lại sơ đồ tóm tắt sau 3 ngày (Review). Thời gian đọc rút ngắn rõ rệt trong khi khả năng ghi nhớ và vận dụng sâu hơn nhiều.",
       "quickFormula": "SQ3R 5 bước: Lướt cấu trúc → Đặt câu hỏi → Đọc tìm đáp án → Gấp sách tự nhắc lại → Ôn lại sau 24–72 giờ · KPI 7 ngày: áp dụng SQ3R cho 1 chương sách hoặc báo cáo dài."
     },
     "learn-2": {
@@ -739,7 +739,7 @@
       "after": "Hằng dùng Kỹ thuật Feynman tự giảng lại từng chỉ số bằng ví dụ một quán phở bình dân. Cô phát hiện ra mình chưa hiểu rõ mối liên hệ giữa ROE và đòn bẩy nợ, lập tức học bù và trả lời xuất sắc trong buổi phỏng vấn tiếp theo.",
       "edge": "Với các kỹ năng thiên về thể chất, nghệ thuật hoặc giao tiếp trực tiếp, \"giảng lại đơn giản\" cần đi đôi với \"làm mẫu trực tiếp\" (Show, don't just tell) vì chỉ giải thích bằng lời chưa đủ tạo ra phản xạ.",
       "whenNotToUse": "Đừng đơn giản hóa quá mức đến mức làm sai lệch bản chất kỹ thuật trong các tài liệu pháp lý, y khoa chuyên sâu hoặc đặc tả kỹ thuật cần độ chính xác tuyệt đối về thuật ngữ.",
-      "vnCase": "Bạn Khoa tự học về cơ chế lãi suất điều hành và lạm phát, tưởng mình đã hiểu kỹ sau khi xem 4 video YouTube. Khi áp dụng Kỹ thuật Feynman — tự viết một trang giải thích cho em trai học lớp 10 bằng ví dụ thực tế bát phở và khoản vay ngân hàng — Khoa lập tức phát hiện mình bị bí ở đoạn 'cơ chế truyền dẫn tỷ giá'. Khoa quay lại đọc sâu đúng lỗ hổng đó và viết lại thành bài chia sẻ nội bộ rất sắc nét.",
+      "vnCase": "Bạn Khoa tự học về cơ chế lãi suất điều hành và lạm phát, tưởng mình đã hiểu kỹ sau khi xem 4 video YouTube. Khi áp dụng Kỹ thuật Feynman — tự viết một trang giải thích cho em trai học cấp 2 bằng ví dụ thực tế bát phở và khoản vay ngân hàng — Khoa lập tức phát hiện mình bị bí ở đoạn 'cơ chế truyền dẫn tỷ giá'. Khoa quay lại đọc sâu đúng lỗ hổng đó và viết lại thành bài chia sẻ nội bộ rất sắc nét.",
       "quickFormula": "Feynman 4 bước: Chọn khái niệm → Giảng lại thật giản dị như cho học sinh cấp 2 → Khoanh vùng chỗ ấp úng/dùng từ hàn lâm → Quay lại học lấp lỗ hổng & đơn giản hóa · KPI 7 ngày: viết 1 bài giải thích 1 trang cho khái niệm mới học."
     },
     "learn-8": {

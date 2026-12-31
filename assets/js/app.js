@@ -41,11 +41,11 @@
         { upTo: null, rate: 0.35, quickSub: 14500000 }
       ],
       mentalHealthHotlines: [
-        { number: '115', name: 'Cấp cứu Y tế khẩn cấp 24/7' },
+        { number: '115', name: 'Cấp cứu Y tế khẩn cấp 24/7 (toàn quốc — gọi ngay nếu có nguy cơ tự hại tức thì)' },
         { number: '111', name: 'Tổng đài Quốc gia Bảo vệ Trẻ em (miễn phí 24/7)' },
-        { number: '096 306 1414', name: 'Đường dây nóng Ngày Mai (hỗ trợ trầm cảm & khủng hoảng tâm lý)' },
-        { number: '1900 1267', name: 'Hỗ trợ tâm lý & trầm cảm (BV Tâm thần TP.HCM)' },
-        { number: '1900 9095', name: 'Đường dây nóng Bộ Y tế' }
+        { number: '117', name: 'Tổng đài Quốc gia Tiếp nhận tin báo Bạo lực gia đình (miễn phí 24/7)' },
+        { number: '096 306 1414', name: 'Đường dây nóng Ngày Mai (hỗ trợ trầm cảm & khủng hoảng tâm lý · 13h00–20h30, Thứ 4–Chủ Nhật; ngoài giờ gọi 115)' },
+        { number: '1900 1267', name: 'Tổng đài CSKH & đặt lịch khám BV Tâm thần TP.HCM (không phải đường dây khẩn cấp 24/7)' }
       ]
     };
 
@@ -463,7 +463,7 @@
     function updateBHTN2026() {
       const avgSal = Math.max(0, Number(document.getElementById('bhtn-avg-sal')?.value) || 0);
       const paidMonths = Math.max(0, Math.round(Number(document.getElementById('bhtn-months-paid')?.value) || 0));
-      const minRegion = Number(document.getElementById('bhtn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
+      const minRegion = Number(document.getElementById('bhtn-region')?.value) || ((MOD_CALC.getDefaultRegionMin ? MOD_CALC.getDefaultRegionMin(LEGAL_2026) : 5310000));
       const r = MOD_CALC.calcBHTN2026(avgSal, paidMonths, minRegion);
       document.getElementById('bhtn-monthly-val').textContent = formatVND(r.monthly);
       document.getElementById('bhtn-duration-val').textContent = r.duration > 0 ? `${r.duration} tháng` : 'Chưa đủ 12 tháng';
@@ -529,9 +529,15 @@
             <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(res.msg)}</p>
             ${activeDTree === 'mental' ? `
               <div class="flex flex-wrap gap-2 pt-1">
-                <a href="tel:115" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Gọi 115 (Cấp cứu)</a>
+                <a href="tel:115" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Gọi 115 (Cấp cứu 24/7)</a>
                 <a href="tel:111" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 text-xs font-bold">Gọi 111 (Trẻ em 24/7)</a>
-                <a href="tel:0963061414" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 text-xs font-bold">Gọi 096 306 1414 (Ngày Mai)</a>
+                <a href="tel:117" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 text-xs font-bold">Gọi 117 (Bạo lực GĐ 24/7)</a>
+                <a href="tel:0963061414" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 text-xs font-bold">Gọi 096 306 1414 (Ngày Mai · 13h–20h30 T4–CN)</a>
+              </div>
+            ` : ''}
+            ${activeDTree === 'emergency_er' && res.color === 'rose' ? `
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="tel:115" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Gọi 115 ngay (Cấp cứu 24/7)</a>
               </div>
             ` : ''}
             <button id="dt-open-lesson" type="button" class="text-xs font-bold underline pt-1">Đọc chuyên đề nền tảng liên quan →</button>
@@ -2872,7 +2878,7 @@
       const outEl = document.getElementById('offer-compare-result');
       if (!outEl || !MOD_V12.calcOfferComparison || !MOD_CALC.calcFromGross2026) return;
       const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents')?.value) || 0)));
-      const regionMin = Number(document.getElementById('gn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
+      const regionMin = Number(document.getElementById('gn-region')?.value) || ((MOD_CALC.getDefaultRegionMin ? MOD_CALC.getDefaultRegionMin(LEGAL_2026) : 5310000));
       const offerA = {
         gross: Number(document.getElementById('cmp-a-gross')?.value) || 0,
         months: Number(document.getElementById('cmp-a-months')?.value) || 12,
@@ -2914,7 +2920,7 @@
       const val = Math.max(0, Number(document.getElementById('gn-gross').value) || 0);
       const deps = Math.max(0, Math.min(20, Math.round(Number(document.getElementById('gn-dependents').value) || 0)));
       const insMode = document.getElementById('gn-ins-cap').value;
-      const regionMin = Number(document.getElementById('gn-region')?.value) || (window.LifeSkillsCalc?.getDefaultRegionMin?.() || 5310000);
+      const regionMin = Number(document.getElementById('gn-region')?.value) || ((MOD_CALC.getDefaultRegionMin ? MOD_CALC.getDefaultRegionMin(LEGAL_2026) : 5310000));
       const customInsBase = Math.max(0, Number(document.getElementById('gn-ins-custom')?.value) || 0);
       const exemptAllowance = Math.max(0, Number(document.getElementById('gn-exempt-allowance')?.value) || 0);
       const customWrap = document.getElementById('gn-custom-ins-wrap');
@@ -4664,6 +4670,26 @@
         PERSONA_PACKS = data.personaPacks || {};
         GUIDED_TRACKS = Array.isArray(data.guidedTracks) ? data.guidedTracks : [];
         if (data.legal2026) LEGAL_2026 = data.legal2026;
+        (function syncRegionalWageSelects() {
+          const effDate = LEGAL_2026.regionalMinWages2027EffectiveDate || '2027-01-01';
+          if (Date.now() < Date.parse(effDate + 'T00:00:00+07:00')) return;
+          const w27 = LEGAL_2026.regionalMinWages2027;
+          if (!Array.isArray(w27) || w27.length < 4) return;
+          const fmtTr = (n) => (n / 1e6).toFixed(2).replace('.', ',') + 'tr';
+          const fmtTr1 = (n) => (n / 1e6).toFixed(1).replace('.', ',') + 'tr';
+          const gnSel = document.getElementById('gn-region');
+          if (gnSel) {
+            const idx = Math.max(0, gnSel.selectedIndex);
+            gnSel.innerHTML = w27.map(w => `<option value="${w.amount}">${w.region} (${fmtTr(w.amount)} · Trần BHTN ${fmtTr1(w.bhtnCap)})</option>`).join('');
+            gnSel.selectedIndex = Math.min(idx, w27.length - 1);
+          }
+          const bhtnSel = document.getElementById('bhtn-region');
+          if (bhtnSel) {
+            const idx = Math.max(0, bhtnSel.selectedIndex);
+            bhtnSel.innerHTML = w27.map(w => `<option value="${w.amount}">${w.region} (${fmtTr(w.amount)} · Trần ${fmtTr(w.unempCap)})</option>`).join('');
+            bhtnSel.selectedIndex = Math.min(idx, w27.length - 1);
+          }
+        })();
 
         activeTrackId = GUIDED_TRACKS[0] ? GUIDED_TRACKS[0].id : '';
         activeScenarioId = '';

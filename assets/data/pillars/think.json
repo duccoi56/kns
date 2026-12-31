@@ -64,7 +64,7 @@
         "strong": "Kiểm tra nguồn gốc: Ai viết? Có nghiên cứu y khoa độc lập nào chứng minh không hay đang bán hàng? Thử tìm kiếm ngược với từ khóa phản biện trước khi tin hoặc chia sẻ."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -149,7 +149,7 @@
         "strong": "Hỏi 4 tầng: Trễ gửi → Chờ số liệu kho → Kho nhập tay từ 3 file rời → Chưa có biểu mẫu đồng bộ và mốc khóa sổ 15h ngày cuối tháng → Giải pháp: Tạo 1 file mẫu dùng chung + chốt lịch khóa sổ tự động lúc 15h."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -236,7 +236,7 @@
         "strong": "Xác định đây là Quyết định Cửa 1 chiều → Chạy 10-10-10 & Pre-mortem → Giả định kịch bản lãi suất tăng +3% và mất việc 3 tháng → Phát hiện dòng tiền trả nợ vượt 45% thu nhập → Quyết định hoãn mua hoặc giảm hạn mức vay xuống dưới 28% thu nhập."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -313,7 +313,7 @@
         "think-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -393,7 +393,7 @@
         "think-3"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -485,7 +485,7 @@
         "[Duy trì hệ thống] Áp dụng câu hỏi \"Và sau đó thì sao?\" trước mọi quyết định tài chính lớn hoặc thay đổi quy trình làm việc."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -571,7 +571,7 @@
         "[Duy trì hệ thống] Chơi thử Kịch bản mô phỏng 15 (Mâu thuẫn góp vốn mở quán) để rèn kỹ năng tách Lập trường khỏi Lợi ích."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -655,7 +655,7 @@
         "strong": "Dùng AI để tóm tắt các điểm cần kiểm tra, sau đó mở trực tiếp văn bản pháp quy chính thống đối chiếu từng con số và yêu cầu AI rà soát lại các trường hợp ngoại lệ."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "annual-jan",
         "riskTier": "standard",

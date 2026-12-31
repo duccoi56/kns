@@ -142,12 +142,12 @@
   {
     "term": "Giảm trừ gia cảnh 2026",
     "cat": "Pháp lý",
-    "def": "Theo Luật Thuế TNCN 109/2025/QH15 từ 2026: Bản thân được giảm trừ 15,5 triệu/tháng và mỗi người phụ thuộc 6,2 triệu/tháng (biểu 5 bậc)."
+    "def": "Theo Luật Thuế TNCN 109/2025/QH15 từ 2026: Bản thân được giảm trừ 15,5 triệu/tháng và mỗi người phụ thuộc 6,2 triệu/tháng (biểu 5 bậc) (theo NQ 110/2025/UBTVQH15; ngoài ra NĐ 253/2026/NĐ-CP bổ sung giảm trừ chi phí y tế tối đa 23tr/năm và giáo dục tối đa 24tr/năm)."
   },
   {
     "term": "BHTN 2026 (Luật Việc làm 2025)",
     "cat": "Pháp lý",
-    "def": "Điều kiện đóng đủ từ 12 tháng trở lên trong 24 tháng trước khi nghỉ việc đúng luật. Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
+    "def": "Điều kiện đóng đủ từ 12 tháng trở lên trong 24 tháng trước khi nghỉ việc đúng luật (hoặc trong 36 tháng với HĐLĐ từ đủ 1 đến dưới 12 tháng). Trợ cấp thất nghiệp bằng 60% lương đóng BHTN 6 tháng cuối (trần 5× lương tối thiểu vùng), hưởng từ ngày làm việc thứ 11, nộp hồ sơ trong 3 tháng."
   },
   {
     "term": "BATNA",
@@ -186,7 +186,7 @@
   },
   {
     "term": "Quy tắc P.A.S.S",
-    "cat": "Sức khỏe",
+    "cat": "An toàn",
     "def": "4 bước dùng bình chữa cháy mini: Pull (Rút chốt) – Aim (Hướng vòi vào gốc lửa) – Squeeze (Bóp van) – Sweep (Quét ngang gốc lửa ở khoảng cách an toàn 1,5–2m)."
   }
 ]

@@ -52,7 +52,7 @@
       ],
       "prerequisites": [],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -146,7 +146,7 @@
         "strong": "Đứng dậy rót cốc nước, chạy 3 chu kỳ thở 4-7-8 (S-T), nhận ra mình đang lo bị hiểu nhầm (O), lưu nháp email và hẹn sáng mai 9h trao đổi trực tiếp 10 phút với đầy đủ số liệu đối chiếu (P)."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -225,7 +225,7 @@
         "eq-1"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -309,7 +309,7 @@
         "eq-2"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
@@ -389,7 +389,7 @@
         "eq-1"
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "standard",
@@ -484,7 +484,7 @@
         "[Duy trì hệ thống] Lưu sẵn 1–2 địa chỉ phòng khám/chuyên gia tâm lý uy tín tại địa phương để dùng khi bản thân hoặc người thân cần."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
@@ -571,7 +571,7 @@
         "[Duy trì hệ thống] Ghi vào mục Tổng kết tuần 1 điều bạn đã cố gắng dù kết quả chưa hoàn hảo."
       ],
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
@@ -654,7 +654,7 @@
         "strong": "Chủ động chia vai rõ ràng với bạn đời và anh chị em, duy trì khung giờ phục hồi bất khả xâm phạm hàng tuần và dùng dịch vụ hỗ trợ khi vượt ngưỡng năng lượng."
       },
       "meta": {
-        "version": "16.4.0",
+        "version": "16.4.1",
         "lastVerifiedDate": "2026-12-30",
         "reviewCycle": "biennial",
         "riskTier": "high-mental",
@@ -683,12 +683,12 @@
       "after": "Ghi nhật ký năng lượng 3–14 ngày + xác định 3 giá trị cốt lõi → chọn môi trường khớp với điểm mạnh và Ikigai.",
       "edge": "Giá trị cốt lõi có thể dịch chuyển theo giai đoạn sống (độc thân vs. có con nhỏ) — nên rà soát lại mỗi 1–2 năm.",
       "whenNotToUse": "Không nên sa đà vào \"tự phân tích quá mức\" (over-introspection) khi đang rơi vào giai đoạn trầm cảm cấp hoặc khủng hoảng tâm lý nặng — lúc đó việc soi lỗi bản thân chỉ làm tăng tự trách; hãy ưu tiên ổn định giấc ngủ, vận động và gặp chuyên gia trước.",
-      "vnCase": "Minh (29 tuổi, Hà Nội) làm quản lý dự án lương 32 triệu nhưng tối nào cũng cạn kiệt vì bị điều chuyển sang mảng chạy doanh số ngắn hạn. Sau khi làm bài tập Giá trị cốt lõi (chọn 3 giá trị: Tự chủ – Học sâu – Gia đình) và đối chiếu nhật ký năng lượng 14 ngày, Minh phát hiện 70% căng thẳng đến từ việc xung đột giá trị chứ không phải thiếu năng lực. Minh đề xuất chuyển sang vai trò tối ưu quy trình nội bộ cùng mức thu nhập và lấy lại sự hứng khởi sau 3 tuần.",
+      "vnCase": "Minh (29 tuổi, Hà Nội) làm quản lý dự án lương 32 triệu nhưng tối nào cũng cạn kiệt vì bị điều chuyển sang mảng chạy doanh số ngắn hạn. Sau khi làm bài tập Giá trị cốt lõi (chọn 3 giá trị: Tự chủ – Học sâu – Gia đình) và đối chiếu nhật ký năng lượng 14 ngày, Minh phát hiện phần lớn căng thẳng đến từ việc xung đột giá trị chứ không phải thiếu năng lực. Minh đề xuất chuyển sang vai trò tối ưu quy trình nội bộ cùng mức thu nhập và lấy lại sự hứng khởi sau 3 tuần.",
       "quickFormula": "Công thức 3×14: Chọn tối đa 3 giá trị cốt lõi → chấm điểm 14 ngày xem hoạt động nào nạp/rút năng lượng → KPI 7 ngày: bỏ hoặc ủy thác ít nhất 1 việc lệch giá trị."
     },
     "eq-2": {
       "before": "Anh Hoàng hay mất bình tĩnh khi con nhỏ làm đổ đồ hoặc đồng nghiệp làm chậm tiến độ, thường lớn tiếng ngay lập tức rồi sau đó 10 phút lại thấy hối hận và tự trách mình.",
-      "after": "Hoàng luyện thói quen đặt tay lên ngực hít 3 nhịp 4-7-8 trước khi mở lời. Chỉ sau 2 tuần, số lần lớn tiếng giảm hơn 80% và không khí trong gia đình nhẹ nhàng hơn hẳn.",
+      "after": "Hoàng luyện thói quen đặt tay lên ngực hít 3 nhịp 4-7-8 trước khi mở lời. Chỉ sau 2 tuần, số lần lớn tiếng giảm rõ rệt và không khí trong gia đình nhẹ nhàng hơn hẳn.",
       "edge": "Nếu bạn đang trong cơn hoảng loạn (panic attack) mà việc nín thở 7 giây khiến cảm thấy ngộp hơn, hãy đổi sang nhịp thở hộp nhẹ hơn (4-4-4-4) hoặc thở ra dài gấp đôi hít vào (hít 3 giây – thở ra 6 giây).",
       "whenNotToUse": "Các kỹ thuật S.T.O.P và Thở 4-7-8 là công cụ điều tiết căng thẳng đời thường; nếu bạn thường xuyên trải qua cơn hoảng loạn dữ dội, mất kiểm soát hành vi hoặc trầm cảm kéo dài trên 2 tuần, hãy tìm gặp bác sĩ tâm thần hoặc chuyên gia tâm lý lâm sàng.",
       "vnCase": "Trong buổi họp tuần tại công ty công nghệ ở TP.HCM, đồng nghiệp đột ngột đổ lỗi chậm tiến độ cho Lan trước mặt giám đốc. Thay vì phản pháo ngay lúc nhịp tim tăng vọt, Lan hít vào 4 giây – thở ra 6 giây, ghi nhanh 3 mốc gửi file có timestamp vào sổ, rồi nói chậm: 'Để cả nhóm bám sát dữ liệu, mình cùng xem lại mốc bàn giao ngày 12 và chốt cách gỡ nút thắt ngay nhé'. Cuộc họp hạ nhiệt tức thì và Lan giữ trọn uy tín.",

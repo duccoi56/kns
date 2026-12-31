@@ -12,7 +12,6 @@
       if (key && !seen.has(key)) {
         seen.add(key);
         vars.push(key);
-        if (vars.length >= 30) break;
       }
     }
     return vars;
@@ -50,18 +49,19 @@
             <text x="36" y="52">F · Mặt</text><text x="103" y="52">A · Tay</text><text x="170" y="52">S · Nói</text><text x="238" y="52" fill="${sig}">T · Gọi 115</text>
           </g>`);
       case 'choking':
-        return wrap('Sơ đồ sơ cứu hóc dị vật 5 vỗ lưng 5 ép bụng', `
+        return `<svg viewBox="0 0 280 82" class="w-full h-20 rounded-md border" style="background:${bg};border-color:${bdr}" role="img" aria-label="Sơ đồ sơ cứu hóc dị vật 5 vỗ lưng 5 ép bụng">
           <g stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="48" cy="18" r="7"/><path d="M48 25 L56 44"/>
-            <path d="M28 24 L42 30 M37 25 L42 30 L36 32" stroke="${sig}" stroke-width="2"/>
-            <line x1="118" y1="32" x2="152" y2="32" stroke="${muted}" stroke-dasharray="3 3"/><path d="M148 28 L154 32 L148 36" stroke="${muted}"/>
-            <circle cx="206" cy="16" r="7"/><path d="M206 23 V44"/>
-            <path d="M188 34 L203 30 M198 27 L203 30 L199 34" stroke="${sig}" stroke-width="2"/>
+            <circle cx="48" cy="16" r="6.5"/><path d="M48 22.5 L56 40"/>
+            <path d="M28 22 L42 28 M37 23 L42 28 L36 30" stroke="${sig}" stroke-width="2"/>
+            <line x1="118" y1="29" x2="152" y2="29" stroke="${muted}" stroke-dasharray="3 3"/><path d="M148 25 L154 29 L148 33" stroke="${muted}"/>
+            <circle cx="206" cy="14" r="6.5"/><path d="M206 20.5 V40"/>
+            <path d="M188 32 L203 28 M198 25 L203 28 L199 32" stroke="${sig}" stroke-width="2"/>
           </g>
           <g font-size="9" font-weight="700" text-anchor="middle" fill="${muted}">
-            <text x="56" y="54">≥1 tuổi: 5 vỗ lưng</text><text x="210" y="54" fill="${sig}">5 ép bụng (Heimlich)</text>
-            <text x="140" y="63" font-size="8" fill="${ink}">Trẻ &lt;1 tuổi: 5 vỗ lưng + 5 ấn ngực bằng gốc 1 bàn tay (AHA 2025)</text>
-          </g>`);
+            <text x="60" y="52">≥1 tuổi: 5 vỗ lưng</text><text x="206" y="52" fill="${sig}">5 ép bụng (Heimlich)</text>
+            <text x="140" y="65" font-size="8" fill="${ink}">Trẻ &lt;1 tuổi: 5 vỗ lưng + 5 ấn ngực</text>
+            <text x="140" y="76" font-size="8" fill="${ink}">bằng gốc 1 bàn tay (chuẩn AHA 2025)</text>
+          </g></svg>`;
       case 'fire':
         return wrap('Sơ đồ thoát hiểm cúi thấp tránh khói', `
           <g stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round">

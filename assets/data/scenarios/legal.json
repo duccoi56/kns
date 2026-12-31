@@ -1943,7 +1943,7 @@
         "situation": "Bạn đi thuê căn hộ và đồng thời đăng ký thẻ thành viên tại một phòng tập gym. Nhân viên môi giới yêu cầu bạn gửi ảnh chụp 2 mặt CCCD qua Zalo để 'làm tạm hợp đồng nháp', còn ứng dụng phòng gym đòi quyền truy cập Danh bạ, Vị trí 'Luôn luôn' (Always) và Thư viện ảnh toàn bộ trên iPhone mới cho đăng ký. Bạn xử lý thế nào theo tinh thần Luật Bảo vệ Dữ liệu Cá nhân 2025 (91/2025/QH15)?",
         "choices": [
           {
-            "text": "Xác định CCCD, vị trí, sức khỏe là dữ liệu nhạy cảm: chỉ gửi CCCD gắn watermark mục đích + ngày khi ký HĐ; app gym cấp quyền tối thiểu.",
+            "text": "Phân loại đúng (NĐ 356/2025): vị trí, sức khỏe là dữ liệu nhạy cảm; CCCD là dữ liệu cơ bản nhưng rủi ro mạo danh rất cao nên chỉ gửi gắn watermark mục đích + ngày; app gym cấp quyền tối thiểu.",
             "score": 10,
             "reply": "Quá bản lĩnh và chuẩn luật 2025! Watermark mục đích–ngày tháng ngăn ảnh CCCD bị tái sử dụng đi vay nóng/mở tài khoản ảo, còn nguyên tắc cấp quyền tối thiểu khóa chặt rò rỉ dữ liệu trên iPhone.",
             "metrics": {
@@ -2057,7 +2057,7 @@
         "roundLabel": "Vòng 2 · Điều chỉnh phương án"
       },
       "r2_c": {
-        "situation": "Chủ nhà yêu cầu bạn gửi bản chụp CCCD để làm thủ tục đăng ký tạm trú. Bạn vừa muốn hợp tác đúng luật vừa muốn bảo vệ dữ liệu nhạy cảm của mình. Bạn làm thế nào?",
+        "situation": "Chủ nhà yêu cầu bạn gửi bản chụp CCCD để làm thủ tục đăng ký tạm trú. Bạn vừa muốn hợp tác đúng luật vừa muốn bảo vệ dữ liệu cá nhân (tránh rủi ro mạo danh từ ảnh CCCD). Bạn làm thế nào?",
         "choices": [
           {
             "text": "Gửi ảnh CCCD gắn watermark mờ chéo (không che số, mặt) ghi \"Chỉ đăng ký tạm trú tại [Địa chỉ] - ../../2026\" hoặc xuất trình VNeID trực tiếp.",
@@ -2084,7 +2084,7 @@
           {
             "text": "Tiện tay gửi thẳng ảnh chụp 2 mặt CCCD gốc chưa watermark vào nhóm Zalo chung của tòa chung cư 300 cư dân nhờ ban quản lý chuyển hộ.",
             "score": 1,
-            "reply": "Phát tán ảnh CCCD gốc vào nhóm công khai là rủi ro lộ lọt dữ liệu nhạy cảm ở mức cao nhất.",
+            "reply": "Phát tán ảnh CCCD gốc vào nhóm công khai tạo rủi ro lộ lọt dữ liệu định danh và bị mạo danh ở mức cao nhất.",
             "metrics": {
               "eff": 1,
               "rel": 2,

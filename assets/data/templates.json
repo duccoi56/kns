@@ -12,193 +12,225 @@
       "title": "1. Email Đàm phán lương sau khi nhận Offer",
       "tag": "Sự nghiệp · STAR",
       "body": "Tiêu đề: Phản hồi thư mời nhận việc vị trí [Tên vị trí] – [Họ tên]\n\nKính gửi anh/chị [Tên],\n\nCảm ơn anh/chị và công ty đã tin tưởng gửi thư mời nhận việc. Em rất hào hứng với định hướng của nhóm và mong muốn đồng hành lâu dài.\n\nDựa trên [số năm] kinh nghiệm cùng kết quả [nêu 1 thành tựu có số liệu] và mặt bằng thị trường hiện tại, em mong muốn đề xuất điều chỉnh mức lương từ [Mức offer] lên [Mức đề xuất] Gross (hoặc lộ trình xét tăng lương sau 6 tháng gắn KPI rõ ràng).\n\nRất mong nhận được phản hồi của anh/chị. Trân trọng cảm ơn!",
-      "group": "Sự nghiệp & Lương"
+      "group": "Sự nghiệp & Lương",
+      "id": "tpl-01"
     },
     {
       "title": "2. Tin nhắn Từ chối việc ngoài giờ / Quá tải",
       "tag": "Ranh giới · Công việc",
       "body": "Em đã nhận được yêu cầu về [Tên việc]. Hiện trong khung giờ này/tuần này em đang ưu tiên hoàn thành [Việc A] và [Việc B] đúng hạn [Ngày/giờ].\n\nĐể đảm bảo chất lượng tốt nhất, em đề xuất gửi trước phần tóm tắt cốt lõi vào [Thời điểm 1] và hoàn thiện đầy đủ vào [Thời điểm 2], hoặc anh/chị ưu tiên lùi đầu việc nào giúp em để em tập trung xử lý phần này trước ạ?",
-      "group": "Giao tiếp & Ranh giới"
+      "group": "Giao tiếp & Ranh giới",
+      "id": "tpl-02"
     },
     {
       "title": "3. Mẫu góp ý đồng nghiệp theo chuẩn NVC 4 bước",
       "tag": "Giao tiếp · NVC",
       "body": "Chào [Tên], mình muốn trao đổi nhanh một chút để hai bên phối hợp mượt hơn:\n1. [Quan sát]: Trong 2 tuần gần đây, file số liệu thường được gửi vào chiều thứ Hai.\n2. [Cảm xúc]: Mình thấy khá bị động và căng thời gian tổng hợp.\n3. [Nhu cầu]: Vì mình cần ít nhất 3 tiếng kiểm tra chéo trước buổi họp sáng thứ Ba.\n4. [Đề nghị]: Chúng ta có thể thống nhất gửi bản nháp trước 16h thứ Sáu hàng tuần được không?",
-      "group": "Giao tiếp & Ranh giới"
+      "group": "Giao tiếp & Ranh giới",
+      "id": "tpl-03"
     },
     {
       "title": "4. Checklist & Biên bản Bàn giao Phòng trọ (Chống mất cọc)",
       "tag": "Pháp lý · Thuê nhà",
       "body": "BIÊN BẢN HIỆN TRẠNG NHẬN PHÒNG [Số phòng / Địa chỉ] – Ngày [Ngày bàn giao]\n- Bên cho thuê: [Họ tên chủ nhà] · CCCD: [CCCD chủ nhà] · SĐT: [SĐT chủ nhà]\n- Bên thuê: [Họ tên người thuê] · CCCD: [CCCD người thuê] · SĐT: [SĐT người thuê]\n- Thời điểm quay/chụp ảnh hiện trạng: [Giờ, ngày quay chụp] (đã gửi lưu chung qua Zalo/Email hai bên)\n- Chỉ số điện ban đầu: [Chỉ số điện (kWh)] kWh (Đơn giá: [Giá điện đ/kWh] đ/kWh)\n- Chỉ số nước ban đầu: [Chỉ số nước (m³)] m³ (Đơn giá: [Giá nước đ/m³] đ/m³)\n- Tình trạng tường/trần/sàn: [Mô tả vết xước/ố có sẵn + đính kèm video]\n- Thiết bị bàn giao: Điều hòa ([Tình trạng điều hòa]), Bình nóng lạnh ([Tình trạng bình nóng lạnh]), Khóa cửa ([Tình trạng khóa cửa]), Số chìa khóa: [Số chìa khóa]\n- Tiền đặt cọc: [Số tiền cọc (VNĐ)] VNĐ (chuyển khoản ngày [Ngày chuyển cọc]). Điều kiện hoàn cọc: Báo trước [Số ngày báo trước] ngày.\nXác nhận Bên cho thuê & Bên thuê: [Ký tên hoặc xác nhận qua tin nhắn/email]",
-      "group": "Pháp lý & Hợp đồng"
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-04"
     },
     {
       "title": "5. Khung Ghi chép Cuộc họp Chuẩn Cornell",
       "tag": "Học tập · Hiệu suất",
       "body": "CHỦ ĐỀ HỌP: [Chủ đề cuộc họp] | NGÀY: [Ngày họp] | THÀNH PHẦN: [Người tham dự]\n\n=== CỘT TRÁI — HÀNH ĐỘNG & HẠN CHÓT ===\n- [Người phụ trách 1]: [Hành động 1] (Hạn: [Hạn chót 1])\n- [Người phụ trách 2]: [Hành động 2] (Hạn: [Hạn chót 2])\n\n=== CỘT PHẢI — NỘI DUNG TRAO ĐỔI CHÍNH ===\n• Vấn đề trọng tâm: [Tóm tắt vấn đề chính]\n• Phương án thống nhất: [Phương án đã chốt]\n\n=== TÓM TẮT ĐÁY — QUYẾT ĐỊNH CHỐT ===\n1. [Quyết định 1]\n2. [Quyết định 2]",
-      "group": "Học tập & Hiệu suất"
+      "group": "Học tập & Hiệu suất",
+      "id": "tpl-05"
     },
     {
       "title": "6. Mẫu Câu lệnh AI chuẩn R.C.T.F (An toàn dữ liệu)",
       "tag": "Công dân số · AI",
       "body": "[Role]: Đóng vai chuyên gia [Lĩnh vực, VD: nhân sự / tài chính cá nhân].\n[Context]: Mình đang xử lý tình huống [Mô tả bối cảnh đã ẩn danh tên thật & dữ liệu mật].\n[Task]: Hãy phân tích 3 phương án giải quyết kèm ưu/nhược điểm và chỉ ra 2 rủi ro lớn nhất cần tránh.\n[Format]: Trình bày ngắn gọn dưới dạng bảng so sánh và 3 bước hành động cụ thể.",
-      "group": "Gia đình & An toàn số"
+      "group": "Gia đình & An toàn số",
+      "id": "tpl-06"
     },
     {
       "title": "7. Giấy Vay Tiền Dân Sự Chuẩn BLDS 2015",
       "tag": "Pháp lý · Cho vay",
-      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nGIẤY VAY TIỀN\nHôm nay, ngày [Ngày lập giấy], tại [Địa điểm lập giấy], chúng tôi gồm:\n1. Bên cho vay: [Họ tên bên cho vay] · CCCD: [CCCD bên cho vay] · Địa chỉ: [Địa chỉ bên cho vay] · SĐT: [SĐT bên cho vay]\n2. Bên vay: [Họ tên bên vay] · CCCD: [CCCD bên vay] · Địa chỉ: [Địa chỉ bên vay] · SĐT: [SĐT bên vay]\n\nNội dung thỏa thuận:\n- Số tiền vay: [Số tiền bằng số] VNĐ (Bằng chữ: [Số tiền bằng chữ]).\n- Hình thức giao nhận: Chuyển khoản từ TK [STK bên cho vay] sang TK [STK bên vay] với nội dung \"Cho [Họ tên bên vay] vay tiền theo giấy ngày [Ngày lập giấy]\".\n- Lãi suất thỏa thuận: [Mức lãi suất (0% hoặc ≤ 20%/năm)] theo Điều 468 BLDS 2015.\n- Thời hạn hoàn trả: Chậm nhất ngày [Hạn trả nợ].\n- Lãi chậm trả (nếu quá hạn): Áp dụng theo Điều 466 & Điều 468 BLDS 2015 (tối đa 150% lãi suất vay trong hạn đối với nợ gốc quá hạn; nếu là vay không có lãi 0% thì áp dụng lãi suất chậm trả tối đa 10%/năm theo khoản 2 Điều 468 BLDS 2015 khi có yêu cầu).\n- Thông tin bổ sung: Ngày sinh & nơi cấp CCCD của hai bên được đối chiếu theo bản gốc khi ký.\n\nHai bên tự nguyện ký xác nhận (lập thành 02 bản có giá trị như nhau).\nBÊN CHO VAY (Ký, ghi rõ họ tên)        BÊN VAY (Ký, ghi rõ họ tên)",
-      "group": "Pháp lý & Hợp đồng"
+      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nGIẤY VAY TIỀN\nHôm nay, ngày [Ngày lập giấy], tại [Địa điểm lập giấy], chúng tôi gồm:\n1. Bên cho vay: [Họ tên bên cho vay] · CCCD: [CCCD bên cho vay] · Địa chỉ: [Địa chỉ bên cho vay] · SĐT: [SĐT bên cho vay]\n2. Bên vay: [Họ tên bên vay] · CCCD: [CCCD bên vay] · Địa chỉ: [Địa chỉ bên vay] · SĐT: [SĐT bên vay]\n\nNội dung thỏa thuận:\n- Số tiền vay: [Số tiền bằng số] VNĐ (Bằng chữ: [Số tiền bằng chữ]).\n- Hình thức giao nhận: Chuyển khoản từ TK [STK bên cho vay] sang TK [STK bên vay] với nội dung \"Cho [Họ tên bên vay] vay tiền theo giấy ngày [Ngày lập giấy]\".\n- Lãi suất thỏa thuận: [Mức lãi suất (0% hoặc ≤ 20%/năm)] theo Điều 468 BLDS 2015.\n- Thời hạn hoàn trả: Chậm nhất ngày [Hạn trả nợ].\n- Lãi chậm trả (nếu quá hạn): Áp dụng theo Điều 466 & Điều 468 BLDS 2015 (tối đa 150% lãi suất vay trong hạn đối với nợ gốc quá hạn; nếu là vay không có lãi 0% thì áp dụng lãi suất chậm trả tối đa 10%/năm theo khoản 2 Điều 468 BLDS 2015 khi có yêu cầu).\n- Thông tin CCCD chi tiết: Bên cho vay [Ngày sinh · Ngày cấp / Nơi cấp CCCD]; Bên vay [Ngày sinh · Ngày cấp / Nơi cấp CCCD] (đối chiếu bản gốc khi ký).\n\nHai bên tự nguyện ký xác nhận (lập thành 02 bản có giá trị như nhau).\nBÊN CHO VAY (Ký, ghi rõ họ tên)        BÊN VAY (Ký, ghi rõ họ tên)",
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-07"
     },
     {
       "title": "8. Hợp đồng Đặt cọc Mua bán Tài sản (Tóm lược Cốt lõi)",
       "tag": "Pháp lý · Đặt cọc",
       "body": "THỎA THUẬN ĐẶT CỌC MUA BÁN [Loại tài sản (Nhà đất/Ô tô)]\nNgày [Ngày đặt cọc]:\n- Bên đặt cọc (Mua): [Họ tên, CCCD, SĐT bên mua]\n- Bên nhận cọc (Bán): [Họ tên đủ đồng sở hữu/vợ chồng, CCCD, SĐT]\n- Tài sản giao dịch: [Mô tả rõ theo Sổ đỏ / Giấy đăng ký xe]\n- Tổng giá chuyển nhượng: [Tổng giá mua bán] · Tiền đặt cọc: [Số tiền đặt cọc] (chuyển đúng TK chính chủ).\n- Thời hạn ký công chứng chuyển nhượng: Trong vòng [Số ngày chờ công chứng] ngày (chậm nhất [Ngày hẹn công chứng]).\n- Điều khoản phạt cọc (Điều 328 BLDS 2015): Bên mua bỏ cọc mất cọc; bên bán từ chối bán hoặc tài sản bị tranh chấp/quy hoạch không sang tên được phải trả lại cọc + bồi thường tương đương [Tỷ lệ phạt cọc (100%)] tiền cọc.\n(Lưu ý: Với tiền cọc nhà đất lớn, ưu tiên ký công chứng tại Văn phòng công chứng).",
-      "group": "Pháp lý & Hợp đồng"
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-08"
     },
     {
       "title": "9. Email Managing Up — Đồng bộ Ưu tiên khi Nhận Việc mới",
       "tag": "Sự nghiệp · Managing Up",
       "body": "Tiêu đề: Đồng bộ thứ tự ưu tiên tuần này: [Dự án đang làm] & [Yêu cầu mới]\n\nChào anh/chị [Tên quản lý],\n\nEm đã nắm rõ yêu cầu mới về [Yêu cầu mới] (cần cho [Mục tiêu / cuộc họp]). Hiện tại quỹ thời gian đến hết Thứ Sáu của em đang dành cho [Dự án đang làm] (hạn [Hạn dự án đang làm]).\n\nĐể đảm bảo chất lượng tốt nhất, em đề xuất 2 phương án:\n- Phương án 1 (Khuyến nghị): Ưu tiên hoàn thành trọn vẹn [Yêu cầu mới] trước [Hạn yêu cầu mới] và dời hạn bản đầy đủ của [Dự án đang làm] sang [Hạn mới dự án đang làm].\n- Phương án 2: Giữ nguyên tiến độ [Dự án đang làm] và gửi bản tóm tắt số liệu cốt lõi của [Yêu cầu mới] trước.\n\nAnh/chị xác nhận giúp em phương án phù hợp nhất để em triển khai ngay nhé ạ!",
-      "group": "Sự nghiệp & Lương"
+      "group": "Sự nghiệp & Lương",
+      "id": "tpl-09"
     },
     {
       "title": "10. Hợp đồng Dịch vụ Freelance 1 Trang (Chống Scope Creep)",
       "tag": "Freelancer · Hợp đồng",
-      "body": "THỎA THUẬN CUNG CẤP DỊCH VỤ DỰ ÁN: [Tên dự án]\n1. Phạm vi bàn giao (Scope): [Liệt kê 3–4 đầu ra cụ thể].\n2. Số vòng chỉnh sửa: Tối đa [Số vòng sửa miễn phí (VD: 02)] vòng chỉnh sửa trong phạm vi ban đầu. Mọi yêu cầu mới ngoài danh mục trên sẽ được báo giá và tính thời gian riêng.\n3. Tiến độ & Thanh toán: Tổng phí [Tổng giá trị hợp đồng] VNĐ (đã/chưa gồm khấu trừ thuế TNCN 10% tại nguồn — áp dụng với khoản chi trả từ 5 triệu đồng/lần trở lên theo khoản 2 Điều 50 Luật Thuế TNCN 109/2025/QH15 từ 01/07/2026).\n   - Đợt 1: Tạm ứng 50% ([Số tiền đợt 1]) để khóa lịch bắt đầu.\n   - Đợt 2: Thanh toán 50% còn lại ([Số tiền đợt 2]) trong vòng 05 ngày làm việc sau khi duyệt bản xem trước; bàn giao trọn bộ file gốc ngay khi hoàn tất thanh toán.\n4. Chứng từ thuế: Bên thuê cung cấp Chứng từ khấu trừ thuế TNCN điện tử (nếu có khấu trừ 10%).\n5. Bảo mật (NDA) & Sở hữu trí tuệ (IP): Hai bên bảo mật thông tin dự án; quyền sở hữu trí tuệ sản phẩm chỉ chuyển giao cho Bên thuê sau khi thanh toán đủ 100%.\n6. Hủy ngang: Nếu Bên thuê dừng dự án giữa chừng, khoản tạm ứng đợt 1 không hoàn lại để bù chi phí công việc đã thực hiện.",
-      "group": "Pháp lý & Hợp đồng"
+      "body": "THỎA THUẬN CUNG CẤP DỊCH VỤ DỰ ÁN: [Tên dự án]\n1. Phạm vi bàn giao (Scope): [Liệt kê 3–4 đầu ra cụ thể].\n2. Số vòng chỉnh sửa: Tối đa [Số vòng sửa miễn phí (VD: 02)] vòng chỉnh sửa trong phạm vi ban đầu. Mọi yêu cầu mới ngoài danh mục trên sẽ được báo giá và tính thời gian riêng.\n3. Tiến độ & Thanh toán: Tổng phí [Tổng giá trị hợp đồng] VNĐ (đã/chưa gồm khấu trừ thuế TNCN 10% tại nguồn — áp dụng với khoản chi trả từ 5 triệu đồng/lần trở lên theo khoản 2 Điều 50 Nghị định 253/2026/NĐ-CP từ 01/07/2026).\n   - Đợt 1: Tạm ứng 50% ([Số tiền đợt 1]) để khóa lịch bắt đầu.\n   - Đợt 2: Thanh toán 50% còn lại ([Số tiền đợt 2]) trong vòng 05 ngày làm việc sau khi duyệt bản xem trước; bàn giao trọn bộ file gốc ngay khi hoàn tất thanh toán.\n4. Chứng từ thuế: Bên thuê cung cấp Chứng từ khấu trừ thuế TNCN điện tử (nếu có khấu trừ 10%).\n5. Bảo mật (NDA) & Sở hữu trí tuệ (IP): Hai bên bảo mật thông tin dự án; quyền sở hữu trí tuệ sản phẩm chỉ chuyển giao cho Bên thuê sau khi thanh toán đủ 100%.\n6. Hủy ngang: Nếu Bên thuê dừng dự án giữa chừng, khoản tạm ứng đợt 1 không hoàn lại để bù chi phí công việc đã thực hiện. Nếu Bên cung cấp buộc phải dừng dự án mà không do lỗi của Bên thuê, Bên cung cấp hoàn trả phần tạm ứng tương ứng khối lượng chưa thực hiện và bàn giao phần công việc đã hoàn thành.",
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-10"
     },
     {
       "title": "11. Email Nhắc Thanh toán Quá hạn Lịch sự (Freelancer)",
       "tag": "Freelancer · Công nợ",
       "body": "Tiêu đề: Nhắc lịch thanh toán Đợt 2 dự án [Tên dự án] – [Tên của bạn]\n\nChào anh/chị [Tên khách hàng],\n\nCảm ơn anh/chị đã phối hợp hoàn thiện dự án [Tên dự án]. Theo thỏa thuận ngày [Ngày ký thỏa thuận], khoản thanh toán Đợt 2 trị giá [Số tiền đợt 2] VNĐ có hạn hoàn tất vào ngày [Ngày đến hạn thanh toán] (đã quá [Số ngày quá hạn] ngày).\n\nEm gửi lại thông tin chuyển khoản [STK – Ngân hàng – Chủ TK] để anh/chị tiện chuyển bộ phận kế toán xử lý trong tuần này (trước [Ngày mong muốn nhận]). Sau khi nhận thanh toán, em sẽ gửi ngay bộ file gốc hoàn chỉnh ạ.\n\nCảm ơn anh/chị rất nhiều!",
-      "group": "Tài chính & Nợ"
+      "group": "Tài chính & Nợ",
+      "id": "tpl-11"
     },
     {
       "title": "12. Checklist 7 Điểm Rà soát Hợp đồng Bảo hiểm (21 Ngày)",
       "tag": "Tài chính · Bảo hiểm",
-      "body": "CHECKLIST KIỂM TRA HỢP ĐỒNG BẢO HIỂM TRONG 21 NGÀY CÂN NHẮC:\n☐ 1. Tổng phí năm có nằm trong ngưỡng an toàn ≤ 8–10% thu nhập năm không?\n☐ 2. Người được bảo hiểm chính có đúng là Người trụ cột tạo thu nhập không?\n☐ 3. Toàn bộ tiền sử bệnh cũ/khám chữa bệnh đã được kê khai trung thực 100% chưa?\n☐ 4. Đã xem cột Giá trị hoàn lại ở mức lãi suất thấp/đảm bảo (năm thứ 3, 5, 10) chưa?\n☐ 5. Đã đọc kỹ trang Điều khoản Loại trừ và Thời gian chờ (30 ngày / 90 ngày) chưa?\n☐ 6. Đã ghi nhớ hạn cuối của 21 ngày kể từ ngày ký nhận hợp đồng để quyền hủy nhận lại 100% phí còn hiệu lực?\n☐ 7. Đã kiểm tra chính xác mục Người thụ hưởng (họ tên, CCCD, tỷ lệ %) để tránh tranh chấp thừa kế chưa?",
-      "group": "Tài chính & Nợ"
+      "body": "CHECKLIST KIỂM TRA HỢP ĐỒNG BẢO HIỂM TRONG 21 NGÀY CÂN NHẮC:\n☐ 1. Tổng phí năm có nằm trong ngưỡng an toàn ≤ 8–10% thu nhập năm không?\n☐ 2. Người được bảo hiểm chính có đúng là Người trụ cột tạo thu nhập không?\n☐ 3. Toàn bộ tiền sử bệnh cũ/khám chữa bệnh đã được kê khai trung thực 100% chưa?\n☐ 4. Đã xem cột Giá trị hoàn lại ở mức lãi suất thấp/đảm bảo (năm thứ 3, 5, 10) chưa?\n☐ 5. Đã đọc kỹ trang Điều khoản Loại trừ và Thời gian chờ (30 ngày / 90 ngày) chưa?\n☐ 6. Đã ghi nhớ hạn cuối của 21 ngày kể từ ngày ký nhận hợp đồng để quyền hủy hoàn lại phí đã đóng (trừ chi phí khám sức khỏe hợp lý nếu có theo Điều 35 Luật KDBH 2022) còn hiệu lực?\n☐ 7. Đã kiểm tra chính xác mục Người thụ hưởng (họ tên, CCCD, tỷ lệ %) để tránh tranh chấp thừa kế chưa?",
+      "group": "Tài chính & Nợ",
+      "id": "tpl-12"
     },
     {
       "title": "13. Email Giao việc Chuẩn 5 Rõ (Delegation)",
       "tag": "Quản lý · Giao việc",
       "body": "Tiêu đề: [Giao việc] Phụ trách [Tên đầu việc] – Hạn [DD/MM]\n\nChào [Tên],\n\nAnh/chị giao em phụ trách [Đầu việc X] vì mục tiêu [Bối cảnh/tác động].\n1. Tiêu chuẩn đầu ra (Definition of Done): [3 tiêu chí đo được].\n2. Quyền tự chủ: Em được chủ động quyết định trong phạm vi [ngân sách/quy trình]; chỉ cần báo khi vượt [ngưỡng].\n3. Mốc kiểm tra: Gửi bản nháp 30% vào [giờ/ngày] để anh/chị và em rà hướng sớm; bản hoàn chỉnh nộp lúc [giờ/ngày].\n\nEm xem qua rồi nhắn lại trong hôm nay nếu cần làm rõ hoặc cần hỗ trợ nguồn lực nhé!",
-      "group": "Giao tiếp & Ranh giới"
+      "group": "Giao tiếp & Ranh giới",
+      "id": "tpl-13"
     },
     {
       "title": "14. Biên bản Tổng kết Họp 1 Trang (Chuẩn BLUF + W-W-W)",
       "tag": "Hiệu suất · Cuộc họp",
       "body": "TÓM TẮT CUỘC HỌP: [Tên cuộc họp] · Ngày [Ngày họp]\n1. KẾT LUẬN & QUYẾT ĐỊNH CHỐT (BLUF):\n   - Quyết định 1: [Quyết định 1]\n   - Quyết định 2: [Quyết định 2]\n2. BẢNG HÀNH ĐỘNG (W-W-W):\n   - [Người phụ trách 1] | [Đầu ra 1] | [Hạn chót 1]\n   - [Người phụ trách 2] | [Đầu ra 2] | [Hạn chót 2]\n3. ĐIỂM CẦN THEO DÕI / CHƯA CHỐT: [Vấn đề tồn đọng cần theo dõi]",
-      "group": "Học tập & Hiệu suất"
+      "group": "Học tập & Hiệu suất",
+      "id": "tpl-14"
     },
     {
       "title": "15. Khung Thuyết trình Data Storytelling (8 Slide)",
       "tag": "Giao tiếp · Thuyết trình",
       "body": "CẤU TRÚC 8 SLIDE THUYẾT TRÌNH SẮC BÉN (10 PHÚT NÓI + 5 PHÚT Q&A):\n- Slide 1 (Bìa): Tên đề xuất + 1 dòng Kết luận chính.\n- Slide 2 (Tóm tắt BLUF): Quyết định cần duyệt ngay hôm nay & 3 lý do số liệu.\n- Slide 3 (Bối cảnh – S): Hiện trạng hai bên cùng đồng thuận.\n- Slide 4 (Vấn đề – C): Biểu đồ 1 điểm nhấn chỉ ra nút thắt/cơ hội.\n- Slide 5–6 (Giải pháp – A): Phương án đề xuất + So sánh 2 lựa chọn (chi phí/lợi ích).\n- Slide 7 (Kế hoạch & Rủi ro): Mốc triển khai 30-60-90 ngày + Rào chắn rủi ro.\n- Slide 8 (Chốt quyết định): W-W-W hành động ngay (+ Phụ lục số liệu chi tiết phía sau).",
-      "group": "Giao tiếp & Ranh giới"
+      "group": "Giao tiếp & Ranh giới",
+      "id": "tpl-15"
     },
     {
       "title": "16. Checklist An toàn Cháy nổ Chung cư & Nhà ống",
       "tag": "Sinh tồn · PCCC",
       "body": "CHECKLIST AN TOÀN CHÁY NỔ GIA ĐÌNH (RÀ SOÁT 6 THÁNG/LẦN):\n☐ 1. Cả nhà (kể cả trẻ em/ông bà) đều biết vị trí cầu thang bộ thoát hiểm & lối thoát thứ 2 (ban công/chuồng cọp có cửa mở).\n☐ 2. Không sạc xe điện qua đêm không người trông và không để xe chắn cửa ra vào tầng 1.\n☐ 3. Ổ cắm công suất lớn (bếp từ, ấm siêu tốc, lò vi sóng) cắm riêng, không dùng chung ổ nối dài rẻ tiền.\n☐ 4. Đã trang bị: 01 bình chữa cháy mini (kiểm tra kim đồng hồ áp suất ở vạch xanh), mặt nạ lọc khói cho từng người, đèn pin & đầu báo khói.\n☐ 5. Đã lưu số 114 & hướng dẫn cả nhà quy tắc: Mu bàn tay thử cửa → Khăn ẩm cúi sát sàn → Cấm thang máy.",
-      "group": "Gia đình & An toàn số"
+      "group": "Gia đình & An toàn số",
+      "id": "tpl-16"
     },
     {
       "title": "17. Bản Cam kết An toàn Số cho Trẻ em & Gia đình",
       "tag": "Công dân số · Gia đình",
       "body": "QUY ƯỚC SỬ DỤNG INTERNET AN TOÀN CỦA GIA ĐÌNH\n1. Khung giờ & Không gian: Dùng thiết bị tại phòng sinh hoạt chung; sạc toàn bộ điện thoại/iPad ngoài phòng ngủ trước [21h00].\n2. Bảo mật thông tin: Không gửi ảnh cá nhân, địa chỉ nhà, tên trường lớp hay mật khẩu cho bất kỳ ai trên mạng; không bấm link nhận quà/nạp game miễn phí.\n3. Đồng hành không phán xét: Khi gặp tin nhắn lạ, nội dung gây sợ hãi hoặc người lạ đe dọa/xin gặp mặt, con chụp màn hình và báo bố mẹ ngay — bố mẹ cam kết lắng nghe và cùng xử lý, không mắng phạt.\n4. Phụ huynh làm gương: Bố mẹ không đăng công khai ảnh trường lớp của con và không xem điện thoại trong bữa cơm.",
-      "group": "Gia đình & An toàn số"
+      "group": "Gia đình & An toàn số",
+      "id": "tpl-17"
     },
     {
       "title": "18. Mẫu Yêu cầu Xóa Dữ liệu Cá nhân (Luật 91/2025/QH15)",
       "tag": "Pháp lý · Quyền riêng tư",
-      "body": "Tiêu đề: Yêu cầu rút lại sự đồng ý và xóa dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15)\n\nKính gửi: Bộ phận Bảo vệ dữ liệu cá nhân / CSKH [Tên Công ty],\n\nTôi là [Họ tên], SĐT [Số điện thoại], Email [Email]. Căn cứ Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) do Quốc hội ban hành, tôi chính thức rút lại sự đồng ý đối với việc xử lý dữ liệu cá nhân của tôi cho mục đích quảng cáo/tiếp thị và yêu cầu Quý công ty:\n1. Ngừng toàn bộ cuộc gọi, tin nhắn, email quảng cáo tới thông tin liên hệ trên.\n2. Xóa dữ liệu cá nhân của tôi không còn cần thiết cho nghĩa vụ pháp lý trong thời hạn quy định.\n\nĐể xác thực chủ thể dữ liệu, tôi đính kèm/cung cấp thông tin tài khoản đăng ký: [Số điện thoại / Mã khách hàng].\nĐề nghị Quý công ty xử lý và phản hồi xác nhận bằng văn bản qua email này trong thời hạn luật định (phản hồi tiếp nhận trong 02 ngày làm việc, hoàn tất trong 20 ngày — gia hạn tối đa 01 lần không quá 20 ngày nếu có lý do hợp lý theo khoản 4 Điều 5 NĐ 356/2025/NĐ-CP) (tối đa 20 ngày đối với yêu cầu xóa dữ liệu, hoặc 30 ngày nếu cần phối hợp bên thứ ba, theo Nghị định 356/2025/NĐ-CP hướng dẫn Luật 91/2025/QH15). Trân trọng cảm ơn!",
-      "group": "Pháp lý & Hợp đồng"
+      "body": "Tiêu đề: Yêu cầu rút lại sự đồng ý và xóa dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15)\n\nKính gửi: Bộ phận Bảo vệ dữ liệu cá nhân / CSKH [Tên Công ty],\n\nTôi là [Họ tên], SĐT [Số điện thoại], Email [Email]. Căn cứ Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15) do Quốc hội ban hành, tôi chính thức rút lại sự đồng ý đối với việc xử lý dữ liệu cá nhân của tôi cho mục đích quảng cáo/tiếp thị và yêu cầu Quý công ty:\n1. Ngừng toàn bộ cuộc gọi, tin nhắn, email quảng cáo tới thông tin liên hệ trên.\n2. Xóa dữ liệu cá nhân của tôi không còn cần thiết cho nghĩa vụ pháp lý trong thời hạn quy định.\n\nĐể xác thực chủ thể dữ liệu, tôi đính kèm/cung cấp thông tin tài khoản đăng ký: [Số điện thoại / Mã khách hàng].\nĐề nghị Quý công ty xử lý và phản hồi xác nhận bằng văn bản qua email này trong thời hạn luật định (phản hồi tiếp nhận trong 02 ngày làm việc; hoàn tất xóa dữ liệu trong 20 ngày, hoặc tối đa 30 ngày nếu cần phối hợp bên xử lý/bên thứ ba theo Nghị định 356/2025/NĐ-CP hướng dẫn Luật 91/2025/QH15). Trân trọng cảm ơn!",
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-18"
     },
     {
       "title": "19. Đơn Đề nghị Chốt sổ BHXH & Cấp Chứng từ Nghỉ việc",
       "tag": "Pháp lý · Lao động",
       "body": "Tiêu đề: Đề nghị hoàn tất thủ tục chốt sổ BHXH và chứng từ thuế khi chấm dứt HĐLĐ\n\nKính gửi Phòng Nhân sự Công ty [Tên công ty],\n\nTheo Thông báo/Thỏa thuận chấm dứt HĐLĐ đúng luật có hiệu lực từ ngày [DD/MM/YYYY], tôi kính đề nghị Quý công ty hoàn tất và bàn giao đầy đủ trong vòng 14 ngày làm việc (tối đa không quá 30 ngày trong trường hợp đặc biệt theo Điều 48 BLLĐ 2019) các giấy tờ sau:\n1. Quyết định chấm dứt HĐLĐ.\n2. Xác nhận hoàn tất chốt sổ BHXH/BHTN (cập nhật đủ tháng trên VssID).\n3. Chứng từ khấu trừ thuế TNCN điện tử của thời gian làm việc trong năm.\n\nTrân trọng cảm ơn sự hỗ trợ của Quý công ty!",
-      "group": "Pháp lý & Hợp đồng"
+      "group": "Pháp lý & Hợp đồng",
+      "id": "tpl-19"
     },
     {
       "title": "20. Hồ sơ Y tế & Thuốc Khẩn cấp Gia đình (Dán Tủ lạnh)",
       "tag": "Sức khỏe · Gia đình",
       "body": "HỒ SƠ Y TẾ KHẨN CẤP GIA ĐÌNH (ĐƯA NGAY CHO BÁC SĨ 115 KHI CẦN)\n- Họ tên: [Họ tên thành viên] · Năm sinh: [Năm sinh] · Nhóm máu: [Nhóm máu]\n- Mã thẻ BHYT: [Mã thẻ BHYT] · Nơi ĐKKCB ban đầu: [Bệnh viện ĐKKCB ban đầu]\n- Bệnh nền: [Danh sách bệnh nền (Huyết áp/Tiểu đường/Tim mạch...)]\n- Dị ứng thuốc / thức ăn: [Dị ứng thuốc hoặc thức ăn]\n- Thuốc đang uống hàng ngày (LƯU Ý ĐẶC BIỆT THUỐC CHỐNG ĐÔNG MÁU): [Tên thuốc + Liều lượng]\n- Người liên hệ khẩn cấp (ICE 1 & ICE 2): [Họ tên & SĐT liên hệ khẩn cấp]\n- Địa chỉ nhà & BV Cấp cứu/Đột quỵ gần nhất: [Số nhà, ngõ, phường] · [Tên bệnh viện]",
-      "group": "Gia đình & An toàn số"
+      "group": "Gia đình & An toàn số",
+      "id": "tpl-20"
     },
     {
       "title": "21. Kế hoạch 30–60–90 Ngày Nhận việc Mới",
       "tag": "Sự nghiệp · Thử việc",
       "body": "KẾ HOẠCH 30–60–90 NGÀY CHO VỊ TRÍ [TÊN VỊ TRÍ]\n- 30 ngày đầu (Học & Hiểu): Nắm rõ sản phẩm, quy trình, KPI của sếp (Managing Up), gặp gỡ 1-1 các đồng nghiệp liên quan và hoàn thành 1–2 \"chiến thắng nhỏ\" sớm.\n- 60 ngày tiếp (Đóng góp độc lập): Chủ động vận hành trọn vẹn các đầu việc chính, đề xuất 1 cải tiến quy trình nhỏ có đo lường, xin phản hồi giữa kỳ từ quản lý.\n- 90 ngày (Tạo tác động): Hoàn thành vượt mức KPI thử việc, chốt kế hoạch mục tiêu 6 tháng tiếp theo gắn lộ trình phát triển.",
-      "group": "Sự nghiệp & Lương"
+      "group": "Sự nghiệp & Lương",
+      "id": "tpl-21"
     },
     {
       "title": "22. Thỏa thuận Quỹ Chung – Quỹ Riêng Gia đình (Mô hình 3 Quỹ)",
       "tag": "Tài chính · Gia đình",
       "body": "THỎA THUẬN QUẢN TRỊ TÀI CHÍNH GIA ĐÌNH (RÀ SOÁT 6 THÁNG/LẦN)\n1. Tỷ lệ đóng góp Quỹ Chung: Theo tỷ lệ thu nhập ([Tỷ lệ đóng góp Vợ/Chồng]) vào ngày [Ngày chuyển quỹ hàng tháng] hàng tháng.\n2. Phạm vi Quỹ Chung & Quỹ Tích lũy / Mục tiêu chung: Quỹ Chung chi sinh hoạt gia đình (nhà, điện nước, ăn uống, học phí con, BHYT); Quỹ Tích lũy / Mục tiêu chung dành cho Quỹ khẩn cấp 6–12 tháng, đầu tư và hiếu hỉ hai bên.\n3. Quỹ Riêng cá nhân: Mỗi người giữ [Mức quỹ riêng/tháng] tự do chi tiêu cá nhân/sở thích không cần giải trình.\n4. Ngưỡng hội ý: Mọi khoản chi hoặc cho vay vượt quá [Ngưỡng tiền cần hội ý] đều trao đổi thống nhất giữa hai vợ chồng trước khi quyết định.",
-      "group": "Tài chính & Nợ"
+      "group": "Tài chính & Nợ",
+      "id": "tpl-22"
     },
     {
       "title": "23. Báo cáo Tự đánh giá Hiệu suất cuối Quý (STAR + BLUF)",
       "tag": "Sự nghiệp · Đánh giá",
       "body": "TỰ ĐÁNH GIÁ HIỆU SUẤT QUÝ [Quý/Năm] – [Họ tên]\n1. KẾT QUẢ NỔI BẬT NHẤT (CÓ SỐ LIỆU):\n   - [Dự án 1]: Đạt [Kết quả số liệu dự án 1] so với mục tiêu [Mục tiêu ban đầu].\n   - [Dự án 2]: [Kết quả số liệu dự án 2]\n2. ĐIỂM CẦN CẢI THIỆN & KẾ HOẠCH KHẮC PHỤC:\n   - [1 điểm hạn chế cụ thể] → Hành động cải thiện: [Kế hoạch cải thiện quý tới].\n3. MỤC TIÊU QUÝ TỚI & HỖ TRỢ CẦN TỪ QUẢN LÝ: [Mục tiêu & đề xuất hỗ trợ]",
-      "group": "Sự nghiệp & Lương"
+      "group": "Sự nghiệp & Lương",
+      "id": "tpl-23"
     },
     {
       "title": "24. Bảng Đọc Tổng hợp Đa nguồn (Syntopical Matrix)",
       "tag": "Học tập · Nghiên cứu",
       "body": "TỔNG HỢP ĐA NGUỒN — CHỦ ĐỀ: [Câu hỏi trung tâm]\n- Nguồn 1 (Chính thống/Luật): [Tên nguồn 1 + Năm]\n- Nguồn 2 (Sách/Chuyên gia): [Tên nguồn 2 + Năm]\n- Nguồn 3 (Phản biện/Thực tế VN): [Tên nguồn 3 + Năm]\n\n1. ĐIỂM CÁC NGUỒN ĐỒNG THUẬN CAO: [3 nguyên tắc cốt lõi]\n2. ĐIỂM KHÁC BIỆT / PHỤ THUỘC BỐI CẢNH: [2 điểm tranh luận]\n3. KẾT LUẬN ĐỘC LẬP & 1 HÀNH ĐỘNG ÁP DỤNG CỦA TÔI: [Kết luận & hành động áp dụng]",
-      "group": "Học tập & Hiệu suất"
+      "group": "Học tập & Hiệu suất",
+      "id": "tpl-24"
     },
     {
       "title": "25. Đơn xin nghỉ việc đúng luật (BLLĐ 2019)",
       "tag": "Pháp lý · BLLĐ 2019",
       "group": "Pháp lý & Hợp đồng",
-      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nĐƠN XIN CHẤM DỨT HỢP ĐỒNG LAO ĐỘNG\n\nKính gửi: Ban Giám đốc & Phòng Nhân sự Công ty [Tên công ty]\nTôi tên là: [Họ tên] · Chức danh: [Chức danh] · Bộ phận: [Phòng ban]\nEmail: [Email] · SĐT: [SĐT]\n\nCăn cứ Điều 35 Bộ luật Lao động 2019 về quyền đơn phương chấm dứt hợp đồng lao động của người lao động, tôi làm đơn này xin thông báo trước [Số ngày báo trước (03, 30 hoặc 45 ngày)] về việc chấm dứt Hợp đồng lao động số [Số HĐLĐ].\n(Lưu ý: Báo trước 45 ngày với HĐ không xác định thời hạn, 30 ngày với HĐ 12–36 tháng, 03 ngày làm việc với HĐ <12 tháng; trường hợp đặc thù báo trước dài hơn hoặc miễn báo trước theo khoản 2 Điều 35 BLLĐ 2019.)\n\nNgày làm việc cuối cùng dự kiến: [Ngày làm việc cuối cùng].\nTrong thời gian báo trước, tôi cam kết hoàn tất bàn giao đầy đủ công việc, hồ sơ và tài sản cho người tiếp nhận theo biên bản.\n\nKính đề nghị Công ty hỗ trợ giải quyết các quyền lợi theo quy định (tiền lương, ngày phép năm chưa nghỉ, quyết định chấm dứt HĐLĐ và chốt sổ BHXH đúng thời hạn 14 ngày làm việc (tối đa 30 ngày với trường hợp đặc biệt theo Điều 48 BLLĐ 2019) kể từ ngày chấm dứt).\n\nXin chân thành cảm ơn Công ty đã đồng hành và tạo cơ hội trong thời gian qua.\n(Lưu ý pháp lý: Báo trước ít nhất 45 ngày với HĐLĐ không xác định thời hạn, 30 ngày với HĐLĐ 12–36 tháng, hoặc 03 ngày làm việc với HĐLĐ dưới 12 tháng theo Điều 35 BLLĐ 2019; nộp hồ sơ hưởng BHTN trong vòng 03 tháng kể từ ngày chấm dứt HĐLĐ.)\n\nNgày [Ngày viết đơn] – Người làm đơn: [Họ tên]"
+      "body": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\n\nĐƠN XIN CHẤM DỨT HỢP ĐỒNG LAO ĐỘNG\n\nKính gửi: Ban Giám đốc & Phòng Nhân sự Công ty [Tên công ty]\nTôi tên là: [Họ tên] · Chức danh: [Chức danh] · Bộ phận: [Phòng ban]\nEmail: [Email] · SĐT: [SĐT]\n\nCăn cứ Điều 35 Bộ luật Lao động 2019 về quyền đơn phương chấm dứt hợp đồng lao động của người lao động, tôi làm đơn này xin thông báo trước [Số ngày báo trước (03, 30 hoặc 45 ngày)] về việc chấm dứt Hợp đồng lao động số [Số HĐLĐ].\n\nNgày làm việc cuối cùng dự kiến: [Ngày làm việc cuối cùng].\nTrong thời gian báo trước, tôi cam kết hoàn tất bàn giao đầy đủ công việc, hồ sơ và tài sản cho người tiếp nhận theo biên bản.\n\nKính đề nghị Công ty hỗ trợ giải quyết các quyền lợi theo quy định (tiền lương, ngày phép năm chưa nghỉ, quyết định chấm dứt HĐLĐ và chốt sổ BHXH đúng thời hạn 14 ngày làm việc (tối đa 30 ngày với trường hợp đặc biệt theo Điều 48 BLLĐ 2019) kể từ ngày chấm dứt).\n\nXin chân thành cảm ơn Công ty đã đồng hành và tạo cơ hội trong thời gian qua.\n\n[GHI CHÚ THAM KHẢO — XÓA DÒNG NÀY TRƯỚC KHI GỬI HR: Báo trước ít nhất 45 ngày với HĐ không xác định thời hạn, 30 ngày với HĐ 12–36 tháng, 03 ngày làm việc với HĐ dưới 12 tháng theo Điều 35 BLLĐ 2019; nộp hồ sơ hưởng BHTN trong vòng 03 tháng kể từ ngày chấm dứt HĐLĐ.]\n\nNgày [Ngày viết đơn] – Người làm đơn: [Họ tên]",
+      "id": "tpl-25"
     },
     {
       "title": "26. Đơn khiếu nại Quyền Người tiêu dùng / Sàn TMĐT",
       "tag": "Người tiêu dùng · 2023",
       "group": "Pháp lý & Hợp đồng",
-      "body": "Tiêu đề: YÊU CẦU GIẢI QUYẾT KHIẾU NẠI – Đơn hàng #[Mã đơn hàng] – [Tên sản phẩm]\n\nKính gửi: Bộ phận Bảo vệ Người mua [Tên sàn TMĐT / Doanh nghiệp]\nNgười khiếu nại: [Họ tên] · SĐT: [SĐT] · Email: [Email]\n\n1. Thông tin giao dịch:\n- Mã đơn hàng: #[Mã đơn hàng] · Ngày đặt: [Ngày đặt] · Giá trị: [Số tiền] VNĐ\n- Cửa hàng / Người bán: [Tên shop]\n\n2. Nội dung khuyết tật / vi phạm:\n- Khi nhận hàng, sản phẩm gặp lỗi: [Mô tả lỗi cụ thể].\n- Tôi đã liên hệ cửa hàng nhưng chưa được giải quyết thỏa đáng.\n\n3. Bằng chứng đính kèm:\n- Video quay liền mạch mở kiện hàng (rõ mã vận đơn) · Ảnh chụp lỗi · Hóa đơn điện tử · Lịch sử chat.\n\n4. Đề nghị giải quyết:\nCăn cứ Luật Bảo vệ quyền lợi người tiêu dùng 2023, tôi đề nghị quý đơn vị hỗ trợ [Yêu cầu hoàn tiền / đổi mới] trong vòng 48 giờ làm việc. Nếu không nhận được phản hồi thỏa đáng, tôi sẽ chuyển hồ sơ tới Tổng đài 1800.6838 / Ủy ban Cạnh tranh Quốc gia.\n\nTrân trọng, [Họ tên]"
+      "body": "Tiêu đề: YÊU CẦU GIẢI QUYẾT KHIẾU NẠI – Đơn hàng #[Mã đơn hàng] – [Tên sản phẩm]\n\nKính gửi: Bộ phận Bảo vệ Người mua [Tên sàn TMĐT / Doanh nghiệp]\nNgười khiếu nại: [Họ tên] · SĐT: [SĐT] · Email: [Email]\n\n1. Thông tin giao dịch:\n- Mã đơn hàng: #[Mã đơn hàng] · Ngày đặt: [Ngày đặt] · Giá trị: [Số tiền] VNĐ\n- Cửa hàng / Người bán: [Tên shop]\n\n2. Nội dung khuyết tật / vi phạm:\n- Khi nhận hàng, sản phẩm gặp lỗi: [Mô tả lỗi cụ thể].\n- Tôi đã liên hệ cửa hàng nhưng chưa được giải quyết thỏa đáng.\n\n3. Bằng chứng đính kèm:\n- Video quay liền mạch mở kiện hàng (rõ mã vận đơn) · Ảnh chụp lỗi · Hóa đơn điện tử · Lịch sử chat.\n\n4. Đề nghị giải quyết:\nCăn cứ Luật Bảo vệ quyền lợi người tiêu dùng 2023, tôi đề nghị quý đơn vị hỗ trợ [Yêu cầu hoàn tiền / đổi mới] trong vòng 48 giờ làm việc. Nếu không nhận được phản hồi thỏa đáng, tôi sẽ chuyển hồ sơ tới Tổng đài 1800.6838 / Ủy ban Cạnh tranh Quốc gia.\n\nTrân trọng, [Họ tên]",
+      "id": "tpl-26"
     },
     {
       "title": "27. Bảng Kế hoạch Thoát nợ Tuyết lở / Cầu tuyết 12 tháng",
       "tag": "Tài chính · Thoát nợ",
       "group": "Tài chính & Nợ",
-      "body": "KẾ HOẠCH THOÁT NỢ 12 THÁNG – [Họ tên]\nNguyên tắc: Ngừng phát sinh nợ tiêu dùng mới · Đóng tối thiểu tất cả khoản · Dồn 100% tiền dư vào 1 mục tiêu duy nhất.\n\n1. BẢNG LIỆT KÊ TOÀN BỘ KHOẢN NỢ HIỆN TẠI:\n- Khoản 1 (Ưu tiên #1): [Tên khoản nợ 1] · Dư nợ: [Dư nợ khoản 1] · Lãi/năm: [Lãi suất 1 (%)] · Tối thiểu/tháng: [Trả tối thiểu 1]\n- Khoản 2: [Tên khoản nợ 2] · Dư nợ: [Dư nợ khoản 2] · Lãi/năm: [Lãi suất 2 (%)] · Tối thiểu/tháng: [Trả tối thiểu 2]\n- Khoản 3: [Tên khoản nợ 3] · Dư nợ: [Dư nợ khoản 3] · Lãi/năm: [Lãi suất 3 (%)] · Tối thiểu/tháng: [Trả tối thiểu 3]\n\n2. CHIẾN LƯỢC CHỌN: ☐ Tuyết lở (Trả lãi cao nhất trước)  ☐ Cầu tuyết (Trả số dư nhỏ nhất trước)\n\n3. NGÂN SÁCH TRẢ NỢ CỐ ĐỊNH HÀNG THÁNG:\n- Tổng ngân sách trả nợ/tháng: [Tổng tiền trả nợ/tháng]\n- Ngày chuyển trả tự động: Ngày [Ngày trả tự động] hàng tháng (ngay sau nhận lương).\n\n4. MỐC RÀ SOÁT HÀNG THÁNG:\n- Đã khóa/cắt thẻ tín dụng gây nợ chưa? [Có/Chưa] · Tổng dư nợ giảm được: [% giảm nợ tháng này]"
+      "body": "KẾ HOẠCH THOÁT NỢ 12 THÁNG – [Họ tên]\nNguyên tắc: Ngừng phát sinh nợ tiêu dùng mới · Đóng tối thiểu tất cả khoản · Dồn 100% tiền dư vào 1 mục tiêu duy nhất.\n\n1. BẢNG LIỆT KÊ TOÀN BỘ KHOẢN NỢ HIỆN TẠI:\n- Khoản 1 (Ưu tiên #1): [Tên khoản nợ 1] · Dư nợ: [Dư nợ khoản 1] · Lãi/năm: [Lãi suất 1 (%)] · Tối thiểu/tháng: [Trả tối thiểu 1]\n- Khoản 2: [Tên khoản nợ 2] · Dư nợ: [Dư nợ khoản 2] · Lãi/năm: [Lãi suất 2 (%)] · Tối thiểu/tháng: [Trả tối thiểu 2]\n- Khoản 3: [Tên khoản nợ 3] · Dư nợ: [Dư nợ khoản 3] · Lãi/năm: [Lãi suất 3 (%)] · Tối thiểu/tháng: [Trả tối thiểu 3]\n\n2. CHIẾN LƯỢC CHỌN: ☐ Tuyết lở (Trả lãi cao nhất trước)  ☐ Cầu tuyết (Trả số dư nhỏ nhất trước)\n\n3. NGÂN SÁCH TRẢ NỢ CỐ ĐỊNH HÀNG THÁNG:\n- Tổng ngân sách trả nợ/tháng: [Tổng tiền trả nợ/tháng]\n- Ngày chuyển trả tự động: Ngày [Ngày trả tự động] hàng tháng (ngay sau nhận lương).\n\n4. MỐC RÀ SOÁT HÀNG THÁNG:\n- Đã khóa/cắt thẻ tín dụng gây nợ chưa? [Có/Chưa] · Tổng dư nợ giảm được: [% giảm nợ tháng này]",
+      "id": "tpl-27"
     },
     {
       "title": "28. Mẫu Phản hồi Khách hàng / Sếp giận dữ (Khung L.A.S.T)",
       "tag": "Giao tiếp · L.A.S.T",
       "group": "Giao tiếp & Ranh giới",
-      "body": "Tiêu đề: Phản hồi & phương án xử lý sự cố [Tên vấn đề] – [Họ tên]\n\nChào anh/chị [Tên],\n\n1) Ghi nhận (Listen): Em đã tiếp nhận đầy đủ phản ánh của anh/chị về việc [nêu đúng sự việc xảy ra] và hoàn toàn hiểu sự bất tiện/áp lực mà việc này gây ra cho tiến độ của anh/chị.\n\n2) Xin lỗi cụ thể (Apologize): Em xin lỗi vì sự chậm trễ/thiếu sót ở khâu [nêu ngắn gọn điểm lỗi] đã không đáp ứng đúng kỳ vọng.\n\n3) Giải pháp ngay (Solve): Để khắc phục ngay lập tức, bên em đang triển khai:\n1. Hành động xử lý ngay: [Mô tả hành động] — hoàn tất trước [Giờ, Ngày].\n2. Biện pháp ngừa lặp lại: [Thêm bước kiểm tra / đầu mối xác nhận].\n\n4) Cảm ơn & Cập nhật (Thank): Cảm ơn anh/chị đã phản hồi thẳng thắn để bên em kịp thời chấn chỉnh. Em sẽ cập nhật kết quả trực tiếp tới anh/chị lúc [Giờ] hôm nay.\n\nTrân trọng,\n[Họ tên] · [SĐT]"
+      "body": "Tiêu đề: Phản hồi & phương án xử lý sự cố [Tên vấn đề] – [Họ tên]\n\nChào anh/chị [Tên],\n\n1) Ghi nhận (Listen): Em đã tiếp nhận đầy đủ phản ánh của anh/chị về việc [nêu đúng sự việc xảy ra] và hoàn toàn hiểu sự bất tiện/áp lực mà việc này gây ra cho tiến độ của anh/chị.\n\n2) Xin lỗi cụ thể (Apologize): Em xin lỗi vì sự chậm trễ/thiếu sót ở khâu [nêu ngắn gọn điểm lỗi] đã không đáp ứng đúng kỳ vọng.\n\n3) Giải pháp ngay (Solve): Để khắc phục ngay lập tức, bên em đang triển khai:\n1. Hành động xử lý ngay: [Mô tả hành động] — hoàn tất trước [Giờ, Ngày].\n2. Biện pháp ngừa lặp lại: [Thêm bước kiểm tra / đầu mối xác nhận].\n\n4) Cảm ơn & Cập nhật (Thank): Cảm ơn anh/chị đã phản hồi thẳng thắn để bên em kịp thời chấn chỉnh. Em sẽ cập nhật kết quả trực tiếp tới anh/chị lúc [Giờ] hôm nay.\n\nTrân trọng,\n[Họ tên] · [SĐT]",
+      "id": "tpl-28"
     },
     {
       "title": "29. Checklist Ứng phó Khẩn cấp Lộ OTP / Chuyển nhầm tiền / Mất máy",
       "tag": "An toàn số · SOS",
       "group": "Gia đình & An toàn số",
-      "body": "THÔNG TIN KHẨN CẤP LƯU SẴN:\n- Hotline Ngân hàng chính: [Hotline Ngân hàng của bạn] · STK cần khóa: [4 số cuối STK/Thẻ]\n- Hotline Nhà mạng khóa SIM: [Hotline Nhà mạng (Viettel 18008098 / Vina 18001091 / Mobi 18001090)]\n\nCHECKLIST ỨNG PHÓ KHẨN CẤP 15 PHÚT ĐẦU (LỘ OTP / BỊ LỪA CHUYỂN TIỀN / MẤT ĐIỆN THOẠI)\n\nBƯỚC 1 (PHÚT 0–3) – KHÓA CHẶN THIỆT HẠI NGAY:\n☐ Gọi ngay tổng đài chính thức in sau thẻ ngân hàng yêu cầu KHÓA KHẨN CẤP thẻ + ứng dụng Mobile Banking.\n☐ Nếu mất điện thoại: gọi tổng đài nhà mạng (Viettel 18008098 / VinaPhone 18001091 / MobiFone 18001090) khóa SIM ngay để chặn nhận mã OTP.\n☐ Nếu lỡ cài file .apk lạ: NGẮT NGAY Wi-Fi + 4G/5G (bật Chế độ Máy bay), rút SIM, không nhập thêm bất kỳ mật khẩu nào.\n\nBƯỚC 2 (PHÚT 3–10) – BẢO VỆ TÀI KHOẢN & LƯU CHỨNG CỨ:\n☐ Dùng thiết bị sạch khác đổi mật khẩu Email chính, Apple ID/Google Account, Facebook/Zalo và đăng xuất tất cả thiết bị.\n☐ Chụp màn hình toàn bộ biên lai chuyển khoản, số tài khoản nhận, số điện thoại gọi tới, nội dung chat và đường link lừa đảo.\n\nBƯỚC 3 (TRONG 24 GIỜ) – TRÌNH BÁO CHÍNH THỐNG:\n☐ Ra chi nhánh ngân hàng làm văn bản đề nghị tra soát/hỗ trợ phong tỏa (nếu chuyển nhầm/lừa đảo).\n☐ Trình báo trực tiếp Công an phường/xã nơi cư trú kèm toàn bộ chứng cứ đã lưu.\n☐ CẢNH BÁO ĐỎ: Tuyệt đối KHÔNG tin dịch vụ 'lấy lại tiền bị lừa' trên Facebook/Zalo — đó là bẫy lừa đảo lần 2!"
+      "body": "THÔNG TIN KHẨN CẤP LƯU SẴN:\n- Hotline Ngân hàng chính: [Hotline Ngân hàng của bạn] · STK cần khóa: [4 số cuối STK/Thẻ]\n- Hotline Nhà mạng khóa SIM: [Hotline Nhà mạng (Viettel 18008098 / Vina 18001091 / Mobi 18001090)]\n\nCHECKLIST ỨNG PHÓ KHẨN CẤP 15 PHÚT ĐẦU (LỘ OTP / BỊ LỪA CHUYỂN TIỀN / MẤT ĐIỆN THOẠI)\n\nBƯỚC 1 (PHÚT 0–3) – KHÓA CHẶN THIỆT HẠI NGAY:\n☐ Gọi ngay tổng đài chính thức in sau thẻ ngân hàng yêu cầu KHÓA KHẨN CẤP thẻ + ứng dụng Mobile Banking.\n☐ Nếu mất điện thoại: gọi tổng đài nhà mạng (Viettel 18008098 / VinaPhone 18001091 / MobiFone 18001090) khóa SIM ngay để chặn nhận mã OTP.\n☐ Nếu lỡ cài file .apk lạ: NGẮT NGAY Wi-Fi + 4G/5G (bật Chế độ Máy bay), rút SIM, không nhập thêm bất kỳ mật khẩu nào.\n\nBƯỚC 2 (PHÚT 3–10) – BẢO VỆ TÀI KHOẢN & LƯU CHỨNG CỨ:\n☐ Dùng thiết bị sạch khác đổi mật khẩu Email chính, Apple ID/Google Account, Facebook/Zalo và đăng xuất tất cả thiết bị.\n☐ Chụp màn hình toàn bộ biên lai chuyển khoản, số tài khoản nhận, số điện thoại gọi tới, nội dung chat và đường link lừa đảo.\n\nBƯỚC 3 (TRONG 24 GIỜ) – TRÌNH BÁO CHÍNH THỐNG:\n☐ Ra chi nhánh ngân hàng làm văn bản đề nghị tra soát/hỗ trợ phong tỏa (nếu chuyển nhầm/lừa đảo).\n☐ Trình báo trực tiếp Công an phường/xã nơi cư trú kèm toàn bộ chứng cứ đã lưu.\n☐ CẢNH BÁO ĐỎ: Tuyệt đối KHÔNG tin dịch vụ 'lấy lại tiền bị lừa' trên Facebook/Zalo — đó là bẫy lừa đảo lần 2!",
+      "id": "tpl-29"
     },
     {
       "title": "30. Khung Tự học Siêu tốc 20 Giờ & Feynman 1 Trang",
       "tag": "Học tập · 20h & Feynman",
       "group": "Học tập & Hiệu suất",
-      "body": "BẢN ĐỒ TỰ HỌC 20 GIỜ – KỸ NĂNG: [Tên kỹ năng]\nMục tiêu đầu ra thực tế sau 20 giờ: [Sản phẩm đầu ra cụ thể]\n\n1. PHÂN RÃ 4 TIỂU KỸ NĂNG CỐT LÕI (20% DÙNG NHIỀU NHẤT):\n- Mảnh 1 (5 giờ): [Tiểu kỹ năng 1 + bài tập]\n- Mảnh 2 (5 giờ): [Tiểu kỹ năng 2 + bài tập]\n- Mảnh 3 (5 giờ): [Tiểu kỹ năng 3 + bài tập]\n- Mảnh 4 (5 giờ): [Sản phẩm tổng hợp cuối cùng]\n\n2. LỊCH CAM KẾT: [Thời lượng/ngày (VD: 45 phút)] lúc [Khung giờ cố định] · Môi trường không điện thoại.\n\n3. KIỂM TRA ĐỘ HIỂU BẰNG KỸ THUẬT FEYNMAN:\n- Diễn giải bằng ngôn ngữ đời thường: [Viết 5–7 dòng tự giải thích]\n- Ví dụ thực tế minh họa: [1 ví dụ thực tế]\n- Lỗ hổng cần học bù: [1–2 điểm còn ấp úng]"
+      "body": "BẢN ĐỒ TỰ HỌC 20 GIỜ – KỸ NĂNG: [Tên kỹ năng]\nMục tiêu đầu ra thực tế sau 20 giờ: [Sản phẩm đầu ra cụ thể]\n\n1. PHÂN RÃ 4 TIỂU KỸ NĂNG CỐT LÕI (20% DÙNG NHIỀU NHẤT):\n- Mảnh 1 (5 giờ): [Tiểu kỹ năng 1 + bài tập]\n- Mảnh 2 (5 giờ): [Tiểu kỹ năng 2 + bài tập]\n- Mảnh 3 (5 giờ): [Tiểu kỹ năng 3 + bài tập]\n- Mảnh 4 (5 giờ): [Sản phẩm tổng hợp cuối cùng]\n\n2. LỊCH CAM KẾT: [Thời lượng/ngày (VD: 45 phút)] lúc [Khung giờ cố định] · Môi trường không điện thoại.\n\n3. KIỂM TRA ĐỘ HIỂU BẰNG KỸ THUẬT FEYNMAN:\n- Diễn giải bằng ngôn ngữ đời thường: [Viết 5–7 dòng tự giải thích]\n- Ví dụ thực tế minh họa: [1 ví dụ thực tế]\n- Lỗ hổng cần học bù: [1–2 điểm còn ấp úng]",
+      "id": "tpl-30"
     },
     {
       "title": "31. Biên bản Bàn giao Công việc & Tài sản (Khi nghỉ/chuyển vị trí)",
       "tag": "Sự nghiệp · Bàn giao",
       "group": "Sự nghiệp & Lương",
-      "body": "BIÊN BẢN BÀN GIAO CÔNG VIỆC VÀ TÀI SẢN\nNgày lập: [Ngày lập] · Tại: [Tên công ty]\n\nBên bàn giao: [Họ tên] · Chức danh: [Chức danh] · SĐT: [SĐT]\nBên tiếp nhận: [Họ tên người nhận] · Quản lý xác nhận: [Họ tên quản lý]\n\nI. HẠNG MỤC CÔNG VIỆC & HỒ SƠ ĐANG TRIỂN KHAI:\n1. [Tên dự án 1] · Trạng thái & hạn chót: [Tiến độ và hạn chót] · Đường dẫn tài liệu: [Link thư mục]\n2. Đầu mối khách hàng/đối tác cần lưu ý: [Danh sách đầu mối]\n\nII. TÀI KHOẢN & TÀI SẢN CÔNG TY HOÀN TRẢ:\n- Email / Drive / Phần mềm nội bộ: Đã chuyển quyền sở hữu thư mục cho quản lý.\n- Laptop / Sạc / Thẻ nhân viên / Chìa khóa: Đã bàn giao nguyên vẹn, hoạt động bình thường.\n\nBiên bản lập thành 03 bản có giá trị như nhau (Bên bàn giao giữ 01 bản đối chiếu).\nĐại diện Bên giao: __________ · Đại diện Bên nhận: __________ · Quản lý: __________"
+      "body": "BIÊN BẢN BÀN GIAO CÔNG VIỆC VÀ TÀI SẢN\nNgày lập: [Ngày lập] · Tại: [Tên công ty]\n\nBên bàn giao: [Họ tên] · Chức danh: [Chức danh] · SĐT: [SĐT]\nBên tiếp nhận: [Họ tên người nhận] · Quản lý xác nhận: [Họ tên quản lý]\n\nI. HẠNG MỤC CÔNG VIỆC & HỒ SƠ ĐANG TRIỂN KHAI:\n1. [Tên dự án 1] · Trạng thái & hạn chót: [Tiến độ và hạn chót] · Đường dẫn tài liệu: [Link thư mục]\n2. Đầu mối khách hàng/đối tác cần lưu ý: [Danh sách đầu mối]\n\nII. TÀI KHOẢN & TÀI SẢN CÔNG TY HOÀN TRẢ:\n- Email / Drive / Phần mềm nội bộ: Đã chuyển quyền sở hữu thư mục cho quản lý.\n- Laptop / Sạc / Thẻ nhân viên / Chìa khóa: Đã bàn giao nguyên vẹn, hoạt động bình thường.\n\nBiên bản lập thành 03 bản có giá trị như nhau (Bên bàn giao giữ 01 bản đối chiếu).\nĐại diện Bên giao: __________ · Đại diện Bên nhận: __________ · Quản lý: __________",
+      "id": "tpl-31"
     },
     {
       "title": "32. Thư Đề xuất Tăng lương / Thăng chức dựa trên Dữ liệu",
       "tag": "Sự nghiệp · BLUF + STAR",
       "group": "Sự nghiệp & Lương",
-      "body": "Tiêu đề: Đề xuất trao đổi về lộ trình phát triển & điều chỉnh đãi ngộ – [Họ tên]\n\nKính gửi anh/chị [Tên quản lý],\n\nEm rất trân trọng cơ hội đồng hành cùng nhóm trong [số năm/tháng] qua. Nhân kỳ đánh giá sắp tới, em xin hẹn anh/chị một buổi trao đổi 20 phút để cùng nhìn lại kết quả đóng góp của em và đề xuất điều chỉnh mức thu nhập lên [Mức đề xuất Gross] (hoặc nâng bậc lên [Vị trí mới]).\n\nTóm tắt 3 đóng góp nổi bật có số liệu trong [6–12 tháng] qua:\n1. [Thành tựu 1 kèm số liệu].\n2. [Thành tựu 2 kèm số liệu].\n3. [Thành tựu 3 kèm số liệu].\n\nTrong 6 tháng tới, em đặt mục tiêu tiếp tục đóng góp ở [Mục tiêu 6 tháng tới]. Nếu hiện tại ngân sách chưa cho phép điều chỉnh ngay, em rất mong anh/chị chia sẻ các tiêu chí cụ thể để em đạt mốc này trong kỳ rà soát tiếp theo.\n\nEm có thể gặp anh/chị vào [Khung giờ A] hoặc [Khung giờ B] tuần này. Cảm ơn anh/chị!\nTrân trọng, [Họ tên]"
+      "body": "Tiêu đề: Đề xuất trao đổi về lộ trình phát triển & điều chỉnh đãi ngộ – [Họ tên]\n\nKính gửi anh/chị [Tên quản lý],\n\nEm rất trân trọng cơ hội đồng hành cùng nhóm trong [số năm/tháng] qua. Nhân kỳ đánh giá sắp tới, em xin hẹn anh/chị một buổi trao đổi 20 phút để cùng nhìn lại kết quả đóng góp của em và đề xuất điều chỉnh mức thu nhập lên [Mức đề xuất Gross] (hoặc nâng bậc lên [Vị trí mới]).\n\nTóm tắt 3 đóng góp nổi bật có số liệu trong [6–12 tháng] qua:\n1. [Thành tựu 1 kèm số liệu].\n2. [Thành tựu 2 kèm số liệu].\n3. [Thành tựu 3 kèm số liệu].\n\nTrong 6 tháng tới, em đặt mục tiêu tiếp tục đóng góp ở [Mục tiêu 6 tháng tới]. Nếu hiện tại ngân sách chưa cho phép điều chỉnh ngay, em rất mong anh/chị chia sẻ các tiêu chí cụ thể để em đạt mốc này trong kỳ rà soát tiếp theo.\n\nEm có thể gặp anh/chị vào [Khung giờ A] hoặc [Khung giờ B] tuần này. Cảm ơn anh/chị!\nTrân trọng, [Họ tên]",
+      "id": "tpl-32"
     }
   ]
 }
